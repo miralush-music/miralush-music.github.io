@@ -41,12 +41,30 @@ nav{
   position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
   background:rgba(16,14,18,.72);border-bottom:1px solid var(--line);
 }
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
 .brand{font-family:"Nanum Myeongjo",Georgia,serif;font-size:19px;letter-spacing:.02em}
 .brand small{font-family:inherit;color:var(--muted);font-size:12px;margin-left:8px;letter-spacing:.14em}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px;color:var(--muted)}
 nav ul a:hover{color:var(--ink)}
-@media(max-width:620px){nav ul{display:none}}
+.universe-link{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  padding:9px 17px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  color:#ffe3bd;border:1px solid rgba(240,181,122,.5);
+  background:linear-gradient(100deg,rgba(240,181,122,.20),rgba(230,160,160,.16));
+  box-shadow:0 0 0 rgba(240,181,122,0);transition:.25s;
+}
+.universe-link:hover,.universe-link:focus-visible{
+  color:#fff3e2;border-color:rgba(240,181,122,.85);
+  background:linear-gradient(100deg,rgba(240,181,122,.34),rgba(230,160,160,.26));
+  box-shadow:0 8px 24px rgba(240,181,122,.18);transform:translateY(-1px);outline:none;
+}
+@media(max-width:620px){
+  nav .wrap{height:58px;gap:10px}
+  nav ul{display:none}
+  .brand{font-size:17px}
+  .brand small{font-size:11px;margin-left:6px;letter-spacing:.1em}
+  .universe-link{padding:8px 14px;font-size:13.5px;gap:6px}
+}
 
 /* hero */
 header.hero{padding:78px 0 54px;text-align:center}
@@ -166,6 +184,7 @@ footer .mail{color:var(--ink)}
       <li><a href="#story">이야기</a></li>
       <li><a href="#channels">채널</a></li>
     </ul>
+    <a class="universe-link" href="../universe/" aria-label="미라러쉬 유니버스 — 채널 행성 지도 열기"><span aria-hidden="true">🪐</span> 유니버스</a>
   </div>
 </nav>
 

@@ -178,10 +178,10 @@ h1.wordmark{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 30px rgba(232,199,140,.22));
 }
-h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.56em;font-weight:500;margin-top:8px;
+h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.56em;font-weight:500;margin-top:12px;
   background:linear-gradient(90deg,#c9a569,#f8e7c1 50%,#c9a569);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .tagline{
-  margin:14px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(13px,2vw,17px);
+  margin:20px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(13px,2vw,17px);
   letter-spacing:.06em;color:#e6d3ae;opacity:.92;
 }
 .hero .sub{margin:7px auto 0;max-width:34em;font-size:12.5px;color:#918da2;letter-spacing:.01em}
@@ -240,6 +240,7 @@ h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.5
   position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;color:inherit;
   transform:translate(-50%,-50%);z-index:10;will-change:left,top,transform;
 }
+.planet .hit{position:absolute;inset:-9px;border-radius:50%;display:none}
 .planet .ball{
   position:absolute;inset:7px;border-radius:50%;overflow:visible;
   background:radial-gradient(circle at 32% 26%,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
@@ -403,36 +404,85 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 }
 @media(max-width:680px){
   .shell{padding:0 14px}
-  .topbar .shell{height:auto;flex-wrap:wrap;padding:9px 14px 6px;row-gap:2px}
+  .topbar .shell{height:auto;flex-wrap:wrap;padding:9px 14px 6px;row-gap:4px}
   .brand b{font-size:17px;letter-spacing:.14em}
   .brand small{display:none}
   nav.mainnav{order:3;flex:0 0 100%;width:100%;justify-content:space-between;gap:0;overflow:visible}
-  nav.mainnav a,nav.mainnav button{font-size:11.5px;padding:5px 2px}
+  nav.mainnav a,nav.mainnav button{font-size:12.5px;padding:6px 4px}
   nav.mainnav .on::after{margin-top:3px}
   .nav-home{display:none}
   .panel.left,.panel.right{grid-template-columns:1fr}
   .panel.right .card:nth-child(2){grid-column:auto}
   .stage{height:440px;margin-top:0}
-  .hero .sub{font-size:10.5px;max-width:30em;padding:0 6px}
-  .tagline{margin-top:10px}
-  h1.wordmark{font-size:clamp(30px,9.2vw,40px)}
+  .hero{padding-top:6px}
+  .eyebrow{font-size:11px;letter-spacing:.3em;text-indent:.3em;margin-bottom:8px}
+  h1.wordmark{font-size:clamp(30px,9.2vw,40px);letter-spacing:.11em;text-indent:.11em}
+  h1.wordmark .u{margin-top:12px;letter-spacing:.5em;text-indent:.5em}
+  .tagline{margin-top:16px;font-size:15px}
+  .hero .sub{font-size:12.5px;max-width:30em;padding:0 6px;line-height:1.65}
+  .card h2{font-size:12px;letter-spacing:.14em}
+  .card h2 span{font-size:11px;letter-spacing:.02em}
+  .card .more{font-size:12.5px;padding-top:10px}
+  ol.rank button{padding:8px 4px}
+  ol.rank .n{font-size:15px}
+  ol.rank .nm{font-size:13.5px}
+  ol.rank .nm small{font-size:12px;margin-top:2px}
+  ol.rank .f{font-size:12.5px}
+  ol.rank .f.new{font-size:11px}
+  ul.mini button{padding:8px 4px}
+  ul.mini .sp{width:22px;height:22px}
+  ul.mini .t{font-size:13.5px}
+  ul.mini .t small{font-size:12px;margin-top:1px}
+  ul.mini .tag{font-size:10.5px;padding:2px 6px}
+  ul.pl .im{width:68px;height:38px}
+  ul.pl .t{font-size:13px}
+  ul.pl .t small{font-size:11.5px}
+  dl.stats dt{font-size:10.5px;letter-spacing:.06em}
+  dl.stats dd{font-size:16px}
   .core{width:clamp(78px,22vw,100px);height:clamp(78px,22vw,100px)}
-  .core .name{padding:5px 11px 6px;border-radius:12px;bottom:calc(100% + 12px)}
-  .core .name b{font-size:10.5px;letter-spacing:.2em;text-indent:.2em}
-  .core .name small{font-size:8.5px}
+  .core .name{padding:6px 13px 7px;border-radius:12px;bottom:calc(100% + 14px)}
+  .core .name b{font-size:11.5px;letter-spacing:.18em;text-indent:.18em}
+  .core .name small{font-size:10.5px}
+  .planet .hit{display:block}
   .planet .lbl{font-size:9px}
   .planet .lbl{display:none}
-  .cta{margin-top:2px}
-  button.enter{padding:13px 30px;font-size:13.5px}
-  .sheet{padding:20px 16px 22px;border-radius:18px;max-height:90vh}
+  .cta{margin-top:4px;gap:12px}
+  button.enter{padding:14px 32px;font-size:14.5px}
+  .cta-row{gap:10px}
+  .btn-ghost{font-size:13px;padding:10px 18px}
+  .hint{font-size:12px;line-height:1.55;padding:0 4px}
+  .sheet{padding:20px 16px 24px;border-radius:18px;max-height:90vh}
+  .mhead .kicker{font-size:11px;letter-spacing:.18em}
+  .mhead .mmeta{font-size:12.5px;line-height:1.55}
+  .x{width:38px;height:38px;font-size:14px}
+  .mactions{gap:9px;margin-top:14px}
+  .mactions .lnk{font-size:13px;padding:9px 15px}
+  h4.msec{font-size:12px;letter-spacing:.14em;margin:20px 0 10px}
   .vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+  .vt .cap{font-size:12.5px;padding:9px 11px 11px}
+  .vt .cap small{font-size:11.5px}
   .sgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-  .rank-table{font-size:11px}
+  .sgrid .vt .cap{font-size:12px}
+  .empty{font-size:12.5px}
+  .mnote{font-size:12px;line-height:1.65}
+  .rank-table{font-size:12.5px}
+  .rank-table th{font-size:11px;letter-spacing:.08em}
+  .rank-table td{padding:9px 5px}
+  .rank-table td.n{width:30px;font-size:15px}
+  .rank-table .ch small{font-size:11px}
   .rank-table th:nth-child(3),.rank-table td:nth-child(3){display:none}
+  .guide p,.guide ol{font-size:13.5px}
+  .guide .keys span{font-size:12px;padding:6px 11px}
+  footer{font-size:12px;line-height:1.7}
+  footer .fl{gap:12px 16px}
+  #tip{font-size:12.5px;max-width:250px}
+  #tip b{font-size:14px}
+  #tip em{font-size:12px}
 }
 @media(max-width:400px){
   .stage{height:410px}
-  nav.mainnav a,nav.mainnav button{font-size:11px;padding:8px 6px}
+  nav.mainnav a,nav.mainnav button{font-size:12px;padding:6px 2px}
+  h1.wordmark{font-size:29px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -476,7 +526,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
   <section class="cosmos" aria-labelledby="pageTitle">
     <div class="hero">
       <p class="eyebrow">MUSIC · PLANET · US</p>
-      <h1 class="wordmark" id="pageTitle">MIRA LUSH<span class="u">UNIVERSE</span></h1>
+      <h1 class="wordmark" id="pageTitle">MIRA LUSH <span class="u">UNIVERSE</span></h1>
       <p class="tagline">음악으로 만나는 미라러쉬의 우주</p>
       <p class="sub">16개의 채널이 저마다의 궤도에서 오늘의 음악을 틀고 있어요.</p>
     </div>
@@ -628,7 +678,7 @@ function setupPlanets(){
     b.style.setProperty('--glow', th[3]);
     if(c.shape === 'has-ring') b.style.setProperty('--rc', th[1]);
     b.setAttribute('aria-label', c.name + ', ' + c.genre + ', 최신 음악 열기');
-    b.innerHTML = '<span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
+    b.innerHTML = '<span class="hit" aria-hidden="true"></span><span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
     b.addEventListener('pointerenter', () => showTip(c));
     b.addEventListener('pointerleave', hideTip);
     b.addEventListener('focus', () => showTip(c));
