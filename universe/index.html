@@ -355,8 +355,9 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 .vt .pt i{width:36px;height:36px;border-radius:50%;background:rgba(8,8,16,.62);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;padding-left:2px;opacity:.85;transition:.2s}
 .vt:hover .pt i{opacity:1;background:rgba(232,199,140,.9);color:#241806;border-color:transparent}
 .vt iframe{width:100%;height:100%;border:0;display:block}
-.vt .cap{padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#e2dbcc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vt .cap small{display:block;font-size:9px;color:var(--dim);margin-top:3px;-webkit-line-clamp:1}
+.vt .cap{display:block;padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#e2dbcc}
+.vt .cap .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vt .cap small{display:block;font-size:9px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
 .sgrid .vt .im{aspect-ratio:9/16}
 .sgrid .vt .cap{font-size:10.5px}
@@ -398,11 +399,12 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 }
 @media(max-width:680px){
   .shell{padding:0 14px}
-  .topbar .shell{height:54px;gap:8px}
+  .topbar .shell{height:auto;flex-wrap:wrap;padding:9px 14px 6px;row-gap:2px}
   .brand b{font-size:17px;letter-spacing:.14em}
   .brand small{display:none}
-  nav.mainnav{gap:0}
-  nav.mainnav a,nav.mainnav button{font-size:11.5px;padding:8px 8px}
+  nav.mainnav{order:3;flex:0 0 100%;width:100%;justify-content:space-between;gap:0;overflow:visible}
+  nav.mainnav a,nav.mainnav button{font-size:11.5px;padding:5px 2px}
+  nav.mainnav .on::after{margin-top:3px}
   .nav-home{display:none}
   .panel.left,.panel.right{grid-template-columns:1fr}
   .panel.right .card:nth-child(2){grid-column:auto}
@@ -485,7 +487,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
         <span class="ball" aria-hidden="true"></span>
         <span class="name"><b>MIRA LUSH</b><small>메인 채널 · 16.8K</small></span>
       </button>
-      <div id="tip" role="status" aria-live="polite"></div>
+      <div id="tip" aria-hidden="true"></div>
     </div>
 
     <div class="cta">
@@ -494,7 +496,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
         <a class="btn-ghost" href="../home/">기존 홈 보기</a>
         <button class="btn-ghost" type="button" data-open="guide">월드 가이드</button>
       </div>
-      <p class="hint">행성에 마우스를 올려 채널을 살펴보고, 눌러서 바로 들어보세요.</p>
+      <p class="hint">행성을 누르면 채널이 열리고, 썸네일을 누르면 이 화면에서 바로 재생돼요.</p>
     </div>
   </section>
 
@@ -764,7 +766,7 @@ function videoTile(v, ch, vert){
   const src = thumb(v.id, vert);
   return '<button class="vt' + (vert ? ' vert' : '') + '" type="button" data-id="' + esc(v.id) + '" data-vert="' + (vert ? '1' : '0') + '"' + (ch ? ' data-key="' + esc(ch.key) + '"' : '') + '>' +
     '<span class="im' + (vert ? ' vert' : '') + '"><img src="' + src + '" alt="" loading="lazy" data-id="' + esc(v.id) + '"><span class="pt"><i>▶</i></span></span>' +
-    '<span class="cap">' + esc(v.title) + (ch ? '<small>' + esc(ch.name) + (v.views != null ? ' · 조회 ' + fmtN(v.views) : '') + '</small>' : '') + '</span>' +
+    '<span class="cap"><span class="tt">' + esc(v.title) + '</span>' + (ch ? '<small>' + esc(ch.name) + (v.views != null ? ' · 조회 ' + fmtN(v.views) : '') + '</small>' : '') + '</span>' +
   '</button>';
 }
 
@@ -841,7 +843,7 @@ function openGuide(){
       '<li><b>왼쪽 채널 랭킹</b>은 최근 조회 순서예요. 아래 추천·신규 채널에서 아직 작은 궤도도 만날 수 있어요.</li>' +
     '</ol>' +
     '<div class="keys"><span>장르 <b>재즈 · 시티팝 · 트로트 · K가요 · 로파이</b></span><span>채널 <b>17</b></span><span>업데이트 <b>홈 피드 매시간</b></span></div>' +
-    '<p style="margin-top:14px">휴대폰에서는 행성 지도 아래로 스크롤하면 랭킹과 플레이리스트가 이어집니다. 작은 화면에서는 바깥 궤도의 이름표가 숨겨지니, 행성을 눌러 확인해 주세요.</p>' +
+    '<p style="margin-top:14px">휴대폰에서는 행성 지도 아래로 스크롤하면 랭킹과 플레이리스트가 이어집니다. 작은 화면에서는 행성의 이름표가 숨겨지니, 행성을 눌러 확인해 주세요.</p>' +
     '</div>');
 }
 
