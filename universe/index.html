@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070f">
+<title>미라러시 유니버스 · MIRA LUSH UNIVERSE — 음악으로 만나는 미라러시의 우주</title>
+<meta name="description" content="17개의 채널이 저마다의 궤도에서 음악을 틀고 있는 미라러시의 우주. 행성을 눌러 오늘의 플레이리스트를 들어보세요.">
+<meta property="og:title" content="MIRA LUSH UNIVERSE · 미라러시 유니버스">
+<meta property="og:description" content="음악으로 만나는 미라러시의 우주. 17개의 채널, 하나의 은하.">
+<meta property="og:image" content="https://miralush-music.github.io/home/assets/PBrPG1ZKKCM.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090a14'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e8c78c'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='8' fill='none' stroke='%23e8c78c' stroke-width='2' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070f;
+  --ink:#f3ead9;
+  --muted:#a09cae;
+  --dim:#6f6c82;
+  --gold:#e8c78c;
+  --gold-2:#f8e7c1;
+  --gold-deep:#a8792f;
+  --line:rgba(232,199,140,.18);
+  --line-2:rgba(255,255,255,.075);
+  --glass:rgba(13,13,25,.58);
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(1100px 640px at 50% -12%,#1d1745 0%,rgba(29,23,69,0) 62%),
+    radial-gradient(820px 560px at 88% 12%,rgba(96,56,140,.28),transparent 66%),
+    radial-gradient(760px 620px at 6% 82%,rgba(22,62,110,.30),transparent 70%),
+    radial-gradient(900px 520px at 72% 96%,rgba(120,58,86,.16),transparent 72%),
+    linear-gradient(180deg,#070812 0%,#0a0a17 48%,#05060d 100%);
+}
+canvas#stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.nebula{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:.55}
+.nebula i{position:absolute;border-radius:50%;filter:blur(80px);display:block}
+.nebula i:nth-child(1){width:520px;height:360px;left:52%;top:22%;background:radial-gradient(circle,#8a55c8,transparent 68%);opacity:.30;animation:drift 46s ease-in-out infinite alternate}
+.nebula i:nth-child(2){width:460px;height:400px;left:4%;top:56%;background:radial-gradient(circle,#2f76b8,transparent 66%);opacity:.26;animation:drift 58s ease-in-out infinite alternate-reverse}
+.nebula i:nth-child(3){width:420px;height:300px;left:36%;top:70%;background:radial-gradient(circle,#c07a9a,transparent 68%);opacity:.14;animation:drift 64s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-18px,10px,0) scale(1)}to{transform:translate3d(22px,-16px,0) scale(1.08)}}
+.shoot{position:fixed;z-index:-2;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.7);opacity:0;pointer-events:none}
+.shoot::after{content:"";position:absolute;right:0;top:50%;width:110px;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55));}
+.shoot.s1{left:12%;top:18%;animation:shoot 11s linear infinite 3s}
+.shoot.s2{left:68%;top:8%;animation:shoot 17s linear infinite 9s}
+@keyframes shoot{
+  0%{opacity:0;transform:translate3d(0,0,0)}
+  3%{opacity:.9}
+  16%{opacity:0;transform:translate3d(220px,120px,0)}
+  100%{opacity:0;transform:translate3d(220px,120px,0)}
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.shell{max-width:1480px;margin:0 auto;padding:0 20px}
+.only-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 바 ── */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:linear-gradient(180deg,rgba(6,7,15,.9),rgba(6,7,15,.62));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+.brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto}
+.brand b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.18em;color:var(--gold-2)}
+.brand small{font-size:9.5px;letter-spacing:.34em;color:var(--gold);opacity:.7}
+nav.mainnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;min-width:0}
+nav.mainnav::-webkit-scrollbar{display:none}
+nav.mainnav a,nav.mainnav button{
+  appearance:none;background:none;border:0;color:var(--muted);font-size:13px;letter-spacing:.02em;
+  padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.22s;line-height:1.2;
+}
+nav.mainnav a:hover,nav.mainnav button:hover,nav.mainnav a:focus-visible,nav.mainnav button:focus-visible{color:var(--ink);background:rgba(255,255,255,.055);outline:none}
+nav.mainnav .on{color:var(--gold-2)}
+nav.mainnav .on::after{content:"";display:block;height:1px;margin-top:5px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.nav-home{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line-2);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:.22s}
+.nav-home:hover{color:var(--gold-2);border-color:var(--line)}
+
+/* ── 레이아웃 ── */
+main.layout{
+  display:grid;grid-template-columns:236px minmax(0,1fr) 248px;gap:22px;
+  align-items:start;padding:10px 0 26px;
+}
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel.left{grid-area:left;position:sticky;top:74px}
+.panel.right{grid-area:right;position:sticky;top:74px}
+.cosmos{grid-area:cosmos;display:flex;flex-direction:column;align-items:center;min-width:0;padding-top:4px}
+
+/* ── 카드 ── */
+.card{
+  background:linear-gradient(180deg,rgba(22,22,40,.72),rgba(9,9,19,.58));
+  border:1px solid var(--line-2);border-radius:18px;padding:15px 15px 14px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 50px rgba(0,0,0,.26);
+}
+.card h2{
+  margin:0 0 11px;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:7px;
+}
+.card h2::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);flex:0 0 auto}
+.card h2 span{margin-left:auto;font-size:9px;letter-spacing:.06em;color:var(--dim);text-transform:none;font-weight:400}
+.card .more{
+  width:100%;margin-top:10px;padding:8px 0 2px;background:none;border:0;border-top:1px solid var(--line-2);
+  color:var(--dim);font-size:11px;letter-spacing:.03em;cursor:pointer;transition:.2s;text-align:center;
+}
+.card .more:hover{color:var(--gold-2)}
+
+/* 랭킹 */
+ol.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+ol.rank li{position:relative}
+ol.rank li::after{
+  content:"";position:absolute;left:4px;right:4px;bottom:3px;height:1px;
+  background:linear-gradient(90deg,rgba(232,199,140,.20),transparent);pointer-events:none;
+}
+ol.rank button{
+  display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;
+  width:100%;padding:6px 4px 7px;background:none;border:0;border-radius:9px;color:inherit;
+  cursor:pointer;text-align:left;transition:.18s;
+}
+ol.rank button:hover,ol.rank button:focus-visible{background:rgba(232,199,140,.075);outline:none}
+ol.rank .n{font-family:var(--serif);font-size:14px;color:var(--gold);opacity:.85;font-variant-numeric:tabular-nums;line-height:1}
+ol.rank .nm{min-width:0;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6dfd0}
+ol.rank .nm small{display:block;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+ol.rank .f{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.rank .f.new{color:#8fa6c8;font-size:9px;letter-spacing:.06em}
+
+/* 추천·신규 */
+ul.mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+ul.mini button{
+  display:flex;align-items:center;gap:9px;width:100%;padding:6px 4px;background:none;border:0;
+  border-radius:9px;color:inherit;cursor:pointer;text-align:left;transition:.18s;
+}
+ul.mini button:hover,ul.mini button:focus-visible{background:rgba(255,255,255,.045);outline:none}
+ul.mini .sp{width:19px;height:19px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 10px var(--glow),inset -2px -3px 6px rgba(0,0,0,.5);background:radial-gradient(circle at 32% 28%,var(--c1),var(--c2) 55%,#0d0c18)}
+ul.mini .t{min-width:0;font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ul.mini .t small{display:block;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ul.mini .tag{margin-left:auto;font-size:8.5px;letter-spacing:.08em;padding:2px 5px;border-radius:4px;border:1px solid var(--line);color:var(--gold);white-space:nowrap}
+ul.mini .tag.n{border-color:rgba(143,166,200,.35);color:#9db3d6}
+
+/* 플레이리스트 */
+ul.pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.pl button{display:flex;gap:9px;align-items:center;width:100%;padding:0;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
+ul.pl .im{position:relative;width:56px;height:32px;flex:0 0 auto;border-radius:7px;overflow:hidden;border:1px solid var(--line-2);background:#141322}
+ul.pl img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+ul.pl button:hover img{transform:scale(1.07)}
+ul.pl .t{min-width:0;font-size:11px;line-height:1.35;color:#ddd6c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ul.pl .t small{display:block;font-size:9px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 통계 */
+dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+dl.stats div{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.028);border:1px solid var(--line-2);min-width:0}
+dl.stats dt{font-size:8.5px;letter-spacing:.1em;color:var(--dim);margin:0 0 2px}
+dl.stats dd{margin:0;font-family:var(--serif);font-size:14.5px;color:var(--gold-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 히어로 ── */
+.hero{text-align:center;padding:8px 0 0;width:100%}
+.eyebrow{margin:0 0 10px;font-size:9.5px;letter-spacing:.46em;color:var(--gold);opacity:.72;text-indent:.46em}
+h1.wordmark{
+  margin:0;font-family:var(--serif);font-weight:600;line-height:.94;letter-spacing:.13em;text-indent:.13em;
+  font-size:clamp(34px,5.6vw,64px);
+  background:linear-gradient(178deg,#fff7e4 4%,#f2d8a4 40%,#e0b468 62%,#a9782f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(232,199,140,.22));
+}
+h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.56em;font-weight:500;margin-top:8px;
+  background:linear-gradient(90deg,#c9a569,#f8e7c1 50%,#c9a569);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.tagline{
+  margin:14px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(13px,2vw,17px);
+  letter-spacing:.06em;color:#e6d3ae;opacity:.92;
+}
+.hero .sub{margin:6px auto 0;max-width:34em;font-size:11.5px;color:var(--dim);letter-spacing:.01em}
+
+/* ── 궤도 무대 ── */
+.stage{position:relative;width:100%;height:clamp(430px,57vh,620px);margin:2px 0 0}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:1px solid rgba(232,199,140,.11)}
+.ring.dash{border-style:dashed;border-color:rgba(232,199,140,.07)}
+.ring.glow{box-shadow:0 0 40px rgba(232,199,140,.05) inset}
+
+/* 중심 별 */
+.core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:32;
+  width:clamp(92px,12.5vw,132px);height:clamp(92px,12.5vw,132px);
+  border:0;background:none;padding:0;cursor:pointer;color:inherit;
+}
+.core .halo{
+  position:absolute;inset:-46%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(244,214,158,.30),rgba(244,214,158,.07) 42%,transparent 66%);
+  animation:breathe 7s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.06);opacity:1}}
+.core .ball{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 33% 27%,#fff8e6 0%,#f6dda7 18%,#e3b873 42%,#c08f43 62%,#6d4a1c 82%,#2a1a08 100%);
+  box-shadow:0 0 34px rgba(240,204,140,.5),0 0 110px rgba(240,204,140,.22),inset -14px -18px 34px rgba(0,0,0,.5),inset 10px 12px 26px rgba(255,244,214,.25);
+  overflow:hidden;
+}
+.core .ball::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(102deg,transparent 0 7px,rgba(255,255,255,.07) 7px 10px);
+  mix-blend-mode:screen;
+}
+.core .ball::after{
+  content:"";position:absolute;inset:-17% -46%;border-radius:50%;
+  border:2px solid rgba(248,231,193,.42);transform:rotate(-20deg) scaleY(.3);
+  box-shadow:0 0 16px rgba(248,231,193,.16);
+}
+.core .orbit-dot{
+  position:absolute;inset:-27%;border-radius:50%;border:1px dotted rgba(248,231,193,.22);
+  animation:spin 46s linear infinite;pointer-events:none;
+}
+.core .orbit-dot::before{content:"";position:absolute;top:50%;right:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core .name{
+  position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;text-align:center;
+}
+.core .name b{display:block;font-family:var(--serif);font-size:12.5px;letter-spacing:.28em;color:var(--gold-2);text-indent:.28em}
+.core .name small{display:block;font-size:9.5px;color:#b9ae97;letter-spacing:.06em;margin-top:1px}
+
+/* 행성 */
+.planet{
+  position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;color:inherit;
+  transform:translate(-50%,-50%);z-index:10;will-change:left,top,transform;
+}
+.planet .ball{
+  position:absolute;inset:7px;border-radius:50%;overflow:visible;
+  background:radial-gradient(circle at 32% 26%,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
+  box-shadow:inset -4px -6px 11px rgba(0,0,0,.55),0 0 15px var(--glow);
+  transition:transform .3s,box-shadow .3s;
+}
+.planet:hover .ball,.planet:focus-visible .ball{transform:scale(1.18);box-shadow:inset -4px -6px 11px rgba(0,0,0,.5),0 0 26px var(--glow),0 0 8px 2px rgba(255,255,255,.22)}
+.planet:focus-visible{outline:none}
+.planet .lbl{
+  position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;line-height:1.2;color:#ded7c7;letter-spacing:.01em;
+  text-shadow:0 1px 6px #05050c,0 0 12px #05050c;pointer-events:none;
+}
+.planet.outer .lbl{font-size:9px;color:#c3bcae}
+.planet.has-ring .ball::after{
+  content:"";position:absolute;inset:-15% -46%;border-radius:50%;
+  border:1.6px solid var(--rc,rgba(232,211,166,.75));transform:rotate(-22deg) scaleY(.34);
+  box-shadow:0 0 12px rgba(255,255,255,.12);
+}
+.planet.gas .ball::before{
+  content:"";position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:repeating-linear-gradient(96deg,transparent 0 5px,rgba(255,255,255,.11) 5px 8px);
+  mix-blend-mode:screen;
+}
+.planet.ice .ball::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(ellipse 62% 32% at 50% 6%,rgba(255,255,255,.55),transparent 72%),
+    radial-gradient(ellipse 58% 28% at 50% 96%,rgba(255,255,255,.38),transparent 72%);
+}
+.planet.moon::before{
+  content:"";position:absolute;inset:-6%;border-radius:50%;border:1px dashed rgba(255,255,255,.16);
+  transform:rotate(18deg) scaleY(.42);
+}
+
+/* 툴팁 */
+#tip{
+  position:absolute;left:0;top:0;z-index:70;max-width:232px;padding:9px 11px;border-radius:12px;
+  background:rgba(9,10,20,.95);border:1px solid var(--line);color:var(--muted);
+  font-size:11px;line-height:1.45;box-shadow:0 16px 44px rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);pointer-events:none;opacity:0;transition:opacity .18s;
+  transform:translate(-50%,-100%) translateY(-14px);
+}
+#tip.show{opacity:1}
+#tip b{display:block;color:var(--ink);font-size:12.5px;font-weight:600;margin-bottom:2px}
+#tip .g{color:var(--gold)}
+#tip em{display:block;margin-top:5px;color:#cfc7b6;font-style:normal;font-size:10.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* CTA */
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-4px;padding-bottom:4px}
+button.enter{
+  display:inline-flex;align-items:center;gap:11px;padding:14px 34px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,246,220,.6);
+  background:linear-gradient(100deg,#e3bd7c,#f9e8c2 52%,#d4a75f);
+  color:#2a1c0b;font-size:14.5px;font-weight:700;letter-spacing:.06em;
+  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 rgba(232,199,140,0);transition:.28s;
+}
+button.enter:hover,button.enter:focus-visible{transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 34px rgba(232,199,140,.42);outline:none}
+button.enter .arw{font-size:12px;opacity:.75}
+.cta-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.035);color:var(--muted);
+  font-size:11.5px;letter-spacing:.02em;cursor:pointer;transition:.24s;
+}
+.btn-ghost:hover,.btn-ghost:focus-visible{color:var(--gold-2);border-color:var(--line);background:rgba(232,199,140,.07);outline:none}
+.hint{margin:2px 0 0;font-size:10px;color:var(--dim);letter-spacing:.02em;text-align:center}
+
+/* 푸터 */
+footer{border-top:1px solid rgba(255,255,255,.055);margin-top:8px;padding:20px 0 28px;text-align:center;font-size:11px;color:var(--dim)}
+footer .fl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:7px}
+footer a:hover{color:var(--gold-2)}
+footer .c{letter-spacing:.06em}
+
+/* 모달 */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .scrim{position:absolute;inset:0;background:rgba(4,4,10,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:relative;width:min(768px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;
+  border-radius:22px;padding:24px 24px 26px;
+  background:linear-gradient(180deg,#12121f 0%,#0a0a15 62%);
+  border:1px solid rgba(232,199,140,.22);
+  box-shadow:0 44px 130px rgba(0,0,0,.72),0 0 70px rgba(232,199,140,.06);
+  animation:rise .3s cubic-bezier(.2,.85,.2,1);
+}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.sheet::-webkit-scrollbar{width:8px}
+.sheet::-webkit-scrollbar-thumb{background:rgba(232,199,140,.2);border-radius:8px}
+.mhead{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
+.mhead .kicker{margin:0 0 4px;font-size:9.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.mhead h3{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,3.4vw,30px);letter-spacing:.05em;color:var(--gold-2);line-height:1.15}
+.mhead .mmeta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.x{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;
+  display:grid;place-items:center;line-height:1;
+}
+.x:hover,.x:focus-visible{color:var(--ink);border-color:var(--line);background:rgba(232,199,140,.1);outline:none}
+.mactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mactions .lnk{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(232,199,140,.07);color:var(--gold-2);font-size:11.5px;
+}
+.mactions .lnk:hover{background:rgba(232,199,140,.14)}
+h4.msec{margin:22px 0 10px;font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.vt{display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#141322;color:inherit;text-align:left;cursor:pointer;transition:.24s}
+.vt:hover,.vt:focus-visible{border-color:rgba(232,199,140,.42);transform:translateY(-2px);outline:none}
+.vt .im{display:block;position:relative;aspect-ratio:16/9;background:#0c0c16;overflow:hidden}
+.vt .im img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.vt:hover .im img{transform:scale(1.04)}
+.vt .pt{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.5))}
+.vt .pt i{width:36px;height:36px;border-radius:50%;background:rgba(8,8,16,.62);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;padding-left:2px;opacity:.85;transition:.2s}
+.vt:hover .pt i{opacity:1;background:rgba(232,199,140,.9);color:#241806;border-color:transparent}
+.vt iframe{width:100%;height:100%;border:0;display:block}
+.vt .cap{padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#e2dbcc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vt .cap small{display:block;font-size:9px;color:var(--dim);margin-top:3px;-webkit-line-clamp:1}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.sgrid .vt .im{aspect-ratio:9/16}
+.sgrid .vt .cap{font-size:10.5px}
+.vt.vert{max-width:250px}
+.vt.vert .im.vert{aspect-ratio:9/16}
+.empty{margin:8px 0;padding:18px;border-radius:12px;border:1px dashed var(--line-2);color:var(--dim);font-size:11.5px;text-align:center}
+.mnote{margin-top:18px;font-size:10px;color:var(--dim);line-height:1.6}
+.rank-table{width:100%;border-collapse:collapse;font-size:12px}
+.rank-table th,.rank-table td{padding:8px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:middle}
+.rank-table th{font-size:9px;letter-spacing:.13em;color:var(--dim);font-weight:500;text-transform:uppercase}
+.rank-table td.n{font-family:var(--serif);color:var(--gold);width:34px;font-size:14px}
+.rank-table td.f{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.rank-table tr:hover td{background:rgba(232,199,140,.04)}
+.rank-table .ch{background:none;border:0;color:#e6dfd0;font:inherit;cursor:pointer;padding:0;text-align:left}
+.rank-table .ch:hover{color:var(--gold-2)}
+.rank-table .ch small{display:block;font-size:9.5px;color:var(--dim)}
+.guide p{margin:0 0 12px;font-size:12.5px;line-height:1.75;color:#cfc8ba}
+.guide ol{margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.85;color:#cfc8ba}
+.guide li{margin-bottom:4px}
+.guide b{color:var(--gold-2);font-weight:600}
+.guide .keys{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 0}
+.guide .keys span{font-size:10.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted);background:rgba(255,255,255,.03)}
+.guide .keys span b{color:var(--gold)}
+
+/* ── 반응형 ── */
+@media(max-width:1200px){
+  main.layout{grid-template-columns:224px minmax(0,1fr);grid-template-areas:"left cosmos" "right right";gap:20px}
+  .panel.left,.panel.right{position:static}
+  .panel.right{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+  .panel.right .card:nth-child(2){grid-column:2}
+}
+@media(max-width:900px){
+  main.layout{grid-template-columns:1fr;grid-template-areas:"cosmos" "left" "right";gap:18px;padding-top:4px}
+  .panel.right{grid-template-columns:1fr 1fr}
+  .panel.left{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+  .stage{height:clamp(400px,52vh,500px)}
+  .hero{padding-top:10px}
+  .eyebrow{letter-spacing:.36em}
+}
+@media(max-width:680px){
+  .shell{padding:0 14px}
+  .topbar .shell{height:54px;gap:8px}
+  .brand b{font-size:17px;letter-spacing:.14em}
+  .brand small{display:none}
+  nav.mainnav{gap:0}
+  nav.mainnav a,nav.mainnav button{font-size:11.5px;padding:8px 8px}
+  .nav-home{display:none}
+  .panel.left,.panel.right{grid-template-columns:1fr}
+  .panel.right .card:nth-child(2){grid-column:auto}
+  .stage{height:440px;margin-top:0}
+  .hero .sub{font-size:10.5px;max-width:30em;padding:0 6px}
+  .tagline{margin-top:10px}
+  h1.wordmark{font-size:clamp(30px,9.2vw,40px)}
+  .core{width:clamp(78px,22vw,100px);height:clamp(78px,22vw,100px)}
+  .core .name b{font-size:10.5px}
+  .core .name small{font-size:8.5px}
+  .planet .lbl{font-size:9px}
+  .planet.outer .lbl{display:none}
+  .cta{margin-top:2px}
+  button.enter{padding:13px 30px;font-size:13.5px}
+  .sheet{padding:20px 16px 22px;border-radius:18px;max-height:90vh}
+  .vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .rank-table{font-size:11px}
+  .rank-table th:nth-child(3),.rank-table td:nth-child(3){display:none}
+}
+@media(max-width:400px){
+  .stage{height:410px}
+  nav.mainnav a,nav.mainnav button{font-size:11px;padding:8px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
+<span class="shoot s1" aria-hidden="true"></span>
+<span class="shoot s2" aria-hidden="true"></span>
+
+<header class="topbar">
+  <div class="shell">
+    <a class="brand" href="#top" aria-label="미라러시 유니버스 맨 위로"><b>Mira Lush</b><small>UNIVERSE</small></a>
+    <nav class="mainnav" aria-label="주요 메뉴">
+      <a class="on" href="#top">홈</a>
+      <button type="button" data-open="guide">월드 가이드</button>
+      <button type="button" data-open="ranking">채널 랭킹</button>
+      <button type="button" data-open="playlist">이달의 플레이리스트</button>
+    </nav>
+    <a class="nav-home" href="../home/">기존 홈 ↗</a>
+  </div>
+</header>
+
+<main class="layout shell" id="top">
+
+  <aside class="panel left" aria-label="채널 랭킹과 추천 채널">
+    <section class="card">
+      <h2>채널 랭킹 <span>최근 조회 순</span></h2>
+      <ol class="rank" id="rankList"></ol>
+      <button type="button" class="more" data-open="ranking">전체 17개 채널 보기 →</button>
+    </section>
+    <section class="card">
+      <h2>추천 · 신규 채널</h2>
+      <ul class="mini" id="miniList"></ul>
+    </section>
+  </aside>
+
+  <section class="cosmos" aria-labelledby="pageTitle">
+    <div class="hero">
+      <p class="eyebrow">MUSIC · PLANET · US</p>
+      <h1 class="wordmark" id="pageTitle">MIRA LUSH<span class="u">UNIVERSE</span></h1>
+      <p class="tagline">음악으로 만나는 미라러시의 우주</p>
+      <p class="sub">17개의 채널이 저마다의 궤도에서 오늘의 음악을 틀고 있어요.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="ring" id="ring1" aria-hidden="true"></div>
+      <div class="ring dash" id="ring2" aria-hidden="true"></div>
+      <div class="ring glow" id="ring3" aria-hidden="true"></div>
+
+      <button class="core" id="core" type="button" aria-label="Mira Lush 메인 채널 — 최신 음악 열기">
+        <span class="halo" aria-hidden="true"></span>
+        <span class="orbit-dot" aria-hidden="true"></span>
+        <span class="ball" aria-hidden="true"></span>
+        <span class="name"><b>MIRA LUSH</b><small>메인 채널 · 16.8K</small></span>
+      </button>
+      <div id="tip" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="cta">
+      <button class="enter" id="enterBtn" type="button">입장하기 <span class="arw">›</span></button>
+      <div class="cta-row">
+        <a class="btn-ghost" href="../home/">기존 홈 보기</a>
+        <button class="btn-ghost" type="button" data-open="guide">월드 가이드</button>
+      </div>
+      <p class="hint">행성에 마우스를 올려 채널을 살펴보고, 눌러서 바로 들어보세요.</p>
+    </div>
+  </section>
+
+  <aside class="panel right" aria-label="플레이리스트와 관측 정보">
+    <section class="card">
+      <h2>이달의 플레이리스트</h2>
+      <ul class="pl" id="plList"></ul>
+      <button type="button" class="more" data-open="playlist">전체 보기 →</button>
+    </section>
+    <section class="card">
+      <h2>오늘의 우주</h2>
+      <dl class="stats" id="statList"></dl>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="fl">
+    <a href="../home/">홈</a>
+    <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">유튜브</a>
+    <a href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">감정 일기</a>
+    <a href="https://open.spotify.com/artist/3vr3Rf11Q99Md1lmzrv5cl" target="_blank" rel="noopener">스포티파이</a>
+    <a href="https://music.apple.com/us/artist/mira-lush/1798498330" target="_blank" rel="noopener">애플 뮤직</a>
+  </div>
+  <div class="c">© 2026 MIRA LUSH UNIVERSE · 17개의 채널, 하나의 우주</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalLabel">
+  <div class="scrim" data-close></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<noscript>
+  <div style="max-width:720px;margin:24px auto;padding:16px;border:1px solid rgba(232,199,140,.2);border-radius:14px;font-size:13px;color:#cfc8ba">
+    자바스크립트를 켜면 행성 지도가 움직입니다. 채널은 유튜브에서 <b>@MiraLush</b>, <b>@golmokhouse</b>, <b>@JoseonMedley</b>, <b>@YoakeRadioFM</b> 등으로 볼 수 있어요.
+  </div>
+</noscript>
+
+<script>
+/* 채널 스냅샷: 2026-12-03 유튜브 공개 피드 기준 (scripts/update_feed.py 와 별개로 정적 임베드) */
+const CHANNELS = [{"key":"MiraLush","name":"Mira Lush","handle":"@MiraLush","url":"https://www.youtube.com/@MiraLush","genre":"감성 재즈 · 로파이","desc":"그냥 틀어놓기만 해도 좋은 음악, 미라러시의 메인 채널","followers":16800,"views":639,"theme":"gold","shape":"gas","tier":"core","size":112,"start":-90,"dir":1,"videos":[{"id":"XhArM_AqoZQ","title":"☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악","views":76,"date":"2026-12-02"},{"id":"Xi-pZr-XZtY","title":"☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악","views":275,"date":"2026-12-01"},{"id":"Mk09-NctFB8","title":"🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room","views":288,"date":"2026-11-30"}],"shorts":[{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","views":132,"date":"2026-12-03"},{"id":"9Ahl2m3P0LY","title":"서운했던 하루 끝에, 잠깐 쉬어 가세요 #shorts","views":243,"date":"2026-12-02"},{"id":"69w9Nq-TOug","title":"봄을 기다리는 당신에게 #shorts","views":261,"date":"2026-12-01"}]},{"key":"golmokhouse","name":"golmokhouse","handle":"@golmokhouse","url":"https://www.youtube.com/@golmokhouse","genre":"골목 재즈 · 포크","desc":"골목하우스의 겨울 산책 플레이리스트","followers":32,"views":122,"theme":"amber","shape":"has-ring","tier":"inner","size":36,"start":-90,"dir":1,"videos":[{"id":"xdE-qbtAgl8","title":"🪟 창밖에 눈 내리는 밤, playlist \"벽난로 앞에 앉아 있는 것처럼 포근해지는\" Snow On Your Collar ☕ 골목하우스의 겨울 산책 🎧","views":6,"date":"2026-12-02"},{"id":"mNTbcwllwNk","title":"🏡 눈 덮인 밤의 작은 집, playlist \"둘이 걷던 겨울 골목이 생각나는 밤\" Pat-a-Pan ☕ 골목하우스의 겨울 산책 🎧","views":40,"date":"2026-12-01"},{"id":"jwZfj-4kT9I","title":"❄️ 눈 내리는 불빛 거리, playlist \"퇴근길 골목에 불이 켜질 때 듣고 싶은 노래\" Our Love Is Born ☕ 골목하우스의 겨울 산책 🎧","views":76,"date":"2026-11-30"}],"shorts":[{"id":"jsn0wYfzEJQ","title":"털실 담요처럼 포근한 밤 🧶 | Wrapped in Woolen Warmth | 골목하우스 · golmokhouse ♪ The Woolen Embrace #shorts","views":23,"date":"2026-12-03"},{"id":"HAc7IlcNBME","title":"별 따라 걷는 크리스마스 밤길 ⭐ | Following the Christmas Star | 골목하우스 · golmokhouse ♪ We Three Kings #shorts","views":0,"date":"2026-12-02"},{"id":"k2FxSP-iJhg","title":"창문에 꼬마전구 켜는 저녁 💡 | Evening of Window Lights | 골목하우스 · golmokhouse ♪ String Of Lights #shorts","views":50,"date":"2026-12-02"}]},{"key":"JoseonMedley","name":"조선 메들리","handle":"@JoseonMedley","url":"https://www.youtube.com/@JoseonMedley","genre":"트로트 메들리","desc":"엄마 아빠가 춤추시던 신나는 트로트 메들리","followers":17,"views":261,"theme":"rose","shape":"gas","tier":"inner","size":33,"start":-30,"dir":1,"videos":[{"id":"GLmAb73NNVU","title":"엄마 아빠 춤추시던 그 노래 💃 신나는 트롯 메들리 11시간 | Parents’ 11-Hour Trot Dance Medley | 조선 메들리 · Joseon Medley","views":76,"date":"2026-12-02"},{"id":"4p8Y2caYvVE","title":"관광버스 타면 무조건 나오는 그 느낌 🚌 트롯 메들리 11시간 | Tour Bus Trot: 11 Hours | 조선 메들리 · Joseon Medley","views":116,"date":"2026-12-01"},{"id":"xdNL8H-2S64","title":"🚌 운전할 때 듣는 그 시절 뽕짝 트롯 메들리 논스톱 11시간","views":69,"date":"2026-11-30"}],"shorts":[{"id":"pxo37fKBkR8","title":"휴게소 들르면 꼭 흘러나오던 그 노래 | That Ever-Present Rest Stop Song | 조선 메들리 · Joseon Medley ♪ 미용실 언니 #shorts","views":373,"date":"2026-12-03"},{"id":"cMs2rziD5UQ","title":"고속도로 달릴 때 틀면 졸음 싹 🚗 | 회관 #shorts","views":1238,"date":"2026-12-01"},{"id":"DTGh2UCb1zk","title":"잔칫날 마당에 울려 퍼지던 그 가락 | 고무줄놀이 #shorts","views":280,"date":"2026-11-30"}]},{"key":"JoseonTrotGayo","name":"조선 트롯가요","handle":"@JoseonTrotGayo","url":"https://www.youtube.com/@JoseonTrotGayo","genre":"트로트 · 7080","desc":"다방에서 흐르던 옛날 트로트","followers":12,"views":124,"theme":"red","shape":"ice","tier":"inner","size":31,"start":30,"dir":1,"videos":[{"id":"zZZ9YgzEfqg","title":"7080 다방에서 흐르던 그 노래 ☕ 옛날 트로트 11시간 | 11-Hour ’70s–’80s Café Trot | 조선 트롯가요 · Joseon Trot Gayo","views":0,"date":"2026-12-02"},{"id":"EAZ3CVgcPVg","title":"한 소절만 들어도 마음이 울리는 그 시절 트로트 11시간 | 11 Hours of Heartfelt Trot | 조선 트롯가요 · Joseon Trot Gayo","views":40,"date":"2026-12-01"},{"id":"wuVRqzxJsTs","title":"🛼 롤러장 불빛 아래 그 시절, 신나게 흐르는 시티팝 트롯 | 트로트 플레이리스트 8시간","views":84,"date":"2026-11-30"}],"shorts":[{"id":"Y0yLgYS4jhk","title":"창밖에 비 내리던 밤, 다방에서 듣던 노래 ☔ | Rainy Night Café Songs | 조선 트롯가요 · Joseon Trot Gayo ♪ 작업복 #shorts","views":232,"date":"2026-12-03"},{"id":"6jAzuS0fHL4","title":"첫사랑에게 편지 쓰던 밤의 노래 💌 | 남대문 시장 #shorts","views":333,"date":"2026-12-01"},{"id":"iBP984ZFvLc","title":"문득 그 사람이 생각나는 밤의 노래 | 포니 드라이브 #shorts","views":399,"date":"2026-11-30"}]},{"key":"YoakeRadioFM","name":"Yoake Radio FM","handle":"@YoakeRadioFM","url":"https://www.youtube.com/@YoakeRadioFM","genre":"시티팝 · 칠팝","desc":"도쿄의 늦은 밤, 일본 칠팝과 R&B","followers":7,"views":600,"theme":"blue","shape":"has-ring","tier":"inner","size":30,"start":90,"dir":1,"videos":[{"id":"HIcs4zTqitQ","title":"🌙 막차가 끊기면, 세탁기 유리엔 내 얼굴만 | 도쿄 일본 칠팝·R&B 제이팝","views":86,"date":"2026-12-01"},{"id":"ECjKBULDDi8","title":"한 정거장만 더 갈까요? 🌙 도쿄의 늦은 밤, 일본 칠팝·R&B 감성 제이팝","views":408,"date":"2026-11-29"},{"id":"_ye1dK5qBFM","title":"🌃 붉은 불빛이 번지는 밤, 계단 위에서 카메라를 내려다봐요 | 도쿄 밤의 일본 칠팝·R&B 제이팝","views":106,"date":"2026-11-28"}],"shorts":[{"id":"a1SZjQZXp4g","title":"비 내리는 바닷가에 잠깐 쉬어 가요 🌧️ | 雨の海辺でひと休み | Unwind by the Rainy Sea | Yoake Radio FM #shorts","views":12,"date":"2026-12-03"},{"id":"wSgkfm9D-1A","title":"오늘 밤은 이 노래로 마무리 | 今夜はこの曲で締めくくり | End Tonight With This Song | Yoake Radio FM #shorts","views":66,"date":"2026-12-02"},{"id":"kQX4u9gU3jM","title":"창밖 네온이 번지는 밤의 노래 | 歩道橋で待ち合わせ #shorts","views":404,"date":"2026-11-29"}]},{"key":"K-hhan","name":"K-hhan (케이한)","handle":"@K-hhan","url":"https://www.youtube.com/@K-hhan","genre":"발라드 · R&B","desc":"케이한의 감성 발라드와 R&B","followers":8,"views":96,"theme":"violet","shape":"moon","tier":"inner","size":28,"start":150,"dir":1,"videos":[{"id":"8Xl74y8Q7cA","title":"너라서 좋아 (Because It’s You) | K-hhan (케이한) [Debut Single]","views":96,"date":"2025-10-08"}],"shorts":[{"id":"x8XeZCcYbKk","title":"💭 “좋아한다는 말엔 이유가 없죠.그냥… 너라서 좋아요.”#너라서좋아 #케이한 #K_hhan #감성브금 #신곡발매 #사랑노래","views":367,"date":"2025-10-08"}]},{"key":"RedJazzCorner","name":"RedJazzCorner","handle":"@RedJazzCorner","url":"https://www.youtube.com/@RedJazzCorner","genre":"재즈 · 크리스마스","desc":"붉은 조명 아래, 겨울 재즈 피아노","followers":5,"views":82,"theme":"red","shape":"gas","tier":"inner","size":27,"start":210,"dir":1,"videos":[{"id":"f-ca-e374F4","title":"❄️ 창밖엔 눈 덮인 숲, 창가엔 그랜드 피아노 — 크리스마스 재즈 | A Parlor Piano in Winter","views":2,"date":"2026-12-02"},{"id":"5p7yMFhra4I","title":"🎹 빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈 | The Grand Lobby at Snowfall","views":36,"date":"2026-12-01"},{"id":"M_KYXQbZOvQ","title":"🚲 빨간 자전거가 기댄 눈 덮인 운하 길, 아침을 여는 재즈 | Morning Along the Canal","views":44,"date":"2026-11-30"}],"shorts":[{"id":"DuidbF7dzoo","title":"Late-night booth, soft brass glow 🎺 | Soft Brass After Midnight | 레드재즈코너 · Red Jazz Corner #shorts","views":4,"date":"2026-12-03"},{"id":"xch174VCKog","title":"Red wheels rolling by the canal 🚲 | Canal-Side Swing Ride | 레드재즈코너 · Red Jazz Corner #shorts","views":50,"date":"2026-12-02"},{"id":"yLRgAA35yTo","title":"A baritone hum under brass lamps 🎷 | Baritone Under Brass Lamps | 레드재즈코너 · Red Jazz Corner #shorts","views":158,"date":"2026-12-02"}]},{"key":"soomiyaroom","name":"Soomiya Room","handle":"@soomiyaroom","url":"https://www.youtube.com/@soomiyaroom","genre":"재즈 · 보사노바","desc":"기도와 쉼을 위한 재즈·보사노바","followers":null,"views":104,"theme":"ice","shape":"ice","tier":"outer","size":24,"start":-72,"dir":1,"videos":[{"id":"-aFlPejheGM","title":"☕ Safe Harbor | John 16:33 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":1,"date":"2026-12-02"},{"id":"kqfG-_juRNg","title":"☕ Gentle Dawn | John 14:18 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":50,"date":"2026-12-01"},{"id":"6zF3ruHuZEA","title":"☕ Calm Hope | Matthew 11:28 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":53,"date":"2026-11-30"}],"shorts":[{"id":"TM60OXrWjJ4","title":"A little jazz, a lot of hope ☀️ | A Little Jazz, More Hope | 수미야룸 · Soomiya Room #shorts","views":0,"date":"2026-12-03"},{"id":"NGKqYjA48RQ","title":"Lay it down, rest is calling 🛏️ | When Rest Is Calling | 수미야룸 · Soomiya Room #shorts","views":442,"date":"2026-12-02"},{"id":"qEsfXHQDxaw","title":"Every footstep leads you home 🏡 | Footsteps Coming Home | 수미야룸 · Soomiya Room #shorts","views":53,"date":"2026-12-02"}]},{"key":"AfternoonParisJazz","name":"Afternoon Paris Jazz","handle":"@AfternoonParisJazz","url":"https://www.youtube.com/@AfternoonParisJazz","genre":"파리 카페 재즈","desc":"파리 카페의 오후, 잔잔한 재즈","followers":3,"views":35,"theme":"rose","shape":"has-ring","tier":"outer","size":23,"start":-36,"dir":1,"videos":[{"id":"l8z5RWBgTj4","title":"🎄 김 오르는 잔을 들고 올려다보는 파리 카페의 밤 | 파리 카페 밤 스무스 재즈","views":25,"date":"2026-12-01"},{"id":"bbSdZSUkthI","title":"젖은 소매부터 닦아요, 햇살 드는 자리는 비워 뒀어요 | 파리 카페 모닝 재즈 ☕","views":2,"date":"2026-11-29"},{"id":"BkutmUIZT0U","title":"🥐 에펠탑이 보이는 파리의 야외 테라스에서 아침 커피를 마셔요 | 파리 카페 재즈","views":8,"date":"2026-11-28"}],"shorts":[{"id":"LO4YSuQ1nWg","title":"나만의 테이블, 파리의 오후 한 잔 ☕ | A Table for Myself in Paris | 애프터눈파리재즈 · Afternoon Paris Jazz #shorts","views":370,"date":"2026-12-02"},{"id":"H2o18md7i3A","title":"크루아상과 재즈 한 곡 | A Croissant and Some Jazz | 애프터눈파리재즈 · Afternoon Paris Jazz ♪ Keep the Stripe #shorts","views":146,"date":"2026-12-02"},{"id":"MQBRP4lcYnc","title":"센강 산책길에 듣는 재즈 | A Place for the Cane #shorts","views":72,"date":"2026-11-29"}]},{"key":"TokyoKissaLofi","name":"Tokyo Kissa Lofi","handle":"@TokyoKissaLofi","url":"https://www.youtube.com/@TokyoKissaLofi","genre":"로파이 · 시티팝","desc":"킷사텐 창가의 로파이 힙합","followers":3,"views":29,"theme":"teal","shape":"gas","tier":"outer","size":22,"start":0,"dir":1,"videos":[{"id":"4BhAI2Rzc3g","title":"🏮 등불이 젖은 골목을 비추고 난간에 기대어 캔을 든 밤 | 📖 포근한 로파이 힙합 · 공부·작업용","views":28,"date":"2026-12-01"},{"id":"0B1pINBLxHQ","title":"일요일 밤, 건너편 창에도 아직 불이 켜져 있다 | 도쿄 로파이 힙합 · 공부·작업용 🌙","views":0,"date":"2026-11-29"},{"id":"q5s3KQy6ORo","title":"🌧️ 촉촉하게 젖은 밤골목 벽에 기대어 하늘을 올려다본다 | 가을비 내리는 밤, 노트 끝 한 칸은 내일을 위해 ☔ 도쿄 로파이 힙합","views":1,"date":"2026-11-28"}],"shorts":[{"id":"OiqFnmqlkM8","title":"킷사텐 유리창에 맺힌 빗방울 | 喫茶店の窓に雨粒 | Raindrops on the Kissa Window | Tokyo Kissa Lofi #shorts","views":15,"date":"2026-12-02"},{"id":"GcGTID-cxJs","title":"커피 한 잔과 로파이 한 곡 | 活字のくぼみ #shorts","views":72,"date":"2026-12-01"},{"id":"lPyf8rhexC8","title":"비 오는 오후, 킷사텐 창가에서 | 神保町の返却口 #shorts","views":86,"date":"2026-11-29"}]},{"key":"PuddlePianoJazz","name":"Puddle Piano Jazz","handle":"@PuddlePianoJazz","url":"https://www.youtube.com/@PuddlePianoJazz","genre":"피아노 재즈","desc":"비 오는 밤 창가의 피아노 재즈","followers":null,"views":18,"theme":"blue","shape":"ice","tier":"outer","size":21,"start":36,"dir":1,"videos":[{"id":"vcS-qGvekqc","title":"🕯️ 붉은 목도리를 두르고 카페 창가에서 잔을 드는 비 오는 밤 | 잔잔한 빗날 재즈","views":1,"date":"2026-12-03"},{"id":"Y9wOznGkOK4","title":"빗소리 짙어질 무렵 ☔ 이삿짐 상자 곁에 남은 노란 코트 | 창가 감성 스무스 재즈","views":4,"date":"2026-12-01"},{"id":"M8TsGxPbsnQ","title":"🎷 빗소리 젖은 창가에 커피잔을 내려놓는 밤 | 비 오는 날 스무스 재즈","views":13,"date":"2026-11-29"}],"shorts":[{"id":"COooa6XcrPU","title":"잠들기 전 듣는 빗소리 재즈 | Rain Sounds and Bedtime Jazz | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":32,"date":"2026-12-03"},{"id":"A8a0Zxik1bI","title":"젖은 우산 접고 듣는 재즈 한 곡 ☔ | Jazz After the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":199,"date":"2026-12-02"},{"id":"1XSH3URNVkE","title":"빗소리 사이로 번지는 피아노 🎹 | Piano Through the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":173,"date":"2026-12-02"}]},{"key":"SideBDiary","name":"Side B Diary","handle":"@SideBDiary","url":"https://www.youtube.com/@SideBDiary","genre":"인디 · 감성","desc":"B면에 적어 둔 듯한 조용한 음악","followers":4,"views":1,"theme":"violet","shape":"moon","tier":"outer","size":21,"start":72,"dir":1,"videos":[{"id":"htPEDDWiKqs","title":"🕯️ 머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤 | 포근한 크리스마스 7080 올드팝풍","views":0,"date":"2026-12-02"},{"id":"dEQMjI3OYrY","title":"바닥에 쏟아진 단추, 같이 주울래요? 📻 7080 올드팝풍 발라드","views":1,"date":"2026-11-30"},{"id":"ry-5dc1TLO4","title":"📻 따스한 햇살이 드는 방 안에 턴테이블이 놓여 있다 | 7080 올드팝 감성","views":0,"date":"2026-11-28"}],"shorts":[{"id":"3ZMxZmUNgNQ","title":"빗소리와 턴테이블, 그리고 이 노래 | Rain, Turntable, and This Song | 사이드비다이어리 · Side B Diary #shorts","views":105,"date":"2026-12-03"},{"id":"y34eCiCUa6c","title":"엄마가 끓이던 자두잼 냄새 같은 노래 🍑 | Smells Like Plum Jam at Home | 사이드비다이어리 · Side B Diary ♪ Damson Jam #shorts","views":332,"date":"2026-12-02"},{"id":"a0VPNgo74N8","title":"노란 차양 아래 기다리던 오후 ☂️ | Under the Yellow Awning | 사이드비다이어리 · Side B Diary ♪ The Yellow Awning #shorts","views":321,"date":"2026-12-02"}]},{"key":"JoseonK-Gayo","name":"조선 K가요","handle":"@JoseonK-Gayo","url":"https://www.youtube.com/@JoseonK-Gayo","genre":"K가요 · 옛 노래","desc":"눈 내리는 장터, 그리운 K가요","followers":null,"views":0,"theme":"green","shape":"ice","tier":"outer","size":20,"start":108,"dir":1,"videos":[{"id":"OYnWCM4OUA8","title":"🌰 눈 내리는 장터에서 군밤 굽는 저녁, 옛날이 그리워지는 K가요","views":0,"date":"2026-12-02"},{"id":"bYZZ2W_v58Y","title":"🍚 밥솥 불 켜진 집으로 가는 골목, 보고 싶은 마음을 담은 K가요","views":0,"date":"2026-12-01"},{"id":"_aShAj7fyTg","title":"버스 창에 낀 서리를 닦아 본 적 있나요? | 가야금·해금 국악 퓨전 팝 🍂","views":0,"date":"2026-11-30"}],"shorts":[{"id":"Ri0gtIC1OfI","title":"CD 플레이어로 밤새 돌려 듣던 노래 | 서리 #shorts","views":146,"date":"2026-12-02"},{"id":"E-M1gcExD8Q","title":"국악과 팝이 만난 노래 | 국자 #shorts","views":517,"date":"2026-11-29"}]},{"key":"JoseonK-Pop","name":"Joseon K-Pop","handle":"@JoseonK-Pop","url":"https://www.youtube.com/@JoseonK-Pop","genre":"K-POP","desc":"준비 중인 조선 K-POP 채널","followers":null,"views":0,"theme":"violet","shape":"gas","tier":"outer","size":18,"start":144,"dir":1,"videos":[],"shorts":[{"id":"IoRFRRw9E4g","title":"공부하다 지칠 때 듣는 신나는 노래 | Upbeat Songs for Study Fatigue | 조선 케이팝 · Joseon K-Pop ♪ 버스가 너무 빨라 #shorts","views":333,"date":"2026-12-02"}]},{"key":"JoseonOST","name":"조선 OST","handle":"@JoseonOST","url":"https://www.youtube.com/@JoseonOST","genre":"조선 OST","desc":"준비 중인 조선 OST 채널","followers":null,"views":0,"theme":"sand","shape":"has-ring","tier":"outer","size":18,"start":180,"dir":1,"videos":[],"shorts":[{"id":"rnatmts95yY","title":"드라마 첫 회 오프닝 같은 노래 | Like a Drama Pilot’s Opening | 조선 OST · Joseon OST ♪ 정류장을 지나쳐 #shorts","views":682,"date":"2026-12-02"}]},{"key":"고르면보여요","name":"고르면 보여요","handle":"@고르면보여요","url":"https://www.youtube.com/@고르면보여요","genre":"쇼츠 · 추천","desc":"골라 보는 짧은 음악 쇼츠","followers":4,"views":0,"theme":"rose","shape":"moon","tier":"outer","size":17,"start":216,"dir":1,"videos":[],"shorts":[{"id":"Z6oQPz9Fi7g","title":"숲속 길 하나만 고르면? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-03"},{"id":"oN3A8MGEgH8","title":"해돋이 명소 하나만! 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":336,"date":"2026-12-02"},{"id":"YI5NIh8Gvrg","title":"놀이공원 첫 번째 놀이기구는? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-02"}]},{"key":"알고먹으면더맛있다","name":"알고 먹으면 더 맛있다","handle":"@알고먹으면더맛있다","url":"https://www.youtube.com/@알고먹으면더맛있다","genre":"쇼츠 · 먹거리","desc":"알고 먹으면 더 맛있는 먹거리 이야기","followers":null,"views":0,"theme":"amber","shape":"gas","tier":"outer","size":17,"start":252,"dir":1,"videos":[],"shorts":[{"id":"vPjRfyHIzts","title":"식혜 vs 수정과, 오늘 마실 건? 🥤 #둘중뭐먹지 #shorts","views":20,"date":"2026-12-03"},{"id":"IeZI3YaG8oE","title":"돈가스는 왜 '돈가스'일까? 🍽️ #알고보니유래 #shorts","views":96,"date":"2026-12-02"},{"id":"LH5NNCCj_o8","title":"돈가스 vs 스파게티, 오늘 점심은? 🍝 #둘중뭐먹지 #shorts","views":104,"date":"2026-12-02"}]}];
+
+const THEMES = {
+  gold:   ['#fff4d8','#e6c283','#7d5620','rgba(232,199,140,.55)'],
+  blue:   ['#d8ecff','#5b96da','#17315f','rgba(105,166,255,.42)'],
+  ice:    ['#eaf7ff','#8fc7e8','#2a5470','rgba(150,214,255,.40)'],
+  rose:   ['#ffe4e6','#d985a0','#5e2438','rgba(232,140,168,.42)'],
+  amber:  ['#ffedcf','#dfa45f','#6b3f18','rgba(240,178,105,.45)'],
+  teal:   ['#dcfff7','#66bfae','#164a45','rgba(110,220,200,.38)'],
+  violet: ['#eee4ff','#a487d8','#3a2a63','rgba(168,140,232,.42)'],
+  red:    ['#ffdcd2','#d4705c','#5c1f18','rgba(232,120,100,.40)'],
+  sand:   ['#f7efe0','#c9b08a','#574830','rgba(220,204,175,.38)'],
+  green:  ['#e6f7d8','#88b878','#284d24','rgba(140,200,120,.36)']
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thumb = (id, vert) => 'https://i.ytimg.com/vi/' + id + '/' + (vert ? 'oar2' : 'hq720') + '.jpg';
+const ytUrl = h => 'https://www.youtube.com/' + h;
+const fmtN = n => n == null ? null : n.toLocaleString('ko-KR');
+const fText = n => n == null ? '신규' : (n >= 10000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
+const vText = n => n == null || n === 0 ? '—' : (n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
+const core = CHANNELS.find(c => c.tier === 'core');
+const stage = $('#stage');
+const tip = $('#tip');
+let W = 0, H = 0, cx = 0, cy = 0;
+let innerR = {x:0,y:0}, outerR = {x:0,y:0};
+let hovered = null, ready = false;
+
+/* 썸네일이 없을 때(hq720/oar2 404) 기본 썸네일로 대체 */
+document.addEventListener('error', e => {
+  const img = e.target;
+  if(img && img.tagName === 'IMG' && img.dataset.id && img.dataset.fb !== '1'){
+    img.dataset.fb = '1';
+    img.src = 'https://i.ytimg.com/vi/' + img.dataset.id + '/hqdefault.jpg';
+  }
+}, true);
+
+/* ── 별 ── */
+(function stars(){
+  const cv = $('#stars'), ctx = cv.getContext('2d');
+  let stars = [], dpr = Math.min(window.devicePixelRatio || 1, 2), raf = null, last = 0;
+  function resize(){
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    const n = Math.round(Math.min(260, innerWidth * innerHeight / 6200));
+    stars = Array.from({length:n}, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.25 + .3, a: Math.random() * .55 + .18,
+      sp: Math.random() * .9 + .25, ph: Math.random() * Math.PI * 2,
+      gold: Math.random() < .13
+    }));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw(performance.now());
+  }
+  function draw(t){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for(const s of stars){
+      const tw = .62 + .38 * Math.sin(t/1000 * s.sp + s.ph);
+      ctx.globalAlpha = Math.max(.05, s.a * tw);
+      ctx.fillStyle = s.gold ? '#f3d7a4' : '#e8ecff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t){ if(t - last > 42){ draw(t); last = t; } raf = requestAnimationFrame(loop); }
+  resize();
+  addEventListener('resize', resize, {passive:true});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
+})();
+
+/* ── 행성 배치 ── */
+function setupPlanets(){
+  CHANNELS.forEach(c => {
+    if(c.tier === 'core') return;
+    const th = THEMES[c.theme] || THEMES.gold;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'planet ' + c.tier + ' ' + (c.shape || '');
+    b.style.width = b.style.height = (c.size + 14) + 'px';
+    b.style.setProperty('--c1', th[0]);
+    b.style.setProperty('--c2', th[1]);
+    b.style.setProperty('--c3', th[2]);
+    b.style.setProperty('--glow', th[3]);
+    if(c.shape === 'has-ring') b.style.setProperty('--rc', th[1]);
+    b.setAttribute('aria-label', c.name + ', ' + c.genre + ', 최신 음악 열기');
+    b.innerHTML = '<span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
+    b.addEventListener('pointerenter', () => showTip(c));
+    b.addEventListener('pointerleave', hideTip);
+    b.addEventListener('focus', () => showTip(c));
+    b.addEventListener('blur', hideTip);
+    b.addEventListener('click', () => { hideTip(); openChannel(c); });
+    stage.appendChild(b);
+    c.el = b;
+    c.angle = (c.start || 0) * Math.PI / 180;
+    c.speed = (c.tier === 'inner' ? 0.048 : 0.030) * (c.dir || 1);
+  });
+}
+
+function measure(){
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  cx = W / 2; cy = H / 2;
+  const base = Math.min(W, H * 1.62);
+  const mob = W < 680;
+  innerR = { x: base * (mob ? 0.245 : 0.250), y: base * (mob ? 0.118 : 0.108) };
+  outerR = { x: base * (mob ? 0.400 : 0.408), y: base * (mob ? 0.190 : 0.182) };
+  const r1 = $('#ring1'), r2 = $('#ring2'), r3 = $('#ring3');
+  r1.style.width = (innerR.x * 2) + 'px'; r1.style.height = (innerR.y * 2) + 'px';
+  r2.style.width = (outerR.x * 2) + 'px'; r2.style.height = (outerR.y * 2) + 'px';
+  r3.style.width = (W * 0.30) + 'px';      r3.style.height = (H * 0.30) + 'px';
+  place(0, true);
+}
+
+function place(dt, absolute){
+  for(const c of CHANNELS){
+    if(!c.el) continue;
+    if(!absolute) c.angle += c.speed * dt;
+    const R = c.tier === 'inner' ? innerR : outerR;
+    const x = cx + Math.cos(c.angle) * R.x;
+    const y = cy + Math.sin(c.angle) * R.y;
+    const depth = (Math.sin(c.angle) + 1) / 2;
+    const sc = (c.tier === 'inner' ? 0.82 : 0.78) + 0.30 * depth;
+    c.el.style.left = x.toFixed(1) + 'px';
+    c.el.style.top = y.toFixed(1) + 'px';
+    c.el.style.transform = 'translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
+    c.el.style.zIndex = 10 + Math.round(depth * 14);
+    c.el.style.opacity = (0.52 + 0.48 * depth).toFixed(2);
+    c.el.style.filter = 'brightness(' + (0.62 + 0.46 * depth).toFixed(2) + ')';
+    c.x = x; c.y = y;
+  }
+  positionTip();
+}
+
+let last = 0, rafId = null;
+function tick(t){
+  if(!last) last = t;
+  const dt = Math.min(60, t - last) / 1000;
+  last = t;
+  place(dt, false);
+  rafId = requestAnimationFrame(tick);
+}
+
+/* ── 툴팁 ── */
+function showTip(c){
+  hovered = c;
+  const latest = (c.videos && c.videos[0]) || null;
+  tip.innerHTML = '<b>' + esc(c.name) + '</b>' +
+    '<span class="g">' + esc(c.genre) + '</span> · ' + (c.followers == null ? '신규 채널' : '구독 ' + fmtN(c.followers)) +
+    (latest ? '<em>' + esc(latest.title) + '</em>' : '<em>아직 공개된 영상이 준비 중이에요.</em>');
+  tip.classList.add('show');
+  positionTip();
+}
+function hideTip(){ hovered = null; tip.classList.remove('show'); }
+function positionTip(){
+  if(!hovered || !W) return;
+  const tw = tip.offsetWidth || 200;
+  const px = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, hovered.x));
+  const py = Math.max(64, hovered.y - (hovered.size / 2 || 20) - 6);
+  tip.style.left = px + 'px';
+  tip.style.top = py + 'px';
+}
+
+/* ── 사이드 패널 ── */
+function renderPanels(){
+  const ranked = CHANNELS.filter(c => c.tier !== 'core')
+    .sort((a,b) => (b.views || 0) - (a.views || 0) || (b.followers || 0) - (a.followers || 0) || a.name.localeCompare(b.name));
+  $('#rankList').innerHTML = ranked.slice(0, 8).map((c, i) =>
+    '<li><button type="button" data-ch="' + esc(c.key) + '" title="최근 영상 공개 조회수 합">' +
+      '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="nm">' + esc(c.name) + '<small>' + esc(c.genre) + '</small></span>' +
+      '<span class="f">' + vText(c.views) + '</span>' +
+    '</button></li>').join('');
+
+  const picks = ['golmokhouse','JoseonMedley','AfternoonParisJazz','JoseonOST','JoseonK-Pop'];
+  $('#miniList').innerHTML = picks.map(key => {
+    const c = CHANNELS.find(x => x.key === key);
+    if(!c) return '';
+    const th = THEMES[c.theme] || THEMES.gold;
+    const isNew = c.followers == null;
+    return '<li><button type="button" data-ch="' + esc(c.key) + '">' +
+      '<span class="sp" style="--c1:' + th[0] + ';--c2:' + th[1] + ';--glow:' + th[3] + '"></span>' +
+      '<span class="t">' + esc(c.name) + '<small>' + esc(c.genre) + '</small></span>' +
+      '<span class="tag' + (isNew ? ' n' : '') + '">' + (isNew ? 'NEW' : '추천') + '</span>' +
+    '</button></li>';
+  }).join('');
+
+  const plKeys = ['MiraLush','golmokhouse','JoseonMedley','YoakeRadioFM','JoseonTrotGayo','AfternoonParisJazz','SideBDiary','PuddlePianoJazz','TokyoKissaLofi','RedJazzCorner','soomiyaroom'];
+  const pl = plKeys.map(k => CHANNELS.find(c => c.key === k)).filter(c => c && c.videos && c.videos.length)
+    .map(c => ({ch:c, v:c.videos[0]}));
+  $('#plList').innerHTML = pl.slice(0, 6).map(x =>
+    '<li><button type="button" data-play="' + esc(x.ch.key) + '">' +
+      '<span class="im"><img src="' + thumb(x.v.id) + '" alt="" loading="lazy" data-id="' + esc(x.v.id) + '"></span>' +
+      '<span class="t">' + esc(x.v.title) + '<small>' + esc(x.ch.name) + '</small></span>' +
+    '</button></li>').join('');
+
+  const known = CHANNELS.filter(c => c.followers != null).reduce((s,c) => s + c.followers, 0);
+  const latestDate = (core.videos && core.videos[0] && core.videos[0].date) || '2026-12-03';
+  $('#statList').innerHTML =
+    '<div><dt>채널</dt><dd>17개</dd></div>' +
+    '<div><dt>구독자</dt><dd>' + (known >= 1000 ? (known/1000).toFixed(1).replace(/\.0$/,'') + 'K+' : fmtN(known)) + '</dd></div>' +
+    '<div><dt>최근 업로드</dt><dd>' + esc(latestDate.slice(5).replace('-', '.')) + '</dd></div>' +
+    '<div><dt>홈 피드</dt><dd>매시간</dd></div>';
+}
+
+/* ── 모달 ── */
+const modal = $('#modal'), sheet = $('#sheet');
+let lastFocus = null;
+
+function openModal(html){
+  lastFocus = document.activeElement;
+  sheet.innerHTML = html;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const x = sheet.querySelector('[data-close]');
+  if(x) x.focus({preventScroll:true});
+}
+function closeModal(){
+  modal.classList.remove('open');
+  sheet.innerHTML = '';
+  document.body.style.overflow = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function closeBtn(){ return '<button class="x" type="button" data-close aria-label="닫기">✕</button>'; }
+
+function videoTile(v, ch, vert){
+  const src = thumb(v.id, vert);
+  return '<button class="vt' + (vert ? ' vert' : '') + '" type="button" data-id="' + esc(v.id) + '" data-vert="' + (vert ? '1' : '0') + '"' + (ch ? ' data-key="' + esc(ch.key) + '"' : '') + '>' +
+    '<span class="im' + (vert ? ' vert' : '') + '"><img src="' + src + '" alt="" loading="lazy" data-id="' + esc(v.id) + '"><span class="pt"><i>▶</i></span></span>' +
+    '<span class="cap">' + esc(v.title) + (ch ? '<small>' + esc(ch.name) + (v.views != null ? ' · 조회 ' + fmtN(v.views) : '') + '</small>' : '') + '</span>' +
+  '</button>';
+}
+
+function openChannel(c){
+  if(!c) return;
+  const isCore = c.tier === 'core';
+  const vids = c.videos || [], shorts = c.shorts || [];
+  const head = '<div class="mhead"><div>' +
+      '<p class="kicker">' + esc(c.genre) + (isCore ? ' · MAIN' : '') + '</p>' +
+      '<h3 id="modalLabel">' + esc(c.name) + '</h3>' +
+      '<p class="mmeta">' + (c.followers == null ? '신규 채널' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
+    '</div>' + closeBtn() + '</div>' +
+    '<div class="mactions"><a class="lnk" href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a>' +
+    '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button></div>';
+
+  let body = '';
+  if(vids.length){
+    body += '<h4 class="msec">최신 영상</h4><div class="vgrid">' +
+      vids.slice(0, isCore ? 6 : 4).map(v => videoTile(v, null, false)).join('') + '</div>';
+  }else{
+    body += '<p class="empty">아직 공개된 롱폼 영상이 없어요. 곧 이 궤도에도 음악이 뜰 예정입니다.</p>';
+  }
+  if(shorts.length){
+    body += '<h4 class="msec">쇼츠</h4><div class="sgrid">' +
+      shorts.slice(0, 4).map(v => videoTile(v, null, true)).join('') + '</div>';
+  }
+  body += '<p class="mnote">썸네일을 누르면 이 화면에서 바로 재생됩니다. 유튜브 앱으로 이어 보려면 위의 채널 링크를 눌러 주세요.</p>';
+  openModal(head + body);
+  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+    const first = sheet.querySelector('.vt');
+    if(first) playInline(first);
+  });
+}
+
+function openRanking(){
+  const ranked = CHANNELS.filter(c => c.tier !== 'core')
+    .sort((a,b) => (b.views || 0) - (a.views || 0) || (b.followers || 0) - (a.followers || 0) || a.name.localeCompare(b.name));
+  const rows = ranked.map((c, i) =>
+    '<tr><td class="n">' + String(i + 1).padStart(2,'0') + '</td>' +
+      '<td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
+      '<td>' + esc(c.genre) + '</td>' +
+      '<td class="f">' + vText(c.views) + '</td>' +
+      '<td class="f">' + (c.followers == null ? '—' : fmtN(c.followers)) + '</td></tr>').join('');
+  openModal('<div class="mhead"><div><p class="kicker">CHANNEL RANKING</p><h3 id="modalLabel">채널 랭킹</h3>' +
+      '<p class="mmeta">최근 영상 공개 조회수 기준 · 2026년 12월 3일 확인</p></div>' + closeBtn() + '</div>' +
+    '<table class="rank-table"><thead><tr><th>#</th><th>채널</th><th>장르</th><th style="text-align:right">최근 조회</th><th style="text-align:right">구독자</th></tr></thead><tbody>' +
+    rows + '</tbody></table>' +
+    '<p class="mnote">최근 롱폼 영상 최대 3편의 공개 조회수를 합한 값이에요. Mira Lush는 16,800명으로 메인 별에 있고, 나머지 채널은 각자의 궤도에서 자라고 있어요. 숫자는 유튜브 공개 값이며 하루 한 번 갱신됩니다.</p>');
+}
+
+function openPlaylist(focusKey){
+  const keys = ['MiraLush','golmokhouse','JoseonMedley','YoakeRadioFM','JoseonTrotGayo','AfternoonParisJazz','SideBDiary','PuddlePianoJazz','soomiyaroom','TokyoKissaLofi','RedJazzCorner','K-hhan'];
+  const items = keys.map(k => CHANNELS.find(c => c.key === k)).filter(c => c && c.videos && c.videos.length)
+    .map(c => ({ch:c, v:c.videos[0]}));
+  openModal('<div class="mhead"><div><p class="kicker">THIS MONTH</p><h3 id="modalLabel">이달의 플레이리스트</h3>' +
+      '<p class="mmeta">채널마다 가장 최근에 올라온 한 곡씩 · 2026년 12월</p></div>' + closeBtn() + '</div>' +
+    '<div class="vgrid" style="margin-top:16px">' + items.map(x => videoTile(x.v, x.ch, false)).join('') + '</div>' +
+    '<p class="mnote">누르면 이 화면에서 바로 재생됩니다. 오늘 새로 올라온 곡은 <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener" style="color:var(--gold-2)">Mira Lush 채널</a>에서 가장 먼저 만날 수 있어요.</p>');
+  if(focusKey){
+    const t = sheet.querySelector('.vt[data-key="' + focusKey.replace(/"/g, '') + '"]');
+    if(t){ t.scrollIntoView({block:'center'}); playInline(t); }
+  }
+}
+
+function openGuide(){
+  openModal('<div class="mhead"><div><p class="kicker">WORLD GUIDE</p><h3 id="modalLabel">월드 가이드</h3>' +
+      '<p class="mmeta">이 우주를 걷는 네 가지 방법</p></div>' + closeBtn() + '</div>' +
+    '<div class="guide" style="margin-top:16px">' +
+    '<p>가운데 금빛 별은 <b>Mira Lush</b> 메인 채널이에요. 그 둘레를 도는 행성 하나하나가 성훈님이 직접 운영하는 <b>17개의 유튜브 채널</b>입니다.</p>' +
+    '<ol>' +
+      '<li><b>행성에 마우스를 올리면</b> 채널 이름과 장르, 구독자 수, 가장 최근 곡이 보여요.</li>' +
+      '<li><b>행성을 누르면</b> 그 채널의 최신 영상과 쇼츠가 열리고, 썸네일을 누르면 이 화면에서 바로 재생돼요.</li>' +
+      '<li><b>가운데 별을 누르거나 입장하기</b>를 누르면 메인 채널의 오늘 플레이리스트가 바로 시작됩니다.</li>' +
+      '<li><b>왼쪽 채널 랭킹</b>은 최근 조회 순서예요. 아래 추천·신규 채널에서 아직 작은 궤도도 만날 수 있어요.</li>' +
+    '</ol>' +
+    '<div class="keys"><span>장르 <b>재즈 · 시티팝 · 트로트 · K가요 · 로파이</b></span><span>채널 <b>17</b></span><span>업데이트 <b>홈 피드 매시간</b></span></div>' +
+    '<p style="margin-top:14px">휴대폰에서는 행성 지도 아래로 스크롤하면 랭킹과 플레이리스트가 이어집니다. 작은 화면에서는 바깥 궤도의 이름표가 숨겨지니, 행성을 눌러 확인해 주세요.</p>' +
+    '</div>');
+}
+
+function playInline(btn){
+  const id = btn.dataset.id, vert = btn.dataset.vert === '1';
+  const box = btn.querySelector('.im');
+  if(!box) return;
+  btn.classList.add('playing');
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" ' +
+    'title="미라러시 유튜브 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  btn.style.cursor = 'default';
+  if(vert){ btn.style.maxWidth = '250px'; }
+  const frame = box.querySelector('iframe');
+  if(frame && !vert){ /* 16:9 유지 */ }
+}
+
+/* 클릭 위임 */
+document.addEventListener('click', e => {
+  const openBtn = e.target.closest('[data-open]');
+  if(openBtn){
+    const k = openBtn.dataset.open;
+    if(k === 'guide') openGuide();
+    if(k === 'ranking') openRanking();
+    if(k === 'playlist') openPlaylist();
+    return;
+  }
+  const chBtn = e.target.closest('[data-ch]');
+  if(chBtn){ openChannel(CHANNELS.find(c => c.key === chBtn.dataset.ch)); return; }
+  const plBtn = e.target.closest('[data-play]');
+  if(plBtn){ openPlaylist(plBtn.dataset.play); return; }
+  const close = e.target.closest('[data-close]');
+  if(close){ closeModal(); return; }
+  const vt = e.target.closest('.vt');
+  if(vt && !vt.classList.contains('playing')){ playInline(vt); }
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+});
+/* 모달 포커스 가두기(간단) */
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Tab' || !modal.classList.contains('open')) return;
+  const f = sheet.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])');
+  if(!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if(e.shiftKey && document.activeElement === first){ last.focus(); e.preventDefault(); }
+  else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
+});
+
+$('#core').addEventListener('click', () => openChannel(core));
+$('#core').addEventListener('pointerenter', () => showTip(core));
+$('#core').addEventListener('pointerleave', hideTip);
+$('#enterBtn').addEventListener('click', () => {
+  openChannel(core);
+  const first = sheet.querySelector('.vt');
+  if(first) setTimeout(() => playInline(first), 120);
+});
+
+/* ── 시작 ── */
+setupPlanets();
+renderPanels();
+measure();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  place(0, true);
+}else{
+  rafId = requestAnimationFrame(tick);
+}
+addEventListener('resize', () => { measure(); }, {passive:true});
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden){ if(rafId) cancelAnimationFrame(rafId); rafId = null; }
+  else if(!rafId && !matchMedia('(prefers-reduced-motion: reduce)').matches){ last = 0; rafId = requestAnimationFrame(tick); }
+});
+
+/* 메인 채널 피드는 홈페이지의 매시간 갱신 파일을 그대로 사용 (실패해도 스냅샷 유지) */
+(async () => {
+  try{
+    const r = await fetch('../home/feeds.json', {cache:'no-store'});
+    if(!r.ok) return;
+    const d = await r.json();
+    if(Array.isArray(d.videos) && d.videos.length){
+      core.videos = d.videos.map(v => ({
+        id: v.id, title: v.title, views: null,
+        date: (v.published || '').slice(0, 10)
+      }));
+    }
+    if(Array.isArray(d.shorts) && d.shorts.length){
+      core.shorts = d.shorts.map(v => ({id: v.id, title: v.title, views: null, date: (v.published || '').slice(0, 10)}));
+    }
+  }catch(err){ /* 오프라인·CORS 등: 내장 스냅샷 사용 */ }
+})();
+</script>
+</body>
+</html>
