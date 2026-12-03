@@ -3,506 +3,363 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
-<meta name="theme-color" content="#06070f">
-<title>미라러쉬 유니버스 · MIRA LUSH UNIVERSE — 음악으로 만나는 미라러쉬의 우주</title>
-<meta name="description" content="16개의 채널이 저마다의 궤도에서 음악을 틀고 있는 미라러쉬의 우주. 행성을 눌러 오늘의 플레이리스트를 들어보세요.">
-<meta property="og:title" content="MIRA LUSH UNIVERSE · 미라러쉬 유니버스">
-<meta property="og:description" content="음악으로 만나는 미라러쉬의 우주. 16개의 채널, 하나의 은하.">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#3a9ad4">
+<title>미라러쉬 아일랜드 · MIRA LUSH ISLAND — 파도처럼 틀어 두는 음악</title>
+<meta name="description" content="파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요. 14개의 음악 섬을 둘러보고 오늘의 플레이리스트를 들어보세요.">
+<meta property="og:title" content="MIRA LUSH ISLAND · 미라러쉬 아일랜드">
+<meta property="og:description" content="파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요.">
 <meta property="og:image" content="https://miralush-music.github.io/home/assets/PBrPG1ZKKCM.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090a14'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e8c78c'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='8' fill='none' stroke='%23e8c78c' stroke-width='2' transform='rotate(-18 32 32)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234cb4df'/%3E%3Cpath d='M4 44q10-7 20 0t20 0 16 0v20H4z' fill='%230e6f9f'/%3E%3Cellipse cx='32' cy='43' rx='17' ry='5' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='40' rx='12' ry='4' fill='%237bc86b'/%3E%3Ccircle cx='48' cy='14' r='7' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#06070f;
-  --ink:#f3ead9;
-  --muted:#b4afc3;
-  --dim:#8f8ba0;
-  --gold:#e8c78c;
-  --gold-2:#f8e7c1;
-  --gold-deep:#a8792f;
-  --line:rgba(232,199,140,.18);
-  --line-2:rgba(255,255,255,.075);
-  --glass:rgba(13,13,25,.58);
-  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  /* 밝은 낮 화면: 강제 다크모드가 색을 뒤집지 않도록 light 를 분명히 선언한다 */
+  color-scheme:light;
+  --ink:#0d3350;
+  --ink-2:#2c5a78;
+  --muted:#5f8094;
+  --line:#e7e1d1;
+  --paper:#fbfaf4;
+  --sea:#1a8cc0;
+  --sky:#4da5d8;
+  --coral:#ef7f5f;
+  --sun:#ffe9a8;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
   line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  min-height:100vh;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
-  background:
-    radial-gradient(1100px 640px at 50% -12%,#1d1745 0%,rgba(29,23,69,0) 62%),
-    radial-gradient(820px 560px at 88% 12%,rgba(96,56,140,.28),transparent 66%),
-    radial-gradient(760px 620px at 6% 82%,rgba(22,62,110,.30),transparent 70%),
-    radial-gradient(900px 520px at 72% 96%,rgba(120,58,86,.16),transparent 72%),
-    linear-gradient(180deg,#070812 0%,#0a0a17 48%,#05060d 100%);
-}
-canvas#stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.nebula{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;opacity:.55}
-.nebula i{position:absolute;border-radius:50%;filter:blur(80px);display:block}
-.nebula i:nth-child(1){width:520px;height:360px;left:52%;top:22%;background:radial-gradient(circle,#8a55c8,transparent 68%);opacity:.30;animation:drift 46s ease-in-out infinite alternate}
-.nebula i:nth-child(2){width:460px;height:400px;left:4%;top:56%;background:radial-gradient(circle,#2f76b8,transparent 66%);opacity:.26;animation:drift 58s ease-in-out infinite alternate-reverse}
-.nebula i:nth-child(3){width:420px;height:300px;left:36%;top:70%;background:radial-gradient(circle,#c07a9a,transparent 68%);opacity:.14;animation:drift 64s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(-18px,10px,0) scale(1)}to{transform:translate3d(22px,-16px,0) scale(1.08)}}
-.shoot{position:fixed;z-index:-2;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.7);opacity:0;pointer-events:none}
-.shoot::after{content:"";position:absolute;right:0;top:50%;width:110px;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55));}
-.shoot.s1{left:12%;top:18%;animation:shoot 11s linear infinite 3s}
-.shoot.s2{left:68%;top:8%;animation:shoot 17s linear infinite 9s}
-@keyframes shoot{
-  0%{opacity:0;transform:translate3d(0,0,0)}
-  3%{opacity:.9}
-  16%{opacity:0;transform:translate3d(220px,120px,0)}
-  100%{opacity:0;transform:translate3d(220px,120px,0)}
-}
+img{max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-.shell{max-width:1480px;margin:0 auto;padding:0 20px}
+.shell{max-width:1180px;margin:0 auto;padding:0 22px}
 .only-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ── 상단 바 ── */
 .topbar{
-  position:sticky;top:0;z-index:40;
+  position:sticky;top:0;z-index:60;
+  background:rgba(252,251,246,.93);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  background:linear-gradient(180deg,rgba(6,7,15,.9),rgba(6,7,15,.62));
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(13,51,80,.09);
 }
 .topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
-.brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto}
-.brand b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.18em;color:var(--gold-2)}
-.brand small{font-size:9.5px;letter-spacing:.34em;color:var(--gold);opacity:.7}
-nav.mainnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;min-width:0}
+.brand{display:flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.brand b{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.06em;color:#0d3350;line-height:1}
+.brand small{font-size:9px;letter-spacing:.3em;color:#1e8dc4;font-weight:600}
+nav.mainnav{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
 nav.mainnav::-webkit-scrollbar{display:none}
-nav.mainnav a,nav.mainnav button{
-  appearance:none;background:none;border:0;color:var(--muted);font-size:13px;letter-spacing:.02em;
-  padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.22s;line-height:1.2;
-  position:relative;
+nav.mainnav a{
+  color:#3f6379;font-size:13px;letter-spacing:.01em;padding:8px 12px;border-radius:999px;
+  white-space:nowrap;transition:.2s;line-height:1.2;
 }
-nav.mainnav a:hover,nav.mainnav button:hover,nav.mainnav a:focus-visible,nav.mainnav button:focus-visible{color:var(--ink);background:rgba(255,255,255,.055);outline:none}
-nav.mainnav .on{color:var(--gold-2)}
-nav.mainnav .on::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.nav-home{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line-2);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:.22s}
-.nav-home:hover{color:var(--gold-2);border-color:var(--line)}
+nav.mainnav a:hover,nav.mainnav a:focus-visible{color:#0d3350;background:#eef7fb;outline:none}
+nav.mainnav a.on{color:#0d3350;font-weight:700;background:#e3f3fb}
+.nav-home{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  font-size:12px;color:var(--ink-2);background:#fff;border:1px solid rgba(13,51,80,.16);
+  padding:7px 13px;border-radius:999px;white-space:nowrap;transition:.2s;
+}
+.nav-home:hover{color:#0d3350;border-color:rgba(30,141,196,.5);box-shadow:0 4px 14px rgba(13,51,80,.08)}
 
-/* ── 레이아웃 ── */
-main.layout{
-  display:grid;grid-template-columns:236px minmax(0,1fr) 248px;
-  grid-template-areas:"left cosmos right";
-  gap:22px;
-  align-items:start;padding:10px 0 26px;
+/* ── 하늘 + 바다 장면 ── */
+.scene{position:relative;overflow:hidden}
+.sky{
+  position:relative;min-height:clamp(206px,26vh,300px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 20px 24px;overflow:hidden;
+  background:linear-gradient(180deg,#2a84c0 0%,#3e95ca 24%,#61b4e1 50%,#8fd0ef 74%,#c3eafb 90%,#ddf4fe 100%);
 }
-.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
-.panel.left{grid-area:left;position:sticky;top:74px}
-.panel.right{grid-area:right;position:sticky;top:74px}
-.cosmos{grid-area:cosmos;display:flex;flex-direction:column;align-items:center;min-width:0;padding-top:4px}
-
-/* ── 카드 ── */
-.card{
-  background:linear-gradient(180deg,rgba(22,22,40,.72),rgba(9,9,19,.58));
-  border:1px solid var(--line-2);border-radius:18px;padding:15px 15px 14px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 18px 50px rgba(0,0,0,.26);
+.cloud{position:absolute;pointer-events:none;left:var(--l);top:var(--t);width:var(--w);opacity:var(--o,.94);animation:drift 40s ease-in-out infinite alternate;animation-duration:var(--dur,40s);animation-direction:var(--dir,alternate)}
+.cloud svg{display:block;width:100%;height:auto}
+.cloud.b{animation-delay:-12s}
+.cloud.c{animation-delay:-24s}
+@keyframes drift{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
+.sun{
+  position:absolute;right:4%;top:1%;width:clamp(120px,15vw,200px);height:clamp(120px,15vw,200px);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,252,226,.98) 0%,rgba(255,246,205,.75) 22%,rgba(255,241,186,.28) 48%,rgba(255,240,180,0) 72%);
 }
-.card h2{
-  margin:0 0 11px;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--gold);
-  text-transform:uppercase;display:flex;align-items:center;gap:7px;
+.sun::after{
+  content:"";position:absolute;left:34%;top:32%;width:11%;height:11%;border-radius:50%;
+  background:#fffdf0;box-shadow:0 0 24px 8px rgba(255,252,225,.85);
 }
-.card h2::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);flex:0 0 auto}
-.card h2 span{margin-left:auto;font-size:9px;letter-spacing:.06em;color:var(--dim);text-transform:none;font-weight:400}
-.card .more{
-  width:100%;margin-top:10px;padding:8px 0 2px;background:none;border:0;border-top:1px solid var(--line-2);
-  color:var(--dim);font-size:11px;letter-spacing:.03em;cursor:pointer;transition:.2s;text-align:center;
+.hero-inner{position:relative;text-align:center;z-index:2;max-width:min(760px,100%)}
+.hero-inner::before{
+  content:"";position:absolute;left:50%;top:50%;width:min(820px,120%);height:170%;
+  transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  /* 0%가 요소 끝보다 안쪽에서 끝나도록 크기를 지정해야 네모난 경계가 생기지 않는다 */
+  background:radial-gradient(50% 50% at 50% 50%,rgba(7,55,85,.40) 0%,rgba(7,55,85,.18) 52%,rgba(7,55,85,0) 100%);
 }
-.card .more:hover{color:var(--gold-2)}
-
-/* 랭킹 */
-ol.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
-ol.rank li{position:relative}
-ol.rank li::after{
-  content:"";position:absolute;left:4px;right:4px;bottom:3px;height:1px;
-  background:linear-gradient(90deg,rgba(232,199,140,.20),transparent);pointer-events:none;
+.eyebrow{
+  margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.26em;text-indent:.26em;
+  color:#eaf9ff;text-shadow:0 1px 10px rgba(8,60,95,.5);
 }
-ol.rank button{
-  display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;
-  width:100%;padding:6px 4px 7px;background:none;border:0;border-radius:9px;color:inherit;
-  cursor:pointer;text-align:left;transition:.18s;
+h1.island-title{
+  margin:0;font-family:var(--serif);font-weight:600;line-height:.98;
+  font-size:clamp(38px,7.4vw,84px);letter-spacing:.1em;text-indent:.1em;
+  color:#ffffff;
+  /* 단색 흰색 + 그늘: background-clip:text 없이 어떤 브라우저에서도 밝게 남는다 */
+  text-shadow:0 2px 3px rgba(7,52,84,.42),0 6px 12px rgba(7,52,84,.30),0 14px 38px rgba(7,52,84,.40),0 0 2px rgba(255,255,255,.65);
 }
-ol.rank button:hover,ol.rank button:focus-visible{background:rgba(232,199,140,.075);outline:none}
-ol.rank .n{font-family:var(--serif);font-size:14px;color:var(--gold);opacity:.85;font-variant-numeric:tabular-nums;line-height:1}
-ol.rank .nm{min-width:0;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6dfd0}
-ol.rank .nm small{display:block;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-ol.rank .f{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-ol.rank .f.new{color:#8fa6c8;font-size:9px;letter-spacing:.06em}
-
-/* 추천·신규 */
-ul.mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-ul.mini button{
-  display:flex;align-items:center;gap:9px;width:100%;padding:6px 4px;background:none;border:0;
-  border-radius:9px;color:inherit;cursor:pointer;text-align:left;transition:.18s;
-}
-ul.mini button:hover,ul.mini button:focus-visible{background:rgba(255,255,255,.045);outline:none}
-ul.mini .sp{width:19px;height:19px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 10px var(--glow),inset -2px -3px 6px rgba(0,0,0,.5);background:radial-gradient(circle at 32% 28%,var(--c1),var(--c2) 55%,#0d0c18)}
-ul.mini .t{min-width:0;font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-ul.mini .t small{display:block;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-ul.mini .tag{margin-left:auto;font-size:8.5px;letter-spacing:.08em;padding:2px 5px;border-radius:4px;border:1px solid var(--line);color:var(--gold);white-space:nowrap}
-ul.mini .tag.n{border-color:rgba(143,166,200,.35);color:#9db3d6}
-
-/* 플레이리스트 */
-ul.pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-ul.pl button{display:flex;gap:9px;align-items:center;width:100%;padding:0;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
-ul.pl .im{position:relative;width:56px;height:32px;flex:0 0 auto;border-radius:7px;overflow:hidden;border:1px solid var(--line-2);background:#141322}
-ul.pl img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
-ul.pl button:hover img{transform:scale(1.07)}
-ul.pl .t{min-width:0;font-size:11px;line-height:1.35;color:#ddd6c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-ul.pl .t small{display:block;font-size:9px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* 통계 */
-dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-dl.stats div{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.028);border:1px solid var(--line-2);min-width:0}
-dl.stats dt{font-size:8.5px;letter-spacing:.1em;color:var(--dim);margin:0 0 2px}
-dl.stats dd{margin:0;font-family:var(--serif);font-size:14.5px;color:var(--gold-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* ── 히어로 ── */
-.hero{text-align:center;padding:8px 0 0;width:100%}
-.eyebrow{margin:0 0 10px;font-size:9.5px;letter-spacing:.46em;color:#f6d79f;opacity:1;text-indent:.46em;text-shadow:0 0 14px rgba(255,199,110,.45)}
-h1.wordmark{
-  margin:0;font-family:var(--serif);font-weight:600;line-height:.94;letter-spacing:.13em;text-indent:.13em;word-spacing:-.13em;
-  font-size:clamp(34px,5.6vw,64px);
-  /* 단색 밝은 골드 + 발광: background-clip:text 나 필터 없이 어떤 모바일 브라우저에서도 어둡게 죽지 않게 */
-  color:#ffe8b3;
-  text-shadow:
-    0 0 1px rgba(255,247,225,.9),
-    0 0 18px rgba(255,206,124,.55),
-    0 0 46px rgba(255,170,80,.30),
-    0 2px 2px rgba(50,25,0,.35);
-}
-h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.56em;font-weight:500;margin-top:12px;
-  color:#fff3d1;
-  text-shadow:0 0 1px rgba(255,252,240,.9),0 0 16px rgba(255,226,170,.5),0 0 38px rgba(255,190,110,.25);}
+h1.island-title span{display:block;font-size:.72em;letter-spacing:.28em;text-indent:.28em;margin-top:4px}
 .tagline{
-  margin:20px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(13px,2vw,17px);
-  letter-spacing:.06em;color:#f8e9cd;opacity:1;
+  margin:14px auto 0;max-width:30em;font-size:clamp(13.5px,1.7vw,17px);font-weight:500;
+  color:#f6fdff;letter-spacing:.01em;word-break:keep-all;line-height:1.55;
+  text-shadow:0 1px 3px rgba(7,52,84,.45),0 2px 14px rgba(8,60,95,.55);
 }
-.hero .sub{margin:7px auto 0;max-width:34em;font-size:12.5px;color:#d3cee0;letter-spacing:.01em;padding:0 8px}
 
-/* ── 궤도 무대 ── */
-.stage{position:relative;width:100%;height:clamp(430px,57vh,620px);margin:2px 0 0}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:1px solid rgba(240,209,150,.26)}
-.ring.dash{border-style:dashed;border-color:rgba(240,209,150,.16)}
-.ring.glow{box-shadow:0 0 46px rgba(240,209,150,.10) inset}
-
-/* 중심 별 */
-.core{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:32;
-  width:clamp(92px,12.5vw,132px);height:clamp(92px,12.5vw,132px);
-  border:0;background:none;padding:0;cursor:pointer;color:inherit;
-}
-.core .halo{
-  position:absolute;inset:-52%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,222,166,.46),rgba(255,214,150,.12) 44%,transparent 68%);
-  animation:breathe 7s ease-in-out infinite;
-}
-@keyframes breathe{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.06);opacity:1}}
-.core .ball{
-  position:absolute;inset:0;border-radius:50%;
-  background-color:#f3d49a;
-  background-image:radial-gradient(circle at 33% 27%,#fffaf0 0%,#ffe9b8 18%,#f6cf8a 42%,#dcab5c 62%,#8a6227 82%,#3d270c 100%);
-  background-size:100% 100%;background-repeat:no-repeat;
-  box-shadow:0 0 42px rgba(255,213,146,.68),0 0 130px rgba(255,196,120,.34),inset -14px -18px 34px rgba(0,0,0,.42),inset 10px 12px 26px rgba(255,247,224,.34);
-  overflow:hidden;
-}
-.core .ball::before{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  background:repeating-linear-gradient(102deg,transparent 0 11px,rgba(255,255,255,.022) 11px 15px);
-  mix-blend-mode:screen;
-}
-.core .ball::after{
-  content:"";position:absolute;inset:-17% -46%;border-radius:50%;
-  border:2px solid rgba(248,231,193,.42);transform:rotate(-20deg) scaleY(.3);
-  box-shadow:0 0 16px rgba(248,231,193,.16);
-}
-.core .orbit-dot{
-  position:absolute;inset:-27%;border-radius:50%;border:1px dotted rgba(248,231,193,.22);
-  animation:spin 46s linear infinite;pointer-events:none;
-}
-.core .orbit-dot::before{content:"";position:absolute;top:50%;right:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 10px var(--gold)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core .name{
-  position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);white-space:nowrap;text-align:center;
-  padding:7px 15px 8px;border-radius:14px;background:rgba(8,9,18,.84);
-  border:1px solid rgba(246,215,159,.42);box-shadow:0 8px 26px rgba(0,0,0,.35);
-}
-.core .name b{display:block;font-family:var(--serif);font-size:12.5px;letter-spacing:.28em;color:var(--gold-2);text-indent:.28em;text-shadow:0 2px 12px #06070f,0 0 22px #06070f}
-.core .name small{display:block;font-size:9.5px;color:#b9ae97;letter-spacing:.06em;margin-top:1px;text-shadow:0 2px 10px #06070f,0 0 16px #06070f}
-
-/* 행성 */
-.planet{
-  position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;color:inherit;
-  transform:translate(-50%,-50%);z-index:10;
-}
-.planet .hit{position:absolute;inset:-9px;border-radius:50%;display:none}
-.planet .halo{
-  position:absolute;inset:-30%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);opacity:.9;
-}
-.planet .ball{
-  position:absolute;inset:7px;border-radius:50%;overflow:visible;
-  background-color:var(--c2);
-  background-image:var(--ball,none),radial-gradient(circle at 32% 26%,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
-  background-size:100% 100%,100% 100%;background-repeat:no-repeat;
-  box-shadow:inset -4px -6px 11px rgba(0,0,0,.42),inset 3px 4px 9px rgba(255,255,255,.30),0 0 18px var(--glow),0 0 34px var(--glow);
-  transition:transform .3s,box-shadow .3s;
-}
-.planet:hover .ball{transform:scale(1.18);box-shadow:inset -4px -6px 11px rgba(0,0,0,.44),0 0 30px var(--glow),0 0 8px 2px rgba(255,255,255,.3)}
-.planet:focus-visible .ball{transform:scale(1.14);box-shadow:inset -4px -6px 11px rgba(0,0,0,.5),0 0 0 3px rgba(248,231,193,.6),0 0 26px var(--glow)}
-.planet:focus-visible{outline:none}
-.planet .lbl{
-  position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);
-  white-space:nowrap;font-size:10px;line-height:1.2;color:#ded7c7;letter-spacing:.01em;
-  text-shadow:0 1px 6px #05050c,0 0 12px #05050c;pointer-events:none;
-}
-.planet.outer .lbl{font-size:9px;color:#c3bcae}
-.planet.has-ring .ball::after{
-  content:"";position:absolute;inset:-15% -46%;border-radius:50%;
-  border:1.6px solid var(--rc,rgba(232,211,166,.75));transform:rotate(-22deg) scaleY(.34);
-  box-shadow:0 0 12px rgba(255,255,255,.12);
-}
-.planet.gas .ball::before{
-  content:"";position:absolute;inset:0;border-radius:50%;overflow:hidden;
-  background:repeating-linear-gradient(96deg,transparent 0 5px,rgba(255,255,255,.11) 5px 8px);
-  mix-blend-mode:screen;
-}
-.planet.ice .ball::before{
-  content:"";position:absolute;inset:0;border-radius:50%;
+/* 바다 */
+.sea{
+  position:relative;height:clamp(520px,62vh,660px);overflow:hidden;
   background:
-    radial-gradient(ellipse 62% 32% at 50% 6%,rgba(255,255,255,.55),transparent 72%),
-    radial-gradient(ellipse 58% 28% at 50% 96%,rgba(255,255,255,.38),transparent 72%);
+    radial-gradient(120% 46% at 50% 0%,#e4f8ff 0%,rgba(228,248,255,0) 52%),
+    linear-gradient(180deg,#a6e0f7 0%,#63c0e6 9%,#34a6d6 26%,#1d8ec2 48%,#1179ab 74%,#0c6d9d 100%);
 }
-.planet.moon::before{
-  content:"";position:absolute;inset:-6%;border-radius:50%;border:1px dashed rgba(255,255,255,.16);
-  transform:rotate(18deg) scaleY(.42);
+.sea::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.62));}
+.sea .horizon{
+  position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));
 }
+.glitter{position:absolute;left:50%;top:0;width:min(52%,540px);height:38%;transform:translateX(-50%);pointer-events:none;opacity:.75}
+.sea-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sea-lines .sw{animation:sway 12s ease-in-out infinite alternate}
+.sea-lines .sw:nth-child(2n){animation-duration:16s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+.isles{position:absolute;inset:0}
 
-/* 툴팁 */
-#tip{
-  position:absolute;left:0;top:0;z-index:70;max-width:232px;padding:9px 11px;border-radius:12px;
-  background:rgba(9,10,20,.95);border:1px solid var(--line);color:var(--muted);
-  font-size:11px;line-height:1.45;box-shadow:0 16px 44px rgba(0,0,0,.6);
-  backdrop-filter:blur(10px);pointer-events:none;opacity:0;transition:opacity .18s;
-  transform:translate(-50%,-100%) translateY(-14px);
+/* 섬 */
+.isle{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);
+  transform:translate(-50%,-58%);
+  display:flex;flex-direction:column;align-items:center;
+  background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;
+  z-index:var(--z,2);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  -webkit-tap-highlight-color:transparent;
 }
-#tip.show{opacity:1}
-#tip b{display:block;color:var(--ink);font-size:12.5px;font-weight:600;margin-bottom:2px}
-#tip .g{color:var(--gold)}
-#tip em{display:block;margin-top:5px;color:#cfc7b6;font-style:normal;font-size:10.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.isle:hover,.isle:focus-visible{transform:translate(-50%,-58%) translateY(-7px);outline:none}
+.isle-art{display:block;width:100%;height:auto;animation:bob 9s ease-in-out infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 16px 14px rgba(3,44,68,.26))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-.5deg)}}
+.isle:hover .isle-art,.isle:focus-visible .isle-art{filter:drop-shadow(0 22px 18px rgba(3,44,68,.32))}
+.isle-tag{
+  display:inline-flex;flex-direction:column;align-items:center;margin-top:-4px;
+  background:#ffffff;color:#0d3350;border:1px solid rgba(13,51,80,.12);
+  border-radius:12px;padding:5px 12px 6px;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(5,50,80,.22);
+}
+.isle-tag b{font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.isle-tag small{font-size:9.5px;color:#5f8094;line-height:1.25;margin-top:1px}
+.isle.pending .isle-tag b{color:#456}
+.isle.pending .isle-tag small{color:#8a8f7a}
+.isle.main .isle-tag{padding:7px 18px 8px;border-radius:14px;box-shadow:0 12px 26px rgba(5,50,80,.28)}
+.isle.main .isle-tag b{font-family:var(--serif);font-size:19px;letter-spacing:.04em;color:#0d3350}
+.isle.main .isle-tag small{font-size:10.5px;color:#1e8dc4;font-weight:600;letter-spacing:.04em}
 
-/* CTA */
-.cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-4px;padding-bottom:4px}
+/* 작은 배 */
+.boat{position:absolute;left:var(--bx);top:var(--by);width:var(--bw,44px);transform:translate(-50%,-50%);pointer-events:none;opacity:.95;animation:bob 7.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-.6deg)}}
+
+/* ── 버튼·통계 ── */
+.set-sail{position:relative;padding:26px 20px 14px;text-align:center;background:linear-gradient(180deg,#f2fbfe 0%,var(--paper) 68%)}
 button.enter{
-  display:inline-flex;align-items:center;gap:11px;padding:15px 36px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(255,250,235,.92);
-  background-color:#f7d99e;
-  background-image:linear-gradient(100deg,#f0cd8d,#fff7e0 52%,#ecc57f);
-  color:#241604;font-size:15px;font-weight:700;letter-spacing:.06em;
-  text-shadow:0 1px 0 rgba(255,255,255,.45);
-  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 26px rgba(255,206,128,.38);transition:.28s;
+  display:inline-flex;align-items:center;gap:10px;padding:16px 38px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.45);color:#fff;font-size:16px;font-weight:700;letter-spacing:.02em;
+  background:linear-gradient(100deg,#0d6c9c,#1590c4 55%,#1aa3d4);
+  box-shadow:0 16px 34px rgba(11,84,120,.28),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:.26s;
 }
-button.enter:hover,button.enter:focus-visible{transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 42px rgba(255,206,128,.6);outline:none}
-button.enter .arw{font-size:12px;opacity:.8}
-.cta-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.10);color:#f1ebde;
-  font-size:11.5px;letter-spacing:.02em;cursor:pointer;transition:.24s;
+button.enter:hover,button.enter:focus-visible{transform:translateY(-2px);box-shadow:0 20px 44px rgba(11,84,120,.34);outline:none}
+button.enter .arw{font-size:12px;opacity:.9}
+.set-sail .hint{margin:12px 0 0;font-size:12px;color:#5f8094}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.chips span{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#2c5a78;
+  background:#fff;border:1px solid rgba(13,51,80,.12);border-radius:999px;padding:6px 12px;
 }
-.btn-ghost:hover,.btn-ghost:focus-visible{color:#fff6dd;border-color:rgba(255,235,190,.78);background:rgba(255,222,160,.16);outline:none}
-.hint{margin:2px 0 0;font-size:10px;color:#b8b2c6;letter-spacing:.02em;text-align:center}
+.chips b{color:#0d3350;font-weight:700}
+.chips i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4cb4df}
 
-/* 푸터 */
-footer{border-top:1px solid rgba(255,255,255,.055);margin-top:8px;padding:20px 0 28px;text-align:center;font-size:11px;color:var(--dim)}
-footer .fl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:7px}
-footer a:hover{color:var(--gold-2)}
-footer .c{letter-spacing:.06em}
+/* ── 목록 섹션 ── */
+.section{padding:56px 0 0;scroll-margin-top:78px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head .kick{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;color:#1e8dc4;margin-bottom:4px}
+.sec-head h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.4vw,36px);letter-spacing:.02em;color:#0d3350;line-height:1.15}
+.sec-head p{margin:5px 0 0;font-size:12.5px;color:#5f8094}
+.sec-link{
+  font-size:12.5px;color:#0e6f9f;background:#fff;border:1px solid rgba(14,111,159,.28);
+  padding:8px 15px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.sec-link:hover{background:#eef9fd;border-color:rgba(14,111,159,.55)}
 
-/* 모달 */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+ol.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;list-style:none;margin:0;padding:0}
+ol.rank-grid button{
+  display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;
+  cursor:pointer;text-align:left;transition:.2s;color:inherit;
+}
+ol.rank-grid button:hover,ol.rank-grid button:focus-visible{border-color:#b9e0f0;transform:translateY(-1px);box-shadow:0 12px 24px rgba(13,51,80,.08);outline:none}
+ol.rank-grid .n{font-family:var(--serif);font-size:19px;line-height:1;color:#1e8dc4;text-align:center;font-variant-numeric:tabular-nums}
+ol.rank-grid .nm{min-width:0;display:flex;flex-direction:column;gap:1px}
+ol.rank-grid .nm b{font-size:13.5px;color:#123a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+ol.rank-grid .nm b i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+ol.rank-grid .nm small{font-size:11px;color:#6b8697;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol.rank-grid .f{font-size:11.5px;color:#5f8094;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pl-card{
+  display:block;width:100%;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;text-align:left;cursor:pointer;color:inherit;transition:.24s;
+}
+.pl-card:hover,.pl-card:focus-visible{transform:translateY(-2px);box-shadow:0 16px 32px rgba(13,51,80,.10);border-color:#c9e6f2;outline:none}
+.pl-card .im{position:relative;display:block;aspect-ratio:16/9;background:#dcecf4;overflow:hidden}
+.pl-card .im img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.pl-card:hover .im img{transform:scale(1.04)}
+.pl-card .im .play{
+  position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+  background:rgba(8,40,60,.55);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;
+  color:#fff;font-size:11px;padding-left:2px;transition:.22s;
+}
+.pl-card:hover .im .play{background:#0e7fb2;border-color:transparent}
+.pl-card .cap{display:block;padding:11px 13px 13px}
+.pl-card .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;color:#123a52;font-weight:600;word-break:keep-all}
+.pl-card .cap small{display:block;margin-top:4px;font-size:11px;color:#6b8697;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+footer{border-top:1px solid rgba(13,51,80,.09);margin-top:64px;padding:24px 0 34px;text-align:center;font-size:11.5px;color:#7d94a4}
+footer .fl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:8px}
+footer a:hover{color:#0d3350}
+footer .c{letter-spacing:.03em}
+
+/* ── 모달 ── */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.modal .scrim{position:absolute;inset:0;background:rgba(4,4,10,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fade .22s ease-out}
+.modal .scrim{position:absolute;inset:0;background:rgba(10,38,56,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .2s ease-out}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet{
   position:relative;width:min(768px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;
-  border-radius:22px;padding:24px 24px 26px;
-  background:linear-gradient(180deg,#12121f 0%,#0a0a15 62%);
-  border:1px solid rgba(232,199,140,.22);
-  box-shadow:0 44px 130px rgba(0,0,0,.72),0 0 70px rgba(232,199,140,.06);
-  animation:rise .3s cubic-bezier(.2,.85,.2,1);
+  border-radius:22px;padding:24px 24px 26px;color:#123a52;
+  background:#fffdf6;border:1px solid rgba(13,51,80,.14);
+  box-shadow:0 40px 110px rgba(8,40,60,.42);
+  animation:rise .28s cubic-bezier(.2,.85,.2,1);
 }
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .sheet::-webkit-scrollbar{width:8px}
-.sheet::-webkit-scrollbar-thumb{background:rgba(232,199,140,.2);border-radius:8px}
+.sheet::-webkit-scrollbar-thumb{background:rgba(13,51,80,.22);border-radius:8px}
 .mhead{display:flex;gap:14px;justify-content:space-between;align-items:flex-start}
-.mhead .kicker{margin:0 0 4px;font-size:9.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
-.mhead h3{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,3.4vw,30px);letter-spacing:.05em;color:var(--gold-2);line-height:1.15}
-.mhead .mmeta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.mhead .kicker{margin:0 0 4px;font-size:9.5px;letter-spacing:.22em;color:#1e8dc4;text-transform:uppercase;font-weight:700}
+.mhead h3{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,3.4vw,30px);letter-spacing:.04em;color:#0d3350;line-height:1.15}
+.mhead .mmeta{margin:6px 0 0;font-size:11.5px;color:#5f8094;word-break:keep-all}
 .x{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);
-  background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;
-  display:grid;place-items:center;line-height:1;
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(13,51,80,.16);
+  background:#fff;color:#3f6379;font-size:13px;cursor:pointer;transition:.2s;display:grid;place-items:center;line-height:1;
 }
-.x:hover,.x:focus-visible{color:var(--ink);border-color:var(--line);background:rgba(232,199,140,.1);outline:none}
+.x:hover,.x:focus-visible{color:#0d3350;border-color:rgba(13,51,80,.4);background:#eef7fb;outline:none}
 .mactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .mactions .lnk{
-  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(232,199,140,.07);color:var(--gold-2);font-size:11.5px;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(14,111,159,.3);background:#eef9fd;color:#0e6f9f;font-size:11.5px;font-weight:600;
 }
-.mactions .lnk:hover{background:rgba(232,199,140,.14)}
-h4.msec{margin:22px 0 10px;font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.mactions .lnk:hover{background:#ddf3fb}
+h4.msec{margin:22px 0 10px;font-size:10.5px;letter-spacing:.18em;color:#0e6f9f;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(13,51,80,.16),transparent)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
-.vt{display:block;width:100%;padding:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#141322;color:inherit;text-align:left;cursor:pointer;transition:.24s}
-.vt:hover,.vt:focus-visible{border-color:rgba(232,199,140,.42);transform:translateY(-2px);outline:none}
-.vt .im{display:block;position:relative;aspect-ratio:16/9;background:#0c0c16;overflow:hidden}
+.vt{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:inherit;text-align:left;cursor:pointer;transition:.22s}
+.vt:hover,.vt:focus-visible{border-color:#a9d9ee;transform:translateY(-2px);outline:none}
+.vt .im{display:block;position:relative;aspect-ratio:16/9;background:#dcecf4;overflow:hidden}
 .vt .im img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
 .vt:hover .im img{transform:scale(1.04)}
-.vt .pt{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.5))}
-.vt .pt i{width:36px;height:36px;border-radius:50%;background:rgba(8,8,16,.62);border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;padding-left:2px;opacity:.85;transition:.2s}
-.vt:hover .pt i{opacity:1;background:rgba(232,199,140,.9);color:#241806;border-color:transparent}
+.vt .pt{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.42))}
+.vt .pt i{width:36px;height:36px;border-radius:50%;background:rgba(8,40,60,.62);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;padding-left:2px;opacity:.92;transition:.2s}
+.vt:hover .pt i{background:#0e7fb2;border-color:transparent}
 .vt iframe{width:100%;height:100%;border:0;display:block}
-.vt .cap{display:block;padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#e2dbcc}
+.vt .cap{display:block;padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#1a3f57}
 .vt .cap .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vt .cap small{display:block;font-size:9px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt .cap small{display:block;font-size:9px;color:#6b8697;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
 .sgrid .vt .im{aspect-ratio:9/16}
 .sgrid .vt .cap{font-size:10.5px}
 .vt.vert{max-width:250px}
 .vt.vert .im.vert{aspect-ratio:9/16}
-.empty{margin:8px 0;padding:18px;border-radius:12px;border:1px dashed var(--line-2);color:var(--dim);font-size:11.5px;text-align:center}
-.mnote{margin-top:18px;font-size:10px;color:var(--dim);line-height:1.6}
+.empty{margin:8px 0;padding:18px;border-radius:12px;border:1px dashed rgba(13,51,80,.18);color:#6b8697;font-size:11.5px;text-align:center}
+.mnote{margin-top:18px;font-size:10.5px;color:#6b8697;line-height:1.65}
+.mnote a{color:#0e6f9f;text-decoration:underline;text-underline-offset:2px}
 .rank-table{width:100%;border-collapse:collapse;font-size:12px}
-.rank-table th,.rank-table td{padding:8px 6px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:middle}
-.rank-table th{font-size:9px;letter-spacing:.13em;color:var(--dim);font-weight:500;text-transform:uppercase}
-.rank-table td.n{font-family:var(--serif);color:var(--gold);width:34px;font-size:14px}
-.rank-table td.f{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
-.rank-table tr:hover td{background:rgba(232,199,140,.04)}
-.rank-table .ch{background:none;border:0;color:#e6dfd0;font:inherit;cursor:pointer;padding:0;text-align:left}
-.rank-table .ch:hover{color:var(--gold-2)}
-.rank-table .ch small{display:block;font-size:9.5px;color:var(--dim)}
-.guide p{margin:0 0 12px;font-size:12.5px;line-height:1.75;color:#cfc8ba}
-.guide ol{margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.85;color:#cfc8ba}
-.guide li{margin-bottom:4px}
-.guide b{color:var(--gold-2);font-weight:600}
-.guide .keys{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 0}
-.guide .keys span{font-size:10.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line-2);color:var(--muted);background:rgba(255,255,255,.03)}
-.guide .keys span b{color:var(--gold)}
+.rank-table th,.rank-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.rank-table th{font-size:9px;letter-spacing:.12em;color:#6b8697;font-weight:600;text-transform:uppercase}
+.rank-table td.n{font-family:var(--serif);color:#1e8dc4;width:34px;font-size:15px}
+.rank-table td.f{text-align:right;font-variant-numeric:tabular-nums;color:#456;white-space:nowrap}
+.rank-table tr:hover td{background:#f4fbfe}
+.rank-table .ch{background:none;border:0;color:#123a52;font:inherit;cursor:pointer;padding:0;text-align:left;font-weight:600}
+.rank-table .ch:hover{color:#0e6f9f}
+.rank-table .ch small{display:block;font-size:9.5px;color:#6b8697;font-weight:400}
 
 /* ── 반응형 ── */
-@media(max-width:1200px){
-  main.layout{grid-template-columns:224px minmax(0,1fr);grid-template-areas:"left cosmos" "right right";gap:20px}
-  .panel.left,.panel.right{position:static}
-  .panel.right{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
-  .panel.right .card:nth-child(2){grid-column:2}
-}
 @media(max-width:900px){
-  main.layout{grid-template-columns:1fr;grid-template-areas:"cosmos" "left" "right";gap:18px;padding-top:4px}
-  .panel.right{grid-template-columns:1fr 1fr}
-  .panel.left{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
-  .stage{height:clamp(400px,52vh,500px)}
-  .hero{padding-top:10px}
-  .eyebrow{letter-spacing:.36em}
+  .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sea{height:clamp(560px,68vh,720px)}
 }
 @media(max-width:680px){
-  .shell{padding:0 14px}
-  .topbar .shell{height:auto;flex-wrap:wrap;padding:9px 14px 6px;row-gap:4px}
-  .brand b{font-size:17px;letter-spacing:.14em}
+  .shell{padding:0 15px}
+  .topbar .shell{height:auto;flex-wrap:wrap;padding:9px 15px 7px;row-gap:2px}
+  .brand b{font-size:18px}
   .brand small{display:none}
   nav.mainnav{order:3;flex:0 0 100%;width:100%;justify-content:space-between;gap:0;overflow:visible}
-  nav.mainnav a,nav.mainnav button{font-size:12.5px;padding:6px 4px}
-  nav.mainnav .on::after{left:4px;right:4px;bottom:2px}
-  .nav-home{display:none}
-  .panel.left,.panel.right{grid-template-columns:1fr}
-  .panel.right .card:nth-child(2){grid-column:auto}
-  .stage{height:440px;margin-top:0}
-  .hero{padding-top:6px}
-  .eyebrow{font-size:11.5px;letter-spacing:.3em;text-indent:.3em;margin-bottom:8px}
-  h1.wordmark{font-size:clamp(30px,9.2vw,40px);letter-spacing:.11em;text-indent:.11em}
-  h1.wordmark .u{margin-top:12px;letter-spacing:.5em;text-indent:.5em}
-  .tagline{margin-top:16px;font-size:15px}
-  .hero .sub{font-size:12.5px;max-width:30em;padding:0 6px;line-height:1.65}
-  .card h2{font-size:12px;letter-spacing:.14em}
-  .card h2 span{font-size:11.5px;letter-spacing:.02em}
-  .card .more{font-size:12.5px;padding-top:10px}
-  ol.rank button{padding:8px 4px}
-  ol.rank .n{font-size:15px}
-  ol.rank .nm{font-size:13.5px}
-  ol.rank .nm small{font-size:12px;margin-top:2px}
-  ol.rank .f{font-size:12.5px}
-  ol.rank .f.new{font-size:11px}
-  ul.mini button{padding:8px 4px}
-  ul.mini .sp{width:22px;height:22px}
-  ul.mini .t{font-size:13.5px}
-  ul.mini .t small{font-size:12px;margin-top:1px}
-  ul.mini .tag{font-size:12px;padding:3px 7px}
-  ul.pl .im{width:68px;height:38px}
-  ul.pl .t{font-size:13px}
-  ul.pl .t small{font-size:11.5px}
-  dl.stats dt{font-size:11.5px;letter-spacing:.06em}
-  dl.stats dd{font-size:16px}
-  .core{width:clamp(78px,22vw,100px);height:clamp(78px,22vw,100px)}
-  .core .name{padding:6px 13px 7px;border-radius:12px;bottom:calc(100% + 14px)}
-  .core .name b{font-size:11.5px;letter-spacing:.18em;text-indent:.18em}
-  .core .name small{font-size:11px}
-  .planet .hit{display:block}
-  .planet .lbl{font-size:9px}
-  .planet .lbl{display:none}
-  .cta{margin-top:4px;gap:12px}
-  button.enter{padding:14px 32px;font-size:14.5px}
-  .cta-row{gap:10px}
-  .btn-ghost{font-size:13px;padding:10px 18px}
-  .hint{font-size:12px;line-height:1.55;padding:0 4px}
+  nav.mainnav a{font-size:12.5px;padding:6px 3px}
+  .nav-home{padding:6px 11px;font-size:11.5px}
+  .sky{min-height:232px;padding:16px 14px 20px}
+  .eyebrow{font-size:10.5px;letter-spacing:.2em;text-indent:.2em}
+  h1.island-title{font-size:clamp(31px,9.6vw,42px);letter-spacing:.06em;text-indent:.06em}
+  h1.island-title span{font-size:.74em;letter-spacing:.24em;text-indent:.24em}
+  .tagline{font-size:13px;margin-top:11px;max-width:22em;line-height:1.55;text-wrap:balance}
+  .cloud.c,.cloud.d{display:none}
+  .sun{display:none}
+  .sea{height:clamp(580px,71vh,660px)}
+  .isle-tag{padding:4px 9px 5px;border-radius:10px;margin-top:-6px}
+  .isle-tag b{font-size:11px}
+  .isle-tag small{font-size:8.5px}
+  .isle.main .isle-tag{padding:6px 14px 7px}
+  .isle.main .isle-tag b{font-size:16px}
+  .isle.main .isle-tag small{font-size:9.5px}
+  button.enter{padding:15px 30px;font-size:15px}
+  .set-sail .hint{font-size:11.5px;line-height:1.6;padding:0 6px}
+  .chips{gap:6px}
+  .chips span{font-size:10.5px;padding:5px 10px}
+  .section{padding-top:44px;scroll-margin-top:96px}
+  ol.rank-grid{grid-template-columns:1fr;gap:8px}
+  ol.rank-grid button{padding:9px 11px}
+  ol.rank-grid .n{font-size:17px}
+  ol.rank-grid .nm b{font-size:13px}
+  ol.rank-grid .nm small{font-size:11.5px}
+  .pl-grid{grid-template-columns:1fr;gap:12px}
+  .pl-card .cap b{font-size:13px}
   .sheet{padding:20px 16px 24px;border-radius:18px;max-height:90vh}
-  .mhead .kicker{font-size:11px;letter-spacing:.18em}
-  .mhead .mmeta{font-size:12.5px;line-height:1.55}
+  .mhead .kicker{font-size:10.5px;letter-spacing:.16em}
+  .mhead .mmeta{font-size:12px;line-height:1.55}
   .x{width:38px;height:38px;font-size:14px}
-  .mactions{gap:9px;margin-top:14px}
-  .mactions .lnk{font-size:13px;padding:9px 15px}
-  h4.msec{font-size:12px;letter-spacing:.14em;margin:20px 0 10px}
+  .mactions .lnk{font-size:12.5px;padding:9px 14px}
+  h4.msec{font-size:11.5px;letter-spacing:.12em}
   .vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
-  .vt .cap{font-size:12.5px;padding:9px 11px 11px}
-  .vt .cap small{font-size:11.5px}
+  .vt .cap{font-size:12px;padding:9px 10px 11px}
+  .vt .cap small{font-size:11px}
   .vgrid .vt.playing{grid-column:1/-1}
-  .vgrid .vt.playing .im{aspect-ratio:16/9}
   .sgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-  .sgrid .vt .cap{font-size:12px}
-  .empty{font-size:12.5px}
-  .mnote{font-size:12px;line-height:1.65}
-  .rank-table{font-size:12.5px}
-  .rank-table th{font-size:12px;letter-spacing:.06em}
-  .rank-table td{padding:9px 5px}
-  .rank-table td.n{width:30px;font-size:15px}
-  .rank-table .ch small{font-size:11.5px}
+  .sgrid .vt .cap{font-size:11.5px}
+  .rank-table{font-size:12px}
   .rank-table th:nth-child(3),.rank-table td:nth-child(3){display:none}
-  .guide p,.guide ol{font-size:13.5px}
-  .guide .keys span{font-size:12px;padding:6px 11px}
-  footer{font-size:12px;line-height:1.7}
-  footer .fl{gap:12px 16px}
-  #tip{font-size:12.5px;max-width:250px}
-  #tip b{font-size:14px}
-  #tip em{font-size:12px}
+  .rank-table td{padding:9px 5px}
+  footer{font-size:11.5px;line-height:1.7;margin-top:48px}
 }
 @media(max-width:400px){
-  .stage{height:410px}
-  nav.mainnav a,nav.mainnav button{font-size:12px;padding:6px 2px}
-  h1.wordmark{font-size:29px}
+  .sea{height:640px}
+  h1.island-title{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -511,92 +368,121 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
-<span class="shoot s1" aria-hidden="true"></span>
-<span class="shoot s2" aria-hidden="true"></span>
 
 <header class="topbar">
   <div class="shell">
-    <a class="brand" href="#top" aria-label="미라러쉬 유니버스 맨 위로"><b>Mira Lush</b><small>UNIVERSE</small></a>
+    <a class="brand" href="#top" aria-label="미라러쉬 아일랜드 맨 위로"><b>Mira Lush</b><small>ISLAND</small></a>
     <nav class="mainnav" aria-label="주요 메뉴">
       <a class="on" href="#top">홈</a>
-      <button type="button" data-open="guide">월드 가이드</button>
-      <button type="button" data-open="ranking">채널 랭킹</button>
-      <button type="button" data-open="playlist">이달의 플레이리스트</button>
+      <a href="#sea">섬 둘러보기</a>
+      <a href="#heard">많이 들은 섬</a>
+      <a href="#monthly">이달의 플레이리스트</a>
     </nav>
     <a class="nav-home" href="../home/">기존 홈 ↗</a>
   </div>
 </header>
 
-<main class="layout shell" id="top">
+<main id="top">
 
-  <aside class="panel left" aria-label="채널 랭킹과 추천 채널">
-    <section class="card">
-      <h2>채널 랭킹 <span>최근 조회 순</span></h2>
-      <ol class="rank" id="rankList"></ol>
-      <button type="button" class="more" data-open="ranking">전체 16개 채널 보기 →</button>
-    </section>
-    <section class="card">
-      <h2>추천 · 신규 채널</h2>
-      <ul class="mini" id="miniList"></ul>
-    </section>
-  </aside>
-
-  <section class="cosmos" aria-labelledby="pageTitle">
-    <div class="hero">
-      <p class="eyebrow">MUSIC · PLANET · US</p>
-      <h1 class="wordmark" id="pageTitle">MIRA LUSH <span class="u">UNIVERSE</span></h1>
-      <p class="tagline">음악으로 만나는 미라러쉬의 우주</p>
-      <p class="sub">16개의 채널이 저마다의 궤도에서 오늘의 음악을 틀고 있어요.</p>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="ring" id="ring1" aria-hidden="true"></div>
-      <div class="ring dash" id="ring2" aria-hidden="true"></div>
-      <div class="ring glow" id="ring3" aria-hidden="true"></div>
-
-      <button class="core" id="core" type="button" aria-label="Mira Lush 메인 채널 — 최신 음악 열기">
-        <span class="halo" aria-hidden="true"></span>
-        <span class="orbit-dot" aria-hidden="true"></span>
-        <span class="ball" aria-hidden="true"></span>
-        <span class="name"><b>MIRA LUSH</b><small>메인 채널 · 16.8K</small></span>
-      </button>
-      <div id="tip" aria-hidden="true"></div>
-    </div>
-
-    <div class="cta">
-      <button class="enter" id="enterBtn" type="button">입장하기 <span class="arw">›</span></button>
-      <div class="cta-row">
-        <a class="btn-ghost" href="../home/">기존 홈 보기</a>
-        <button class="btn-ghost" type="button" data-open="guide">월드 가이드</button>
+  <section class="scene" aria-labelledby="pageTitle">
+    <div class="sky">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="cloud a" style="--l:-4%;--t:6%;--w:clamp(120px,17vw,240px);--o:.93;--dur:44s" aria-hidden="true">
+        <svg viewBox="0 0 240 100"><g fill="#ffffff"><ellipse cx="60" cy="62" rx="52" ry="26"/><ellipse cx="108" cy="44" rx="42" ry="32"/><ellipse cx="160" cy="60" rx="46" ry="26"/><rect x="14" y="58" width="196" height="34" rx="17"/></g></svg>
       </div>
-      <p class="hint">행성을 누르면 채널이 열리고, 썸네일을 누르면 이 화면에서 바로 재생돼요.</p>
+      <div class="cloud b" style="--l:69%;--t:5%;--w:clamp(120px,19vw,270px);--o:.95;--dur:56s;--dir:alternate-reverse" aria-hidden="true">
+        <svg viewBox="0 0 240 100"><g fill="#ffffff"><ellipse cx="62" cy="64" rx="50" ry="24"/><ellipse cx="112" cy="46" rx="44" ry="30"/><ellipse cx="164" cy="62" rx="44" ry="24"/><rect x="18" y="60" width="188" height="32" rx="16"/></g></svg>
+      </div>
+      <div class="cloud c" style="--l:15%;--t:27%;--w:clamp(80px,10vw,150px);--o:.7;--dur:64s" aria-hidden="true">
+        <svg viewBox="0 0 240 100"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="48" ry="24"/><ellipse cx="120" cy="50" rx="38" ry="26"/><ellipse cx="166" cy="64" rx="40" ry="22"/><rect x="26" y="60" width="176" height="30" rx="15"/></g></svg>
+      </div>
+      <div class="cloud d" style="--l:83%;--t:26%;--w:clamp(70px,9vw,130px);--o:.66;--dur:72s;--dir:alternate-reverse" aria-hidden="true">
+        <svg viewBox="0 0 240 100"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="50" ry="22"/><ellipse cx="122" cy="52" rx="36" ry="24"/><ellipse cx="168" cy="64" rx="40" ry="20"/><rect x="26" y="62" width="176" height="26" rx="13"/></g></svg>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">미라러쉬 아일랜드</p>
+        <h1 class="island-title" id="pageTitle">MIRA LUSH <span>ISLAND</span></h1>
+        <p class="tagline">파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요</p>
+      </div>
+    </div>
+
+    <div class="sea" id="sea">
+      <span class="horizon" aria-hidden="true"></span>
+      <svg class="glitter" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#ffffff">
+          <rect x="176" y="6" width="48" height="2.4" rx="1.2" opacity=".85"/>
+          <rect x="190" y="16" width="26" height="2" rx="1" opacity=".7"/>
+          <rect x="168" y="26" width="64" height="2.4" rx="1.2" opacity=".6"/>
+          <rect x="196" y="37" width="30" height="2" rx="1" opacity=".55"/>
+          <rect x="160" y="48" width="80" height="2.6" rx="1.3" opacity=".45"/>
+          <rect x="186" y="61" width="44" height="2" rx="1" opacity=".4"/>
+          <rect x="150" y="74" width="100" height="2.6" rx="1.3" opacity=".32"/>
+          <rect x="182" y="90" width="52" height="2" rx="1" opacity=".26"/>
+          <rect x="146" y="108" width="112" height="3" rx="1.5" opacity=".2"/>
+          <rect x="176" y="128" width="60" height="2.4" rx="1.2" opacity=".15"/>
+        </g>
+      </svg>
+      <svg class="sea-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#ffffff" stroke-linecap="round" vector-effect="non-scaling-stroke">
+          <path class="sw" d="M-40,86 q90,-9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".22"/>
+          <path class="sw" d="M-20,132 q80,8 160,0 t160,0 t160,0 t160,0 t160,0 t160,0" stroke-width="1.4" opacity=".16"/>
+          <path class="sw" d="M-60,196 q100,-10 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="1.8" opacity=".14"/>
+          <path class="sw" d="M-30,268 q90,9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".12"/>
+          <path class="sw" d="M-50,348 q100,-11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2" opacity=".11"/>
+          <path class="sw" d="M-40,436 q90,10 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.8" opacity=".10"/>
+          <path class="sw" d="M-60,528 q110,-12 220,0 t220,0 t220,0 t220,0 t220,0" stroke-width="2.2" opacity=".10"/>
+          <path class="sw" d="M-40,628 q100,11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2.4" opacity=".12"/>
+        </g>
+      </svg>
+
+      <div class="isles" id="isles"></div>
+      <div id="boats" aria-hidden="true"></div>
     </div>
   </section>
 
-  <aside class="panel right" aria-label="플레이리스트와 관측 정보">
-    <section class="card">
-      <h2>이달의 플레이리스트</h2>
-      <ul class="pl" id="plList"></ul>
-      <button type="button" class="more" data-open="playlist">전체 보기 →</button>
-    </section>
-    <section class="card">
-      <h2>오늘의 우주</h2>
-      <dl class="stats" id="statList"></dl>
-    </section>
-  </aside>
+  <section class="set-sail">
+    <button class="enter" id="enterBtn" type="button">배 타고 들어가기 <span class="arw">▶</span></button>
+    <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 배를 타면 미라러쉬 섬의 오늘 음악부터 시작해요</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="section shell" id="heard" aria-labelledby="heardTitle">
+    <div class="sec-head">
+      <div>
+        <span class="kick">MOST LISTENED</span>
+        <h2 id="heardTitle">많이 들은 섬</h2>
+        <p id="heardSub">요즘 가장 많이 열린 섬 순서예요</p>
+      </div>
+      <button class="sec-link" type="button" data-open="ranking">전체 순위 보기 →</button>
+    </div>
+    <ol class="rank-grid" id="rankGrid"></ol>
+  </section>
+
+  <section class="section shell" id="monthly" aria-labelledby="monthlyTitle">
+    <div class="sec-head">
+      <div>
+        <span class="kick">THIS MONTH PLAYLIST</span>
+        <h2 id="monthlyTitle">이달의 플레이리스트</h2>
+        <p>섬마다 가장 최근에 올라온 노래 한 곡씩</p>
+      </div>
+      <button class="sec-link" type="button" data-open="playlist">전체 보기 →</button>
+    </div>
+    <div class="pl-grid" id="plGrid"></div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="fl">
-    <a href="../home/">홈</a>
-    <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">유튜브</a>
-    <a href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">감정 일기</a>
-    <a href="https://open.spotify.com/artist/3vr3Rf11Q99Md1lmzrv5cl" target="_blank" rel="noopener">스포티파이</a>
-    <a href="https://music.apple.com/us/artist/mira-lush/1798498330" target="_blank" rel="noopener">애플 뮤직</a>
+  <div class="shell">
+    <div class="fl">
+      <a href="../home/">홈</a>
+      <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">감정 일기</a>
+      <a href="https://open.spotify.com/artist/3vr3Rf11Q99Md1lmzrv5cl" target="_blank" rel="noopener">스포티파이</a>
+      <a href="https://music.apple.com/us/artist/mira-lush/1798498330" target="_blank" rel="noopener">애플 뮤직</a>
+    </div>
+    <div class="c">© 2026 MIRA LUSH ISLAND · 섬마다 다른 노래</div>
   </div>
-  <div class="c">© 2026 MIRA LUSH UNIVERSE · 16개의 채널, 하나의 우주</div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalLabel">
@@ -605,232 +491,419 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 </div>
 
 <noscript>
-  <div style="max-width:720px;margin:24px auto;padding:16px;border:1px solid rgba(232,199,140,.2);border-radius:14px;font-size:13px;color:#cfc8ba">
-    자바스크립트를 켜면 행성 지도가 움직입니다. 채널은 유튜브에서 <b>@MiraLush</b>, <b>@golmokhouse</b>, <b>@JoseonMedley</b>, <b>@YoakeRadioFM</b> 등으로 볼 수 있어요.
+  <div style="max-width:720px;margin:24px auto;padding:16px;border:1px solid rgba(13,51,80,.2);border-radius:14px;font-size:13px;color:#123a52">
+    자바스크립트를 켜면 섬 지도가 펼쳐집니다. 채널은 유튜브에서 <b>@MiraLush</b>, <b>@golmokhouse</b>, <b>@JoseonMedley</b>, <b>@YoakeRadioFM</b> 등으로 볼 수 있어요.
   </div>
 </noscript>
 
 <script>
-/* 채널 스냅샷: 2026-12-03 유튜브 공개 피드 기준 (scripts/update_feed.py 와 별개로 정적 임베드) */
-const CHANNELS = [{"key":"MiraLush","name":"Mira Lush","handle":"@MiraLush","url":"https://www.youtube.com/@MiraLush","genre":"감성 재즈 · 로파이","desc":"그냥 틀어놓기만 해도 좋은 음악, 미라러쉬의 메인 채널","followers":16800,"views":639,"theme":"gold","shape":"gas","tier":"core","size":112,"start":-90,"dir":1,"videos":[{"id":"XhArM_AqoZQ","title":"☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악","views":76,"date":"2026-12-02"},{"id":"Xi-pZr-XZtY","title":"☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악","views":275,"date":"2026-12-01"},{"id":"Mk09-NctFB8","title":"🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room","views":288,"date":"2026-11-30"}],"shorts":[{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","views":132,"date":"2026-12-03"},{"id":"9Ahl2m3P0LY","title":"서운했던 하루 끝에, 잠깐 쉬어 가세요 #shorts","views":243,"date":"2026-12-02"},{"id":"69w9Nq-TOug","title":"봄을 기다리는 당신에게 #shorts","views":261,"date":"2026-12-01"}]},{"key":"golmokhouse","name":"golmokhouse","handle":"@golmokhouse","url":"https://www.youtube.com/@golmokhouse","genre":"골목 재즈 · 포크","desc":"골목하우스의 겨울 산책 플레이리스트","followers":32,"views":122,"theme":"amber","shape":"has-ring","tier":"inner","size":36,"start":-90,"dir":1,"videos":[{"id":"xdE-qbtAgl8","title":"🪟 창밖에 눈 내리는 밤, playlist \"벽난로 앞에 앉아 있는 것처럼 포근해지는\" Snow On Your Collar ☕ 골목하우스의 겨울 산책 🎧","views":6,"date":"2026-12-02"},{"id":"mNTbcwllwNk","title":"🏡 눈 덮인 밤의 작은 집, playlist \"둘이 걷던 겨울 골목이 생각나는 밤\" Pat-a-Pan ☕ 골목하우스의 겨울 산책 🎧","views":40,"date":"2026-12-01"},{"id":"jwZfj-4kT9I","title":"❄️ 눈 내리는 불빛 거리, playlist \"퇴근길 골목에 불이 켜질 때 듣고 싶은 노래\" Our Love Is Born ☕ 골목하우스의 겨울 산책 🎧","views":76,"date":"2026-11-30"}],"shorts":[{"id":"jsn0wYfzEJQ","title":"털실 담요처럼 포근한 밤 🧶 | Wrapped in Woolen Warmth | 골목하우스 · golmokhouse ♪ The Woolen Embrace #shorts","views":23,"date":"2026-12-03"},{"id":"HAc7IlcNBME","title":"별 따라 걷는 크리스마스 밤길 ⭐ | Following the Christmas Star | 골목하우스 · golmokhouse ♪ We Three Kings #shorts","views":0,"date":"2026-12-02"},{"id":"k2FxSP-iJhg","title":"창문에 꼬마전구 켜는 저녁 💡 | Evening of Window Lights | 골목하우스 · golmokhouse ♪ String Of Lights #shorts","views":50,"date":"2026-12-02"}]},{"key":"JoseonMedley","name":"조선 메들리","handle":"@JoseonMedley","url":"https://www.youtube.com/@JoseonMedley","genre":"트로트 메들리","desc":"엄마 아빠가 춤추시던 신나는 트로트 메들리","followers":17,"views":261,"theme":"rose","shape":"gas","tier":"inner","size":33,"start":-30,"dir":1,"videos":[{"id":"GLmAb73NNVU","title":"엄마 아빠 춤추시던 그 노래 💃 신나는 트롯 메들리 11시간 | Parents’ 11-Hour Trot Dance Medley | 조선 메들리 · Joseon Medley","views":76,"date":"2026-12-02"},{"id":"4p8Y2caYvVE","title":"관광버스 타면 무조건 나오는 그 느낌 🚌 트롯 메들리 11시간 | Tour Bus Trot: 11 Hours | 조선 메들리 · Joseon Medley","views":116,"date":"2026-12-01"},{"id":"xdNL8H-2S64","title":"🚌 운전할 때 듣는 그 시절 뽕짝 트롯 메들리 논스톱 11시간","views":69,"date":"2026-11-30"}],"shorts":[{"id":"pxo37fKBkR8","title":"휴게소 들르면 꼭 흘러나오던 그 노래 | That Ever-Present Rest Stop Song | 조선 메들리 · Joseon Medley ♪ 미용실 언니 #shorts","views":373,"date":"2026-12-03"},{"id":"cMs2rziD5UQ","title":"고속도로 달릴 때 틀면 졸음 싹 🚗 | 회관 #shorts","views":1238,"date":"2026-12-01"},{"id":"DTGh2UCb1zk","title":"잔칫날 마당에 울려 퍼지던 그 가락 | 고무줄놀이 #shorts","views":280,"date":"2026-11-30"}]},{"key":"JoseonTrotGayo","name":"조선 트롯가요","handle":"@JoseonTrotGayo","url":"https://www.youtube.com/@JoseonTrotGayo","genre":"트로트 · 7080","desc":"다방에서 흐르던 옛날 트로트","followers":12,"views":124,"theme":"red","shape":"ice","tier":"inner","size":31,"start":30,"dir":1,"videos":[{"id":"zZZ9YgzEfqg","title":"7080 다방에서 흐르던 그 노래 ☕ 옛날 트로트 11시간 | 11-Hour ’70s–’80s Café Trot | 조선 트롯가요 · Joseon Trot Gayo","views":0,"date":"2026-12-02"},{"id":"EAZ3CVgcPVg","title":"한 소절만 들어도 마음이 울리는 그 시절 트로트 11시간 | 11 Hours of Heartfelt Trot | 조선 트롯가요 · Joseon Trot Gayo","views":40,"date":"2026-12-01"},{"id":"wuVRqzxJsTs","title":"🛼 롤러장 불빛 아래 그 시절, 신나게 흐르는 시티팝 트롯 | 트로트 플레이리스트 8시간","views":84,"date":"2026-11-30"}],"shorts":[{"id":"Y0yLgYS4jhk","title":"창밖에 비 내리던 밤, 다방에서 듣던 노래 ☔ | Rainy Night Café Songs | 조선 트롯가요 · Joseon Trot Gayo ♪ 작업복 #shorts","views":232,"date":"2026-12-03"},{"id":"6jAzuS0fHL4","title":"첫사랑에게 편지 쓰던 밤의 노래 💌 | 남대문 시장 #shorts","views":333,"date":"2026-12-01"},{"id":"iBP984ZFvLc","title":"문득 그 사람이 생각나는 밤의 노래 | 포니 드라이브 #shorts","views":399,"date":"2026-11-30"}]},{"key":"YoakeRadioFM","name":"Yoake Radio FM","handle":"@YoakeRadioFM","url":"https://www.youtube.com/@YoakeRadioFM","genre":"시티팝 · 칠팝","desc":"도쿄의 늦은 밤, 일본 칠팝과 R&B","followers":7,"views":600,"theme":"blue","shape":"has-ring","tier":"inner","size":30,"start":90,"dir":1,"videos":[{"id":"HIcs4zTqitQ","title":"🌙 막차가 끊기면, 세탁기 유리엔 내 얼굴만 | 도쿄 일본 칠팝·R&B 제이팝","views":86,"date":"2026-12-01"},{"id":"ECjKBULDDi8","title":"한 정거장만 더 갈까요? 🌙 도쿄의 늦은 밤, 일본 칠팝·R&B 감성 제이팝","views":408,"date":"2026-11-29"},{"id":"_ye1dK5qBFM","title":"🌃 붉은 불빛이 번지는 밤, 계단 위에서 카메라를 내려다봐요 | 도쿄 밤의 일본 칠팝·R&B 제이팝","views":106,"date":"2026-11-28"}],"shorts":[{"id":"a1SZjQZXp4g","title":"비 내리는 바닷가에 잠깐 쉬어 가요 🌧️ | 雨の海辺でひと休み | Unwind by the Rainy Sea | Yoake Radio FM #shorts","views":12,"date":"2026-12-03"},{"id":"wSgkfm9D-1A","title":"오늘 밤은 이 노래로 마무리 | 今夜はこの曲で締めくくり | End Tonight With This Song | Yoake Radio FM #shorts","views":66,"date":"2026-12-02"},{"id":"kQX4u9gU3jM","title":"창밖 네온이 번지는 밤의 노래 | 歩道橋で待ち合わせ #shorts","views":404,"date":"2026-11-29"}]},{"key":"RedJazzCorner","name":"RedJazzCorner","handle":"@RedJazzCorner","url":"https://www.youtube.com/@RedJazzCorner","genre":"재즈 · 크리스마스","desc":"붉은 조명 아래, 겨울 재즈 피아노","followers":5,"views":82,"theme":"red","shape":"gas","tier":"inner","size":27,"start":210,"dir":1,"videos":[{"id":"f-ca-e374F4","title":"❄️ 창밖엔 눈 덮인 숲, 창가엔 그랜드 피아노 — 크리스마스 재즈 | A Parlor Piano in Winter","views":2,"date":"2026-12-02"},{"id":"5p7yMFhra4I","title":"🎹 빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈 | The Grand Lobby at Snowfall","views":36,"date":"2026-12-01"},{"id":"M_KYXQbZOvQ","title":"🚲 빨간 자전거가 기댄 눈 덮인 운하 길, 아침을 여는 재즈 | Morning Along the Canal","views":44,"date":"2026-11-30"}],"shorts":[{"id":"DuidbF7dzoo","title":"Late-night booth, soft brass glow 🎺 | Soft Brass After Midnight | 레드재즈코너 · Red Jazz Corner #shorts","views":4,"date":"2026-12-03"},{"id":"xch174VCKog","title":"Red wheels rolling by the canal 🚲 | Canal-Side Swing Ride | 레드재즈코너 · Red Jazz Corner #shorts","views":50,"date":"2026-12-02"},{"id":"yLRgAA35yTo","title":"A baritone hum under brass lamps 🎷 | Baritone Under Brass Lamps | 레드재즈코너 · Red Jazz Corner #shorts","views":158,"date":"2026-12-02"}]},{"key":"soomiyaroom","name":"Soomiya Room","handle":"@soomiyaroom","url":"https://www.youtube.com/@soomiyaroom","genre":"재즈 · 보사노바","desc":"기도와 쉼을 위한 재즈·보사노바","followers":null,"views":104,"theme":"ice","shape":"ice","tier":"outer","size":24,"start":-72,"dir":1,"videos":[{"id":"-aFlPejheGM","title":"☕ Safe Harbor | John 16:33 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":1,"date":"2026-12-02"},{"id":"kqfG-_juRNg","title":"☕ Gentle Dawn | John 14:18 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":50,"date":"2026-12-01"},{"id":"6zF3ruHuZEA","title":"☕ Calm Hope | Matthew 11:28 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":53,"date":"2026-11-30"}],"shorts":[{"id":"TM60OXrWjJ4","title":"A little jazz, a lot of hope ☀️ | A Little Jazz, More Hope | 수미야룸 · Soomiya Room #shorts","views":0,"date":"2026-12-03"},{"id":"NGKqYjA48RQ","title":"Lay it down, rest is calling 🛏️ | When Rest Is Calling | 수미야룸 · Soomiya Room #shorts","views":442,"date":"2026-12-02"},{"id":"qEsfXHQDxaw","title":"Every footstep leads you home 🏡 | Footsteps Coming Home | 수미야룸 · Soomiya Room #shorts","views":53,"date":"2026-12-02"}]},{"key":"AfternoonParisJazz","name":"Afternoon Paris Jazz","handle":"@AfternoonParisJazz","url":"https://www.youtube.com/@AfternoonParisJazz","genre":"파리 카페 재즈","desc":"파리 카페의 오후, 잔잔한 재즈","followers":3,"views":35,"theme":"rose","shape":"has-ring","tier":"outer","size":23,"start":-36,"dir":1,"videos":[{"id":"l8z5RWBgTj4","title":"🎄 김 오르는 잔을 들고 올려다보는 파리 카페의 밤 | 파리 카페 밤 스무스 재즈","views":25,"date":"2026-12-01"},{"id":"bbSdZSUkthI","title":"젖은 소매부터 닦아요, 햇살 드는 자리는 비워 뒀어요 | 파리 카페 모닝 재즈 ☕","views":2,"date":"2026-11-29"},{"id":"BkutmUIZT0U","title":"🥐 에펠탑이 보이는 파리의 야외 테라스에서 아침 커피를 마셔요 | 파리 카페 재즈","views":8,"date":"2026-11-28"}],"shorts":[{"id":"LO4YSuQ1nWg","title":"나만의 테이블, 파리의 오후 한 잔 ☕ | A Table for Myself in Paris | 애프터눈파리재즈 · Afternoon Paris Jazz #shorts","views":370,"date":"2026-12-02"},{"id":"H2o18md7i3A","title":"크루아상과 재즈 한 곡 | A Croissant and Some Jazz | 애프터눈파리재즈 · Afternoon Paris Jazz ♪ Keep the Stripe #shorts","views":146,"date":"2026-12-02"},{"id":"MQBRP4lcYnc","title":"센강 산책길에 듣는 재즈 | A Place for the Cane #shorts","views":72,"date":"2026-11-29"}]},{"key":"TokyoKissaLofi","name":"Tokyo Kissa Lofi","handle":"@TokyoKissaLofi","url":"https://www.youtube.com/@TokyoKissaLofi","genre":"로파이 · 시티팝","desc":"킷사텐 창가의 로파이 힙합","followers":3,"views":29,"theme":"teal","shape":"gas","tier":"outer","size":22,"start":0,"dir":1,"videos":[{"id":"4BhAI2Rzc3g","title":"🏮 등불이 젖은 골목을 비추고 난간에 기대어 캔을 든 밤 | 📖 포근한 로파이 힙합 · 공부·작업용","views":28,"date":"2026-12-01"},{"id":"0B1pINBLxHQ","title":"일요일 밤, 건너편 창에도 아직 불이 켜져 있다 | 도쿄 로파이 힙합 · 공부·작업용 🌙","views":0,"date":"2026-11-29"},{"id":"q5s3KQy6ORo","title":"🌧️ 촉촉하게 젖은 밤골목 벽에 기대어 하늘을 올려다본다 | 가을비 내리는 밤, 노트 끝 한 칸은 내일을 위해 ☔ 도쿄 로파이 힙합","views":1,"date":"2026-11-28"}],"shorts":[{"id":"OiqFnmqlkM8","title":"킷사텐 유리창에 맺힌 빗방울 | 喫茶店の窓に雨粒 | Raindrops on the Kissa Window | Tokyo Kissa Lofi #shorts","views":15,"date":"2026-12-02"},{"id":"GcGTID-cxJs","title":"커피 한 잔과 로파이 한 곡 | 活字のくぼみ #shorts","views":72,"date":"2026-12-01"},{"id":"lPyf8rhexC8","title":"비 오는 오후, 킷사텐 창가에서 | 神保町の返却口 #shorts","views":86,"date":"2026-11-29"}]},{"key":"PuddlePianoJazz","name":"Puddle Piano Jazz","handle":"@PuddlePianoJazz","url":"https://www.youtube.com/@PuddlePianoJazz","genre":"피아노 재즈","desc":"비 오는 밤 창가의 피아노 재즈","followers":null,"views":18,"theme":"blue","shape":"ice","tier":"outer","size":21,"start":36,"dir":1,"videos":[{"id":"vcS-qGvekqc","title":"🕯️ 붉은 목도리를 두르고 카페 창가에서 잔을 드는 비 오는 밤 | 잔잔한 빗날 재즈","views":1,"date":"2026-12-03"},{"id":"Y9wOznGkOK4","title":"빗소리 짙어질 무렵 ☔ 이삿짐 상자 곁에 남은 노란 코트 | 창가 감성 스무스 재즈","views":4,"date":"2026-12-01"},{"id":"M8TsGxPbsnQ","title":"🎷 빗소리 젖은 창가에 커피잔을 내려놓는 밤 | 비 오는 날 스무스 재즈","views":13,"date":"2026-11-29"}],"shorts":[{"id":"COooa6XcrPU","title":"잠들기 전 듣는 빗소리 재즈 | Rain Sounds and Bedtime Jazz | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":32,"date":"2026-12-03"},{"id":"A8a0Zxik1bI","title":"젖은 우산 접고 듣는 재즈 한 곡 ☔ | Jazz After the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":199,"date":"2026-12-02"},{"id":"1XSH3URNVkE","title":"빗소리 사이로 번지는 피아노 🎹 | Piano Through the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":173,"date":"2026-12-02"}]},{"key":"SideBDiary","name":"Side B Diary","handle":"@SideBDiary","url":"https://www.youtube.com/@SideBDiary","genre":"인디 · 감성","desc":"B면에 적어 둔 듯한 조용한 음악","followers":4,"views":1,"theme":"violet","shape":"moon","tier":"outer","size":21,"start":72,"dir":1,"videos":[{"id":"htPEDDWiKqs","title":"🕯️ 머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤 | 포근한 크리스마스 7080 올드팝풍","views":0,"date":"2026-12-02"},{"id":"dEQMjI3OYrY","title":"바닥에 쏟아진 단추, 같이 주울래요? 📻 7080 올드팝풍 발라드","views":1,"date":"2026-11-30"},{"id":"ry-5dc1TLO4","title":"📻 따스한 햇살이 드는 방 안에 턴테이블이 놓여 있다 | 7080 올드팝 감성","views":0,"date":"2026-11-28"}],"shorts":[{"id":"3ZMxZmUNgNQ","title":"빗소리와 턴테이블, 그리고 이 노래 | Rain, Turntable, and This Song | 사이드비다이어리 · Side B Diary #shorts","views":105,"date":"2026-12-03"},{"id":"y34eCiCUa6c","title":"엄마가 끓이던 자두잼 냄새 같은 노래 🍑 | Smells Like Plum Jam at Home | 사이드비다이어리 · Side B Diary ♪ Damson Jam #shorts","views":332,"date":"2026-12-02"},{"id":"a0VPNgo74N8","title":"노란 차양 아래 기다리던 오후 ☂️ | Under the Yellow Awning | 사이드비다이어리 · Side B Diary ♪ The Yellow Awning #shorts","views":321,"date":"2026-12-02"}]},{"key":"JoseonK-Gayo","name":"조선 K가요","handle":"@JoseonK-Gayo","url":"https://www.youtube.com/@JoseonK-Gayo","genre":"K가요 · 옛 노래","desc":"눈 내리는 장터, 그리운 K가요","followers":null,"views":0,"theme":"green","shape":"ice","tier":"outer","size":20,"start":108,"dir":1,"videos":[{"id":"OYnWCM4OUA8","title":"🌰 눈 내리는 장터에서 군밤 굽는 저녁, 옛날이 그리워지는 K가요","views":0,"date":"2026-12-02"},{"id":"bYZZ2W_v58Y","title":"🍚 밥솥 불 켜진 집으로 가는 골목, 보고 싶은 마음을 담은 K가요","views":0,"date":"2026-12-01"},{"id":"_aShAj7fyTg","title":"버스 창에 낀 서리를 닦아 본 적 있나요? | 가야금·해금 국악 퓨전 팝 🍂","views":0,"date":"2026-11-30"}],"shorts":[{"id":"Ri0gtIC1OfI","title":"CD 플레이어로 밤새 돌려 듣던 노래 | 서리 #shorts","views":146,"date":"2026-12-02"},{"id":"E-M1gcExD8Q","title":"국악과 팝이 만난 노래 | 국자 #shorts","views":517,"date":"2026-11-29"}]},{"key":"JoseonK-Pop","name":"Joseon K-Pop","handle":"@JoseonK-Pop","url":"https://www.youtube.com/@JoseonK-Pop","genre":"K-POP","desc":"준비 중인 조선 K-POP 채널","followers":null,"views":0,"theme":"violet","shape":"gas","tier":"outer","size":18,"start":144,"dir":1,"videos":[],"shorts":[{"id":"IoRFRRw9E4g","title":"공부하다 지칠 때 듣는 신나는 노래 | Upbeat Songs for Study Fatigue | 조선 케이팝 · Joseon K-Pop ♪ 버스가 너무 빨라 #shorts","views":333,"date":"2026-12-02"}]},{"key":"JoseonOST","name":"조선 OST","handle":"@JoseonOST","url":"https://www.youtube.com/@JoseonOST","genre":"조선 OST","desc":"준비 중인 조선 OST 채널","followers":null,"views":0,"theme":"sand","shape":"has-ring","tier":"outer","size":18,"start":180,"dir":1,"videos":[],"shorts":[{"id":"rnatmts95yY","title":"드라마 첫 회 오프닝 같은 노래 | Like a Drama Pilot’s Opening | 조선 OST · Joseon OST ♪ 정류장을 지나쳐 #shorts","views":682,"date":"2026-12-02"}]},{"key":"고르면보여요","name":"고르면 보여요","handle":"@고르면보여요","url":"https://www.youtube.com/@고르면보여요","genre":"쇼츠 · 추천","desc":"골라 보는 짧은 음악 쇼츠","followers":4,"views":0,"theme":"rose","shape":"moon","tier":"outer","size":17,"start":216,"dir":1,"videos":[],"shorts":[{"id":"Z6oQPz9Fi7g","title":"숲속 길 하나만 고르면? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-03"},{"id":"oN3A8MGEgH8","title":"해돋이 명소 하나만! 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":336,"date":"2026-12-02"},{"id":"YI5NIh8Gvrg","title":"놀이공원 첫 번째 놀이기구는? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-02"}]},{"key":"알고먹으면더맛있다","name":"알고 먹으면 더 맛있다","handle":"@알고먹으면더맛있다","url":"https://www.youtube.com/@알고먹으면더맛있다","genre":"쇼츠 · 먹거리","desc":"알고 먹으면 더 맛있는 먹거리 이야기","followers":null,"views":0,"theme":"amber","shape":"gas","tier":"outer","size":17,"start":252,"dir":1,"videos":[],"shorts":[{"id":"vPjRfyHIzts","title":"식혜 vs 수정과, 오늘 마실 건? 🥤 #둘중뭐먹지 #shorts","views":20,"date":"2026-12-03"},{"id":"IeZI3YaG8oE","title":"돈가스는 왜 '돈가스'일까? 🍽️ #알고보니유래 #shorts","views":96,"date":"2026-12-02"},{"id":"LH5NNCCj_o8","title":"돈가스 vs 스파게티, 오늘 점심은? 🍝 #둘중뭐먹지 #shorts","views":104,"date":"2026-12-02"}]}];
-
-const THEMES = {
-  gold:   ['#ffeec6','#f0cf90','#a87a35','rgba(255,213,146,.62)'],
-  blue:   ['#d5e9ff','#6fa8e6','#2a4a80','rgba(120,180,255,.55)'],
-  ice:    ['#e2f4ff','#a5d8f2','#3a6885','rgba(160,222,255,.52)'],
-  rose:   ['#ffe0e4','#e695ae','#7a3049','rgba(245,155,182,.55)'],
-  amber:  ['#ffeccb','#ebae6a','#8a5524','rgba(250,190,120,.58)'],
-  teal:   ['#dcfaf1','#76cebc','#1f5a54','rgba(120,235,212,.52)'],
-  violet: ['#ece0ff','#b296e4','#4b3778','rgba(180,152,245,.55)'],
-  red:    ['#ffdcd1','#e2826b','#7a2c22','rgba(245,135,112,.52)'],
-  sand:   ['#f6eedd','#d8c19b','#6e5c40','rgba(232,216,185,.50)'],
-  green:  ['#e3f7d3','#9ac888','#345c2f','rgba(155,215,135,.50)']
-};
+/* 채널 스냅샷: 2026-12-04 유튜브 공개 피드 기준 (scripts/update_feed.py 와 별개로 정적 임베드) */
+const CHANNELS = [{"key":"MiraLush","name":"Mira Lush","handle":"@MiraLush","url":"https://www.youtube.com/@MiraLush","genre":"감성 재즈 · 로파이","desc":"그냥 틀어놓기만 해도 좋은 음악, 미라러쉬의 메인 채널","followers":16800,"views":639,"tag":"미라러쉬","tagSub":"메인 섬","accent":"#e0a13c","pending":false,"videos":[{"id":"XhArM_AqoZQ","title":"☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악","views":76,"date":"2026-12-02"},{"id":"Xi-pZr-XZtY","title":"☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악","views":275,"date":"2026-12-01"},{"id":"Mk09-NctFB8","title":"🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room","views":288,"date":"2026-11-30"}],"shorts":[{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","views":132,"date":"2026-12-03"},{"id":"9Ahl2m3P0LY","title":"서운했던 하루 끝에, 잠깐 쉬어 가세요 #shorts","views":243,"date":"2026-12-02"},{"id":"69w9Nq-TOug","title":"봄을 기다리는 당신에게 #shorts","views":261,"date":"2026-12-01"}]},{"key":"golmokhouse","name":"golmokhouse","handle":"@golmokhouse","url":"https://www.youtube.com/@golmokhouse","genre":"골목 재즈 · 포크","desc":"골목하우스의 겨울 산책 플레이리스트","followers":32,"views":122,"tag":"골목하우스","tagSub":"골목 재즈","accent":"#d08a3e","pending":false,"videos":[{"id":"xdE-qbtAgl8","title":"🪟 창밖에 눈 내리는 밤, playlist \"벽난로 앞에 앉아 있는 것처럼 포근해지는\" Snow On Your Collar ☕ 골목하우스의 겨울 산책 🎧","views":6,"date":"2026-12-02"},{"id":"mNTbcwllwNk","title":"🏡 눈 덮인 밤의 작은 집, playlist \"둘이 걷던 겨울 골목이 생각나는 밤\" Pat-a-Pan ☕ 골목하우스의 겨울 산책 🎧","views":40,"date":"2026-12-01"},{"id":"jwZfj-4kT9I","title":"❄️ 눈 내리는 불빛 거리, playlist \"퇴근길 골목에 불이 켜질 때 듣고 싶은 노래\" Our Love Is Born ☕ 골목하우스의 겨울 산책 🎧","views":76,"date":"2026-11-30"}],"shorts":[{"id":"jsn0wYfzEJQ","title":"털실 담요처럼 포근한 밤 🧶 | Wrapped in Woolen Warmth | 골목하우스 · golmokhouse ♪ The Woolen Embrace #shorts","views":23,"date":"2026-12-03"},{"id":"HAc7IlcNBME","title":"별 따라 걷는 크리스마스 밤길 ⭐ | Following the Christmas Star | 골목하우스 · golmokhouse ♪ We Three Kings #shorts","views":0,"date":"2026-12-02"},{"id":"k2FxSP-iJhg","title":"창문에 꼬마전구 켜는 저녁 💡 | Evening of Window Lights | 골목하우스 · golmokhouse ♪ String Of Lights #shorts","views":50,"date":"2026-12-02"}]},{"key":"JoseonMedley","name":"조선 메들리","handle":"@JoseonMedley","url":"https://www.youtube.com/@JoseonMedley","genre":"트로트 메들리","desc":"엄마 아빠가 춤추시던 신나는 트로트 메들리","followers":17,"views":261,"tag":"조선 메들리","tagSub":"트로트 메들리","accent":"#e07a5f","pending":false,"videos":[{"id":"GLmAb73NNVU","title":"엄마 아빠 춤추시던 그 노래 💃 신나는 트롯 메들리 11시간 | Parents’ 11-Hour Trot Dance Medley | 조선 메들리 · Joseon Medley","views":76,"date":"2026-12-02"},{"id":"4p8Y2caYvVE","title":"관광버스 타면 무조건 나오는 그 느낌 🚌 트롯 메들리 11시간 | Tour Bus Trot: 11 Hours | 조선 메들리 · Joseon Medley","views":116,"date":"2026-12-01"},{"id":"xdNL8H-2S64","title":"🚌 운전할 때 듣는 그 시절 뽕짝 트롯 메들리 논스톱 11시간","views":69,"date":"2026-11-30"}],"shorts":[{"id":"pxo37fKBkR8","title":"휴게소 들르면 꼭 흘러나오던 그 노래 | That Ever-Present Rest Stop Song | 조선 메들리 · Joseon Medley ♪ 미용실 언니 #shorts","views":373,"date":"2026-12-03"},{"id":"cMs2rziD5UQ","title":"고속도로 달릴 때 틀면 졸음 싹 🚗 | 회관 #shorts","views":1238,"date":"2026-12-01"},{"id":"DTGh2UCb1zk","title":"잔칫날 마당에 울려 퍼지던 그 가락 | 고무줄놀이 #shorts","views":280,"date":"2026-11-30"}]},{"key":"JoseonTrotGayo","name":"조선 트롯가요","handle":"@JoseonTrotGayo","url":"https://www.youtube.com/@JoseonTrotGayo","genre":"트로트 · 7080","desc":"다방에서 흐르던 옛날 트로트","followers":12,"views":124,"tag":"조선 트롯가요","tagSub":"트로트 7080","accent":"#c9584f","pending":false,"videos":[{"id":"zZZ9YgzEfqg","title":"7080 다방에서 흐르던 그 노래 ☕ 옛날 트로트 11시간 | 11-Hour ’70s–’80s Café Trot | 조선 트롯가요 · Joseon Trot Gayo","views":0,"date":"2026-12-02"},{"id":"EAZ3CVgcPVg","title":"한 소절만 들어도 마음이 울리는 그 시절 트로트 11시간 | 11 Hours of Heartfelt Trot | 조선 트롯가요 · Joseon Trot Gayo","views":40,"date":"2026-12-01"},{"id":"wuVRqzxJsTs","title":"🛼 롤러장 불빛 아래 그 시절, 신나게 흐르는 시티팝 트롯 | 트로트 플레이리스트 8시간","views":84,"date":"2026-11-30"}],"shorts":[{"id":"Y0yLgYS4jhk","title":"창밖에 비 내리던 밤, 다방에서 듣던 노래 ☔ | Rainy Night Café Songs | 조선 트롯가요 · Joseon Trot Gayo ♪ 작업복 #shorts","views":232,"date":"2026-12-03"},{"id":"6jAzuS0fHL4","title":"첫사랑에게 편지 쓰던 밤의 노래 💌 | 남대문 시장 #shorts","views":333,"date":"2026-12-01"},{"id":"iBP984ZFvLc","title":"문득 그 사람이 생각나는 밤의 노래 | 포니 드라이브 #shorts","views":399,"date":"2026-11-30"}]},{"key":"YoakeRadioFM","name":"Yoake Radio FM","handle":"@YoakeRadioFM","url":"https://www.youtube.com/@YoakeRadioFM","genre":"시티팝 · 칠팝","desc":"도쿄의 늦은 밤, 일본 칠팝과 R&B","followers":7,"views":600,"tag":"Yoake FM","tagSub":"시티팝","accent":"#3f8fd0","pending":false,"videos":[{"id":"HIcs4zTqitQ","title":"🌙 막차가 끊기면, 세탁기 유리엔 내 얼굴만 | 도쿄 일본 칠팝·R&B 제이팝","views":86,"date":"2026-12-01"},{"id":"ECjKBULDDi8","title":"한 정거장만 더 갈까요? 🌙 도쿄의 늦은 밤, 일본 칠팝·R&B 감성 제이팝","views":408,"date":"2026-11-29"},{"id":"_ye1dK5qBFM","title":"🌃 붉은 불빛이 번지는 밤, 계단 위에서 카메라를 내려다봐요 | 도쿄 밤의 일본 칠팝·R&B 제이팝","views":106,"date":"2026-11-28"}],"shorts":[{"id":"a1SZjQZXp4g","title":"비 내리는 바닷가에 잠깐 쉬어 가요 🌧️ | 雨の海辺でひと休み | Unwind by the Rainy Sea | Yoake Radio FM #shorts","views":12,"date":"2026-12-03"},{"id":"wSgkfm9D-1A","title":"오늘 밤은 이 노래로 마무리 | 今夜はこの曲で締めくくり | End Tonight With This Song | Yoake Radio FM #shorts","views":66,"date":"2026-12-02"},{"id":"kQX4u9gU3jM","title":"창밖 네온이 번지는 밤의 노래 | 歩道橋で待ち合わせ #shorts","views":404,"date":"2026-11-29"}]},{"key":"RedJazzCorner","name":"RedJazzCorner","handle":"@RedJazzCorner","url":"https://www.youtube.com/@RedJazzCorner","genre":"재즈 · 크리스마스","desc":"붉은 조명 아래, 겨울 재즈 피아노","followers":5,"views":82,"tag":"Red Jazz","tagSub":"겨울 재즈","accent":"#c9524a","pending":false,"videos":[{"id":"f-ca-e374F4","title":"❄️ 창밖엔 눈 덮인 숲, 창가엔 그랜드 피아노 — 크리스마스 재즈 | A Parlor Piano in Winter","views":2,"date":"2026-12-02"},{"id":"5p7yMFhra4I","title":"🎹 빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈 | The Grand Lobby at Snowfall","views":36,"date":"2026-12-01"},{"id":"M_KYXQbZOvQ","title":"🚲 빨간 자전거가 기댄 눈 덮인 운하 길, 아침을 여는 재즈 | Morning Along the Canal","views":44,"date":"2026-11-30"}],"shorts":[{"id":"DuidbF7dzoo","title":"Late-night booth, soft brass glow 🎺 | Soft Brass After Midnight | 레드재즈코너 · Red Jazz Corner #shorts","views":4,"date":"2026-12-03"},{"id":"xch174VCKog","title":"Red wheels rolling by the canal 🚲 | Canal-Side Swing Ride | 레드재즈코너 · Red Jazz Corner #shorts","views":50,"date":"2026-12-02"},{"id":"yLRgAA35yTo","title":"A baritone hum under brass lamps 🎷 | Baritone Under Brass Lamps | 레드재즈코너 · Red Jazz Corner #shorts","views":158,"date":"2026-12-02"}]},{"key":"soomiyaroom","name":"Soomiya Room","handle":"@soomiyaroom","url":"https://www.youtube.com/@soomiyaroom","genre":"재즈 · 보사노바","desc":"기도와 쉼을 위한 재즈·보사노바","followers":null,"views":104,"tag":"수미야룸","tagSub":"재즈 보사노바","accent":"#6fb6cf","pending":false,"videos":[{"id":"-aFlPejheGM","title":"☕ Safe Harbor | John 16:33 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":1,"date":"2026-12-02"},{"id":"kqfG-_juRNg","title":"☕ Gentle Dawn | John 14:18 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":50,"date":"2026-12-01"},{"id":"6zF3ruHuZEA","title":"☕ Calm Hope | Matthew 11:28 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":53,"date":"2026-11-30"}],"shorts":[{"id":"TM60OXrWjJ4","title":"A little jazz, a lot of hope ☀️ | A Little Jazz, More Hope | 수미야룸 · Soomiya Room #shorts","views":0,"date":"2026-12-03"},{"id":"NGKqYjA48RQ","title":"Lay it down, rest is calling 🛏️ | When Rest Is Calling | 수미야룸 · Soomiya Room #shorts","views":442,"date":"2026-12-02"},{"id":"qEsfXHQDxaw","title":"Every footstep leads you home 🏡 | Footsteps Coming Home | 수미야룸 · Soomiya Room #shorts","views":53,"date":"2026-12-02"}]},{"key":"AfternoonParisJazz","name":"Afternoon Paris Jazz","handle":"@AfternoonParisJazz","url":"https://www.youtube.com/@AfternoonParisJazz","genre":"파리 카페 재즈","desc":"파리 카페의 오후, 잔잔한 재즈","followers":3,"views":35,"tag":"Paris Jazz","tagSub":"파리 카페 재즈","accent":"#d9758f","pending":false,"videos":[{"id":"l8z5RWBgTj4","title":"🎄 김 오르는 잔을 들고 올려다보는 파리 카페의 밤 | 파리 카페 밤 스무스 재즈","views":25,"date":"2026-12-01"},{"id":"bbSdZSUkthI","title":"젖은 소매부터 닦아요, 햇살 드는 자리는 비워 뒀어요 | 파리 카페 모닝 재즈 ☕","views":2,"date":"2026-11-29"},{"id":"BkutmUIZT0U","title":"🥐 에펠탑이 보이는 파리의 야외 테라스에서 아침 커피를 마셔요 | 파리 카페 재즈","views":8,"date":"2026-11-28"}],"shorts":[{"id":"LO4YSuQ1nWg","title":"나만의 테이블, 파리의 오후 한 잔 ☕ | A Table for Myself in Paris | 애프터눈파리재즈 · Afternoon Paris Jazz #shorts","views":370,"date":"2026-12-02"},{"id":"H2o18md7i3A","title":"크루아상과 재즈 한 곡 | A Croissant and Some Jazz | 애프터눈파리재즈 · Afternoon Paris Jazz ♪ Keep the Stripe #shorts","views":146,"date":"2026-12-02"},{"id":"MQBRP4lcYnc","title":"센강 산책길에 듣는 재즈 | A Place for the Cane #shorts","views":72,"date":"2026-11-29"}]},{"key":"TokyoKissaLofi","name":"Tokyo Kissa Lofi","handle":"@TokyoKissaLofi","url":"https://www.youtube.com/@TokyoKissaLofi","genre":"로파이 · 시티팝","desc":"킷사텐 창가의 로파이 힙합","followers":3,"views":29,"tag":"Tokyo Kissa","tagSub":"로파이","accent":"#3fa89a","pending":false,"videos":[{"id":"4BhAI2Rzc3g","title":"🏮 등불이 젖은 골목을 비추고 난간에 기대어 캔을 든 밤 | 📖 포근한 로파이 힙합 · 공부·작업용","views":28,"date":"2026-12-01"},{"id":"0B1pINBLxHQ","title":"일요일 밤, 건너편 창에도 아직 불이 켜져 있다 | 도쿄 로파이 힙합 · 공부·작업용 🌙","views":0,"date":"2026-11-29"},{"id":"q5s3KQy6ORo","title":"🌧️ 촉촉하게 젖은 밤골목 벽에 기대어 하늘을 올려다본다 | 가을비 내리는 밤, 노트 끝 한 칸은 내일을 위해 ☔ 도쿄 로파이 힙합","views":1,"date":"2026-11-28"}],"shorts":[{"id":"OiqFnmqlkM8","title":"킷사텐 유리창에 맺힌 빗방울 | 喫茶店の窓に雨粒 | Raindrops on the Kissa Window | Tokyo Kissa Lofi #shorts","views":15,"date":"2026-12-02"},{"id":"GcGTID-cxJs","title":"커피 한 잔과 로파이 한 곡 | 活字のくぼみ #shorts","views":72,"date":"2026-12-01"},{"id":"lPyf8rhexC8","title":"비 오는 오후, 킷사텐 창가에서 | 神保町の返却口 #shorts","views":86,"date":"2026-11-29"}]},{"key":"PuddlePianoJazz","name":"Puddle Piano Jazz","handle":"@PuddlePianoJazz","url":"https://www.youtube.com/@PuddlePianoJazz","genre":"피아노 재즈","desc":"비 오는 밤 창가의 피아노 재즈","followers":null,"views":18,"tag":"Puddle","tagSub":"피아노 재즈","accent":"#4f86c0","pending":false,"videos":[{"id":"vcS-qGvekqc","title":"🕯️ 붉은 목도리를 두르고 카페 창가에서 잔을 드는 비 오는 밤 | 잔잔한 빗날 재즈","views":1,"date":"2026-12-03"},{"id":"Y9wOznGkOK4","title":"빗소리 짙어질 무렵 ☔ 이삿짐 상자 곁에 남은 노란 코트 | 창가 감성 스무스 재즈","views":4,"date":"2026-12-01"},{"id":"M8TsGxPbsnQ","title":"🎷 빗소리 젖은 창가에 커피잔을 내려놓는 밤 | 비 오는 날 스무스 재즈","views":13,"date":"2026-11-29"}],"shorts":[{"id":"COooa6XcrPU","title":"잠들기 전 듣는 빗소리 재즈 | Rain Sounds and Bedtime Jazz | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":32,"date":"2026-12-03"},{"id":"A8a0Zxik1bI","title":"젖은 우산 접고 듣는 재즈 한 곡 ☔ | Jazz After the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":199,"date":"2026-12-02"},{"id":"1XSH3URNVkE","title":"빗소리 사이로 번지는 피아노 🎹 | Piano Through the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":173,"date":"2026-12-02"}]},{"key":"SideBDiary","name":"Side B Diary","handle":"@SideBDiary","url":"https://www.youtube.com/@SideBDiary","genre":"인디 · 감성","desc":"B면에 적어 둔 듯한 조용한 음악","followers":4,"views":1,"tag":"Side B","tagSub":"인디 감성","accent":"#8a7ac0","pending":false,"videos":[{"id":"htPEDDWiKqs","title":"🕯️ 머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤 | 포근한 크리스마스 7080 올드팝풍","views":0,"date":"2026-12-02"},{"id":"dEQMjI3OYrY","title":"바닥에 쏟아진 단추, 같이 주울래요? 📻 7080 올드팝풍 발라드","views":1,"date":"2026-11-30"},{"id":"ry-5dc1TLO4","title":"📻 따스한 햇살이 드는 방 안에 턴테이블이 놓여 있다 | 7080 올드팝 감성","views":0,"date":"2026-11-28"}],"shorts":[{"id":"3ZMxZmUNgNQ","title":"빗소리와 턴테이블, 그리고 이 노래 | Rain, Turntable, and This Song | 사이드비다이어리 · Side B Diary #shorts","views":105,"date":"2026-12-03"},{"id":"y34eCiCUa6c","title":"엄마가 끓이던 자두잼 냄새 같은 노래 🍑 | Smells Like Plum Jam at Home | 사이드비다이어리 · Side B Diary ♪ Damson Jam #shorts","views":332,"date":"2026-12-02"},{"id":"a0VPNgo74N8","title":"노란 차양 아래 기다리던 오후 ☂️ | Under the Yellow Awning | 사이드비다이어리 · Side B Diary ♪ The Yellow Awning #shorts","views":321,"date":"2026-12-02"}]},{"key":"JoseonK-Gayo","name":"조선 K가요","handle":"@JoseonK-Gayo","url":"https://www.youtube.com/@JoseonK-Gayo","genre":"K가요 · 옛 노래","desc":"눈 내리는 장터, 그리운 K가요","followers":null,"views":0,"tag":"조선 K가요","tagSub":"K가요 옛 노래","accent":"#5aa35f","pending":false,"videos":[{"id":"OYnWCM4OUA8","title":"🌰 눈 내리는 장터에서 군밤 굽는 저녁, 옛날이 그리워지는 K가요","views":0,"date":"2026-12-02"},{"id":"bYZZ2W_v58Y","title":"🍚 밥솥 불 켜진 집으로 가는 골목, 보고 싶은 마음을 담은 K가요","views":0,"date":"2026-12-01"},{"id":"_aShAj7fyTg","title":"버스 창에 낀 서리를 닦아 본 적 있나요? | 가야금·해금 국악 퓨전 팝 🍂","views":0,"date":"2026-11-30"}],"shorts":[{"id":"Ri0gtIC1OfI","title":"CD 플레이어로 밤새 돌려 듣던 노래 | 서리 #shorts","views":146,"date":"2026-12-02"},{"id":"E-M1gcExD8Q","title":"국악과 팝이 만난 노래 | 국자 #shorts","views":517,"date":"2026-11-29"}]},{"key":"JoseonK-Pop","name":"Joseon K-Pop","handle":"@JoseonK-Pop","url":"https://www.youtube.com/@JoseonK-Pop","genre":"K-POP","desc":"준비 중인 조선 K-POP 채널","followers":null,"views":0,"tag":"조선 K-Pop","tagSub":"준비 중","accent":"#9b7fd0","pending":true,"videos":[],"shorts":[{"id":"IoRFRRw9E4g","title":"공부하다 지칠 때 듣는 신나는 노래 | Upbeat Songs for Study Fatigue | 조선 케이팝 · Joseon K-Pop ♪ 버스가 너무 빨라 #shorts","views":333,"date":"2026-12-02"}]},{"key":"JoseonOST","name":"조선 OST","handle":"@JoseonOST","url":"https://www.youtube.com/@JoseonOST","genre":"조선 OST","desc":"준비 중인 조선 OST 채널","followers":null,"views":0,"tag":"조선 OST","tagSub":"준비 중","accent":"#c2a068","pending":true,"videos":[],"shorts":[{"id":"rnatmts95yY","title":"드라마 첫 회 오프닝 같은 노래 | Like a Drama Pilot’s Opening | 조선 OST · Joseon OST ♪ 정류장을 지나쳐 #shorts","views":682,"date":"2026-12-02"}]}];
 
 const $ = (s, el=document) => el.querySelector(s);
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thumb = (id, vert) => 'https://i.ytimg.com/vi/' + id + '/' + (vert ? 'oar2' : 'hq720') + '.jpg';
-const ytUrl = h => 'https://www.youtube.com/' + h;
 const fmtN = n => n == null ? null : n.toLocaleString('ko-KR');
-const fText = n => n == null ? '신규' : (n >= 10000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
 const vText = n => n == null || n === 0 ? '—' : (n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
-const core = CHANNELS.find(c => c.tier === 'core');
-const stage = $('#stage');
-const tip = $('#tip');
-let W = 0, H = 0, cx = 0, cy = 0;
-let innerR = {x:0,y:0}, outerR = {x:0,y:0};
-let hovered = null, ready = false;
+const core = CHANNELS.find(c => c.key === 'MiraLush');
+const byKey = k => CHANNELS.find(c => c.key === k);
+let SELECTED = 'MiraLush';
 
-/* 썸네일이 없을 때(hq720/oar2 404) 기본 썸네일로 대체 */
-document.addEventListener('error', e => {
-  const img = e.target;
-  if(img && img.tagName === 'IMG' && img.dataset.id && img.dataset.fb !== '1'){
-    img.dataset.fb = '1';
-    img.src = 'https://i.ytimg.com/vi/' + img.dataset.id + '/hqdefault.jpg';
-  }
-}, true);
+/* ── 섬과 소품 그림 ── */
+const PALM = (x,y,s,flip) => '<g transform="translate(' + x + ',' + y + ') scale(' + (flip ? -s : s) + ',' + s + ')" aria-hidden="true">' +
+  '<path d="M0,0 C-3,-13 -5,-25 2,-36" stroke="#a9784b" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+  '<g fill="#3f9a5c">' +
+    '<path d="M2,-36 C-11,-42 -20,-38 -26,-31 C-16,-34 -8,-33 2,-31 Z"/>' +
+    '<path d="M2,-36 C14,-44 24,-40 28,-32 C18,-35 9,-34 2,-31 Z"/>' +
+    '<path d="M2,-36 C-5,-48 -2,-56 4,-60 C4,-50 5,-42 3,-32 Z"/>' +
+    '<path d="M2,-36 C9,-48 15,-52 21,-52 C14,-46 8,-40 3,-32 Z" opacity=".85"/>' +
+  '</g></g>';
 
-/* ── 별 ── */
-(function stars(){
-  const cv = $('#stars'), ctx = cv.getContext('2d');
-  let stars = [], dpr = Math.min(window.devicePixelRatio || 1, 2), raf = null, last = 0;
-  function resize(){
-    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-    const n = Math.round(Math.min(260, innerWidth * innerHeight / 6200));
-    stars = Array.from({length:n}, () => ({
-      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-      r: Math.random() * 1.25 + .3, a: Math.random() * .55 + .18,
-      sp: Math.random() * .9 + .25, ph: Math.random() * Math.PI * 2,
-      gold: Math.random() < .13
-    }));
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    draw(performance.now());
-  }
-  function draw(t){
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    for(const s of stars){
-      const tw = .62 + .38 * Math.sin(t/1000 * s.sp + s.ph);
-      ctx.globalAlpha = Math.max(.05, s.a * tw);
-      ctx.fillStyle = s.gold ? '#f3d7a4' : '#e8ecff';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(t){ if(t - last > 42){ draw(t); last = t; } raf = requestAnimationFrame(loop); }
-  resize();
-  addEventListener('resize', resize, {passive:true});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
-})();
+const BOAT_SVG = () => '<svg viewBox="0 0 64 52" aria-hidden="true">' +
+  '<path d="M6,32 q26,10 52,0 l-7,11 q-19,7 -38,0 z" fill="#fdf8ec" stroke="#c9b79a" stroke-width="1.4"/>' +
+  '<path d="M32,6 v26" stroke="#a9784b" stroke-width="2.2" stroke-linecap="round"/>' +
+  '<path d="M33,9 l15,21 h-15 z" fill="#ffffff" stroke="#d8c9ae" stroke-width="1.2"/>' +
+  '<path d="M31,12 l-13,18 h13 z" fill="#ffe9d0" stroke="#e2c9a4" stroke-width="1.2"/>' +
+  '<path d="M2,46 q8,4 16,0 M20,49 q8,4 16,0" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".55"/></svg>';
 
-/* 행성·별의 빛나는 원반을 SVG 배경 이미지로도 넣어 둡니다.
-   삼성 인터넷 등 강제 다크모드가 CSS 그라데이션(배경)을 어둡게 바꿔 버려도
-   이미지로 그린 원반은 밝은 색 그대로 남기 때문입니다. */
-function discSvg(stops, cx, cy){
-  const body = stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('');
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    '<defs><radialGradient id="g" cx="' + cx + '%" cy="' + cy + '%" r="82%">' + body + '</radialGradient></defs>' +
-    '<circle cx="50" cy="50" r="50" fill="url(#g)"/></svg>';
-  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+/* 섬 공통 바탕 — 잔디·모래·물보라 */
+function isleBase(){
+  return '<ellipse cx="120" cy="141" rx="86" ry="11" fill="#ffffff" opacity=".18"/>' +
+    '<g stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".62">' +
+      '<path d="M30,134 q12,10 32,12"/>' +
+      '<path d="M154,147 q24,-2 36,-13"/>' +
+      '<path d="M92,151 q16,5 34,3"/>' +
+      '<path d="M64,126 q6,3 10,7"/>' +
+    '</g>' +
+    '<ellipse cx="120" cy="132" rx="89" ry="21" fill="#e5ca8e"/>' +
+    '<ellipse cx="120" cy="128" rx="89" ry="21" fill="#f8e7ba"/>' +
+    '<ellipse cx="120" cy="124" rx="69" ry="17" fill="#79c46a"/>' +
+    '<ellipse cx="113" cy="119" rx="53" ry="12" fill="#91d67f"/>' +
+    '<ellipse cx="120" cy="134" rx="81" ry="8" fill="#f2dca9" opacity=".55"/>';
+}
+function shoreBits(){
+  return '<g aria-hidden="true">' +
+    '<ellipse cx="60" cy="138" rx="6" ry="2.6" fill="#e2c68b"/>' +
+    '<ellipse cx="176" cy="142" rx="7" ry="2.8" fill="#e8ce93"/>' +
+    '<path d="M164,131 a5,5 0 1 1 0,.1" fill="#fff6e2"/><circle cx="164" cy="131" r="2.2" fill="#f2b98a"/>' +
+    '<circle cx="70" cy="132" r="2" fill="#fbf2d8"/>' +
+  '</g>';
 }
 
-/* ── 행성 배치 ── */
-function setupPlanets(){
-  const coreBall = document.querySelector('#core .ball');
-  if(coreBall){
-    coreBall.style.backgroundImage = discSvg([[0,'#fff2d6'],[.20,'#ffe9b8'],[.44,'#f6cf8a'],[.64,'#dcab5c'],[.84,'#8a6227'],[1,'#3d270c']], 33, 27);
+/* 채널별 소품 */
+const ART = {
+  MiraLush(){
+    return '<ellipse cx="160" cy="200" rx="126" ry="14" fill="#ffffff" opacity=".2"/>' +
+      '<g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".62">' +
+        '<path d="M38,192 q16,12 44,15"/>' +
+        '<path d="M214,203 q30,-2 52,-16"/>' +
+        '<path d="M122,212 q24,7 50,4"/>' +
+        '<path d="M84,176 q10,5 16,10"/>' +
+      '</g>' +
+      '<ellipse cx="160" cy="188" rx="133" ry="28" fill="#e5ca8e"/>' +
+      '<ellipse cx="160" cy="183" rx="133" ry="28" fill="#faecc4"/>' +
+      '<ellipse cx="160" cy="176" rx="102" ry="23" fill="#7bc86b"/>' +
+      '<ellipse cx="150" cy="170" rx="76" ry="16" fill="#93d780"/>' +
+      PALM(80,190,1.22,false) + PALM(244,186,1.12,true) +
+      '<g transform="translate(160,180)">' +
+        '<rect x="-60" y="-3" width="120" height="9" rx="3" fill="#d9b27a"/>' +
+        '<rect x="-47" y="-58" width="94" height="55" rx="6" fill="#fdf7e9"/>' +
+        '<rect x="-47" y="-58" width="94" height="55" rx="6" fill="none" stroke="#e6d3ab" stroke-width="2"/>' +
+        '<path d="M-60,-56 L0,-88 L60,-56 Z" fill="#e07a5f"/>' +
+        '<path d="M-60,-56 L0,-88 L60,-56 Z" fill="none" stroke="#c96448" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<path d="M-27,-47 a27,27 0 0 1 54,0 v41 h-54 z" fill="#bfe6f5" stroke="#d3ab74" stroke-width="3"/>' +
+        '<path d="M-21,-30 q13,7 26,0 t24,0" fill="none" stroke="#7ec9e6" stroke-width="2"/>' +
+        '<path d="M-21,-22 q13,7 26,0 t24,0" fill="none" stroke="#a8dff2" stroke-width="2"/>' +
+        '<rect x="-24" y="-14" width="48" height="9" rx="2" fill="#ffe6ad" opacity=".6"/>' +
+        '<rect x="33" y="-33" width="17" height="30" rx="2" fill="#a9784b"/>' +
+        '<circle cx="45" cy="-18" r="1.6" fill="#f3d9a3"/>' +
+        '<g transform="translate(-38,-2)">' +
+          '<path d="M-6,0 h12 l-2,-9 h-8 z" fill="#c97a5a"/>' +
+          '<path d="M0,-9 q-8,-8 -4,-16 q6,6 6,16 M0,-9 q8,-9 5,-17 q-6,6 -7,17" fill="#4f9e63"/>' +
+        '</g>' +
+      '</g>' +
+      '<g transform="translate(86,182)">' +
+        '<rect x="-17" y="-15" width="34" height="15" rx="2" fill="#b98a5a"/>' +
+        '<rect x="-12" y="-28" width="17" height="13" rx="2" fill="#8a6a4a"/>' +
+        '<circle cx="-3" cy="-21.5" r="3.6" fill="#f2ddb3"/>' +
+        '<rect x="5" y="-26" width="12" height="10" rx="1.5" fill="#5a6b7a"/>' +
+        '<circle cx="11" cy="-21" r="3.4" fill="#2c2c33"/><circle cx="11" cy="-21" r="1" fill="#ef7f5f"/>' +
+      '</g>' +
+      '<g transform="translate(58,198) scale(1.05)">' + BOAT_SVG() + '</g>' +
+      '<path d="M52,212 q16,6 32,0" stroke="#ffffff" stroke-width="2" fill="none" opacity=".5"/>';
+  },
+  golmokhouse(){
+    return isleBase() + PALM(178,128,.7,true) +
+      '<g transform="translate(112,128)">' +
+        '<rect x="-34" y="-46" width="68" height="46" rx="4" fill="#fdf7ea"/>' +
+        '<rect x="-34" y="-46" width="68" height="46" rx="4" fill="none" stroke="#e6d6b8" stroke-width="1.6"/>' +
+        '<path d="M-42,-44 L0,-70 L42,-44 Z" fill="#cf7a5e"/>' +
+        '<path d="M-42,-44 L0,-70 L42,-44 Z" fill="none" stroke="#b5644a" stroke-width="2" stroke-linejoin="round"/>' +
+        '<rect x="16" y="-76" width="9" height="16" rx="2" fill="#bb6a52"/>' +
+        '<circle cx="20" cy="-86" r="5" fill="#ffffff" opacity=".7"/>' +
+        '<circle cx="27" cy="-95" r="4" fill="#ffffff" opacity=".5"/>' +
+        '<rect x="-23" y="-36" width="17" height="15" rx="2" fill="#ffd98a"/>' +
+        '<rect x="4" y="-36" width="17" height="15" rx="2" fill="#ffd98a"/>' +
+        '<rect x="-11" y="-22" width="16" height="22" rx="2" fill="#a9784b"/>' +
+        '<circle cx="2" cy="-11" r="1.6" fill="#f3d9a3"/>' +
+        '<path d="M-34,-1 h68" stroke="#d9c39a" stroke-width="2"/>' +
+      '</g>' + shoreBits();
+  },
+  JoseonMedley(){
+    return isleBase() +
+      '<g transform="translate(120,126)">' +
+        '<rect x="-57" y="-44" width="114" height="37" rx="9" fill="#fdfcf6" stroke="#c7d8e4" stroke-width="2"/>' +
+        '<path d="M-55,-19 h110" stroke="#e39b3d" stroke-width="5"/>' +
+        '<g fill="#bfe4f5" stroke="#9cc6dd" stroke-width="1.4">' +
+          '<rect x="-49" y="-38" width="20" height="13" rx="2"/>' +
+          '<rect x="-25" y="-38" width="20" height="13" rx="2"/>' +
+          '<rect x="-1" y="-38" width="20" height="13" rx="2"/>' +
+          '<rect x="23" y="-38" width="20" height="13" rx="2"/>' +
+        '</g>' +
+        '<rect x="-57" y="-13" width="114" height="7" rx="3" fill="#e9e2cf"/>' +
+        '<circle cx="-33" cy="-6" r="8.5" fill="#38536a"/><circle cx="-33" cy="-6" r="3.4" fill="#dce8f0"/>' +
+        '<circle cx="33" cy="-6" r="8.5" fill="#38536a"/><circle cx="33" cy="-6" r="3.4" fill="#dce8f0"/>' +
+        '<rect x="46" y="-16" width="9" height="6" rx="2" fill="#ffe28a"/>' +
+        '<path d="M-52,-31 h12" stroke="#ef8a6a" stroke-width="3" stroke-linecap="round"/>' +
+      '</g>' + PALM(186,130,.62,true) + shoreBits();
+  },
+  JoseonTrotGayo(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<rect x="-2.5" y="-46" width="5" height="46" fill="#a9784b"/>' +
+        '<rect x="-41" y="-76" width="82" height="31" rx="6" fill="#fff8e7" stroke="#cf9455" stroke-width="3"/>' +
+        '<text x="0" y="-53" font-size="20" text-anchor="middle" fill="#8c4a2c" font-weight="700" font-family="\'Noto Sans KR\',sans-serif">다방</text>' +
+        '<circle cx="-31" cy="-13" r="8" fill="#f6f0e2" stroke="#c8a06a" stroke-width="2"/>' +
+        '<path d="M-23,-15 a5,5 0 0 1 0,8" fill="none" stroke="#c8a06a" stroke-width="2"/>' +
+        '<path d="M-34,-24 q3,-4 0,-8 M-28,-24 q3,-4 0,-8" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".85"/>' +
+        '<ellipse cx="-31" cy="-6" rx="11" ry="2.4" fill="#e2c68b"/>' +
+      '</g>' + PALM(64,130,.72,false) + shoreBits();
+  },
+  YoakeRadioFM(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<path d="M-10,0 L-3.5,-66 L3.5,-66 L10,0 Z" fill="#eef4f8" stroke="#9fb6c6" stroke-width="1.6"/>' +
+        '<path d="M-7,-18 h14 M-6,-33 h12 M-5,-48 h10" stroke="#9fb6c6" stroke-width="1.4"/>' +
+        '<circle cx="0" cy="-68" r="4.2" fill="#ee6c6c"/>' +
+        '<g stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".9" stroke-linecap="round">' +
+          '<path d="M-9,-74 a13,13 0 0 1 18,0"/>' +
+          '<path d="M-15,-81 a23,23 0 0 1 30,0"/>' +
+        '</g>' +
+        '<rect x="-26" y="-4" width="52" height="5" rx="2.5" fill="#e2d3ae"/>' +
+      '</g>' + PALM(180,128,.66,true) + shoreBits();
+  },
+  RedJazzCorner(){
+    return isleBase() +
+      '<g transform="translate(88,128)">' +
+        '<rect x="-3" y="-9" width="6" height="9" fill="#8a6a4a"/>' +
+        '<path d="M-19,-9 L0,-44 L19,-9 Z" fill="#3f8d5d"/>' +
+        '<path d="M-14,-19 L0,-47 L14,-19 Z" fill="#4aa06a" opacity=".8"/>' +
+        '<circle cx="0" cy="-47" r="3" fill="#f5d68a"/>' +
+        '<circle cx="-9" cy="-19" r="2.1" fill="#ef7f5f"/><circle cx="8" cy="-25" r="2.1" fill="#f3c74e"/><circle cx="0" cy="-13" r="2.1" fill="#8fc7ea"/>' +
+      '</g>' +
+      '<g transform="translate(146,128)">' +
+        '<rect x="-31" y="-38" width="62" height="31" rx="6" fill="#c14b44"/>' +
+        '<rect x="-31" y="-38" width="62" height="12" rx="6" fill="#a83c37"/>' +
+        '<rect x="-27" y="-9" width="54" height="8" rx="2" fill="#fdf6e6"/>' +
+        '<g stroke="#4a4a52" stroke-width="1.1"><path d="M-20,-9 v8 M-13,-9 v8 M-6,-9 v8 M1,-9 v8 M8,-9 v8 M15,-9 v8 M22,-9 v8"/></g>' +
+        '<rect x="-28" y="-1" width="4" height="6" fill="#8f6b46"/><rect x="24" y="-1" width="4" height="6" fill="#8f6b46"/>' +
+      '</g>' + shoreBits();
+  },
+  soomiyaroom(){
+    return isleBase() + PALM(176,128,.6,true) +
+      '<g transform="translate(112,128)">' +
+        '<rect x="-31" y="-38" width="62" height="38" rx="3" fill="#fdfbf3" stroke="#e2dccb" stroke-width="1.6"/>' +
+        '<path d="M-39,-36 L0,-58 L39,-36 Z" fill="#c9dce8"/>' +
+        '<path d="M-39,-36 L0,-58 L39,-36 Z" fill="none" stroke="#b3cbd9" stroke-width="1.6"/>' +
+        '<rect x="-8" y="-70" width="16" height="18" rx="2" fill="#fdfbf3" stroke="#e2dccb" stroke-width="1.4"/>' +
+        '<path d="M-11,-70 L0,-84 L11,-70 Z" fill="#b9cfdd"/>' +
+        '<path d="M0,-89 v10 M-4,-85 h8" stroke="#c8a257" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M-6,-30 a6,6 0 0 1 12,0 v12 h-12 z" fill="#a9784b"/>' +
+        '<circle cx="0" cy="-44" r="4.4" fill="#bfe0ef" stroke="#c9a97e" stroke-width="1.4"/>' +
+      '</g>' + shoreBits();
+  },
+  AfternoonParisJazz(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<rect x="-34" y="-38" width="68" height="24" fill="#fdf7ea" opacity=".95"/>' +
+        '<rect x="-24" y="-34" width="18" height="13" fill="#cfe6ef"/>' +
+        '<rect x="6" y="-34" width="15" height="20" fill="#d8b78d"/>' +
+        '<rect x="-46" y="-48" width="92" height="9" rx="3" fill="#e88aa0"/>' +
+        '<g fill="#fffdf7"><circle cx="-40" cy="-39" r="4.5"/><circle cx="-28" cy="-39" r="4.5"/><circle cx="-16" cy="-39" r="4.5"/><circle cx="-4" cy="-39" r="4.5"/><circle cx="8" cy="-39" r="4.5"/><circle cx="20" cy="-39" r="4.5"/><circle cx="32" cy="-39" r="4.5"/><circle cx="42" cy="-39" r="4.5"/></g>' +
+        '<g transform="translate(0,-2)">' +
+          '<ellipse cx="0" cy="-12" rx="17" ry="4.2" fill="#e7d3ae"/>' +
+          '<rect x="-1.6" y="-12" width="3.2" height="10" fill="#8a6a4a"/>' +
+          '<ellipse cx="0" cy="0" rx="9" ry="2.6" fill="#d9c39a"/>' +
+          '<path d="M-5,-17 h10 v4 a5,4 0 0 1 -10,0 z" fill="#fffaf0" stroke="#c8a06a" stroke-width="1.1"/>' +
+          '<path d="M-2,-24 q2,-4 0,-7 M3,-24 q2,-4 0,-7" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".8"/>' +
+          '<g fill="#7a5f4c"><rect x="-26" y="-10" width="7" height="2.6" rx="1"/><rect x="-24.5" y="-8" width="2" height="8"/><rect x="-27.5" y="-7" width="6" height="1.6"/></g>' +
+          '<g fill="#7a5f4c"><rect x="19" y="-10" width="7" height="2.6" rx="1"/><rect x="21" y="-8" width="2" height="8"/><rect x="18" y="-7" width="6" height="1.6"/></g>' +
+        '</g>' +
+      '</g>' + PALM(64,130,.66,false) + shoreBits();
+  },
+  TokyoKissaLofi(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<rect x="-33" y="-50" width="66" height="50" rx="2" fill="#5f4a3c"/>' +
+        '<rect x="-29" y="-45" width="58" height="31" fill="#7a5f4c"/>' +
+        '<rect x="-24" y="-41" width="48" height="23" rx="1" fill="#ffdf9e" opacity=".95"/>' +
+        '<g stroke="#7a5f4c" stroke-width="2.2"><path d="M-8,-41 v23 M8,-41 v23 M-24,-30 h48"/></g>' +
+        '<path d="M-31,-50 h62 v11 h-62 z" fill="#3f8f8a"/>' +
+        '<g stroke="#edf6f4" stroke-width="2"><path d="M-15,-50 v11 M0,-50 v11 M15,-50 v11"/></g>' +
+        '<rect x="-38" y="-62" width="2.6" height="13" fill="#5f4a3c"/>' +
+        '<ellipse cx="-36" cy="-53" rx="4.6" ry="6" fill="#ef8a6a"/>' +
+        '<ellipse cx="-36" cy="-53" rx="2" ry="3" fill="#ffe3c0" opacity=".8"/>' +
+        '<rect x="-33" y="-8" width="66" height="8" fill="#4c3b30"/>' +
+      '</g>' + shoreBits();
+  },
+  PuddlePianoJazz(){
+    return isleBase() +
+      '<g transform="translate(104,128)">' +
+        '<rect x="-28" y="-36" width="56" height="30" rx="6" fill="#4f86c0"/>' +
+        '<rect x="-28" y="-36" width="56" height="11" rx="6" fill="#3f6f9f"/>' +
+        '<rect x="-24" y="-9" width="48" height="8" rx="2" fill="#fdf6e6"/>' +
+        '<g stroke="#4a4a52" stroke-width="1.1"><path d="M-18,-9 v8 M-12,-9 v8 M-6,-9 v8 M0,-9 v8 M6,-9 v8 M12,-9 v8 M18,-9 v8"/></g>' +
+        '<rect x="-25" y="-1" width="4" height="6" fill="#8f6b46"/><rect x="21" y="-1" width="4" height="6" fill="#8f6b46"/>' +
+      '</g>' +
+      '<g transform="translate(162,128)">' +
+        '<path d="M0,-52 v52" stroke="#8a6a4a" stroke-width="3"/>' +
+        '<path d="M-26,-24 a26,26 0 0 1 52,0 z" fill="#6aa6d8"/>' +
+        '<path d="M-26,-24 a26,26 0 0 1 52,0 z" fill="none" stroke="#4f86c0" stroke-width="1.6"/>' +
+        '<g stroke="#4f86c0" stroke-width="1.2" fill="none"><path d="M-26,-24 q6,-9 0,-18 M0,-50 v26 M26,-24 q-6,-9 0,-18"/></g>' +
+        '<path d="M-26,-24 q6.5,5 13,0 q6.5,5 13,0 q6.5,5 13,0 q6.5,5 13,0" fill="#ffffff" opacity=".55"/>' +
+        '<path d="M2,-1 q4,4 8,0" stroke="#8a6a4a" stroke-width="2.4" fill="none"/>' +
+      '</g>' + shoreBits();
+  },
+  SideBDiary(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<rect x="-37" y="-38" width="74" height="38" rx="3" fill="#f6efe2"/>' +
+        '<path d="M-45,-36 L0,-62 L45,-36 Z" fill="#6f7fa8"/>' +
+        '<path d="M-45,-36 L0,-62 L45,-36 Z" fill="none" stroke="#5a6a92" stroke-width="2"/>' +
+        '<rect x="-27" y="-31" width="34" height="19" rx="2" fill="#cfe6ef"/>' +
+        '<rect x="-21" y="-28" width="6" height="13" fill="#8a7ac0" opacity=".8"/>' +
+        '<rect x="-12" y="-28" width="6" height="13" fill="#ef8a6a" opacity=".8"/>' +
+        '<rect x="-3" y="-28" width="6" height="13" fill="#5aa35f" opacity=".8"/>' +
+        '<rect x="12" y="-30" width="16" height="30" fill="#a9784b"/>' +
+        '<circle cx="20" cy="-16" r="1.5" fill="#f3d9a3"/>' +
+        '<circle cx="30" cy="-46" r="10" fill="#2b2b33" stroke="#4a4a55" stroke-width="1.4"/>' +
+        '<circle cx="30" cy="-46" r="3" fill="#ef7f5f"/>' +
+        '<path d="M30,-57 v-6" stroke="#4a4a55" stroke-width="1.6"/>' +
+        '<rect x="-37" y="-4" width="74" height="4" fill="#e7dcc4"/>' +
+      '</g>' + shoreBits();
+  },
+  'JoseonK-Gayo'(){
+    return isleBase() + PALM(178,128,.62,true) +
+      '<g transform="translate(108,128)">' +
+        '<rect x="-34" y="-30" width="68" height="30" rx="2" fill="#fbf3e2"/>' +
+        '<path d="M-44,-28 Q0,-58 44,-28 Z" fill="#c9a45c"/>' +
+        '<g stroke="#a8863f" stroke-width="1.4" opacity=".7">' +
+          '<path d="M-36,-28 L-30,-40 M-24,-28 L-18,-44 M-12,-28 L-6,-47 M0,-28 v-20 M12,-28 L6,-47 M24,-28 L18,-44 M36,-28 L30,-40"/>' +
+        '</g>' +
+        '<rect x="-10" y="-22" width="20" height="22" fill="#a9784b"/>' +
+        '<rect x="20" y="-19" width="11" height="13" rx="1.5" fill="#cfe6ef"/>' +
+        '<path d="M44,-52 v24" stroke="#a9784b" stroke-width="2"/>' +
+        '<path d="M44,-52 h15 v9 h-15 z" fill="#ef8a6a"/>' +
+      '</g>' +
+      '<g transform="translate(58,132)">' +
+        '<ellipse cx="0" cy="-4" rx="7" ry="6" fill="#8a5a3c"/>' +
+        '<rect x="-6.5" y="-11" width="13" height="6" rx="2" fill="#a06a48"/>' +
+        '<ellipse cx="16" cy="-3" rx="5" ry="4.4" fill="#9c6a44"/>' +
+      '</g>' + shoreBits();
+  },
+  'JoseonK-Pop'(){
+    return isleBase() + PALM(60,130,.6,false) +
+      '<g transform="translate(122,128)">' +
+        '<rect x="-44" y="-12" width="88" height="12" rx="3" fill="#d9b27a"/>' +
+        '<rect x="-40" y="-9" width="80" height="4" fill="#c39a63"/>' +
+        '<rect x="-46" y="-40" width="17" height="28" rx="3" fill="#43536b"/>' +
+        '<rect x="29" y="-40" width="17" height="28" rx="3" fill="#43536b"/>' +
+        '<circle cx="-37.5" cy="-32" r="4.6" fill="#8fa8c8"/><circle cx="-37.5" cy="-21" r="4.6" fill="#8fa8c8"/>' +
+        '<circle cx="37.5" cy="-32" r="4.6" fill="#8fa8c8"/><circle cx="37.5" cy="-21" r="4.6" fill="#8fa8c8"/>' +
+        '<path d="M0,-12 v-19" stroke="#4a4a52" stroke-width="2"/>' +
+        '<circle cx="0" cy="-33" r="3.2" fill="#4a4a52"/>' +
+        '<path d="M-46,-50 Q0,-58 46,-50" fill="none" stroke="#8a94a6" stroke-width="1.2"/>' +
+        '<g fill="#f6c85f"><circle cx="-31" cy="-52.5" r="2.6"/><circle cx="-10" cy="-55" r="2.6"/><circle cx="10" cy="-55" r="2.6"/><circle cx="31" cy="-52.5" r="2.6"/></g>' +
+      '</g>' + shoreBits();
+  },
+  JoseonOST(){
+    return isleBase() +
+      '<g transform="translate(120,128)">' +
+        '<rect x="-38" y="-38" width="76" height="38" rx="3" fill="#fbf5e6"/>' +
+        '<rect x="-42" y="-54" width="84" height="18" rx="4" fill="#e0705a"/>' +
+        '<g fill="#fff3d6"><circle cx="-33" cy="-45" r="1.9"/><circle cx="-20" cy="-45" r="1.9"/><circle cx="20" cy="-45" r="1.9"/><circle cx="33" cy="-45" r="1.9"/></g>' +
+        '<text x="0" y="-44.5" font-size="10" text-anchor="middle" fill="#fff8e8" font-weight="700" font-family="\'Cormorant Garamond\',serif" letter-spacing="2">OST</text>' +
+        '<rect x="-22" y="-30" width="44" height="30" fill="#b8d8e6"/>' +
+        '<rect x="-22" y="-30" width="44" height="30" fill="none" stroke="#c9a97e" stroke-width="2"/>' +
+        '<circle cx="0" cy="-16" r="6" fill="#f6e3b8"/>' +
+        '<circle cx="0" cy="-16" r="2" fill="#c9a97e"/>' +
+      '</g>' + PALM(178,130,.62,true) + shoreBits();
   }
-  CHANNELS.forEach(c => {
-    if(c.tier === 'core') return;
-    const th = THEMES[c.theme] || THEMES.gold;
+};
+
+/* 섬 위치: PC / 모바일 따로 잡아 겹치지 않게 한다.
+   [x%, y%, 폭px] — y가 클수록 가깝고 크게 보이는 비스듬한 시점 */
+const LAYOUT = {
+  desktop: {
+    MiraLush:           [49, 52, 330],
+    'JoseonK-Pop':      [9, 17, 104],
+    JoseonOST:          [25, 11, 108],
+    RedJazzCorner:      [75, 12, 116],
+    'JoseonK-Gayo':     [91, 18, 118],
+    JoseonTrotGayo:     [23, 31, 144],
+    TokyoKissaLofi:     [76, 31, 146],
+    YoakeRadioFM:       [66, 44, 122],
+    SideBDiary:         [9, 45, 130],
+    PuddlePianoJazz:    [91, 51, 136],
+    golmokhouse:        [16, 68, 168],
+    soomiyaroom:        [30, 87, 172],
+    AfternoonParisJazz: [68, 87, 178],
+    JoseonMedley:       [84, 71, 168]
+  },
+  mobile: {
+    MiraLush:           [52, 46, 214],
+    'JoseonK-Pop':      [13, 10, 72],
+    JoseonOST:          [38, 10, 72],
+    RedJazzCorner:      [62, 10, 74],
+    'JoseonK-Gayo':     [87, 10, 74],
+    JoseonTrotGayo:     [24, 22, 88],
+    TokyoKissaLofi:     [76, 22, 88],
+    YoakeRadioFM:       [11, 31, 80],
+    SideBDiary:         [11, 46, 78],
+    PuddlePianoJazz:    [90, 39, 78],
+    golmokhouse:        [12, 59, 96],
+    soomiyaroom:        [29, 76, 100],
+    AfternoonParisJazz: [69, 76, 104],
+    JoseonMedley:       [88, 66, 88]
+  }
+};
+
+function isMobile(){ return innerWidth <= 680; }
+
+function renderIslands(){
+  const box = $('#isles');
+  const lay = isMobile() ? LAYOUT.mobile : LAYOUT.desktop;
+  const frag = document.createDocumentFragment();
+  CHANNELS.forEach((c, i) => {
+    const pos = lay[c.key] || [50, 50, 100];
+    const art = ART[c.key] ? ART[c.key]() : isleBase();
+    const vb = c.key === 'MiraLush' ? '0 0 320 225' : '0 0 240 170';
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'planet ' + c.tier + ' ' + (c.shape || '');
-    b.style.width = b.style.height = (c.size + 14) + 'px';
-    b.style.setProperty('--c1', th[0]);
-    b.style.setProperty('--c2', th[1]);
-    b.style.setProperty('--c3', th[2]);
-    b.style.setProperty('--glow', th[3]);
-    b.style.setProperty('--ball', discSvg([[0,th[0]],[.46,th[1]],[1,th[2]]], 32, 26));
-    if(c.shape === 'has-ring') b.style.setProperty('--rc', th[1]);
-    b.setAttribute('aria-label', c.name + ', ' + c.genre + ', 최신 음악 열기');
-    b.innerHTML = '<span class="hit" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span><span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
-    b.addEventListener('pointerenter', () => showTip(c));
-    b.addEventListener('pointerleave', hideTip);
-    b.addEventListener('focus', () => showTip(c));
-    b.addEventListener('blur', hideTip);
-    b.addEventListener('click', () => { hideTip(); openChannel(c); });
-    stage.appendChild(b);
-    c.el = b;
-    c.angle = (c.start || 0) * Math.PI / 180;
-    c.speed = (c.tier === 'inner' ? 0.048 : 0.030) * (c.dir || 1);
+    b.className = 'isle' + (c.key === 'MiraLush' ? ' main' : '') + (c.pending ? ' pending' : '');
+    b.style.setProperty('--x', pos[0] + '%');
+    b.style.setProperty('--y', pos[1] + '%');
+    b.style.setProperty('--w', pos[2] + 'px');
+    b.style.setProperty('--z', String(2 + Math.round(pos[1] / 6)));
+    b.style.setProperty('--d', (-i * 0.7).toFixed(1) + 's');
+    b.setAttribute('data-key', c.key);
+    b.setAttribute('aria-label', c.name + ' 섬, ' + (c.pending ? '준비 중, ' : '') + c.genre + ' — 열기');
+    b.innerHTML = '<svg class="isle-art" viewBox="' + vb + '" aria-hidden="true">' + art + '</svg>' +
+      '<span class="isle-tag"><b>' + esc(c.tag) + '</b><small>' + esc(c.tagSub) + '</small></span>';
+    b.addEventListener('click', () => openChannel(c));
+    frag.appendChild(b);
   });
+  box.innerHTML = '';
+  box.appendChild(frag);
+
+  const boats = [
+    ['44%', '25%', '46px', '0s'],
+    ['70%', '59%', '38px', '-3s']
+  ];
+  $('#boats').innerHTML = boats.map(b =>
+    '<div class="boat" style="--bx:' + b[0] + ';--by:' + b[1] + ';--bw:' + b[2] + ';--d:' + b[3] + '">' + BOAT_SVG() + '</div>'
+  ).join('');
 }
 
-function measure(){
-  const r = stage.getBoundingClientRect();
-  W = r.width; H = r.height;
-  cx = W / 2; cy = H / 2;
-  const base = Math.min(W, H * 1.62);
-  const mob = W < 680;
-  innerR = { x: base * (mob ? 0.255 : 0.250), y: base * (mob ? 0.335 : 0.185) };
-  outerR = { x: base * (mob ? 0.398 : 0.408), y: base * (mob ? 0.450 : 0.225) };
-  const r1 = $('#ring1'), r2 = $('#ring2'), r3 = $('#ring3');
-  r1.style.width = (innerR.x * 2) + 'px'; r1.style.height = (innerR.y * 2) + 'px';
-  r2.style.width = (outerR.x * 2) + 'px'; r2.style.height = (outerR.y * 2) + 'px';
-  r3.style.width = (W * 0.30) + 'px';      r3.style.height = (H * 0.30) + 'px';
-  place(0, true);
+/* ── 아래 목록 ── */
+function ranked(){
+  return CHANNELS.slice().sort((a,b) =>
+    (b.views || 0) - (a.views || 0) || (b.followers || 0) - (a.followers || 0) || a.name.localeCompare(b.name));
 }
 
-function place(dt, absolute){
-  for(const c of CHANNELS){
-    if(!c.el) continue;
-    if(!absolute) c.angle += c.speed * dt;
-    const R = c.tier === 'inner' ? innerR : outerR;
-    const x = cx + Math.cos(c.angle) * R.x;
-    const y = cy + Math.sin(c.angle) * R.y;
-    const depth = (Math.sin(c.angle) + 1) / 2;
-    const sc = ((c.tier === 'inner' ? 0.84 : 0.80) + 0.30 * depth) * (W < 680 ? 1.22 : 1);
-    c.el.style.left = x.toFixed(1) + 'px';
-    c.el.style.top = y.toFixed(1) + 'px';
-    c.el.style.transform = 'translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
-    c.el.style.zIndex = 10 + Math.round(depth * 14);
-    c.el.style.opacity = (0.88 + 0.12 * depth).toFixed(2);
-    c.el.style.filter = 'brightness(' + (0.96 + 0.18 * depth).toFixed(2) + ')';
-    c.x = x; c.y = y;
-  }
-  positionTip();
-}
-
-let last = 0, rafId = null;
-function tick(t){
-  if(!last) last = t;
-  const dt = Math.min(60, t - last) / 1000;
-  last = t;
-  place(dt, false);
-  rafId = requestAnimationFrame(tick);
-}
-
-/* ── 툴팁 ── */
-function showTip(c){
-  hovered = c;
-  const latest = (c.videos && c.videos[0]) || null;
-  tip.innerHTML = '<b>' + esc(c.name) + '</b>' +
-    '<span class="g">' + esc(c.genre) + '</span> · ' + (c.followers == null ? '신규 채널' : '구독 ' + fmtN(c.followers)) +
-    (latest ? '<em>' + esc(latest.title) + '</em>' : '<em>아직 공개된 영상이 준비 중이에요.</em>');
-  tip.classList.add('show');
-  positionTip();
-}
-function hideTip(){ hovered = null; tip.classList.remove('show'); }
-function positionTip(){
-  if(!hovered || !W) return;
-  const tw = tip.offsetWidth || 200;
-  const px = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, hovered.x));
-  const py = Math.max(64, hovered.y - (hovered.size / 2 || 20) - 6);
-  tip.style.left = px + 'px';
-  tip.style.top = py + 'px';
-}
-
-/* ── 사이드 패널 ── */
-function renderPanels(){
-  const ranked = CHANNELS.filter(c => c.tier !== 'core')
-    .sort((a,b) => (b.views || 0) - (a.views || 0) || (b.followers || 0) - (a.followers || 0) || a.name.localeCompare(b.name));
-  $('#rankList').innerHTML = ranked.slice(0, 8).map((c, i) =>
+function renderLists(){
+  const list = ranked();
+  $('#rankGrid').innerHTML = list.slice(0, 10).map((c, i) =>
     '<li><button type="button" data-ch="' + esc(c.key) + '">' +
       '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="nm">' + esc(c.name) + '<small>' + esc(c.genre) + '</small></span>' +
+      '<span class="nm"><b><i style="background:' + c.accent + '"></i>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>' +
       '<span class="f">' + vText(c.views) + '</span>' +
     '</button></li>').join('');
+  $('#heardSub').textContent = '요즘 가장 많이 열린 섬 순서예요 · 음악 섬 ' + CHANNELS.length + '곳';
 
-  const picks = ['golmokhouse','JoseonMedley','AfternoonParisJazz','JoseonOST','JoseonK-Pop'];
-  $('#miniList').innerHTML = picks.map(key => {
-    const c = CHANNELS.find(x => x.key === key);
-    if(!c) return '';
-    const th = THEMES[c.theme] || THEMES.gold;
-    const isNew = c.followers == null;
-    return '<li><button type="button" data-ch="' + esc(c.key) + '">' +
-      '<span class="sp" style="--c1:' + th[0] + ';--c2:' + th[1] + ';--glow:' + th[3] + '"></span>' +
-      '<span class="t">' + esc(c.name) + '<small>' + esc(c.genre) + '</small></span>' +
-      '<span class="tag' + (isNew ? ' n' : '') + '">' + (isNew ? 'NEW' : '추천') + '</span>' +
-    '</button></li>';
-  }).join('');
+  const items = CHANNELS.filter(c => c.videos && c.videos.length).map(c => ({ch:c, v:c.videos[0]}));
+  $('#plGrid').innerHTML = items.slice(0, 6).map(x =>
+    '<button class="pl-card" type="button" data-play="' + esc(x.ch.key) + '">' +
+      '<span class="im"><img src="' + thumb(x.v.id) + '" alt="" loading="lazy" data-id="' + esc(x.v.id) + '"><span class="play">▶</span></span>' +
+      '<span class="cap"><b>' + esc(x.v.title) + '</b><small>' + esc(x.ch.name) + '</small></span>' +
+    '</button>').join('');
 
-  const plKeys = ['MiraLush','golmokhouse','JoseonMedley','YoakeRadioFM','JoseonTrotGayo','AfternoonParisJazz','SideBDiary','PuddlePianoJazz','TokyoKissaLofi','RedJazzCorner','soomiyaroom'];
-  const pl = plKeys.map(k => CHANNELS.find(c => c.key === k)).filter(c => c && c.videos && c.videos.length)
-    .map(c => ({ch:c, v:c.videos[0]}));
-  $('#plList').innerHTML = pl.slice(0, 6).map(x =>
-    '<li><button type="button" data-play="' + esc(x.ch.key) + '">' +
-      '<span class="im"><img src="' + thumb(x.v.id) + '" alt="" loading="lazy" data-id="' + esc(x.v.id) + '"></span>' +
-      '<span class="t">' + esc(x.v.title) + '<small>' + esc(x.ch.name) + '</small></span>' +
-    '</button></li>').join('');
-
-  const known = CHANNELS.filter(c => c.followers != null).reduce((s,c) => s + c.followers, 0);
-  const latestDate = (core.videos && core.videos[0] && core.videos[0].date) || '2026-12-03';
-  $('#statList').innerHTML =
-    '<div><dt>채널</dt><dd>' + CHANNELS.length + '개</dd></div>' +
-    '<div><dt>구독자</dt><dd>' + (known >= 1000 ? (known/1000).toFixed(1).replace(/\.0$/,'') + 'K+' : fmtN(known)) + '</dd></div>' +
-    '<div><dt>최근 업로드</dt><dd>' + esc(latestDate.slice(5).replace('-', '.')) + '</dd></div>' +
-    '<div><dt>홈 피드</dt><dd>매시간</dd></div>';
+  const known = CHANNELS.reduce((s,c) => s + (c.followers || 0), 0);
+  $('#chips').innerHTML =
+    '<span><i></i>음악 섬 <b>' + CHANNELS.length + '</b>곳</span>' +
+    '<span><i></i>구독자 <b>' + (known >= 1000 ? (known/1000).toFixed(1).replace(/\.0$/,'') + 'K+' : fmtN(known)) + '</b></span>' +
+    '<span><i></i>최근 업로드 <b id="latestUp">—</b></span>' +
+    '<span><i></i>홈 피드 <b>매시간</b></span>';
 }
 
 /* ── 모달 ── */
@@ -863,22 +936,23 @@ function videoTile(v, ch, vert){
 
 function openChannel(c){
   if(!c) return;
-  const isCore = c.tier === 'core';
+  SELECTED = c.key;
+  const isCore = c.key === 'MiraLush';
   const vids = c.videos || [], shorts = c.shorts || [];
   const head = '<div class="mhead"><div>' +
-      '<p class="kicker">' + esc(c.genre) + (isCore ? ' · MAIN' : '') + '</p>' +
+      '<p class="kicker">' + esc(c.genre) + (isCore ? ' · 메인 섬' : '') + '</p>' +
       '<h3 id="modalLabel">' + esc(c.name) + '</h3>' +
-      '<p class="mmeta">' + (c.followers == null ? '신규 채널' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
+      '<p class="mmeta">' + (c.followers == null ? '신규 섬' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
     '</div>' + closeBtn() + '</div>' +
     '<div class="mactions"><a class="lnk" href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a>' +
-    '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button></div>';
+    (vids.length ? '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button>' : '') + '</div>';
 
   let body = '';
   if(vids.length){
     body += '<h4 class="msec">최신 영상</h4><div class="vgrid">' +
       vids.slice(0, isCore ? 6 : 4).map(v => videoTile(v, null, false)).join('') + '</div>';
   }else{
-    body += '<p class="empty">아직 공개된 롱폼 영상이 없어요. 곧 이 궤도에도 음악이 뜰 예정입니다.</p>';
+    body += '<p class="empty">아직 이 섬에는 롱폼 음악이 없어요. 준비되는 대로 가장 먼저 알려 드릴게요.</p>';
   }
   if(shorts.length){
     body += '<h4 class="msec">쇼츠</h4><div class="sgrid">' +
@@ -886,56 +960,37 @@ function openChannel(c){
   }
   body += '<p class="mnote">썸네일을 누르면 이 화면에서 바로 재생됩니다. 유튜브 앱으로 이어 보려면 위의 채널 링크를 눌러 주세요.</p>';
   openModal(head + body);
-  sheet.querySelector('[data-shuffle]').addEventListener('click', () => {
+  const sh = sheet.querySelector('[data-shuffle]');
+  if(sh) sh.addEventListener('click', () => {
     const first = sheet.querySelector('.vt');
     if(first) playInline(first);
   });
 }
 
 function openRanking(){
-  const ranked = CHANNELS.filter(c => c.tier !== 'core')
-    .sort((a,b) => (b.views || 0) - (a.views || 0) || (b.followers || 0) - (a.followers || 0) || a.name.localeCompare(b.name));
-  const rows = ranked.map((c, i) =>
+  const rows = ranked().map((c, i) =>
     '<tr><td class="n">' + String(i + 1).padStart(2,'0') + '</td>' +
       '<td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
       '<td>' + esc(c.genre) + '</td>' +
       '<td class="f">' + vText(c.views) + '</td>' +
       '<td class="f">' + (c.followers == null ? '—' : fmtN(c.followers)) + '</td></tr>').join('');
-  openModal('<div class="mhead"><div><p class="kicker">CHANNEL RANKING</p><h3 id="modalLabel">채널 랭킹</h3>' +
-      '<p class="mmeta">최근 영상 공개 조회수 기준 · 2026년 12월 3일 확인</p></div>' + closeBtn() + '</div>' +
-    '<table class="rank-table"><thead><tr><th>#</th><th>채널</th><th>장르</th><th style="text-align:right">최근 조회</th><th style="text-align:right">구독자</th></tr></thead><tbody>' +
+  openModal('<div class="mhead"><div><p class="kicker">MOST LISTENED</p><h3 id="modalLabel">많이 들은 섬</h3>' +
+      '<p class="mmeta">최근 영상 공개 조회수 기준 · 음악 섬 ' + CHANNELS.length + '곳</p></div>' + closeBtn() + '</div>' +
+    '<table class="rank-table"><thead><tr><th>#</th><th>섬</th><th>장르</th><th style="text-align:right">최근 조회</th><th style="text-align:right">구독자</th></tr></thead><tbody>' +
     rows + '</tbody></table>' +
-    '<p class="mnote">최근 롱폼 영상 최대 3편의 공개 조회수를 합한 값이에요. Mira Lush는 16,800명으로 메인 별에 있고, 나머지 채널은 각자의 궤도에서 자라고 있어요. 숫자는 유튜브 공개 값으로, 2026년 12월 3일 기준입니다.</p>');
+    '<p class="mnote">최근 롱폼 영상 최대 3편의 공개 조회수를 합한 값이에요. 숫자는 유튜브 공개 값이며, 홈 피드가 갱신될 때 함께 새로워집니다.</p>');
 }
 
 function openPlaylist(focusKey){
-  const keys = ['MiraLush','golmokhouse','JoseonMedley','YoakeRadioFM','JoseonTrotGayo','AfternoonParisJazz','SideBDiary','PuddlePianoJazz','soomiyaroom','TokyoKissaLofi','RedJazzCorner'];
-  const items = keys.map(k => CHANNELS.find(c => c.key === k)).filter(c => c && c.videos && c.videos.length)
-    .map(c => ({ch:c, v:c.videos[0]}));
-  openModal('<div class="mhead"><div><p class="kicker">THIS MONTH</p><h3 id="modalLabel">이달의 플레이리스트</h3>' +
-      '<p class="mmeta">채널마다 가장 최근에 올라온 한 곡씩 · 2026년 12월</p></div>' + closeBtn() + '</div>' +
+  const items = CHANNELS.filter(c => c.videos && c.videos.length).map(c => ({ch:c, v:c.videos[0]}));
+  openModal('<div class="mhead"><div><p class="kicker">THIS MONTH PLAYLIST</p><h3 id="modalLabel">이달의 플레이리스트</h3>' +
+      '<p class="mmeta">섬마다 가장 최근에 올라온 한 곡씩</p></div>' + closeBtn() + '</div>' +
     '<div class="vgrid" style="margin-top:16px">' + items.map(x => videoTile(x.v, x.ch, false)).join('') + '</div>' +
-    '<p class="mnote">누르면 이 화면에서 바로 재생됩니다. 오늘 새로 올라온 곡은 <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener" style="color:var(--gold-2)">Mira Lush 채널</a>에서 가장 먼저 만날 수 있어요.</p>');
+    '<p class="mnote">누르면 이 화면에서 바로 재생됩니다. 오늘 새로 올라온 곡은 <a href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">Mira Lush 채널</a>에서 가장 먼저 만날 수 있어요.</p>');
   if(focusKey){
     const t = sheet.querySelector('.vt[data-key="' + focusKey.replace(/"/g, '') + '"]');
     if(t){ t.scrollIntoView({block:'center'}); playInline(t); }
   }
-}
-
-function openGuide(){
-  openModal('<div class="mhead"><div><p class="kicker">WORLD GUIDE</p><h3 id="modalLabel">월드 가이드</h3>' +
-      '<p class="mmeta">이 우주를 걷는 네 가지 방법</p></div>' + closeBtn() + '</div>' +
-    '<div class="guide" style="margin-top:16px">' +
-    '<p>가운데 금빛 별은 <b>Mira Lush</b> 메인 채널이에요. 그 둘레를 도는 행성 하나하나가 협력을 가진 미라러쉬 팀이 운영하는 <b>16개의 유튜브 채널</b>입니다.</p>' +
-    '<ol>' +
-      '<li><b>행성에 마우스를 올리면</b> 채널 이름과 장르, 구독자 수, 가장 최근 곡이 보여요.</li>' +
-      '<li><b>행성을 누르면</b> 그 채널의 최신 영상과 쇼츠가 열리고, 썸네일을 누르면 이 화면에서 바로 재생돼요.</li>' +
-      '<li><b>가운데 별을 누르거나 입장하기</b>를 누르면 메인 채널의 오늘 플레이리스트가 바로 시작됩니다.</li>' +
-      '<li><b>왼쪽 채널 랭킹</b>은 최근 조회 순서예요. 아래 추천·신규 채널에서 아직 작은 궤도도 만날 수 있어요.</li>' +
-    '</ol>' +
-    '<div class="keys"><span>장르 <b>재즈 · 시티팝 · 트로트 · K가요 · 로파이</b></span><span>채널 <b>16</b></span><span>업데이트 <b>홈 피드 매시간</b></span></div>' +
-    '<p style="margin-top:14px">휴대폰에서는 행성 지도 아래로 스크롤하면 랭킹과 플레이리스트가 이어집니다. 작은 화면에서는 행성의 이름표가 숨겨지니, 행성을 눌러 확인해 주세요.</p>' +
-    '</div>');
 }
 
 function playInline(btn){
@@ -948,22 +1003,18 @@ function playInline(btn){
     'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   btn.style.cursor = 'default';
   if(vert){ btn.style.maxWidth = '250px'; }
-  const frame = box.querySelector('iframe');
-  if(frame && !vert){ /* 16:9 유지 */ }
 }
 
 /* 클릭 위임 */
 document.addEventListener('click', e => {
   const openBtn = e.target.closest('[data-open]');
   if(openBtn){
-    const k = openBtn.dataset.open;
-    if(k === 'guide') openGuide();
-    if(k === 'ranking') openRanking();
-    if(k === 'playlist') openPlaylist();
+    if(openBtn.dataset.open === 'ranking') openRanking();
+    if(openBtn.dataset.open === 'playlist') openPlaylist();
     return;
   }
   const chBtn = e.target.closest('[data-ch]');
-  if(chBtn){ openChannel(CHANNELS.find(c => c.key === chBtn.dataset.ch)); return; }
+  if(chBtn){ openChannel(byKey(chBtn.dataset.ch)); return; }
   const plBtn = e.target.closest('[data-play]');
   if(plBtn){ openPlaylist(plBtn.dataset.play); return; }
   const close = e.target.closest('[data-close]');
@@ -975,7 +1026,6 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
 });
-/* 모달 포커스 가두기(간단) */
 document.addEventListener('keydown', e => {
   if(e.key !== 'Tab' || !modal.classList.contains('open')) return;
   const f = sheet.querySelectorAll('button, a[href], iframe, [tabindex]:not([tabindex="-1"])');
@@ -985,45 +1035,64 @@ document.addEventListener('keydown', e => {
   else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
 });
 
-$('#core').addEventListener('click', () => openChannel(core));
-$('#core').addEventListener('pointerenter', () => showTip(core));
-$('#core').addEventListener('pointerleave', hideTip);
 $('#enterBtn').addEventListener('click', () => {
-  openChannel(core);
+  const c = byKey(SELECTED) || core;
+  openChannel(c);
   const first = sheet.querySelector('.vt');
-  if(first) setTimeout(() => playInline(first), 120);
+  if(first) setTimeout(() => playInline(first), 160);
 });
+
+/* 최근 업로드 날짜: 홈 피드(실시간)가 있으면 그 값을, 없으면 채널 스냅샷의 가장 최근 날짜를 쓴다 */
+function kstDate(ts){
+  const d = new Date(ts + 9 * 3600 * 1000);
+  return String(d.getUTCMonth() + 1).padStart(2,'0') + '.' + String(d.getUTCDate()).padStart(2,'0');
+}
+function setLatest(dateStr){
+  const el = $('#latestUp');
+  if(el && dateStr) el.textContent = dateStr;
+}
+function snapshotLatest(){
+  let max = '';
+  CHANNELS.forEach(c => [...(c.videos || []), ...(c.shorts || [])].forEach(v => { if(v.date && v.date > max) max = v.date; }));
+  return max ? max.slice(5).replace('-', '.') : '—';
+}
 
 /* ── 시작 ── */
-setupPlanets();
-renderPanels();
-measure();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  place(0, true);
-}else{
-  rafId = requestAnimationFrame(tick);
-}
-addEventListener('resize', () => { measure(); }, {passive:true});
-document.addEventListener('visibilitychange', () => {
-  if(document.hidden){ if(rafId) cancelAnimationFrame(rafId); rafId = null; }
-  else if(!rafId && !matchMedia('(prefers-reduced-motion: reduce)').matches){ last = 0; rafId = requestAnimationFrame(tick); }
-});
+renderIslands();
+renderLists();
+setLatest(snapshotLatest());
+let rt = null;
+addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(renderIslands, 180);
+}, {passive:true});
 
-/* 메인 채널 피드는 홈페이지의 매시간 갱신 파일을 그대로 사용 (실패해도 스냅샷 유지) */
+/* 메인 섬 피드는 홈페이지의 매시간 갱신 파일을 그대로 사용 (실패해도 스냅샷 유지) */
 (async () => {
   try{
     const r = await fetch('../home/feeds.json', {cache:'no-store'});
     if(!r.ok) return;
     const d = await r.json();
+    let newest = '';
     if(Array.isArray(d.videos) && d.videos.length){
       core.videos = d.videos.map(v => ({
         id: v.id, title: v.title, views: null,
         date: (v.published || '').slice(0, 10)
       }));
+      const t = Date.parse(d.videos[0].published || '');
+      if(!isNaN(t)) newest = kstDate(t);
     }
     if(Array.isArray(d.shorts) && d.shorts.length){
       core.shorts = d.shorts.map(v => ({id: v.id, title: v.title, views: null, date: (v.published || '').slice(0, 10)}));
     }
+    if(d.updatedAt){
+      const t = Date.parse(d.updatedAt);
+      if(!isNaN(t)){
+        const u = kstDate(t);
+        if(!newest || u > newest) newest = u;
+      }
+    }
+    if(newest) setLatest(newest);
   }catch(err){ /* 오프라인·CORS 등: 내장 스냅샷 사용 */ }
 })();
 </script>
