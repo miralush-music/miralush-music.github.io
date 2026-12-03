@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <meta name="theme-color" content="#06070f">
 <title>미라러쉬 유니버스 · MIRA LUSH UNIVERSE — 음악으로 만나는 미라러쉬의 우주</title>
 <meta name="description" content="16개의 채널이 저마다의 궤도에서 음악을 틀고 있는 미라러쉬의 우주. 행성을 눌러 오늘의 플레이리스트를 들어보세요.">
@@ -16,10 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:dark;
   --bg:#06070f;
   --ink:#f3ead9;
-  --muted:#a09cae;
-  --dim:#6f6c82;
+  --muted:#b4afc3;
+  --dim:#8f8ba0;
   --gold:#e8c78c;
   --gold-2:#f8e7c1;
   --gold-deep:#a8792f;
@@ -171,27 +174,32 @@ dl.stats dd{margin:0;font-family:var(--serif);font-size:14.5px;color:var(--gold-
 
 /* ── 히어로 ── */
 .hero{text-align:center;padding:8px 0 0;width:100%}
-.eyebrow{margin:0 0 10px;font-size:9.5px;letter-spacing:.46em;color:var(--gold);opacity:.72;text-indent:.46em}
+.eyebrow{margin:0 0 10px;font-size:9.5px;letter-spacing:.46em;color:#f6d79f;opacity:1;text-indent:.46em;text-shadow:0 0 14px rgba(255,199,110,.45)}
 h1.wordmark{
   margin:0;font-family:var(--serif);font-weight:600;line-height:.94;letter-spacing:.13em;text-indent:.13em;word-spacing:-.13em;
   font-size:clamp(34px,5.6vw,64px);
-  background:linear-gradient(178deg,#fff7e4 4%,#f2d8a4 40%,#e0b468 62%,#a9782f 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 6px 30px rgba(232,199,140,.22));
+  /* 단색 밝은 골드 + 발광: background-clip:text 나 필터 없이 어떤 모바일 브라우저에서도 어둡게 죽지 않게 */
+  color:#ffe8b3;
+  text-shadow:
+    0 0 1px rgba(255,247,225,.9),
+    0 0 18px rgba(255,206,124,.55),
+    0 0 46px rgba(255,170,80,.30),
+    0 2px 2px rgba(50,25,0,.35);
 }
 h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.56em;font-weight:500;margin-top:12px;
-  background:linear-gradient(90deg,#c9a569,#f8e7c1 50%,#c9a569);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  color:#fff3d1;
+  text-shadow:0 0 1px rgba(255,252,240,.9),0 0 16px rgba(255,226,170,.5),0 0 38px rgba(255,190,110,.25);}
 .tagline{
   margin:20px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(13px,2vw,17px);
-  letter-spacing:.06em;color:#e6d3ae;opacity:.92;
+  letter-spacing:.06em;color:#f8e9cd;opacity:1;text-shadow:0 0 16px rgba(255,200,120,.22);
 }
-.hero .sub{margin:7px auto 0;max-width:34em;font-size:12.5px;color:#918da2;letter-spacing:.01em}
+.hero .sub{margin:7px auto 0;max-width:34em;font-size:12.5px;color:#d3cee0;letter-spacing:.01em}
 
 /* ── 궤도 무대 ── */
 .stage{position:relative;width:100%;height:clamp(430px,57vh,620px);margin:2px 0 0}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:1px solid rgba(232,199,140,.11)}
-.ring.dash{border-style:dashed;border-color:rgba(232,199,140,.07)}
-.ring.glow{box-shadow:0 0 40px rgba(232,199,140,.05) inset}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);border:1px solid rgba(240,209,150,.26)}
+.ring.dash{border-style:dashed;border-color:rgba(240,209,150,.16)}
+.ring.glow{box-shadow:0 0 46px rgba(240,209,150,.10) inset}
 
 /* 중심 별 */
 .core{
@@ -200,15 +208,17 @@ h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.5
   border:0;background:none;padding:0;cursor:pointer;color:inherit;
 }
 .core .halo{
-  position:absolute;inset:-46%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(244,214,158,.30),rgba(244,214,158,.07) 42%,transparent 66%);
+  position:absolute;inset:-52%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,222,166,.46),rgba(255,214,150,.12) 44%,transparent 68%);
   animation:breathe 7s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.06);opacity:1}}
 .core .ball{
   position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 33% 27%,#fff8e6 0%,#f6dda7 18%,#e3b873 42%,#c08f43 62%,#6d4a1c 82%,#2a1a08 100%);
-  box-shadow:0 0 34px rgba(240,204,140,.5),0 0 110px rgba(240,204,140,.22),inset -14px -18px 34px rgba(0,0,0,.5),inset 10px 12px 26px rgba(255,244,214,.25);
+  background-color:#f3d49a;
+  background-image:radial-gradient(circle at 33% 27%,#fffaf0 0%,#ffe9b8 18%,#f6cf8a 42%,#dcab5c 62%,#8a6227 82%,#3d270c 100%);
+  background-size:100% 100%;background-repeat:no-repeat;
+  box-shadow:0 0 42px rgba(255,213,146,.68),0 0 130px rgba(255,196,120,.34),inset -14px -18px 34px rgba(0,0,0,.42),inset 10px 12px 26px rgba(255,247,224,.34);
   overflow:hidden;
 }
 .core .ball::before{
@@ -229,9 +239,8 @@ h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.5
 @keyframes spin{to{transform:rotate(360deg)}}
 .core .name{
   position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);white-space:nowrap;text-align:center;
-  padding:7px 15px 8px;border-radius:14px;background:rgba(8,9,18,.62);
-  border:1px solid rgba(232,199,140,.20);box-shadow:0 8px 26px rgba(0,0,0,.35);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:7px 15px 8px;border-radius:14px;background:rgba(8,9,18,.84);
+  border:1px solid rgba(246,215,159,.42);box-shadow:0 8px 26px rgba(0,0,0,.35);
 }
 .core .name b{display:block;font-family:var(--serif);font-size:12.5px;letter-spacing:.28em;color:var(--gold-2);text-indent:.28em;text-shadow:0 2px 12px #06070f,0 0 22px #06070f}
 .core .name small{display:block;font-size:9.5px;color:#b9ae97;letter-spacing:.06em;margin-top:1px;text-shadow:0 2px 10px #06070f,0 0 16px #06070f}
@@ -239,16 +248,22 @@ h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.5
 /* 행성 */
 .planet{
   position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;color:inherit;
-  transform:translate(-50%,-50%);z-index:10;will-change:left,top,transform;
+  transform:translate(-50%,-50%);z-index:10;
 }
 .planet .hit{position:absolute;inset:-9px;border-radius:50%;display:none}
+.planet .halo{
+  position:absolute;inset:-30%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);opacity:.9;
+}
 .planet .ball{
   position:absolute;inset:7px;border-radius:50%;overflow:visible;
-  background:radial-gradient(circle at 32% 26%,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
-  box-shadow:inset -4px -6px 11px rgba(0,0,0,.55),0 0 15px var(--glow);
+  background-color:var(--c2);
+  background-image:var(--ball,none),radial-gradient(circle at 32% 26%,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
+  background-size:100% 100%,100% 100%;background-repeat:no-repeat;
+  box-shadow:inset -4px -6px 11px rgba(0,0,0,.42),inset 3px 4px 9px rgba(255,255,255,.30),0 0 18px var(--glow),0 0 34px var(--glow);
   transition:transform .3s,box-shadow .3s;
 }
-.planet:hover .ball{transform:scale(1.18);box-shadow:inset -4px -6px 11px rgba(0,0,0,.5),0 0 26px var(--glow),0 0 8px 2px rgba(255,255,255,.22)}
+.planet:hover .ball{transform:scale(1.18);box-shadow:inset -4px -6px 11px rgba(0,0,0,.44),0 0 30px var(--glow),0 0 8px 2px rgba(255,255,255,.3)}
 .planet:focus-visible .ball{transform:scale(1.14);box-shadow:inset -4px -6px 11px rgba(0,0,0,.5),0 0 0 3px rgba(248,231,193,.6),0 0 26px var(--glow)}
 .planet:focus-visible{outline:none}
 .planet .lbl{
@@ -294,22 +309,24 @@ h1.wordmark .u{display:block;font-size:.44em;letter-spacing:.56em;text-indent:.5
 /* CTA */
 .cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-4px;padding-bottom:4px}
 button.enter{
-  display:inline-flex;align-items:center;gap:11px;padding:14px 34px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(255,246,220,.6);
-  background:linear-gradient(100deg,#e3bd7c,#f9e8c2 52%,#d4a75f);
-  color:#2a1c0b;font-size:14.5px;font-weight:700;letter-spacing:.06em;
-  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 rgba(232,199,140,0);transition:.28s;
+  display:inline-flex;align-items:center;gap:11px;padding:15px 36px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,250,235,.92);
+  background-color:#f7d99e;
+  background-image:linear-gradient(100deg,#f0cd8d,#fff7e0 52%,#ecc57f);
+  color:#241604;font-size:15px;font-weight:700;letter-spacing:.06em;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 26px rgba(255,206,128,.38);transition:.28s;
 }
-button.enter:hover,button.enter:focus-visible{transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 34px rgba(232,199,140,.42);outline:none}
-button.enter .arw{font-size:12px;opacity:.75}
+button.enter:hover,button.enter:focus-visible{transform:translateY(-2px);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 42px rgba(255,206,128,.6);outline:none}
+button.enter .arw{font-size:12px;opacity:.8}
 .cta-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
 .btn-ghost{
-  display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:999px;
-  border:1px solid var(--line-2);background:rgba(255,255,255,.035);color:var(--muted);
+  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.10);color:#f1ebde;
   font-size:11.5px;letter-spacing:.02em;cursor:pointer;transition:.24s;
 }
-.btn-ghost:hover,.btn-ghost:focus-visible{color:var(--gold-2);border-color:var(--line);background:rgba(232,199,140,.07);outline:none}
-.hint{margin:2px 0 0;font-size:10px;color:var(--dim);letter-spacing:.02em;text-align:center}
+.btn-ghost:hover,.btn-ghost:focus-visible{color:#fff6dd;border-color:rgba(255,235,190,.78);background:rgba(255,222,160,.16);outline:none}
+.hint{margin:2px 0 0;font-size:10px;color:#b8b2c6;letter-spacing:.02em;text-align:center}
 
 /* 푸터 */
 footer{border-top:1px solid rgba(255,255,255,.055);margin-top:8px;padding:20px 0 28px;text-align:center;font-size:11px;color:var(--dim)}
@@ -598,16 +615,16 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var
 const CHANNELS = [{"key":"MiraLush","name":"Mira Lush","handle":"@MiraLush","url":"https://www.youtube.com/@MiraLush","genre":"감성 재즈 · 로파이","desc":"그냥 틀어놓기만 해도 좋은 음악, 미라러쉬의 메인 채널","followers":16800,"views":639,"theme":"gold","shape":"gas","tier":"core","size":112,"start":-90,"dir":1,"videos":[{"id":"XhArM_AqoZQ","title":"☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악","views":76,"date":"2026-12-02"},{"id":"Xi-pZr-XZtY","title":"☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악","views":275,"date":"2026-12-01"},{"id":"Mk09-NctFB8","title":"🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room","views":288,"date":"2026-11-30"}],"shorts":[{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","views":132,"date":"2026-12-03"},{"id":"9Ahl2m3P0LY","title":"서운했던 하루 끝에, 잠깐 쉬어 가세요 #shorts","views":243,"date":"2026-12-02"},{"id":"69w9Nq-TOug","title":"봄을 기다리는 당신에게 #shorts","views":261,"date":"2026-12-01"}]},{"key":"golmokhouse","name":"golmokhouse","handle":"@golmokhouse","url":"https://www.youtube.com/@golmokhouse","genre":"골목 재즈 · 포크","desc":"골목하우스의 겨울 산책 플레이리스트","followers":32,"views":122,"theme":"amber","shape":"has-ring","tier":"inner","size":36,"start":-90,"dir":1,"videos":[{"id":"xdE-qbtAgl8","title":"🪟 창밖에 눈 내리는 밤, playlist \"벽난로 앞에 앉아 있는 것처럼 포근해지는\" Snow On Your Collar ☕ 골목하우스의 겨울 산책 🎧","views":6,"date":"2026-12-02"},{"id":"mNTbcwllwNk","title":"🏡 눈 덮인 밤의 작은 집, playlist \"둘이 걷던 겨울 골목이 생각나는 밤\" Pat-a-Pan ☕ 골목하우스의 겨울 산책 🎧","views":40,"date":"2026-12-01"},{"id":"jwZfj-4kT9I","title":"❄️ 눈 내리는 불빛 거리, playlist \"퇴근길 골목에 불이 켜질 때 듣고 싶은 노래\" Our Love Is Born ☕ 골목하우스의 겨울 산책 🎧","views":76,"date":"2026-11-30"}],"shorts":[{"id":"jsn0wYfzEJQ","title":"털실 담요처럼 포근한 밤 🧶 | Wrapped in Woolen Warmth | 골목하우스 · golmokhouse ♪ The Woolen Embrace #shorts","views":23,"date":"2026-12-03"},{"id":"HAc7IlcNBME","title":"별 따라 걷는 크리스마스 밤길 ⭐ | Following the Christmas Star | 골목하우스 · golmokhouse ♪ We Three Kings #shorts","views":0,"date":"2026-12-02"},{"id":"k2FxSP-iJhg","title":"창문에 꼬마전구 켜는 저녁 💡 | Evening of Window Lights | 골목하우스 · golmokhouse ♪ String Of Lights #shorts","views":50,"date":"2026-12-02"}]},{"key":"JoseonMedley","name":"조선 메들리","handle":"@JoseonMedley","url":"https://www.youtube.com/@JoseonMedley","genre":"트로트 메들리","desc":"엄마 아빠가 춤추시던 신나는 트로트 메들리","followers":17,"views":261,"theme":"rose","shape":"gas","tier":"inner","size":33,"start":-30,"dir":1,"videos":[{"id":"GLmAb73NNVU","title":"엄마 아빠 춤추시던 그 노래 💃 신나는 트롯 메들리 11시간 | Parents’ 11-Hour Trot Dance Medley | 조선 메들리 · Joseon Medley","views":76,"date":"2026-12-02"},{"id":"4p8Y2caYvVE","title":"관광버스 타면 무조건 나오는 그 느낌 🚌 트롯 메들리 11시간 | Tour Bus Trot: 11 Hours | 조선 메들리 · Joseon Medley","views":116,"date":"2026-12-01"},{"id":"xdNL8H-2S64","title":"🚌 운전할 때 듣는 그 시절 뽕짝 트롯 메들리 논스톱 11시간","views":69,"date":"2026-11-30"}],"shorts":[{"id":"pxo37fKBkR8","title":"휴게소 들르면 꼭 흘러나오던 그 노래 | That Ever-Present Rest Stop Song | 조선 메들리 · Joseon Medley ♪ 미용실 언니 #shorts","views":373,"date":"2026-12-03"},{"id":"cMs2rziD5UQ","title":"고속도로 달릴 때 틀면 졸음 싹 🚗 | 회관 #shorts","views":1238,"date":"2026-12-01"},{"id":"DTGh2UCb1zk","title":"잔칫날 마당에 울려 퍼지던 그 가락 | 고무줄놀이 #shorts","views":280,"date":"2026-11-30"}]},{"key":"JoseonTrotGayo","name":"조선 트롯가요","handle":"@JoseonTrotGayo","url":"https://www.youtube.com/@JoseonTrotGayo","genre":"트로트 · 7080","desc":"다방에서 흐르던 옛날 트로트","followers":12,"views":124,"theme":"red","shape":"ice","tier":"inner","size":31,"start":30,"dir":1,"videos":[{"id":"zZZ9YgzEfqg","title":"7080 다방에서 흐르던 그 노래 ☕ 옛날 트로트 11시간 | 11-Hour ’70s–’80s Café Trot | 조선 트롯가요 · Joseon Trot Gayo","views":0,"date":"2026-12-02"},{"id":"EAZ3CVgcPVg","title":"한 소절만 들어도 마음이 울리는 그 시절 트로트 11시간 | 11 Hours of Heartfelt Trot | 조선 트롯가요 · Joseon Trot Gayo","views":40,"date":"2026-12-01"},{"id":"wuVRqzxJsTs","title":"🛼 롤러장 불빛 아래 그 시절, 신나게 흐르는 시티팝 트롯 | 트로트 플레이리스트 8시간","views":84,"date":"2026-11-30"}],"shorts":[{"id":"Y0yLgYS4jhk","title":"창밖에 비 내리던 밤, 다방에서 듣던 노래 ☔ | Rainy Night Café Songs | 조선 트롯가요 · Joseon Trot Gayo ♪ 작업복 #shorts","views":232,"date":"2026-12-03"},{"id":"6jAzuS0fHL4","title":"첫사랑에게 편지 쓰던 밤의 노래 💌 | 남대문 시장 #shorts","views":333,"date":"2026-12-01"},{"id":"iBP984ZFvLc","title":"문득 그 사람이 생각나는 밤의 노래 | 포니 드라이브 #shorts","views":399,"date":"2026-11-30"}]},{"key":"YoakeRadioFM","name":"Yoake Radio FM","handle":"@YoakeRadioFM","url":"https://www.youtube.com/@YoakeRadioFM","genre":"시티팝 · 칠팝","desc":"도쿄의 늦은 밤, 일본 칠팝과 R&B","followers":7,"views":600,"theme":"blue","shape":"has-ring","tier":"inner","size":30,"start":90,"dir":1,"videos":[{"id":"HIcs4zTqitQ","title":"🌙 막차가 끊기면, 세탁기 유리엔 내 얼굴만 | 도쿄 일본 칠팝·R&B 제이팝","views":86,"date":"2026-12-01"},{"id":"ECjKBULDDi8","title":"한 정거장만 더 갈까요? 🌙 도쿄의 늦은 밤, 일본 칠팝·R&B 감성 제이팝","views":408,"date":"2026-11-29"},{"id":"_ye1dK5qBFM","title":"🌃 붉은 불빛이 번지는 밤, 계단 위에서 카메라를 내려다봐요 | 도쿄 밤의 일본 칠팝·R&B 제이팝","views":106,"date":"2026-11-28"}],"shorts":[{"id":"a1SZjQZXp4g","title":"비 내리는 바닷가에 잠깐 쉬어 가요 🌧️ | 雨の海辺でひと休み | Unwind by the Rainy Sea | Yoake Radio FM #shorts","views":12,"date":"2026-12-03"},{"id":"wSgkfm9D-1A","title":"오늘 밤은 이 노래로 마무리 | 今夜はこの曲で締めくくり | End Tonight With This Song | Yoake Radio FM #shorts","views":66,"date":"2026-12-02"},{"id":"kQX4u9gU3jM","title":"창밖 네온이 번지는 밤의 노래 | 歩道橋で待ち合わせ #shorts","views":404,"date":"2026-11-29"}]},{"key":"RedJazzCorner","name":"RedJazzCorner","handle":"@RedJazzCorner","url":"https://www.youtube.com/@RedJazzCorner","genre":"재즈 · 크리스마스","desc":"붉은 조명 아래, 겨울 재즈 피아노","followers":5,"views":82,"theme":"red","shape":"gas","tier":"inner","size":27,"start":210,"dir":1,"videos":[{"id":"f-ca-e374F4","title":"❄️ 창밖엔 눈 덮인 숲, 창가엔 그랜드 피아노 — 크리스마스 재즈 | A Parlor Piano in Winter","views":2,"date":"2026-12-02"},{"id":"5p7yMFhra4I","title":"🎹 빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈 | The Grand Lobby at Snowfall","views":36,"date":"2026-12-01"},{"id":"M_KYXQbZOvQ","title":"🚲 빨간 자전거가 기댄 눈 덮인 운하 길, 아침을 여는 재즈 | Morning Along the Canal","views":44,"date":"2026-11-30"}],"shorts":[{"id":"DuidbF7dzoo","title":"Late-night booth, soft brass glow 🎺 | Soft Brass After Midnight | 레드재즈코너 · Red Jazz Corner #shorts","views":4,"date":"2026-12-03"},{"id":"xch174VCKog","title":"Red wheels rolling by the canal 🚲 | Canal-Side Swing Ride | 레드재즈코너 · Red Jazz Corner #shorts","views":50,"date":"2026-12-02"},{"id":"yLRgAA35yTo","title":"A baritone hum under brass lamps 🎷 | Baritone Under Brass Lamps | 레드재즈코너 · Red Jazz Corner #shorts","views":158,"date":"2026-12-02"}]},{"key":"soomiyaroom","name":"Soomiya Room","handle":"@soomiyaroom","url":"https://www.youtube.com/@soomiyaroom","genre":"재즈 · 보사노바","desc":"기도와 쉼을 위한 재즈·보사노바","followers":null,"views":104,"theme":"ice","shape":"ice","tier":"outer","size":24,"start":-72,"dir":1,"videos":[{"id":"-aFlPejheGM","title":"☕ Safe Harbor | John 16:33 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":1,"date":"2026-12-02"},{"id":"kqfG-_juRNg","title":"☕ Gentle Dawn | John 14:18 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":50,"date":"2026-12-01"},{"id":"6zF3ruHuZEA","title":"☕ Calm Hope | Matthew 11:28 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":53,"date":"2026-11-30"}],"shorts":[{"id":"TM60OXrWjJ4","title":"A little jazz, a lot of hope ☀️ | A Little Jazz, More Hope | 수미야룸 · Soomiya Room #shorts","views":0,"date":"2026-12-03"},{"id":"NGKqYjA48RQ","title":"Lay it down, rest is calling 🛏️ | When Rest Is Calling | 수미야룸 · Soomiya Room #shorts","views":442,"date":"2026-12-02"},{"id":"qEsfXHQDxaw","title":"Every footstep leads you home 🏡 | Footsteps Coming Home | 수미야룸 · Soomiya Room #shorts","views":53,"date":"2026-12-02"}]},{"key":"AfternoonParisJazz","name":"Afternoon Paris Jazz","handle":"@AfternoonParisJazz","url":"https://www.youtube.com/@AfternoonParisJazz","genre":"파리 카페 재즈","desc":"파리 카페의 오후, 잔잔한 재즈","followers":3,"views":35,"theme":"rose","shape":"has-ring","tier":"outer","size":23,"start":-36,"dir":1,"videos":[{"id":"l8z5RWBgTj4","title":"🎄 김 오르는 잔을 들고 올려다보는 파리 카페의 밤 | 파리 카페 밤 스무스 재즈","views":25,"date":"2026-12-01"},{"id":"bbSdZSUkthI","title":"젖은 소매부터 닦아요, 햇살 드는 자리는 비워 뒀어요 | 파리 카페 모닝 재즈 ☕","views":2,"date":"2026-11-29"},{"id":"BkutmUIZT0U","title":"🥐 에펠탑이 보이는 파리의 야외 테라스에서 아침 커피를 마셔요 | 파리 카페 재즈","views":8,"date":"2026-11-28"}],"shorts":[{"id":"LO4YSuQ1nWg","title":"나만의 테이블, 파리의 오후 한 잔 ☕ | A Table for Myself in Paris | 애프터눈파리재즈 · Afternoon Paris Jazz #shorts","views":370,"date":"2026-12-02"},{"id":"H2o18md7i3A","title":"크루아상과 재즈 한 곡 | A Croissant and Some Jazz | 애프터눈파리재즈 · Afternoon Paris Jazz ♪ Keep the Stripe #shorts","views":146,"date":"2026-12-02"},{"id":"MQBRP4lcYnc","title":"센강 산책길에 듣는 재즈 | A Place for the Cane #shorts","views":72,"date":"2026-11-29"}]},{"key":"TokyoKissaLofi","name":"Tokyo Kissa Lofi","handle":"@TokyoKissaLofi","url":"https://www.youtube.com/@TokyoKissaLofi","genre":"로파이 · 시티팝","desc":"킷사텐 창가의 로파이 힙합","followers":3,"views":29,"theme":"teal","shape":"gas","tier":"outer","size":22,"start":0,"dir":1,"videos":[{"id":"4BhAI2Rzc3g","title":"🏮 등불이 젖은 골목을 비추고 난간에 기대어 캔을 든 밤 | 📖 포근한 로파이 힙합 · 공부·작업용","views":28,"date":"2026-12-01"},{"id":"0B1pINBLxHQ","title":"일요일 밤, 건너편 창에도 아직 불이 켜져 있다 | 도쿄 로파이 힙합 · 공부·작업용 🌙","views":0,"date":"2026-11-29"},{"id":"q5s3KQy6ORo","title":"🌧️ 촉촉하게 젖은 밤골목 벽에 기대어 하늘을 올려다본다 | 가을비 내리는 밤, 노트 끝 한 칸은 내일을 위해 ☔ 도쿄 로파이 힙합","views":1,"date":"2026-11-28"}],"shorts":[{"id":"OiqFnmqlkM8","title":"킷사텐 유리창에 맺힌 빗방울 | 喫茶店の窓に雨粒 | Raindrops on the Kissa Window | Tokyo Kissa Lofi #shorts","views":15,"date":"2026-12-02"},{"id":"GcGTID-cxJs","title":"커피 한 잔과 로파이 한 곡 | 活字のくぼみ #shorts","views":72,"date":"2026-12-01"},{"id":"lPyf8rhexC8","title":"비 오는 오후, 킷사텐 창가에서 | 神保町の返却口 #shorts","views":86,"date":"2026-11-29"}]},{"key":"PuddlePianoJazz","name":"Puddle Piano Jazz","handle":"@PuddlePianoJazz","url":"https://www.youtube.com/@PuddlePianoJazz","genre":"피아노 재즈","desc":"비 오는 밤 창가의 피아노 재즈","followers":null,"views":18,"theme":"blue","shape":"ice","tier":"outer","size":21,"start":36,"dir":1,"videos":[{"id":"vcS-qGvekqc","title":"🕯️ 붉은 목도리를 두르고 카페 창가에서 잔을 드는 비 오는 밤 | 잔잔한 빗날 재즈","views":1,"date":"2026-12-03"},{"id":"Y9wOznGkOK4","title":"빗소리 짙어질 무렵 ☔ 이삿짐 상자 곁에 남은 노란 코트 | 창가 감성 스무스 재즈","views":4,"date":"2026-12-01"},{"id":"M8TsGxPbsnQ","title":"🎷 빗소리 젖은 창가에 커피잔을 내려놓는 밤 | 비 오는 날 스무스 재즈","views":13,"date":"2026-11-29"}],"shorts":[{"id":"COooa6XcrPU","title":"잠들기 전 듣는 빗소리 재즈 | Rain Sounds and Bedtime Jazz | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":32,"date":"2026-12-03"},{"id":"A8a0Zxik1bI","title":"젖은 우산 접고 듣는 재즈 한 곡 ☔ | Jazz After the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":199,"date":"2026-12-02"},{"id":"1XSH3URNVkE","title":"빗소리 사이로 번지는 피아노 🎹 | Piano Through the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":173,"date":"2026-12-02"}]},{"key":"SideBDiary","name":"Side B Diary","handle":"@SideBDiary","url":"https://www.youtube.com/@SideBDiary","genre":"인디 · 감성","desc":"B면에 적어 둔 듯한 조용한 음악","followers":4,"views":1,"theme":"violet","shape":"moon","tier":"outer","size":21,"start":72,"dir":1,"videos":[{"id":"htPEDDWiKqs","title":"🕯️ 머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤 | 포근한 크리스마스 7080 올드팝풍","views":0,"date":"2026-12-02"},{"id":"dEQMjI3OYrY","title":"바닥에 쏟아진 단추, 같이 주울래요? 📻 7080 올드팝풍 발라드","views":1,"date":"2026-11-30"},{"id":"ry-5dc1TLO4","title":"📻 따스한 햇살이 드는 방 안에 턴테이블이 놓여 있다 | 7080 올드팝 감성","views":0,"date":"2026-11-28"}],"shorts":[{"id":"3ZMxZmUNgNQ","title":"빗소리와 턴테이블, 그리고 이 노래 | Rain, Turntable, and This Song | 사이드비다이어리 · Side B Diary #shorts","views":105,"date":"2026-12-03"},{"id":"y34eCiCUa6c","title":"엄마가 끓이던 자두잼 냄새 같은 노래 🍑 | Smells Like Plum Jam at Home | 사이드비다이어리 · Side B Diary ♪ Damson Jam #shorts","views":332,"date":"2026-12-02"},{"id":"a0VPNgo74N8","title":"노란 차양 아래 기다리던 오후 ☂️ | Under the Yellow Awning | 사이드비다이어리 · Side B Diary ♪ The Yellow Awning #shorts","views":321,"date":"2026-12-02"}]},{"key":"JoseonK-Gayo","name":"조선 K가요","handle":"@JoseonK-Gayo","url":"https://www.youtube.com/@JoseonK-Gayo","genre":"K가요 · 옛 노래","desc":"눈 내리는 장터, 그리운 K가요","followers":null,"views":0,"theme":"green","shape":"ice","tier":"outer","size":20,"start":108,"dir":1,"videos":[{"id":"OYnWCM4OUA8","title":"🌰 눈 내리는 장터에서 군밤 굽는 저녁, 옛날이 그리워지는 K가요","views":0,"date":"2026-12-02"},{"id":"bYZZ2W_v58Y","title":"🍚 밥솥 불 켜진 집으로 가는 골목, 보고 싶은 마음을 담은 K가요","views":0,"date":"2026-12-01"},{"id":"_aShAj7fyTg","title":"버스 창에 낀 서리를 닦아 본 적 있나요? | 가야금·해금 국악 퓨전 팝 🍂","views":0,"date":"2026-11-30"}],"shorts":[{"id":"Ri0gtIC1OfI","title":"CD 플레이어로 밤새 돌려 듣던 노래 | 서리 #shorts","views":146,"date":"2026-12-02"},{"id":"E-M1gcExD8Q","title":"국악과 팝이 만난 노래 | 국자 #shorts","views":517,"date":"2026-11-29"}]},{"key":"JoseonK-Pop","name":"Joseon K-Pop","handle":"@JoseonK-Pop","url":"https://www.youtube.com/@JoseonK-Pop","genre":"K-POP","desc":"준비 중인 조선 K-POP 채널","followers":null,"views":0,"theme":"violet","shape":"gas","tier":"outer","size":18,"start":144,"dir":1,"videos":[],"shorts":[{"id":"IoRFRRw9E4g","title":"공부하다 지칠 때 듣는 신나는 노래 | Upbeat Songs for Study Fatigue | 조선 케이팝 · Joseon K-Pop ♪ 버스가 너무 빨라 #shorts","views":333,"date":"2026-12-02"}]},{"key":"JoseonOST","name":"조선 OST","handle":"@JoseonOST","url":"https://www.youtube.com/@JoseonOST","genre":"조선 OST","desc":"준비 중인 조선 OST 채널","followers":null,"views":0,"theme":"sand","shape":"has-ring","tier":"outer","size":18,"start":180,"dir":1,"videos":[],"shorts":[{"id":"rnatmts95yY","title":"드라마 첫 회 오프닝 같은 노래 | Like a Drama Pilot’s Opening | 조선 OST · Joseon OST ♪ 정류장을 지나쳐 #shorts","views":682,"date":"2026-12-02"}]},{"key":"고르면보여요","name":"고르면 보여요","handle":"@고르면보여요","url":"https://www.youtube.com/@고르면보여요","genre":"쇼츠 · 추천","desc":"골라 보는 짧은 음악 쇼츠","followers":4,"views":0,"theme":"rose","shape":"moon","tier":"outer","size":17,"start":216,"dir":1,"videos":[],"shorts":[{"id":"Z6oQPz9Fi7g","title":"숲속 길 하나만 고르면? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-03"},{"id":"oN3A8MGEgH8","title":"해돋이 명소 하나만! 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":336,"date":"2026-12-02"},{"id":"YI5NIh8Gvrg","title":"놀이공원 첫 번째 놀이기구는? 🤔 고르면 보여요 #심리게임 #재미로보는 #shorts","views":196,"date":"2026-12-02"}]},{"key":"알고먹으면더맛있다","name":"알고 먹으면 더 맛있다","handle":"@알고먹으면더맛있다","url":"https://www.youtube.com/@알고먹으면더맛있다","genre":"쇼츠 · 먹거리","desc":"알고 먹으면 더 맛있는 먹거리 이야기","followers":null,"views":0,"theme":"amber","shape":"gas","tier":"outer","size":17,"start":252,"dir":1,"videos":[],"shorts":[{"id":"vPjRfyHIzts","title":"식혜 vs 수정과, 오늘 마실 건? 🥤 #둘중뭐먹지 #shorts","views":20,"date":"2026-12-03"},{"id":"IeZI3YaG8oE","title":"돈가스는 왜 '돈가스'일까? 🍽️ #알고보니유래 #shorts","views":96,"date":"2026-12-02"},{"id":"LH5NNCCj_o8","title":"돈가스 vs 스파게티, 오늘 점심은? 🍝 #둘중뭐먹지 #shorts","views":104,"date":"2026-12-02"}]}];
 
 const THEMES = {
-  gold:   ['#fff4d8','#e6c283','#7d5620','rgba(232,199,140,.55)'],
-  blue:   ['#d8ecff','#5b96da','#17315f','rgba(105,166,255,.42)'],
-  ice:    ['#eaf7ff','#8fc7e8','#2a5470','rgba(150,214,255,.40)'],
-  rose:   ['#ffe4e6','#d985a0','#5e2438','rgba(232,140,168,.42)'],
-  amber:  ['#ffedcf','#dfa45f','#6b3f18','rgba(240,178,105,.45)'],
-  teal:   ['#dcfff7','#66bfae','#164a45','rgba(110,220,200,.38)'],
-  violet: ['#eee4ff','#a487d8','#3a2a63','rgba(168,140,232,.42)'],
-  red:    ['#ffdcd2','#d4705c','#5c1f18','rgba(232,120,100,.40)'],
-  sand:   ['#f7efe0','#c9b08a','#574830','rgba(220,204,175,.38)'],
-  green:  ['#e6f7d8','#88b878','#284d24','rgba(140,200,120,.36)']
+  gold:   ['#fff8e6','#f0cf90','#a87a35','rgba(255,213,146,.62)'],
+  blue:   ['#e4f2ff','#6fa8e6','#2a4a80','rgba(120,180,255,.55)'],
+  ice:    ['#f2fbff','#a5d8f2','#3a6885','rgba(160,222,255,.52)'],
+  rose:   ['#ffeaec','#e695ae','#7a3049','rgba(245,155,182,.55)'],
+  amber:  ['#fff3da','#ebae6a','#8a5524','rgba(250,190,120,.58)'],
+  teal:   ['#e8fffa','#76cebc','#1f5a54','rgba(120,235,212,.52)'],
+  violet: ['#f4ecff','#b296e4','#4b3778','rgba(180,152,245,.55)'],
+  red:    ['#ffe6de','#e2826b','#7a2c22','rgba(245,135,112,.52)'],
+  sand:   ['#fbf4e8','#d8c19b','#6e5c40','rgba(232,216,185,.50)'],
+  green:  ['#ecfbe0','#9ac888','#345c2f','rgba(155,215,135,.50)']
 };
 
 const $ = (s, el=document) => el.querySelector(s);
@@ -666,8 +683,23 @@ document.addEventListener('error', e => {
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(loop);
 })();
 
+/* 행성·별의 빛나는 원반을 SVG 배경 이미지로도 넣어 둡니다.
+   삼성 인터넷 등 강제 다크모드가 CSS 그라데이션(배경)을 어둡게 바꿔 버려도
+   이미지로 그린 원반은 밝은 색 그대로 남기 때문입니다. */
+function discSvg(stops, cx, cy){
+  const body = stops.map(p => '<stop offset="' + p[0] + '" stop-color="' + p[1] + '"/>').join('');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+    '<defs><radialGradient id="g" cx="' + cx + '%" cy="' + cy + '%" r="82%">' + body + '</radialGradient></defs>' +
+    '<circle cx="50" cy="50" r="50" fill="url(#g)"/></svg>';
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+
 /* ── 행성 배치 ── */
 function setupPlanets(){
+  const coreBall = document.querySelector('#core .ball');
+  if(coreBall){
+    coreBall.style.backgroundImage = discSvg([[0,'#fffaf0'],[.18,'#ffe9b8'],[.42,'#f6cf8a'],[.62,'#dcab5c'],[.82,'#8a6227'],[1,'#3d270c']], 33, 27);
+  }
   CHANNELS.forEach(c => {
     if(c.tier === 'core') return;
     const th = THEMES[c.theme] || THEMES.gold;
@@ -679,9 +711,10 @@ function setupPlanets(){
     b.style.setProperty('--c2', th[1]);
     b.style.setProperty('--c3', th[2]);
     b.style.setProperty('--glow', th[3]);
+    b.style.setProperty('--ball', discSvg([[0,th[0]],[.46,th[1]],[1,th[2]]], 32, 26));
     if(c.shape === 'has-ring') b.style.setProperty('--rc', th[1]);
     b.setAttribute('aria-label', c.name + ', ' + c.genre + ', 최신 음악 열기');
-    b.innerHTML = '<span class="hit" aria-hidden="true"></span><span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
+    b.innerHTML = '<span class="hit" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span><span class="ball" aria-hidden="true"></span><span class="lbl">' + esc(c.name) + '</span>';
     b.addEventListener('pointerenter', () => showTip(c));
     b.addEventListener('pointerleave', hideTip);
     b.addEventListener('focus', () => showTip(c));
@@ -700,8 +733,8 @@ function measure(){
   cx = W / 2; cy = H / 2;
   const base = Math.min(W, H * 1.62);
   const mob = W < 680;
-  innerR = { x: base * (mob ? 0.245 : 0.250), y: base * (mob ? 0.300 : 0.180) };
-  outerR = { x: base * (mob ? 0.400 : 0.408), y: base * (mob ? 0.380 : 0.220) };
+  innerR = { x: base * (mob ? 0.255 : 0.250), y: base * (mob ? 0.335 : 0.185) };
+  outerR = { x: base * (mob ? 0.398 : 0.408), y: base * (mob ? 0.450 : 0.225) };
   const r1 = $('#ring1'), r2 = $('#ring2'), r3 = $('#ring3');
   r1.style.width = (innerR.x * 2) + 'px'; r1.style.height = (innerR.y * 2) + 'px';
   r2.style.width = (outerR.x * 2) + 'px'; r2.style.height = (outerR.y * 2) + 'px';
@@ -717,13 +750,13 @@ function place(dt, absolute){
     const x = cx + Math.cos(c.angle) * R.x;
     const y = cy + Math.sin(c.angle) * R.y;
     const depth = (Math.sin(c.angle) + 1) / 2;
-    const sc = (c.tier === 'inner' ? 0.82 : 0.78) + 0.30 * depth;
+    const sc = ((c.tier === 'inner' ? 0.84 : 0.80) + 0.30 * depth) * (W < 680 ? 1.22 : 1);
     c.el.style.left = x.toFixed(1) + 'px';
     c.el.style.top = y.toFixed(1) + 'px';
     c.el.style.transform = 'translate(-50%,-50%) scale(' + sc.toFixed(3) + ')';
     c.el.style.zIndex = 10 + Math.round(depth * 14);
-    c.el.style.opacity = (0.58 + 0.42 * depth).toFixed(2);
-    c.el.style.filter = 'brightness(' + (0.70 + 0.38 * depth).toFixed(2) + ')';
+    c.el.style.opacity = (0.88 + 0.12 * depth).toFixed(2);
+    c.el.style.filter = 'brightness(' + (0.96 + 0.18 * depth).toFixed(2) + ')';
     c.x = x; c.y = y;
   }
   positionTip();
