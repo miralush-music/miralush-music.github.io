@@ -92,7 +92,9 @@ nav.mainnav .on::after{content:"";display:block;height:1px;margin-top:5px;backgr
 
 /* ── 레이아웃 ── */
 main.layout{
-  display:grid;grid-template-columns:236px minmax(0,1fr) 248px;gap:22px;
+  display:grid;grid-template-columns:236px minmax(0,1fr) 248px;
+  grid-template-areas:"left cosmos right";
+  gap:22px;
   align-items:start;padding:10px 0 26px;
 }
 .panel{display:flex;flex-direction:column;gap:14px;min-width:0}
