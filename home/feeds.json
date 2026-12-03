@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "0dwwnyLvkK0",
+      "title": "☕ 그냥 틀어놓기만 해도, 설레는 마음이 반짝이는 음악",
+      "url": "https://www.youtube.com/watch?v=0dwwnyLvkK0",
+      "published": "2026-12-03T22:00:23+00:00",
+      "thumb": "https://i.ytimg.com/vi/0dwwnyLvkK0/hq720.jpg"
+    },
+    {
       "id": "XhArM_AqoZQ",
       "title": "☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악",
       "url": "https://www.youtube.com/watch?v=XhArM_AqoZQ",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=Xi-pZr-XZtY",
       "published": "2026-12-01T22:00:22+00:00",
       "thumb": "https://i.ytimg.com/vi/Xi-pZr-XZtY/hq720.jpg"
-    },
-    {
-      "id": "Mk09-NctFB8",
-      "title": "🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room",
-      "url": "https://www.youtube.com/watch?v=Mk09-NctFB8",
-      "published": "2026-11-30T22:00:27+00:00",
-      "thumb": "https://i.ytimg.com/vi/Mk09-NctFB8/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/9Ahl2m3P0LY/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-03T10:10:56Z"
+  "updatedAt": "2026-12-03T22:12:55Z"
 }
