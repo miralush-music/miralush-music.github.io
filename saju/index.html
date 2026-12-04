@@ -734,7 +734,7 @@ if (typeof module !== 'undefined') module.exports = {computeSaju:computeSaju, so
     lines.push('태어난 날을 뜻하는 일간 ' + dm.sg + '은 ' + dayDesc[dm.se] + '이고, 사주에서 나를 가리키는 자리로 봅니다.');
     if (!s.hasTime) lines.push('태어난 시각을 몰라 시주는 비워 두었습니다. 시각을 알면 여덟 글자가 완성됩니다.');
     $('reading').innerHTML = lines.map(function(t){ return '<p>' + t + '</p>'; }).join('') +
-      (s.nearMin < 60 ? '<p style="color:#f4cf92">태어난 시각이 절기 경계에서 ' + Math.round(s.nearMin) + '분 안쪽입니다. 만세력에 따라 월주가 달라질 수 있으니 참고만 해 주세요.</p>' : '') +
+      (s.nearMin < 60 ? '<p style="color:#f4cf92">태어난 시각이 절기 경계와 ' + Math.round(s.nearMin) + '분 차이입니다. 만세력에 따라 월주가 달라질 수 있으니 참고만 해 주세요.</p>' : '') +
       (s.dst ? '<p style="color:#f4cf92">1987~1988년 서머타임 기간 출생입니다. 당시 시계는 1시간 앞당겨져 있었으므로, 실제 태어난 시각을 넣어 주세요.</p>' : '');
 
     /* 절기 안내 */
