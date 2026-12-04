@@ -1343,7 +1343,7 @@ async function start(THREE) {
   canvas.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
     dragging = true; pointerId = e.pointerId; lastX = e.clientX; lastY = e.clientY; pointerMoved = 0;
-    canvas.setPointerCapture?.(e.pointerId);
+    try { canvas.setPointerCapture?.(e.pointerId); } catch (err) { /* 무시 */ }
     canvas.focus?.();
     hideHint();
   });
@@ -1395,7 +1395,7 @@ async function start(THREE) {
     const r = stick.getBoundingClientRect();
     stickCenter = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     moveStick(e.clientX, e.clientY);
-    stick.setPointerCapture?.(e.pointerId);
+    try { stick.setPointerCapture?.(e.pointerId); } catch (err) { /* 캡처를 못 해도 그대로 동작 */ }
     hideHint();
     e.preventDefault();
   });
