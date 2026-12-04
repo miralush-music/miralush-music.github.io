@@ -400,7 +400,7 @@ main{
   .vol input{width:96px}
   .yt{grid-area:yt;justify-self:end;font-size:11px;padding-bottom:2px}
   .yt-host{display:none;position:fixed;right:12px;bottom:calc(var(--player-h) + 10px);z-index:14}
-  .yt-host.playing{display:block}
+  .yt-host.playing:not(.yt-error){display:block}
   .yt-host iframe{width:96px;height:54px;box-shadow:0 8px 20px rgba(6,36,58,.25)}
   .toast{bottom:calc(var(--player-h) + 14px);font-size:12px}
 }
