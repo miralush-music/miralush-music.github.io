@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8fd3ef">
+<title>미라러쉬 아일랜드 · 음표 정원 | MIRA LUSH NOTE GARDEN</title>
+<meta name="description" content="음악을 틀어 두면 음표가 하나씩 흘러와요. 모은 음표로 섬을 꾸미고, 모은 곡을 도감에서 바로 들어 보세요.">
+<meta property="og:title" content="MIRA LUSH · 음표 정원">
+<meta property="og:description" content="음표를 모아 섬을 꾸미고, 모은 곡을 도감에서 들어 보는 작은 음악 게임.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234cb4df'/%3E%3Cellipse cx='32' cy='47' rx='21' ry='8' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='42' rx='15' ry='8' fill='%238fd07a'/%3E%3Cpath d='M40 16v16a6 6 0 1 1-4-5.7V19l-9 2v14a6 6 0 1 1-4-5.7V17z' fill='%23fff6d8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="app">
+  <noscript><p style="padding:20px;text-align:center;font-size:14px">이 게임은 자바스크립트를 켜야 움직여요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <header class="hud">
+    <div class="brand">
+      <b>Mira Lush</b>
+      <span>음표 정원<small>NOTE GARDEN</small></span>
+    </div>
+    <div class="wallet" aria-live="polite">
+      <span class="note-glyph" aria-hidden="true">♪</span>
+      <b id="noteCount">0</b>
+      <small id="rateLine">음악을 틀면 모여요</small>
+    </div>
+    <div class="hud-btns">
+      <button class="pill" id="phaseBtn" type="button" title="하늘 바꾸기">☀ 낮</button>
+      <button class="pill ghost" id="resetBtn" type="button" title="처음부터 다시">↺ 처음부터</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage is-day" id="stage" aria-label="미라러쉬 섬">
+      <div class="sky-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="stars"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+      <div class="sea-art" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="island" id="island">
+        <svg class="island-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f8e9bb"/><stop offset="1" stop-color="#e6cf95"/>
+            </linearGradient>
+            <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a9e28c"/><stop offset="1" stop-color="#7ec46c"/>
+            </linearGradient>
+            <radialGradient id="sunny" cx=".42" cy=".3" r=".8">
+              <stop offset="0" stop-color="#c8f0a3" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#a9e28c" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="500" cy="512" rx="372" ry="152" fill="url(#sand)"/>
+          <ellipse cx="500" cy="548" rx="386" ry="150" fill="#ffffff" opacity=".35"/>
+          <ellipse cx="500" cy="452" rx="330" ry="168" fill="url(#grass)"/>
+          <ellipse cx="470" cy="420" rx="250" ry="104" fill="url(#sunny)"/>
+          <path d="M250 384 q40 -34 92 -30 q-24 34 -92 30Z" fill="#6fb75f" opacity=".55"/>
+          <path d="M676 470 q46 -30 96 -18 q-30 32 -96 18Z" fill="#6fb75f" opacity=".5"/>
+          <g fill="#f6e6b4">
+            <ellipse cx="352" cy="470" rx="12" ry="6"/>
+            <ellipse cx="628" cy="430" rx="10" ry="5"/>
+            <ellipse cx="505" cy="516" rx="14" ry="7"/>
+          </g>
+          <g stroke="#5ea84f" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85">
+            <path d="M300 500 q6 -16 14 -22"/><path d="M312 502 q-2 -18 6 -26"/>
+            <path d="M700 520 q8 -16 16 -20"/><path d="M712 522 q0 -16 8 -24"/>
+            <path d="M470 546 q6 -14 14 -18"/>
+          </g>
+          <g fill="#ffffff" opacity=".9">
+            <circle cx="392" cy="404" r="4"/><circle cx="560" cy="382" r="3.4"/><circle cx="646" cy="500" r="3.6"/>
+            <circle cx="330" cy="452" r="3"/><circle cx="520" cy="486" r="3.2"/>
+          </g>
+        </svg>
+        <div class="slots" id="slots"></div>
+        <div class="floaters" id="floaters"></div>
+        <div class="tip" id="stageTip">음악을 틀면 음표가 흘러와요</div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab on" id="tabShop" role="tab" aria-selected="true" aria-controls="paneShop" type="button">섬 꾸미기</button>
+        <button class="tab" id="tabTracks" role="tab" aria-selected="false" aria-controls="paneTracks" type="button">곡 도감 <span id="trackBadge">2/10</span></button>
+      </nav>
+
+      <div class="pane on" id="paneShop" role="tabpanel" aria-labelledby="tabShop">
+        <p class="pane-lead">음표로 소품을 사서 섬에 놓아 보세요.<br>놓아 둔 소품은 음표를 저절로 모아 줍니다.</p>
+        <ul class="shop" id="shop"></ul>
+      </div>
+
+      <div class="pane" id="paneTracks" role="tabpanel" aria-labelledby="tabTracks">
+        <p class="pane-lead">모은 곡은 여기서 바로 들을 수 있어요.<br>곡을 고르면 섬에 음악이 흐릅니다.</p>
+        <ul class="tracks" id="tracks"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <div class="mini" id="miniCover" aria-hidden="true"><span>♪</span></div>
+    <div class="now">
+      <b id="nowTitle">아직 고른 곡이 없어요</b>
+      <small id="nowSub">곡 도감에서 첫 곡을 골라 보세요</small>
+    </div>
+    <button class="play" id="playBtn" type="button" aria-label="재생">▶</button>
+    <label class="vol">
+      <span aria-hidden="true">🔈</span>
+      <input id="vol" type="range" min="0" max="100" step="1" value="70" aria-label="볼륨">
+    </label>
+    <a class="yt" id="ytLink" href="#" target="_blank" rel="noopener" hidden>유튜브에서 보기 ↗</a>
+    <div class="yt-host" id="ytHost"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script type="module" src="./js/game.js"></script>
+</body>
+</html>
