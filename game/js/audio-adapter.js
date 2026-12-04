@@ -135,7 +135,11 @@ export function createAudioAdapter(options = {}) {
           },
           onStateChange: (e) => {
             const S = YT.PlayerState;
-            if (e.data === S.PLAYING) { playing = true; usingFallback = false; startTicker(); }
+            if (e.data === S.PLAYING) {
+              playing = true; usingFallback = false;
+              if (host && host.classList) host.classList.remove('yt-error');
+              startTicker();
+            }
             else if (e.data === S.PAUSED) { playing = false; }
             else if (e.data === S.ENDED) { // 한 곡을 계속 반복한다
               try { player.seekTo(0); player.playVideo(); } catch (_) {}
@@ -153,6 +157,8 @@ export function createAudioAdapter(options = {}) {
 
   /* 유튜브가 붙지 않아도 게임이 멈추지 않도록, 요청한 곡을 기준으로 시간만 흐르게 한다. */
   function startFallback() {
+    // 영상이 열리지 않으면 검은 상자를 남기지 않는다 (음악 없이도 음표는 계속 모인다)
+    if (host && host.classList) host.classList.add('yt-error');
     usingFallback = true;
     playing = true;
     fakePos = 0;

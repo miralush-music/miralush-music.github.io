@@ -492,6 +492,7 @@ function renderPlayer() {
   el.playBtn.textContent = s.playing ? '❚❚' : '▶';
   el.playBtn.setAttribute('aria-label', s.playing ? '일시정지' : '재생');
   el.miniCover.classList.toggle('spin', s.playing);
+  el.ytHost.classList.toggle('playing', !!s.playing);
   el.ytLink.hidden = !track;
   if (track) el.ytLink.href = `https://www.youtube.com/watch?v=${track.youtubeId}`;
   renderWallet();
