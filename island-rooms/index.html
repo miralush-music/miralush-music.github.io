@@ -124,6 +124,14 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 }
 .hint.off{opacity:0}
 
+/* 모델 출처 표기 (작게, 조용히) */
+.credit{
+  position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));
+  margin:0;font-size:10.5px;line-height:1.3;color:#3f6a82;opacity:.72;letter-spacing:.01em;
+}
+.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.credit[hidden]{display:none}
+
 /* 조이스틱 (터치 기기에서만) */
 .stick{
   position:absolute;left:max(18px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 4px);
@@ -200,6 +208,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     padding:8px 8px 8px 12px}
   .roombar.on{transform:translateY(0)}
   .roombar small{display:none}
+  .credit{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 122px);font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
@@ -225,6 +234,8 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     <div class="stick" id="stick" aria-hidden="true"><span class="knob" id="knob"></span><span class="lbl">이동</span></div>
 
     <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 방을 눌러도 들어가요</p>
+
+    <p class="credit" id="credit" hidden>고양이 모델 <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena</a> · CC0</p>
 
     <div class="dock" role="group" aria-label="방 고르기">
       <button type="button" data-go="cat"><i aria-hidden="true">🐈</i>고양이 방</button>
@@ -255,7 +266,10 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 </div>
 
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js" } }
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+} }
 </script>
 
 <script type="module">
@@ -543,6 +557,7 @@ async function start(THREE) {
   const walls = [];   // 충돌용 벽 조각 (월드 좌표)
   const roomObjs = {};
   const anims = [];   // 매 프레임 애니메이션
+  let realCat = null; // 고양이 방의 실제 3D 모델 자리
 
   function labelTexture(text, { bg = 'rgba(255,253,247,.96)', fg = '#0d3350', sub = '' } = {}) {
     const pad = 26, W = 512, H = 160;
@@ -999,14 +1014,13 @@ async function start(THREE) {
     g.add(snow);
     anims.push({ kind: 'snow', points: snow, t: 0 });
 
-    /* 고양이 4마리: 방 안을 어슬렁 */
+    /* 고양이 세 마리: 방 안을 어슬렁 (기존 블록 고양이 · 비교용으로 남긴다) */
     const paths = [
       [[-1.2, -2.4], [0.9, -2.9], [2.4, -1.4], [2.2, 1.0], [-0.2, 1.6], [-1.9, 1.0]],
       [[2.2, 1.5], [0.4, 0.9], [-1.6, 1.5], [-1.9, -0.6], [0.6, -1.2], [2.4, -0.2]],
-      [[-1.4, -2.9], [1.8, -2.4], [2.6, -0.1], [-0.8, -0.4], [-2.0, -1.7]],
-      [[0.4, 1.4], [2.5, 1.2], [1.0, 0.3], [-1.2, 0.9], [-1.4, 1.4]]
+      [[-1.4, -2.9], [1.8, -2.4], [2.6, -0.1], [-0.8, -0.4], [-2.0, -1.7]]
     ];
-    const colors = [0xf2b48c, 0x9aa4ae, 0xf7d6a8, 0xd8c9b6];
+    const colors = [0xf2b48c, 0x9aa4ae, 0xf7d6a8];
     paths.forEach((pts, i) => {
       const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1] - 0.7)), true, 'catmullrom', 0.5);
       const cat = makeCat(colors[i]);
@@ -1014,7 +1028,79 @@ async function start(THREE) {
       g.add(cat.root);
       anims.push({ kind: 'walker', root: cat.root, parts: cat, curve, t: i / paths.length, speed: 0.027 + i * 0.006, bob: cat.bob });
     });
+
+    /* 네 번째 자리: 실제 3D 고양이 모델(CC0) 한 마리만 시험 적용한다.
+       모델이 도착하기 전이나 불러오지 못했을 때는 블록 고양이가 그 자리를 지킨다. */
+    const catCurve = new THREE.CatmullRomCurve3(
+      [[-0.1, 0.5], [0.0, 1.2], [0.7, 1.0], [1.1, 0.2], [0.5, -0.6], [-0.6, -0.7], [-1.4, 0.0], [-1.0, 0.8]]
+        .map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'catmullrom', 0.5);
+    const holder = new THREE.Group();
+    const p0 = catCurve.getPointAt(0), p1 = catCurve.getPointAt(0.02);
+    holder.position.set(p0.x, 0, p0.z);
+    holder.rotation.y = Math.atan2(p1.x - p0.x, p1.z - p0.z);
+    g.add(holder);
+    const stand = makeCat(0xd8c9b6);
+    stand.root.scale.setScalar(0.85);
+    holder.add(stand.root);
+
+    realCat = { holder, stand, curve: catCurve, mixer: null, action: null, clipName: null, ms: null, tris: 0 };
+    loadRealCat(realCat);
     return { lamp };
+  }
+
+  /* ── 실제 3D 고양이 모델 (CC0 · Vuena) ──
+     고양이 방 한 마리 자리에만 시험 적용. 모델이 늦거나 실패하면
+     블록 고양이가 그대로 남아 페이지가 비지 않는다. */
+  const CAT_MODEL_URL = 'assets/models/cat_vuena.glb';
+  function loadRealCat(slot) {
+    import('three/addons/loaders/GLTFLoader.js')
+      .then(({ GLTFLoader }) => new Promise((resolve, reject) => {
+        const t0 = performance.now();
+        new GLTFLoader().load(CAT_MODEL_URL, gltf => resolve({ gltf, t0 }), undefined, reject);
+      }))
+      .then(({ gltf, t0 }) => mountRealCat(slot, gltf, t0))
+      .catch(err => { console.warn('고양이 모델을 불러오지 못해 블록 고양이를 그대로 둡니다.', err); });
+  }
+
+  function mountRealCat(slot, gltf, t0) {
+    const root = gltf.scene;
+    let tris = 0;
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      if (/LOD1/.test(o.name)) { o.visible = false; return; }   // 같은 파일에 든 휴대폰용 낮은 메시는 숨긴다
+      const geo = o.geometry;
+      if (geo && geo.index) tris += geo.index.count / 3;
+      else if (geo && geo.attributes.position) tris += geo.attributes.position.count / 3;
+    });
+    root.scale.setScalar(1.5);   // 방 가구(소파·캣타워)에 맞춘 크기
+    slot.holder.remove(slot.stand.root);
+    slot.holder.add(root);
+
+    const mixer = new THREE.AnimationMixer(root);
+    const clips = gltf.animations || [];
+    const walk = clips.find(c => /(^|\|)walk$/i.test(c.name)) || clips.find(c => /walk/i.test(c.name));
+    const idle = clips.find(c => /(^|\|)idle$/i.test(c.name)) || clips.find(c => /idle/i.test(c.name)) || clips[0];
+    const clip = walk || idle;
+    if (clip) {
+      const action = mixer.clipAction(clip);
+      action.setLoop(THREE.LoopRepeat, Infinity);
+      action.play();
+      slot.action = action;
+      slot.clipName = clip.name;
+    }
+    slot.mixer = mixer;
+    slot.tris = Math.round(tris);
+    slot.ms = Math.round(performance.now() - t0);
+
+    if (reduce) {
+      /* 움직임 줄이기 설정이면 자리만 잡고 애니메이션은 멈춘 채로 둔다 */
+      mixer.setTime(0.35);
+      mixer.update(0);
+    } else {
+      anims.push({ kind: 'catModel', slot, t: 0, speed: 0.055 });
+    }
+    const credit = $('#credit');
+    if (credit) credit.hidden = false;
   }
 
   /* 강아지 방 */
@@ -1494,7 +1580,7 @@ async function start(THREE) {
     }
     /* 보는 방향: 방 안쪽(문 반대편 벽) */
     player.camYaw = o.yaw;
-    player.camPitch = -0.06;   // 방 안은 살짝 아래를 보게 (천장이 덜 보이게)
+    player.camPitch = (key === 'cat') ? 0.30 : -0.06;   // 고양이 방만 바닥의 동물까지 같이 보이게 살짝 아래로
     hideHint();
   }
 
@@ -1734,6 +1820,16 @@ async function start(THREE) {
           a.parts.tail.rotation.z = Math.sin(t * 5 + a.t * 12) * 0.35;
           if (a.parts.head) a.parts.head.rotation.y = Math.sin(t * 1.7 + a.t * 9) * 0.2;
         }
+      } else if (a.kind === 'catModel') {
+        /* 실제 모델 고양이: 커브를 따라 천천히 걷고, 걷기 애니메이션을 같이 돌린다 */
+        if (!reduce) {
+          a.t = (a.t + a.speed * dt) % 1;
+          const p = a.slot.curve.getPointAt(a.t);
+          const p2 = a.slot.curve.getPointAt((a.t + 0.01) % 1);
+          a.slot.holder.position.set(p.x, 0, p.z);
+          a.slot.holder.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
+          a.slot.mixer.update(dt);
+        }
       } else if (a.kind === 'flicker') {
         const s = reduce ? 1 : 0.86 + Math.sin(performance.now() / 220 + a.phase) * 0.14;
         a.mesh.scale.setScalar(a.base * s * 1.2);
@@ -1836,6 +1932,20 @@ async function start(THREE) {
       $('#roombar').classList.remove('on');
     },
     stats() { return { walls: walls.length, anims: anims.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    cat3d() {
+      if (!realCat) return { loaded: false };
+      const a = realCat.action;
+      return {
+        loaded: !!realCat.mixer,
+        clip: realCat.clipName,
+        time: a ? +a.time.toFixed(2) : null,
+        running: a ? a.isRunning() : false,
+        pos: realCat.holder.position.toArray().map(v => +v.toFixed(2)),
+        tris: realCat.tris,
+        loadMs: realCat.ms,
+        credit: !$('#credit').hidden
+      };
+    },
     debug() {
       const rooms = {};
       for (const k in roomObjs) rooms[k] = roomObjs[k].group.position.toArray();
