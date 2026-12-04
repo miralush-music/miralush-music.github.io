@@ -611,10 +611,10 @@ async function start(THREE) {
     g.add(roof);
     add(g, GEO.box, def.roof, [0, H + 0.06, 0], [W + 0.6, 0.16, D + 0.6]);
 
-    /* 문 안쪽 조명 */
-    const lamp = add(g, GEO.sphLow, 0xfff2cc, [0, H - 0.6, 0], [0.22, 0.22, 0.22]);
+    /* 천장 조명 (작게, 방 안쪽에) */
+    const lamp = add(g, GEO.sphLow, 0xfff2cc, [0, H - 0.42, -1.6], [0.13, 0.15, 0.13]);
     lamp.material = new THREE.MeshBasicMaterial({ color: 0xfff4d2 });
-    add(g, GEO.box, 0x8a6a49, [0, H - 0.05, 0], [0.06, 0.5, 0.06]);
+    add(g, GEO.box, 0x8a6a49, [0, H - 0.16, -1.6], [0.05, 0.3, 0.05]);
 
     /* 간판 */
     const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(def.name, { sub: def.desc }), transparent: true, depthWrite: false }));
