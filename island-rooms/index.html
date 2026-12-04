@@ -1361,7 +1361,8 @@ async function start(THREE) {
   canvas.addEventListener('pointercancel', () => { dragging = false; pointerId = null; });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    camDist = Math.max(4.2, Math.min(9.5, camDist + Math.sign(e.deltaY) * 0.5));
+    userZoom = true;
+    camDist = Math.max(4.2, Math.min(14, camDist + Math.sign(e.deltaY) * 0.5));
   }, { passive: false });
 
   /* 클릭(탭)한 것이 방 문인지 쇼츠 섬인지 */
@@ -1422,7 +1423,10 @@ async function start(THREE) {
     });
   });
 
-  let camDist = 8.6;
+  /* 세로 화면에서는 방 세 개가 한눈에 들어오도록 조금 뒤에서 본다 */
+  let userZoom = false;
+  function baseDist() { return (window.innerWidth / window.innerHeight < 0.85) ? 12.6 : 8.6; }
+  let camDist = baseDist();
   let auto = null;   // 자동 걷기 {x,z,cb}
   let hintHidden = false;
   function hideHint() {
@@ -1457,7 +1461,7 @@ async function start(THREE) {
   function goRoom(key) {
     const o = roomObjs[key];
     if (!o) return;
-    if (!player.room) { camDist = 8.6; player.camPitch = 0.2; }
+    if (!player.room) { camDist = baseDist(); player.camPitch = 0.2; }
     /* 문 앞을 거쳐 방 가운데로: 벽을 뚫고 걷지 않게 두 지점으로 나눈다 */
     const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
     const L = (lx, lz) => [o.group.position.x + lx * cs + lz * sn, o.group.position.z - lx * sn + lz * cs];
@@ -1677,9 +1681,24 @@ async function start(THREE) {
         GROUND + 2.0 + sp * dist,
         player.pos.z + Math.cos(player.camYaw) * cp * dist
       );
-      /* 홀 밖으로 나간 카메라는 당겨 온다 */
+      /* 카메라가 홀 밖(난간 너머)으로 나가면 플레이어 쪽으로 당긴다 */
+      const maxR = 17.8;
       const cd = Math.hypot(desired.x, desired.z);
-      if (cd > 40) { desired.x = desired.x / cd * 40; desired.z = desired.z / cd * 40; }
+      if (cd > maxR) {
+        const ox = player.pos.x, oz = player.pos.z;
+        const dx = desired.x - ox, dz = desired.z - oz;
+        const a = dx * dx + dz * dz;
+        const b = 2 * (ox * dx + oz * dz);
+        const c = ox * ox + oz * oz - maxR * maxR;
+        const disc = b * b - 4 * a * c;
+        if (disc > 0 && a > 0.0001) {
+          const t = (-b + Math.sqrt(disc)) / (2 * a);
+          if (t > 0.35 && t < 1) {
+            desired.x = ox + dx * t; desired.z = oz + dz * t;
+            desired.y = GROUND + 1.6 + (desired.y - GROUND - 1.6) * Math.max(0.7, t);
+          }
+        }
+      }
       camera.position.lerp(desired, 1 - Math.pow(0.0009, dt));
       /* 시선을 캐릭터보다 조금 앞에 두어 앞쪽 풍경이 넓게 보이게 한다 */
       camera.lookAt(
@@ -1758,6 +1777,9 @@ async function start(THREE) {
     const w = window.innerWidth, h = window.innerHeight;
     camera.aspect = w / h;
     camera.fov = fovFor(w, h);
+    if (!userZoom) camDist = baseDist();
+    const k = (w / h < 0.85) ? 0.8 : 1;   // 세로 화면에서는 간판을 조금 작게
+    Object.values(roomObjs).forEach(o => o.sign.scale.set(3.9 * k, 1.21 * k, 1));
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.setSize(w, h, false);
@@ -1768,6 +1790,8 @@ async function start(THREE) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopMusic(); }
   });
+
+  onResize();
 
   /* 첫 프레임 */
   renderer.render(scene, camera);
