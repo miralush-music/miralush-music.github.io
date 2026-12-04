@@ -125,7 +125,8 @@ button{font-family:inherit}
   filter:blur(10px)
 }
 .cycle svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
-.cy-cap{margin:2px 0 0;text-align:center;font-size:11px;letter-spacing:.1em;color:var(--muted);opacity:.78}
+.cy-cap{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 4px;margin:2px 0 0;text-align:center;font-size:11px;letter-spacing:.1em;color:var(--muted);opacity:.78}
+.cy-cap .dot{opacity:.45}
 .cycle text{font-family:var(--serif)}
 .cy-ring{animation:spin 420s linear infinite;transform-origin:200px 200px}
 .cy-ring2{animation:spin 260s linear infinite reverse;transform-origin:200px 200px}
@@ -291,12 +292,13 @@ details.terms .body{padding:0 16px 14px;border-top:1px solid var(--line);margin-
   .hero .lede{font-size:13.5px;margin-top:14px}
   .chips li{font-size:10.5px;padding:3px 9px}
   .cycle{width:min(100%,272px)}
+  .cy-cap .dot{display:none}
   .card{padding:18px 14px 18px;border-radius:20px}
   .summary{padding:18px 14px 16px;border-radius:20px}
   .sum-head{grid-template-columns:86px minmax(0,1fr);gap:13px}
   .emblem{width:86px;height:86px}
   .balance{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
-  .balance .rad{width:204px}
+  .balance .rad{width:240px}
   .bars{width:100%}
   .dm{grid-template-columns:64px minmax(0,1fr);gap:13px}
   .dm .dart{width:64px;height:64px}
@@ -398,7 +400,7 @@ details.terms .body{padding:0 16px 14px;border-top:1px solid var(--line);margin-
 
           <g id="cyStars"></g>
         </svg>
-        <p class="cy-cap">목 → 화 → 토 → 금 → 수 · 서로 낳고 이어지는 다섯 기운</p>
+        <p class="cy-cap"><span>목 → 화 → 토 → 금 → 수</span><span class="dot">·</span><span>서로 낳고 이어지는 다섯 기운</span></p>
       </div>
     </section>
 
