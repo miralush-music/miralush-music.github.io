@@ -433,7 +433,7 @@ function termSerial(year, idx){
   return base + sec * 1000;
 }
 function termParts(year, idx){
-  var d = new Date(termSerial(year, idx) + 9 * 3600 * 1000); // Date.UTC 값 → UTC 필드로 읽기
+  var d = new Date(termSerial(year, idx)); // KST 벽시계를 UTC 필드로 담아 두었으므로 그대로 읽는다
   return {y:year, m:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds()};
 }
 
