@@ -135,7 +135,7 @@ nav.mainnav a.on{color:#fff7e6;background:rgba(244,207,146,.14);font-weight:700}
 
 /* ── 머리말 ── */
 main{position:relative;z-index:2}
-.hero{padding:16px 0 10px}
+.hero{padding:15px 0 6px}
 .hero .shell{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
 .hero-copy{min-width:0}
 .eyebrow{margin:0 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:#f7d9a6}
@@ -305,7 +305,7 @@ h1.wordmark span{
 
 /* ── 아래쪽 띠: 이달의 플레이리스트 ── */
 .strip-play{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.08);background:rgba(9,13,28,.5)}
-.strip-play .shell{padding-top:10px;padding-bottom:12px}
+.strip-play .shell{padding-top:9px;padding-bottom:9px}
 .strip-play .head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .strip-play .head .t b{font-size:13px;color:#fff6e6;font-weight:700;letter-spacing:.02em}
 .strip-play .head .t small{font-size:10px;color:#a9a3b8;margin-left:8px}
@@ -406,7 +406,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 /* ── PC: 첫 화면에 다 담기 ── */
 @media(min-width:1000px){
   body{display:flex;flex-direction:column;min-height:100vh}
-  main{flex:0 0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 58px)}
+  main{flex:0 0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 59px)}
   .hero,.strip,.strip-play{flex:0 0 auto}
   .map{flex:1 1 auto;height:auto;min-height:352px}
 }
@@ -441,7 +441,10 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .legend::-webkit-scrollbar{display:none}
   .legend .lg{font-size:10px;padding:4px 8px;gap:5px}
   .legend .lg small{display:none}
-  .strip .shell{display:block;padding-top:8px;padding-bottom:9px}
+  .strip .shell{display:grid;grid-template-columns:1fr auto;grid-template-areas:"head head" "rail more";align-items:center;column-gap:8px;padding-top:8px;padding-bottom:9px}
+  .strip-head{grid-area:head}
+  .rail{grid-area:rail}
+  .strip .rail-more{grid-area:more;align-self:center}
   .strip-head{display:flex;align-items:baseline;gap:7px;padding:0 0 5px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}
   .strip-head b{font-size:12px}
   .strip-head small{font-size:9.5px;margin-top:0}
@@ -458,7 +461,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .star .lbl{font-size:10px}
   .star .lbl small{font-size:8px}
   .star.main .lbl b{font-size:12px}
-  .strip-play .shell{padding-top:10px;padding-bottom:12px}
+  .strip-play .shell{padding-top:9px;padding-bottom:9px}
   .strip-play .head{margin-bottom:8px}
   .strip-play .head .t small{display:none}
   .cta{font-size:11.5px;padding:7px 14px}
@@ -614,7 +617,7 @@ const SKY = [
       {key:'TokyoKissaLofi',  x:87, y:37, mx:38, my:62, up:false, panel:'b'}
     ],
     links:[[0,1]],
-    tag:{x:82, y:9, mx:16, my:68}
+    tag:{x:82, y:9, mx:14, my:69}
   },
   {
     id:'alley', name:'골목의 새벽', en:'ALLEY DAWN', color:'#b79cff', count:2,
@@ -623,7 +626,7 @@ const SKY = [
       {key:'SideBDiary',  x:87, y:80, mx:79, my:63, up:false, panel:'b'}
     ],
     links:[[0,1]],
-    tag:{x:67, y:84, mx:72, my:71.5}
+    tag:{x:67, y:84, mx:72, my:71}
   },
   {
     id:'story', name:'이야기 별', en:'STORY STARS', color:'#ffa3c9', count:2,
@@ -640,9 +643,9 @@ const SKY = [
 const SHORTS = [{"id":"P3NOA1drJ6o","title":"고요한 아침, 마음 한 잔 데워요 #shorts","url":"https://www.youtube.com/shorts/P3NOA1drJ6o","date":"2026-12-04"},{"id":"OTvIOiKSeQQ","title":"조용히 기대어 듣는 위로의 노래 🏮 #shorts","url":"https://www.youtube.com/shorts/OTvIOiKSeQQ","date":"2026-12-03"},{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","url":"https://www.youtube.com/shorts/WWdT8PIqgQw","date":"2026-12-03"}];
 const REST = {
   name:'쉼표', en:'BREAK', color:'#ffe3a6', count:3,
-  stars:[{x:45, y:91.5, mx:30, my:76},{x:52, y:87.5, mx:37, my:80},{x:59, y:92, mx:44, my:75.5}],
+  stars:[{x:45, y:91.5, mx:30, my:77},{x:52, y:87.5, mx:37, my:81},{x:59, y:92, mx:44, my:76.5}],
   links:[[0,1],[1,2]],
-  tag:{x:52, y:83, mx:30, my:72}
+  tag:{x:52, y:83, mx:37, my:72.5}
 };
 
 const $ = (s, el=document) => el.querySelector(s);
