@@ -1494,7 +1494,7 @@ async function start(THREE) {
     }
     /* 보는 방향: 방 안쪽(문 반대편 벽) */
     player.camYaw = o.yaw;
-    player.camPitch = 0.05;
+    player.camPitch = -0.06;   // 방 안은 살짝 아래를 보게 (천장이 덜 보이게)
     hideHint();
   }
 
