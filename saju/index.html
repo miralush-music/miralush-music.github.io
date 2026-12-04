@@ -225,7 +225,8 @@ option{background:#0d1226;color:var(--ink)}
 .ptable div.day{background:rgba(244,207,146,.09)}
 .ptable div.hcell.day{box-shadow:inset 0 -1px 0 rgba(244,207,146,.35)}
 .ptable div.lcell + div.day{box-shadow:inset 1px 0 0 rgba(244,207,146,.16),inset -1px 0 0 rgba(244,207,146,.16)}
-.ptable div.day.unknown .ch{color:var(--muted);opacity:.6}
+.ptable .ccell.unknown .ch{color:var(--muted);opacity:.55}
+.ptable .ccell.unknown .ko{opacity:.7}
 .el-목{color:var(--el-mok)}.el-화{color:var(--el-hwa)}.el-토{color:var(--el-to)}.el-금{color:var(--el-geum)}.el-수{color:var(--el-su)}
 
 /* 오행 균형 */
@@ -1007,7 +1008,7 @@ if (typeof module !== 'undefined') module.exports = {computeSaju:computeSaju, so
     if (kind === 'label') return '<div class="lcell">' + p + '</div>';
     if (!p) return kind === 'el'
       ? '<div class="ecell' + (isDay ? ' day' : '') + '"><span class="sep">–</span></div>'
-      : '<div class="ccell' + (isDay ? ' day unknown' : '') + '"><span class="ch">–</span><span class="ko">모름</span></div>';
+      : '<div class="ccell unknown' + (isDay ? ' day' : '') + '"><span class="ch">–</span><span class="ko">모름</span></div>';
     var c = pillarChars(p);
     if (kind === 'stem') return '<div class="ccell' + (isDay ? ' day' : '') + '"><span class="ch el-' + c.se + '">' + c.sg + '</span><span class="ko">' + c.sh + ' · ' + c.se + '</span></div>';
     if (kind === 'zhi') return '<div class="ccell' + (isDay ? ' day' : '') + '"><span class="ch el-' + c.ze + '">' + c.sz + '</span><span class="ko">' + c.zh + ' · ' + c.ze + '</span></div>';
