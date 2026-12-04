@@ -185,6 +185,8 @@ h1.wordmark span{
   border-radius:999px;padding:4px 9px;white-space:nowrap;
 }
 .legend .lg i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 1px var(--c)}
+.legend .lg-north i{width:9px;height:9px;box-shadow:0 0 12px 3px var(--c)}
+.legend .lg-north b{color:#fff3d8}
 .legend .lg b{font-weight:600}
 .legend .lg small{color:#b9b2c6;font-size:10px}
 
@@ -942,7 +944,7 @@ function renderRail(){
     '</button>';
   }).join('');
 
-  $('#legend').innerHTML = SKY.map(g =>
+  $('#legend').innerHTML = '<span class="lg lg-north" style="--c:' + NORTH.color + '"><i></i><b>미라러시</b><small>북극성</small></span>' + SKY.map(g =>
     '<span class="lg" style="--c:' + g.color + '"><i></i><b>' + esc(g.name) + '</b><small>' + g.count + '</small></span>'
   ).join('') + '<span class="lg" style="--c:' + REST.color + '"><i></i><b>' + esc(REST.name) + '</b><small>쇼츠 ' + REST.count + '</small></span>';
 }
