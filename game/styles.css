@@ -1,5 +1,5 @@
 /* 미라러쉬 아일랜드 · 음표 정원
-   낮/노을/밤 세 가지 하늘, 섬 위 소품 배치, 음표 수집, 곡 도감 — 한 화면에서 도는 작은 게임 */
+   낮/노을/밤 세 가지 하늘, 섬 위를 걷는 캐릭터, 음표 줍기, 소품 배치, 곡 도감 — 한 화면에서 도는 작은 게임 */
 
 :root{
   color-scheme: light;
@@ -85,6 +85,8 @@ main{
   transition:background .8s ease;
   background:linear-gradient(180deg,#5fb6e2 0%,#8fd0ef 26%,#c9ebfb 50%,#a7def4 51%,#3aa6d3 74%,#1279a3 100%);
   isolation:isolate;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;
 }
 .stage.is-sunset{
   background:linear-gradient(180deg,#5d7fb8 0%,#c98b9c 22%,#f4a878 44%,#ffc98f 52%,#a86f7d 66%,#5c4a70 100%);
@@ -162,7 +164,8 @@ main{
 .stage.is-night .island-svg{filter:brightness(.66) saturate(.75) drop-shadow(0 18px 26px rgba(0,12,26,.45))}
 .stage.is-sunset .island-svg{filter:sepia(.16) saturate(1.05) brightness(.96) drop-shadow(0 20px 28px rgba(60,30,60,.32))}
 
-.slots,.floaters{position:absolute;inset:0}
+.slots,.notes{position:absolute;inset:0}
+.notes{pointer-events:none}
 .slot{
   position:absolute;width:calc(var(--iw) * var(--s,1));aspect-ratio:1;
   transform:translate(-50%,-84%);padding:0;border:0;background:none;
@@ -195,24 +198,55 @@ main{
 .bulbs circle:nth-child(3n){animation-delay:1.3s}
 @keyframes bulb{from{opacity:.55}to{opacity:1}}
 
-/* 떠다니는 음표 */
-.floater{
-  position:absolute;width:clamp(24px,2.6vw,38px);aspect-ratio:1;padding:0;border:0;background:none;
-  transform:translate(-50%,0);cursor:pointer;
-  animation:floatUp var(--dur,8s) linear forwards;
-  filter:drop-shadow(0 4px 8px rgba(6,45,70,.25));
+/* ── 섬을 걷는 캐릭터 ── */
+.hero{
+  position:absolute;height:clamp(56px,16%,88px);width:auto;aspect-ratio:90 / 118;
+  translate:-50% -100%;pointer-events:none;will-change:left,top;
+  filter:drop-shadow(0 8px 10px rgba(6,45,70,.14));
 }
-.floater svg{width:100%;height:100%;display:block;animation:sway 2.6s ease-in-out infinite alternate}
-.floater.gold{filter:drop-shadow(0 0 10px rgba(255,214,120,.9))}
-@keyframes floatUp{
-  0%{opacity:0;translate:0 0}
-  8%{opacity:1}
-  80%{opacity:1}
-  100%{opacity:0;translate:var(--sx,10px) var(--rise,-150px)}
+.hero-svg{width:100%;height:100%;display:block;overflow:visible}
+.hero.left .hero-svg{scale:-1 1}
+.hero.walking .hero-svg{animation:heroBob .46s ease-in-out infinite}
+@keyframes heroBob{50%{transform:translateY(-2.5px)}}
+.hero.walking .leg{animation:stepLeg .46s ease-in-out infinite alternate}
+.hero.walking .leg-r{animation-name:stepLegR}
+.leg-l{transform-origin:38px 80px}
+.leg-r{transform-origin:52px 80px}
+@keyframes stepLeg{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes stepLegR{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.hero.walking .arm-l{animation:swingArm .46s ease-in-out infinite alternate}
+.hero.walking .arm-r{animation:swingArmR .46s ease-in-out infinite alternate}
+.arm-l{transform-origin:27px 60px}
+.arm-r{transform-origin:62px 60px}
+@keyframes swingArm{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+@keyframes swingArmR{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.hero.hop .hero-svg{animation:heroHop .34s ease}
+@keyframes heroHop{40%{transform:translateY(-9px) scaleY(1.04)}100%{transform:translateY(0)}}
+
+/* ── 섬에 내려온 음표 ── */
+.note-item{
+  position:absolute;width:clamp(26px,2.9vw,36px);aspect-ratio:1;
+  translate:-50% -100%;pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(9,50,72,.45)) drop-shadow(0 5px 10px rgba(6,45,70,.28));
+  animation:noteDrop .5s cubic-bezier(.2,.9,.25,1.35) both;
 }
+.note-item::before{
+  content:"";position:absolute;inset:-36%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,255,255,.62) 0%,rgba(255,255,255,.22) 46%,rgba(255,255,255,0) 72%);
+  animation:noteGlow 2.2s ease-in-out infinite alternate;
+}
+.note-item.gold::before{
+  background:radial-gradient(circle,rgba(255,216,120,.9) 0%,rgba(255,188,72,.32) 48%,rgba(255,188,72,0) 74%);
+}
+@keyframes noteGlow{from{opacity:.5}to{opacity:1}}
+.note-item svg{width:100%;height:100%;display:block;position:relative;animation:sway 2.6s ease-in-out infinite alternate}
+.note-item.gold{filter:drop-shadow(0 0 10px rgba(255,214,120,.95))}
+@keyframes noteDrop{from{opacity:0;transform:translateY(-22px) scale(.55)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.floater.gone{animation:collect .35s ease forwards;pointer-events:none}
-@keyframes collect{to{transform:translate(-50%,-40%) scale(1.6);opacity:0}}
+.note-item.taken{animation:noteTaken .3s ease-out forwards}
+@keyframes noteTaken{to{opacity:0;transform:translateY(-26px) scale(1.55)}}
+.note-item.fade{animation:noteFade .45s ease forwards}
+@keyframes noteFade{to{opacity:0;transform:translateY(-10px) scale(.85)}}
 
 .spark{
   position:absolute;font-size:13px;font-weight:800;color:#fff;pointer-events:none;
@@ -221,14 +255,57 @@ main{
 }
 @keyframes sparkUp{to{translate:0 -34px;opacity:0}}
 
+.tapring{
+  position:absolute;width:14px;height:14px;border-radius:50%;z-index:6;
+  border:2px solid rgba(255,255,255,.92);background:rgba(255,255,255,.22);
+  transform:translate(-50%,-50%);pointer-events:none;
+  animation:tapRing .6s ease-out forwards;
+}
+@keyframes tapRing{to{width:58px;height:58px;opacity:0}}
+
 .tip{
-  position:absolute;left:50%;top:12px;transform:translateX(-50%);
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:920;
   padding:7px 15px;border-radius:999px;font-size:12px;font-weight:600;
   color:#08405f;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(6,45,70,.14);
   white-space:nowrap;transition:opacity .3s;pointer-events:none;
+  width:max-content;max-width:min(92vw,460px);text-align:center;
 }
 .tip.hide{opacity:0}
+
+/* ── 조작 안내 · 모바일 조이스틱 ── */
+.movehint{
+  position:absolute;left:14px;bottom:14px;z-index:30;
+  padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:600;
+  color:#08405f;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 16px rgba(6,45,70,.12);pointer-events:none;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.movehint b{font-weight:800;color:#0e6f9f}
+
+.joy{
+  position:absolute;left:14px;bottom:14px;z-index:950;
+  width:clamp(86px,23vw,110px);aspect-ratio:1;border-radius:50%;
+  display:none;touch-action:none;cursor:grab;user-select:none;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.34),rgba(255,255,255,.14) 66%,rgba(255,255,255,.06));
+  border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 10px 26px rgba(6,45,70,.22),inset 0 0 18px rgba(255,255,255,.25);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.joy.active{cursor:grabbing;border-color:rgba(255,255,255,.9)}
+.joy-ring{position:absolute;inset:12px;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
+.joy-knob{
+  position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;border-radius:50%;
+  transform:translate(calc(-50% + var(--jx,0px)),calc(-50% + var(--jy,0px)));
+  background:radial-gradient(circle at 38% 32%,#ffffff,#d8eef9 62%,#a9d4e8);
+  box-shadow:0 5px 14px rgba(6,45,70,.3),inset 0 -2px 5px rgba(10,70,100,.16);
+  transition:transform .07s linear;
+}
+.joy-label{
+  position:absolute;left:50%;top:-18px;transform:translateX(-50%);
+  font-size:10px;font-weight:800;letter-spacing:.14em;color:#0b4a68;
+  text-shadow:0 1px 3px rgba(255,255,255,.8);pointer-events:none;
+}
 
 /* ── 오른쪽 패널 ── */
 .panel{
@@ -351,7 +428,7 @@ main{
   max-width:min(92vw,460px);padding:11px 18px;border-radius:14px;
   background:rgba(13,51,80,.94);color:#fff;font-size:12.5px;font-weight:600;line-height:1.5;
   box-shadow:0 16px 36px rgba(6,36,58,.3);opacity:0;pointer-events:none;transition:.28s;z-index:40;
-  text-align:center;
+  text-align:center;word-break:keep-all;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -374,10 +451,13 @@ main{
     display:flex;flex-direction:column;gap:12px;
     padding:10px 12px calc(var(--player-h) + 16px);
   }
-  .stage{flex:0 0 auto;height:min(54dvh,440px);min-height:290px;border-radius:18px}
-  .island{left:2.5%;right:2.5%;bottom:9%;height:60%;--iw:14%}
-  .tip{font-size:11px;padding:6px 12px;top:8px}
-  .floater{width:38px}
+  .stage{flex:0 0 auto;height:min(58dvh,470px);min-height:330px;border-radius:18px}
+  .island{left:2.5%;right:2.5%;bottom:8%;height:66%;--iw:14%}
+  .tip{font-size:11px;padding:6px 12px;top:8px;max-width:min(88%,360px);white-space:normal;text-align:center;line-height:1.35}
+  .note-item{width:30px}
+  .hero{height:clamp(56px,18%,72px);width:auto}
+  .movehint{display:none}
+  .joy{display:block;left:12px;bottom:12px}
   .panel{border-radius:18px;max-height:none}
   .pane{max-height:none;overflow:visible}
   .shop li{grid-template-columns:42px 1fr auto;gap:9px;padding:8px 6px}
@@ -402,13 +482,25 @@ main{
   .yt-host{display:none;position:fixed;right:12px;bottom:calc(var(--player-h) + 10px);z-index:14}
   .yt-host.playing:not(.yt-error){display:block}
   .yt-host iframe{width:96px !important;height:54px !important;box-shadow:0 8px 20px rgba(6,36,58,.25)}
-  .toast{bottom:calc(var(--player-h) + 14px);font-size:12px}
+  .toast{bottom:calc(var(--player-h) + 14px);font-size:11.5px;max-width:88vw;padding:10px 15px}
+}
+
+/* 아주 넓은 화면에서는 섬이 옆으로 늘어나지 않게 가운데에 둔다 */
+@media (min-width: 1560px){
+  .island{left:50%;right:auto;transform:translateX(-50%);width:min(1240px,96%)}
+}
+
+/* 손가락으로 쓰는 기기에서는 넓어도 조이스틱을 보여 준다 */
+@media (hover: none) and (pointer: coarse){
+  .joy{display:block}
+  .movehint{display:none}
 }
 
 @media (max-width: 420px){
   .brand span{font-size:11px}
   .brand small{display:none}
   .island{--iw:14.5%}
+  .joy{width:88px;left:10px;bottom:10px}
 }
 
 @media (prefers-reduced-motion: reduce){

@@ -1,15 +1,20 @@
 /* game.js — 음표 정원의 게임 흐름
-   음표 모으기 → 소품 사서 섬에 놓기 → 곡 도감 해금/재생, 세 가지가 전부다. */
+   섬을 걸어 음표 줍기 → 소품 사서 섬에 놓기 → 곡 도감 해금/재생, 세 가지가 전부다.
+   캐릭터(hero)는 방향키·WASD·섬 클릭·모바일 조이스틱으로 섬 위를 걷고,
+   음표 가까이 닿으면 저절로 담긴다. */
 
 import { TRACKS, trackById } from './tracks.js';
 import { ITEMS, itemById } from './items.js';
 import { createAudioAdapter } from './audio-adapter.js';
 
 const SAVE_KEY = 'miralush.island.garden.v1';
-const BASE_RATE = 30;         // 음악을 틀어 두면 1분에 30개
+const BASE_RATE = 30;         // 음악을 틀어 두면 1분에 30개 (저절로 모이는 몫)
 const NIGHT_BONUS = 1.5;      // 밤에는 불 켜 둔 소품이 1.5배
 const TICK_MS = 250;
-const MAX_FLOATERS = 6;
+const NOTE_LIFETIME = 42000;  // 섬에 내려온 음표가 사라지기까지
+const NOTES_MAX = 9;          // 섬에 동시에 머무는 음표 수
+const NOTE_PICK_R = 30;       // 이 거리(px) 안으로 걸어가면 자동으로 담긴다
+const SPEED_PX = 150;         // 걷는 속도 하한 (px/초) — 섬이 넓으면 조금 더 빠르게
 
 /* 섬 위 빈 자리 — 섬 그림(0~100%) 기준 좌표. s 는 소품 크기 배율 */
 const SLOTS = [
@@ -17,6 +22,10 @@ const SLOTS = [
   { x: 25, y: 60, s: 0.96 }, { x: 37, y: 59, s: 0.96 }, { x: 49, y: 58, s: 0.96 }, { x: 61, y: 59, s: 0.96 }, { x: 73, y: 60, s: 0.96 },
   { x: 32, y: 71, s: 1.1 }, { x: 45, y: 70, s: 1.1 }, { x: 58, y: 71, s: 1.1 }
 ];
+
+/* 캐릭터가 걸을 수 있는 풀밭 — 섬 그림 기준 타원 */
+const WALK = { cx: 50, cy: 64.5, rx: 31, ry: 21.5 };
+const HERO_START = { x: 50, y: 73 };
 
 const PHASES = [
   { id: 'day', label: '☀ 낮', cls: 'is-day' },
@@ -35,29 +44,50 @@ const freshState = () => ({
   volume: 70,
   phase: 'day',
   nightSeen: false,
-  clicks: 0
+  clicks: 0,
+  hero: { x: HERO_START.x, y: HERO_START.y }
 });
 
 function loadState() {
-  const base = freshState();
+  const fresh = freshState();
   let raw = null;
-  try { raw = localStorage.getItem(SAVE_KEY); } catch (_) { return base; }
-  if (!raw) return base;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch (_) { return fresh; }
+  if (!raw) return fresh;
   try {
     const saved = JSON.parse(raw);
-    const merged = Object.assign(base, saved);
+    if (!saved || typeof saved !== 'object') return fresh;
+    const merged = Object.assign({}, fresh, saved);
+
+    // 자리와 소품 — 저장본이 어긋나 있으면 이 게임이 아는 값만 남긴다
     if (!Array.isArray(merged.slots) || merged.slots.length !== SLOTS.length) {
-      merged.slots = base.slots.slice();
+      merged.slots = fresh.slots.slice();
+    } else {
+      merged.slots = merged.slots.map((s) => (
+        s && typeof s === 'object' && itemById(s.item) ? { item: s.item, on: s.on !== false } : null
+      ));
     }
+    merged.owned = (merged.owned && typeof merged.owned === 'object') ? merged.owned : {};
+
     merged.notes = Math.max(0, Number(merged.notes) || 0);
     merged.total = Math.max(0, Number(merged.total) || 0);
-    merged.volume = Math.max(0, Math.min(100, Number(merged.volume)));
+    merged.clicks = Math.max(0, Number(merged.clicks) || 0);
+    const vol = Number(merged.volume);
+    merged.volume = Number.isFinite(vol) ? Math.max(0, Math.min(100, Math.round(vol))) : fresh.volume;
     if (!PHASES.some((p) => p.id === merged.phase)) merged.phase = 'day';
-    if (!Array.isArray(merged.tracks) || !merged.tracks.length) merged.tracks = ['t01', 't02'];
-    if (!trackById(merged.current)) merged.current = 't01';
+
+    const known = Array.isArray(merged.tracks) ? merged.tracks.filter((id) => trackById(id)) : [];
+    merged.tracks = known.length ? Array.from(new Set(known)) : fresh.tracks.slice();
+    if (!trackById(merged.current) || !merged.tracks.includes(merged.current)) merged.current = 't01';
+
+    const h = merged.hero;
+    if (h && Number.isFinite(Number(h.x)) && Number.isFinite(Number(h.y))) {
+      merged.hero = clampToWalk({ x: Number(h.x), y: Number(h.y) });
+    } else {
+      merged.hero = { x: HERO_START.x, y: HERO_START.y };
+    }
     return merged;
   } catch (_) {
-    return base;
+    return fresh;
   }
 }
 
@@ -75,7 +105,8 @@ function save(now) {
 /* ── 화면 요소 ── */
 const $ = (id) => document.getElementById(id);
 const el = {
-  stage: $('stage'), island: $('island'), slots: $('slots'), floaters: $('floaters'), tip: $('stageTip'),
+  stage: $('stage'), island: $('island'), slots: $('slots'), notes: $('notes'), hero: $('hero'),
+  joy: $('joy'), joyKnob: $('joyKnob'), moveHint: $('moveHint'), tip: $('stageTip'),
   noteCount: $('noteCount'), rateLine: $('rateLine'), phaseBtn: $('phaseBtn'), resetBtn: $('resetBtn'),
   tabShop: $('tabShop'), tabTracks: $('tabTracks'), paneShop: $('paneShop'), paneTracks: $('paneTracks'),
   trackBadge: $('trackBadge'), shop: $('shop'), tracks: $('tracks'),
@@ -107,6 +138,30 @@ function ratePerMin() {
 }
 function firstEmptySlot() {
   return state.slots.findIndex((s) => !s);
+}
+
+/* ── 섬 좌표 ↔ 화면 좌표 ── */
+let islandBox = null;
+function islandRect() {
+  if (!islandBox || !islandBox.width) islandBox = el.island.getBoundingClientRect();
+  return islandBox;
+}
+function invalidateBox() { islandBox = null; }
+window.addEventListener('resize', invalidateBox);
+window.addEventListener('orientationchange', invalidateBox);
+document.addEventListener('scroll', invalidateBox, { passive: true });
+window.addEventListener('scroll', invalidateBox, { passive: true });
+if (window.ResizeObserver) new ResizeObserver(invalidateBox).observe(el.island);
+
+function clampToWalk(p) {
+  const nx = (p.x - WALK.cx) / WALK.rx;
+  const ny = (p.y - WALK.cy) / WALK.ry;
+  const d = Math.hypot(nx, ny);
+  if (d > 1) {
+    p.x = WALK.cx + (nx / d) * WALK.rx;
+    p.y = WALK.cy + (ny / d) * WALK.ry;
+  }
+  return p;
 }
 
 /* ── 소품 그리기 ── */
@@ -262,12 +317,105 @@ function checkUnlocks(quiet) {
   return newly;
 }
 
-/* ── 음표 떠다니기 ── */
+/* ── 캐릭터 ── */
+const heroPos = { x: state.hero.x, y: state.hero.y };
+const DEFAULTS = { up: false, down: false, left: false, right: false };
+const held = Object.assign({}, DEFAULTS);
+let moveTarget = null;
+let facing = 1;
+let heroWalking = false;
+let heroLastSave = 0;
+let joyVec = { x: 0, y: 0 };
+
+function placeHeroEl() {
+  const rect = islandRect();
+  el.hero.style.left = heroPos.x.toFixed(2) + '%';
+  el.hero.style.top = heroPos.y.toFixed(2) + '%';
+  el.hero.style.zIndex = String(Math.round(heroPos.y * 10) + 1);
+  el.hero.classList.toggle('left', facing < 0);
+  el.hero.classList.toggle('walking', heroWalking);
+  return rect;
+}
+
+function rememberHero() {
+  state.hero = { x: Math.round(heroPos.x * 10) / 10, y: Math.round(heroPos.y * 10) / 10 };
+}
+
+function setFacing(pxDx) {
+  if (pxDx < -0.4) facing = -1;
+  else if (pxDx > 0.4) facing = 1;
+}
+
+function updateHero(dt) {
+  const rect = islandRect();
+  if (!rect.width || !rect.height) return;
+  const walkSpeed = Math.min(260, Math.max(SPEED_PX, rect.width * 0.19));
+
+  let vx = joyVec.x;
+  let vy = joyVec.y;
+  if (held.left) vx -= 1;
+  if (held.right) vx += 1;
+  if (held.up) vy -= 1;
+  if (held.down) vy += 1;
+  const manual = vx !== 0 || vy !== 0;
+  if (manual) moveTarget = null;
+
+  let dirX = 0, dirY = 0, speed = SPEED_PX;
+
+  if (manual) {
+    const mag = Math.hypot(vx, vy);
+    if (mag > 0.001) {
+      dirX = vx / mag;
+      dirY = vy / mag;
+      // 조이스틱은 민감도 만큼 천천히 — 살짝 밀면 살금살금
+      speed = walkSpeed * Math.min(1, Math.max(0.35, mag));
+    }
+  } else if (moveTarget) {
+    const dxPx = ((moveTarget.x - heroPos.x) / 100) * rect.width;
+    const dyPx = ((moveTarget.y - heroPos.y) / 100) * rect.height;
+    const dist = Math.hypot(dxPx, dyPx);
+    const step = walkSpeed * dt;
+    if (dist <= Math.max(2.5, step)) {
+      heroPos.x = moveTarget.x;
+      heroPos.y = moveTarget.y;
+      moveTarget = null;
+      setFacing(dxPx);
+    } else {
+      dirX = dxPx / dist;
+      dirY = dyPx / dist;
+      speed = walkSpeed;
+    }
+  }
+
+  const moving = dirX !== 0 || dirY !== 0;
+  if (moving) {
+    const dxPx = dirX * speed * dt;
+    const dyPx = dirY * speed * dt;
+    heroPos.x += (dxPx / rect.width) * 100;
+    heroPos.y += (dyPx / rect.height) * 100;
+    clampToWalk(heroPos);
+    setFacing(dxPx);
+  }
+
+  heroWalking = moving;
+  placeHeroEl();
+
+  if (moving) {
+    const now = performance.now();
+    if (now - heroLastSave > 2500) {
+      heroLastSave = now;
+      rememberHero();
+      save();
+    }
+  }
+}
+
+/* ── 음표 ── */
 const NOTE_WHITE = '#fff8e6';
 const NOTE_GOLD = '#ffd35e';
 function noteSvg(color) {
   return `<svg viewBox="0 0 40 40" aria-hidden="true">
-    <g fill="${color}">
+    <g fill="${color}" stroke="rgba(13,51,80,.26)" stroke-width="1.1" stroke-linejoin="round">
       <ellipse cx="13.5" cy="30" rx="7" ry="5.2" transform="rotate(-22 13.5 30)"/>
       <rect x="18.6" y="7" width="3.2" height="23" rx="1.6"/>
       <path d="M21.8 7c6.4 1.4 9.6 5.2 8.2 11.4-1.4-4.4-4.2-6.6-8.2-7.6z"/>
@@ -275,46 +423,107 @@ function noteSvg(color) {
   </svg>`;
 }
 
-let spawnTimer = null;
-function scheduleSpawn() {
-  clearTimeout(spawnTimer);
-  const delay = 1400 + Math.random() * 1100;
-  spawnTimer = setTimeout(() => {
-    if (audio.getState().playing && el.floaters.childElementCount < MAX_FLOATERS) spawnNote();
-    scheduleSpawn();
-  }, delay);
+const notes = [];   // { x, y, value, node, until }
+let noteSeq = 0;
+
+function randomSpot() {
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random()) * 0.9;
+  return { x: WALK.cx + Math.cos(a) * WALK.rx * r, y: WALK.cy + Math.sin(a) * WALK.ry * r };
+}
+
+function spawnNoteAt(x, y, value) {
+  const spot = clampToWalk({ x, y });
+  const val = value || 1;
+  const gold = val > 1;
+  const node = document.createElement('div');
+  node.className = 'note-item' + (gold ? ' gold' : '');
+  node.style.left = spot.x.toFixed(2) + '%';
+  node.style.top = spot.y.toFixed(2) + '%';
+  node.style.zIndex = String(Math.round(spot.y * 10));
+  node.innerHTML = noteSvg(gold ? NOTE_GOLD : NOTE_WHITE);
+  node.setAttribute('aria-hidden', 'true');
+  el.notes.appendChild(node);
+
+  const id = ++noteSeq;
+  const entry = { id, x: spot.x, y: spot.y, value: val, node, until: performance.now() + NOTE_LIFETIME };
+  notes.push(entry);
+  return entry;
 }
 
 function spawnNote() {
-  const gold = Math.random() < 0.1;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'floater' + (gold ? ' gold' : '');
-  btn.style.left = (24 + Math.random() * 52) + '%';
-  btn.style.top = (50 + Math.random() * 22) + '%';
-  btn.style.setProperty('--sx', (Math.random() * 24 - 12).toFixed(0) + 'px');
-  btn.style.setProperty('--rise', '-150px');
-  btn.innerHTML = noteSvg(gold ? NOTE_GOLD : NOTE_WHITE);
-  btn.dataset.value = gold ? '5' : '1';
-  btn.setAttribute('aria-label', gold ? '반짝이는 음표 5개 담기' : '음표 담기');
-  btn.addEventListener('click', () => collectNote(btn));
-  btn.addEventListener('animationend', () => btn.remove());
-  el.floaters.appendChild(btn);
+  const gold = Math.random() < 0.09;
+  const spot = randomSpot();
+  return spawnNoteAt(spot.x, spot.y, gold ? 5 : 1);
 }
 
-function collectNote(btn) {
-  const value = Number(btn.dataset.value) || 1;
-  if (btn.classList.contains('gone')) return;
-  addNotes(value);
+function removeNote(entry, collected) {
+  const i = notes.indexOf(entry);
+  if (i >= 0) notes.splice(i, 1);
+  if (entry.node) {
+    entry.node.classList.add(collected ? 'taken' : 'fade');
+    const node = entry.node;
+    entry.node = null;
+    setTimeout(() => node.remove(), collected ? 320 : 480);
+  }
+}
+
+function pickNote(entry) {
+  if (!notes.includes(entry)) return;
+  const rect = islandRect();
+  const px = (entry.x / 100) * rect.width;
+  const py = (entry.y / 100) * rect.height;
+  addNotes(entry.value);
   state.clicks += 1;
-  const rect = btn.getBoundingClientRect();
-  const islandRect = el.island.getBoundingClientRect();
-  spark(rect.left - islandRect.left, rect.top - islandRect.top, '+' + value);
-  btn.classList.add('gone');
-  setTimeout(() => btn.remove(), 380);
-  chime(value > 1 ? 880 : 0);
+  spark(px, py, '+' + entry.value);
+  removeNote(entry, true);
+  el.hero.classList.remove('hop');
+  void el.hero.offsetWidth;
+  el.hero.classList.add('hop');
+  chime(entry.value > 1 ? 880 : 0);
 }
 
+function updateNotes() {
+  if (!notes.length) return;
+  const rect = islandRect();
+  if (!rect.width) return;
+  const now = performance.now();
+  const hx = (heroPos.x / 100) * rect.width;
+  const hy = (heroPos.y / 100) * rect.height;
+
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const n = notes[i];
+    if (now > n.until) { removeNote(n, false); continue; }
+    const dx = (n.x / 100) * rect.width - hx;
+    const dy = (n.y / 100) * rect.height - hy;
+    if (Math.hypot(dx, dy) <= NOTE_PICK_R) pickNote(n);
+  }
+}
+
+let noteTimer = null;
+function nextSpawnDelay() {
+  const perMin = Math.max(6, ratePerMin() * 0.45);
+  const base = 60000 / perMin;
+  return Math.max(850, base * (0.7 + Math.random() * 0.6));
+}
+function startNoteFlow() {
+  if (noteTimer) return;
+  const step = () => {
+    noteTimer = null;
+    if (!audio.getState().playing) return;
+    if (notes.length < NOTES_MAX) spawnNote();
+    noteTimer = setTimeout(step, nextSpawnDelay());
+  };
+  noteTimer = setTimeout(step, 600);
+}
+function stopNoteFlow() {
+  if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+}
+function clearNotes() {
+  notes.splice(0, notes.length).forEach((n) => { if (n.node) n.node.remove(); n.node = null; });
+}
+
+/* ── 음표 더하기 ── */
 function addNotes(value) {
   state.notes += value;
   state.total += value;
@@ -367,6 +576,10 @@ function setPlacing(id) {
   if (id) {
     const item = itemById(id);
     showTip(`섬의 빈 자리를 눌러 ‘${item.name}’을(를) 놓아 보세요`);
+    // 좁은 화면에서는 상점이 섬 아래에 있다 — 놓을 자리를 고르러 섬으로 올라가 준다
+    if (window.matchMedia && window.matchMedia('(max-width: 940px)').matches) {
+      try { el.stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+    }
   } else {
     defaultTip();
   }
@@ -484,9 +697,9 @@ function renderPlayer() {
   el.nowTitle.textContent = track ? track.title : '아직 고른 곡이 없어요';
   let sub = '곡 도감에서 첫 곡을 골라 보세요';
   if (track) {
-    if (s.playing && s.fallback) sub = '영상 연결이 느려 음표는 계속 모여요';
+    if (s.playing && s.fallback) sub = '영상 연결이 느려 음표는 계속 내려와요';
     else if (s.playing) sub = `Mira Lush · ${track.mood}`;
-    else sub = '멈춤 · 재생을 누르면 음표가 다시 모여요';
+    else sub = '멈춤 · 재생을 누르면 음표가 다시 내려와요';
   }
   el.nowSub.textContent = sub;
   el.playBtn.textContent = s.playing ? '❚❚' : '▶';
@@ -508,12 +721,14 @@ function showTip(text, autoHide) {
     if (autoHide) tipTimer = setTimeout(() => el.tip.classList.add('hide'), 4000);
   } else {
     el.tip.classList.remove('hide');
-    el.tip.textContent = '떠다니는 음표를 눌러 담아 보세요';
+    defaultTip();
   }
 }
 function defaultTip() {
   const s = audio.getState();
-  el.tip.textContent = s.playing ? '떠다니는 음표를 눌러 담아 보세요' : '음악을 틀면 음표가 흘러와요';
+  el.tip.textContent = s.playing
+    ? '음표 가까이 걸어가면 저절로 담겨요'
+    : '음악을 틀면 음표가 섬에 내려와요';
   el.tip.classList.remove('hide');
 }
 
@@ -544,6 +759,13 @@ function resetGame() {
   audio.pause();
   placingItem = null;
   el.island.classList.remove('placing');
+  clearNotes();
+  stopNoteFlow();
+  heroPos.x = HERO_START.x;
+  heroPos.y = HERO_START.y;
+  moveTarget = null;
+  facing = 1;
+  placeHeroEl();
   try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
   save(true);
   applyPhase();
@@ -571,6 +793,109 @@ function refreshShopPrices() {
     }
   });
 }
+
+/* ── 입력: 키보드 ── */
+const KEYMAP = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+  KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right'
+};
+function isTypingTarget(node) {
+  if (!node || node.nodeType !== 1) return false;
+  const tag = node.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || node.isContentEditable;
+}
+window.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (isTypingTarget(e.target)) return;
+  const dir = KEYMAP[e.code];
+  if (!dir) return;
+  e.preventDefault();
+  if (!held[dir]) held[dir] = true;
+  moveTarget = null;
+}, { passive: false });
+window.addEventListener('keyup', (e) => {
+  const dir = KEYMAP[e.code];
+  if (!dir) return;
+  held[dir] = false;
+});
+function releaseKeys() { Object.keys(held).forEach((k) => { held[k] = false; }); }
+window.addEventListener('blur', releaseKeys);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseKeys(); });
+
+/* ── 입력: 섬 탭/클릭 이동 ── */
+let rippleTimer = null;
+function tapRipple(x, y) {
+  const r = document.createElement('span');
+  r.className = 'tapring';
+  r.style.left = x + 'px';
+  r.style.top = y + 'px';
+  el.island.appendChild(r);
+  clearTimeout(rippleTimer);
+  rippleTimer = setTimeout(() => r.remove(), 620);
+}
+
+el.stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== undefined && e.button > 0) return;
+  const t = e.target;
+  if (t.closest('.slot, .joy, .movehint, .tip, button, a, input, label')) return;
+  const rect = islandRect();
+  if (!rect.width) return;
+  const p = clampToWalk({
+    x: ((e.clientX - rect.left) / rect.width) * 100,
+    y: ((e.clientY - rect.top) / rect.height) * 100
+  });
+  moveTarget = { x: p.x, y: p.y };
+  releaseKeys();
+  tapRipple(((p.x / 100) * rect.width), ((p.y / 100) * rect.height));
+});
+
+/* ── 입력: 모바일 조이스틱 ── */
+const joy = { id: null, cx: 0, cy: 0, r: 36 };
+function setKnob(dx, dy) {
+  el.joyKnob.style.setProperty('--jx', dx.toFixed(1) + 'px');
+  el.joyKnob.style.setProperty('--jy', dy.toFixed(1) + 'px');
+}
+function joyStart(e) {
+  if (joy.id !== null) return;
+  joy.id = e.pointerId;
+  const rect = el.joy.getBoundingClientRect();
+  joy.cx = rect.left + rect.width / 2;
+  joy.cy = rect.top + rect.height / 2;
+  joy.r = rect.width * 0.34;
+  try { el.joy.setPointerCapture(e.pointerId); } catch (_) {}
+  el.joy.classList.add('active');
+  joyMove(e);
+  e.preventDefault();
+}
+function joyMove(e) {
+  if (e.pointerId !== joy.id) return;
+  const dx = e.clientX - joy.cx;
+  const dy = e.clientY - joy.cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 0.001) { joyVec.x = 0; joyVec.y = 0; setKnob(0, 0); return; }
+  const k = Math.min(1, dist / joy.r);
+  const ux = dx / dist;
+  const uy = dy / dist;
+  const dead = 0.12;
+  const mag = k <= dead ? 0 : (k - dead) / (1 - dead);
+  joyVec.x = ux * mag;
+  joyVec.y = uy * mag;
+  setKnob(ux * joy.r * k, uy * joy.r * k);
+  moveTarget = null;
+  e.preventDefault();
+}
+function joyEnd(e) {
+  if (e.pointerId !== joy.id) return;
+  joy.id = null;
+  joyVec.x = 0; joyVec.y = 0;
+  setKnob(0, 0);
+  el.joy.classList.remove('active');
+}
+el.joy.addEventListener('pointerdown', joyStart);
+el.joy.addEventListener('pointermove', joyMove);
+el.joy.addEventListener('pointerup', joyEnd);
+el.joy.addEventListener('pointercancel', joyEnd);
+el.joy.addEventListener('lostpointercapture', joyEnd);
 
 /* ── 이벤트 연결 ── */
 el.shop.addEventListener('click', (e) => {
@@ -627,14 +952,14 @@ audio.onStateChange(() => {
   renderTracks();
   if (!placingItem) defaultTip();
   if (audio.getState().playing) {
-    scheduleSpawn();
-    if (!el.floaters.childElementCount) spawnNote();   // 재생을 누르면 첫 음표는 바로
+    startNoteFlow();
+    if (!notes.length) spawnNote();   // 재생을 누르면 첫 음표는 바로
   } else {
-    clearTimeout(spawnTimer);
+    stopNoteFlow();
   }
 });
 
-/* ── 시간이 흐르면 음표가 쌓인다 ── */
+/* ── 시간이 흐르면 음표가 쌓인다 (소품이 저절로 모아 주는 몫) ── */
 let affordTick = 0;
 setInterval(() => {
   const s = audio.getState();
@@ -648,18 +973,45 @@ setInterval(() => {
   save();
 }, TICK_MS);
 
+/* ── 걷기 · 줍기 루프 ── */
+let lastFrame = 0;
+function frame(t) {
+  if (!lastFrame) lastFrame = t;
+  const dt = Math.min(0.05, Math.max(0, (t - lastFrame) / 1000));
+  lastFrame = t;
+  updateHero(dt);
+  updateNotes();
+  requestAnimationFrame(frame);
+}
+
 /* ── 시작 ── */
 applyPhase();
 renderSlots();
 renderShop();
 renderTracks();
 audio.setVolume(state.volume);
+placeHeroEl();
 renderPlayer();
 defaultTip();
 checkUnlocks(true);
+requestAnimationFrame(frame);
 
-/* 개발/점검용 손잡이 — 콘솔에서 재생 상태를 확인할 때 쓴다 */
-window.__mlGame = { audio, state };
+/* 개발/점검용 손잡이 — 콘솔과 자동 검증에서 쓴다 */
+window.__mlGame = {
+  audio,
+  state,
+  hero: {
+    pos: () => ({ x: heroPos.x, y: heroPos.y, moving: heroWalking, facing }),
+    setPos: (x, y) => { const p = clampToWalk({ x, y }); heroPos.x = p.x; heroPos.y = p.y; moveTarget = null; placeHeroEl(); },
+    keys: held,
+    walkArea: WALK
+  },
+  notes: () => notes.map((n) => ({ x: n.x, y: n.y, value: n.value })),
+  spawnNoteAt: (x, y, v) => spawnNoteAt(x, y, v),
+  clearNotes
+};
 
-window.addEventListener('pagehide', () => save(true));
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
+window.addEventListener('pagehide', () => { rememberHero(); save(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { rememberHero(); save(true); }
+});

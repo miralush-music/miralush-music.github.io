@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#8fd3ef">
 <title>미라러쉬 아일랜드 · 음표 정원 | MIRA LUSH NOTE GARDEN</title>
-<meta name="description" content="음악을 틀어 두면 음표가 하나씩 흘러와요. 모은 음표로 섬을 꾸미고, 모은 곡을 도감에서 바로 들어 보세요.">
+<meta name="description" content="음악을 틀어 두면 음표가 섬에 내려와요. 캐릭터를 걸어 음표를 모으고, 모은 음표로 섬을 꾸미고, 모은 곡을 도감에서 바로 들어 보세요.">
 <meta property="og:title" content="MIRA LUSH · 음표 정원">
-<meta property="og:description" content="음표를 모아 섬을 꾸미고, 모은 곡을 도감에서 들어 보는 작은 음악 게임.">
+<meta property="og:description" content="섬을 걸어 음표를 모으고, 모은 곡을 도감에서 들어 보는 작은 음악 게임.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234cb4df'/%3E%3Cellipse cx='32' cy='47' rx='21' ry='8' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='42' rx='15' ry='8' fill='%238fd07a'/%3E%3Cpath d='M40 16v16a6 6 0 1 1-4-5.7V19l-9 2v14a6 6 0 1 1-4-5.7V17z' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
   </header>
 
   <main>
-    <section class="stage is-day" id="stage" aria-label="미라러쉬 섬">
+    <section class="stage is-day" id="stage" aria-label="미라러쉬 섬 — 캐릭터를 걸어 음표를 모으는 곳">
       <div class="sky-art" aria-hidden="true">
         <div class="sun"></div>
         <div class="stars"></div>
@@ -84,8 +84,53 @@
           </g>
         </svg>
         <div class="slots" id="slots"></div>
-        <div class="floaters" id="floaters"></div>
-        <div class="tip" id="stageTip">음악을 틀면 음표가 흘러와요</div>
+        <div class="notes" id="notes"></div>
+
+        <div class="hero" id="hero" role="img" aria-label="헤드폰을 쓴 섬 캐릭터">
+          <svg class="hero-svg" viewBox="0 0 90 118" aria-hidden="true">
+            <ellipse class="hs" cx="45" cy="112" rx="19" ry="4.6" fill="#0b4b63" opacity=".18"/>
+            <g class="legs">
+              <g class="leg leg-l">
+                <rect x="34" y="80" width="8" height="26" rx="4" fill="#33566e"/>
+                <ellipse cx="37.5" cy="107" rx="7" ry="4.4" fill="#22394a"/>
+              </g>
+              <g class="leg leg-r">
+                <rect x="48" y="80" width="8" height="26" rx="4" fill="#3d6580"/>
+                <ellipse cx="52.5" cy="107" rx="7" ry="4.4" fill="#2a4457"/>
+              </g>
+            </g>
+            <g class="arms">
+              <rect class="arm arm-l" x="24" y="58" width="7" height="22" rx="3.5" fill="#f08b6a"/>
+              <rect class="arm arm-r" x="59" y="58" width="7" height="22" rx="3.5" fill="#e5724f"/>
+            </g>
+            <path class="dress" d="M45 52c13 0 19 8 21 27-7 5-35 5-42 0 2-19 8-27 21-27Z" fill="#ef7f5f"/>
+            <path d="M45 56c4 0 7 2 8 6-3 3-13 3-16 0 1-4 4-6 8-6Z" fill="#ffd0bd" opacity=".75"/>
+            <circle cx="45" cy="37" r="17" fill="#ffe2c8"/>
+            <path d="M28 35c0-11 7-19 17-19s17 8 17 19c-4-6-9-8-17-8s-13 2-17 8Z" fill="#3b2b26"/>
+            <path d="M28 37c-2 4-1 8 1 10" stroke="#3b2b26" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g class="phones">
+              <path d="M27 31a18 18 0 0 1 36 0" stroke="#2f7f9f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <rect x="22" y="28" width="9" height="13" rx="4.5" fill="#3b9dc2"/>
+              <rect x="59" y="28" width="9" height="13" rx="4.5" fill="#3b9dc2"/>
+            </g>
+            <g fill="#2a2118">
+              <circle cx="39" cy="39" r="1.9"/><circle cx="51" cy="39" r="1.9"/>
+            </g>
+            <path d="M41 45q4 3 8 0" stroke="#c9705a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <circle cx="34" cy="43" r="3" fill="#f7a89a" opacity=".5"/>
+            <circle cx="56" cy="43" r="3" fill="#f7a89a" opacity=".5"/>
+          </svg>
+        </div>
+
+        <div class="tip" id="stageTip">음악을 틀면 음표가 섬에 내려와요</div>
+      </div>
+
+      <div class="movehint" id="moveHint" aria-hidden="true"><b>방향키 · WASD</b> 또는 섬 클릭으로 걸어요</div>
+
+      <div class="joy" id="joy" role="group" aria-label="캐릭터 이동 패드 — 눌러서 방향을 정하세요">
+        <div class="joy-ring" aria-hidden="true"></div>
+        <div class="joy-knob" id="joyKnob" aria-hidden="true"></div>
+        <span class="joy-label" aria-hidden="true">이동</span>
       </div>
     </section>
 
@@ -96,7 +141,7 @@
       </nav>
 
       <div class="pane on" id="paneShop" role="tabpanel" aria-labelledby="tabShop">
-        <p class="pane-lead">음표로 소품을 사서 섬에 놓아 보세요.<br>놓아 둔 소품은 음표를 저절로 모아 줍니다.</p>
+        <p class="pane-lead">음표로 소품을 사서 섬에 놓아 보세요.<br>놓아 둔 소품은 음표를 저절로 모아 주고, 섬에 음표가 더 자주 내려오게 해요.</p>
         <ul class="shop" id="shop"></ul>
       </div>
 
@@ -125,6 +170,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script type="module" src="./js/game.js"></script>
+<script type="module" src="js/game.js"></script>
 </body>
 </html>
