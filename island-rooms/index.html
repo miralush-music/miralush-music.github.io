@@ -1008,8 +1008,9 @@ async function start(THREE) {
     ];
     const colors = [0xf2b48c, 0x9aa4ae, 0xf7d6a8, 0xd8c9b6];
     paths.forEach((pts, i) => {
-      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'catmullrom', 0.5);
+      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1] - 0.7)), true, 'catmullrom', 0.5);
       const cat = makeCat(colors[i]);
+      cat.root.scale.setScalar(0.85);
       g.add(cat.root);
       anims.push({ kind: 'walker', root: cat.root, parts: cat, curve, t: i / paths.length, speed: 0.027 + i * 0.006, bob: cat.bob });
     });
@@ -1068,8 +1069,9 @@ async function start(THREE) {
     ];
     const colors = [0xe0b07a, 0xf2e0c8, 0xa98a6a];
     paths.forEach((pts, i) => {
-      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'catmullrom', 0.5);
+      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1] - 0.7)), true, 'catmullrom', 0.5);
       const dog = makeDog(colors[i]);
+      dog.root.scale.setScalar(0.92);
       g.add(dog.root);
       anims.push({ kind: 'walker', root: dog.root, parts: dog, curve, t: i / 3, speed: 0.05 + i * 0.008, bob: dog.bob });
     });
@@ -1466,7 +1468,7 @@ async function start(THREE) {
     const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
     const L = (lx, lz) => [o.group.position.x + lx * cs + lz * sn, o.group.position.z - lx * sn + lz * cs];
     const door = L(0, o.D / 2 + 2.4);
-    const seat = L(0, 3.0);
+    const seat = L(0, 3.35);
     auto = { pts: [door, seat], i: 0, key, arrive: () => enterRoom(key) };
     player._wantYaw = Math.atan2(-(seat[0] - player.pos.x), -(seat[1] - player.pos.z));
   }
@@ -1821,7 +1823,7 @@ async function start(THREE) {
     enter(key) {
       const o = roomObjs[key]; if (!o) return;
       const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
-      const lx = 0, lz = 3.0;
+      const lx = 0, lz = 3.35;
       player.pos.x = o.group.position.x + lx * cs + lz * sn;
       player.pos.z = o.group.position.z - lx * sn + lz * cs;
       auto = null; enterRoom(key);
