@@ -124,11 +124,14 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 }
 .hint.off{opacity:0}
 
-/* 모델 출처 표기 (작게, 조용히) */
+/* 모델 출처 표기 (작게, 조용히) — 고양이·강아지 두 줄을 쌓아 둔다 */
 .credit{
   position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));
-  margin:0;font-size:10.5px;line-height:1.3;color:#3f6a82;opacity:.72;letter-spacing:.01em;
+  margin:0;display:flex;flex-direction:column;gap:1px;
+  font-size:10.5px;line-height:1.3;color:#3f6a82;opacity:.72;letter-spacing:.01em;
 }
+.credit p{margin:0}
+.credit p[hidden]{display:none}
 .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .credit[hidden]{display:none}
 
@@ -235,7 +238,10 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 
     <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 방을 눌러도 들어가요</p>
 
-    <p class="credit" id="credit" hidden>고양이 모델 <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena</a> · CC0</p>
+    <div class="credit" id="credit" hidden>
+      <p id="creditCat" hidden>고양이 모델 <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena</a> · CC0</p>
+      <p id="creditDog" hidden>강아지 모델 <a href="https://poly.pizza/m/2kUk0QqpCg" target="_blank" rel="noopener">Quaternius</a> · CC0</p>
+    </div>
 
     <div class="dock" role="group" aria-label="방 고르기">
       <button type="button" data-go="cat"><i aria-hidden="true">🐈</i>고양이 방</button>
@@ -557,7 +563,8 @@ async function start(THREE) {
   const walls = [];   // 충돌용 벽 조각 (월드 좌표)
   const roomObjs = {};
   const anims = [];   // 매 프레임 애니메이션
-  let realCat = null; // 고양이 방의 실제 3D 모델 자리
+  const catSlots = [];   // 고양이 방의 실제 3D 모델 자리(네 마리)
+  const dogSlots = [];   // 강아지 방의 실제 3D 모델 자리(네 마리)
 
   function labelTexture(text, { bg = 'rgba(255,253,247,.96)', fg = '#0d3350', sub = '' } = {}) {
     const pad = 26, W = 512, H = 160;
@@ -1014,93 +1021,166 @@ async function start(THREE) {
     g.add(snow);
     anims.push({ kind: 'snow', points: snow, t: 0 });
 
-    /* 고양이 세 마리: 방 안을 어슬렁 (기존 블록 고양이 · 비교용으로 남긴다) */
-    const paths = [
-      [[-1.2, -2.4], [0.9, -2.9], [2.4, -1.4], [2.2, 1.0], [-0.2, 1.6], [-1.9, 1.0]],
-      [[2.2, 1.5], [0.4, 0.9], [-1.6, 1.5], [-1.9, -0.6], [0.6, -1.2], [2.4, -0.2]],
-      [[-1.4, -2.9], [1.8, -2.4], [2.6, -0.1], [-0.8, -0.4], [-2.0, -1.7]]
-    ];
-    const colors = [0xf2b48c, 0x9aa4ae, 0xf7d6a8];
-    paths.forEach((pts, i) => {
-      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1] - 0.7)), true, 'catmullrom', 0.5);
-      const cat = makeCat(colors[i]);
-      cat.root.scale.setScalar(0.85);
-      g.add(cat.root);
-      anims.push({ kind: 'walker', root: cat.root, parts: cat, curve, t: i / paths.length, speed: 0.027 + i * 0.006, bob: cat.bob });
-    });
+    /* 고양이 네 마리: 모두 실제 3D 모델(CC0 · Vuena)을 복제해 쓴다.
+       모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 고양이가 그대로 지킨다.
+       마리마다 털색(재질 색 배수)·크기·걸음 빠르기·애니메이션 클립을 달리한다. */
+    placeAnimals(g, 'cat', [
+      { pts: [[-0.1, 0.5], [0.0, 1.2], [0.7, 1.0], [1.1, 0.2], [0.5, -0.6], [-0.6, -0.7], [-1.4, 0.0], [-1.0, 0.8]],
+        speed: 0.034, size: 1.50, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.00, stand: 0xf2b48c },
+      { pts: [[-1.2, -3.1], [0.9, -3.6], [2.4, -2.1], [2.2, 0.3], [-0.2, 0.9], [-1.9, 0.3]],
+        speed: 0.030, size: 1.42, tint: 0xf0e0cf, clips: ['walk', 'idle'], phase: 0.35, stand: 0x9aa4ae },
+      { pts: [[2.2, 0.8], [0.4, 0.2], [-1.6, 0.8], [-1.9, -1.3], [0.6, -1.9], [2.4, -0.9]],
+        speed: 0.051, size: 1.58, tint: 0xdde3ea, clips: ['run', 'walk'], phase: 0.70, stand: 0xf7d6a8 },
+      /* 네 번째는 방석 위에 앉아 방 안을 바라본다 */
+      { still: [1.4, 2.3], face: -2.6, yy: 0.2, size: 1.44, tint: 0xe8cdb2, clips: ['sit', 'idle'], phase: 0.20, stand: 0xd8c9b6 }
+    ]);
 
-    /* 네 번째 자리: 실제 3D 고양이 모델(CC0) 한 마리만 시험 적용한다.
-       모델이 도착하기 전이나 불러오지 못했을 때는 블록 고양이가 그 자리를 지킨다. */
-    const catCurve = new THREE.CatmullRomCurve3(
-      [[-0.1, 0.5], [0.0, 1.2], [0.7, 1.0], [1.1, 0.2], [0.5, -0.6], [-0.6, -0.7], [-1.4, 0.0], [-1.0, 0.8]]
-        .map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'catmullrom', 0.5);
-    const holder = new THREE.Group();
-    const p0 = catCurve.getPointAt(0), p1 = catCurve.getPointAt(0.02);
-    holder.position.set(p0.x, 0, p0.z);
-    holder.rotation.y = Math.atan2(p1.x - p0.x, p1.z - p0.z);
-    g.add(holder);
-    const stand = makeCat(0xd8c9b6);
-    stand.root.scale.setScalar(0.85);
-    holder.add(stand.root);
-
-    realCat = { holder, stand, curve: catCurve, mixer: null, action: null, clipName: null, ms: null, tris: 0 };
-    loadRealCat(realCat);
     return { lamp };
   }
 
-  /* ── 실제 3D 고양이 모델 (CC0 · Vuena) ──
-     고양이 방 한 마리 자리에만 시험 적용. 모델이 늦거나 실패하면
-     블록 고양이가 그대로 남아 페이지가 비지 않는다. */
-  const CAT_MODEL_URL = 'assets/models/cat_vuena.glb';
-  function loadRealCat(slot) {
-    import('three/addons/loaders/GLTFLoader.js')
-      .then(({ GLTFLoader }) => new Promise((resolve, reject) => {
+  /* ══════════════════════════════════════════════════════════════
+     실제 3D 동물 모델 (CC0)
+     · 고양이: Vuena 「Free Low-Poly Animals」 cat_vuena.glb (LOD0/LOD1 동봉)
+     · 강아지: Quaternius 「Cube World Kit」 Dog
+     한 파일을 한 번만 내려받아 마리마다 복제(SkeletonUtils.clone)해 쓰고,
+     색(재질 color 배수)·크기·걸음 빠르기·애니메이션 클립만 달리한다.
+     모델이 늦거나 실패하면 자리마다 남긴 블록 동물이 그대로 페이지를 지킨다.
+     ══════════════════════════════════════════════════════════════ */
+  const ANIMAL_MODEL_URLS = {
+    /* 첫 경로는 저장소 규칙(assets/models/), 두 번째는 같은 폴더에 바로 둔 경우 */
+    cat: ['assets/models/cat_vuena.glb', 'cat_vuena.glb'],
+    dog: ['assets/models/dog_quaternius_cubeworld.glb', 'dog_quaternius_cubeworld.glb']
+  };
+  /* 모델 원점보다 아래로 내려간 발끝 높이(모델 1배 기준). 스킨 기준 최저점에서 잰 값 */
+  const ANIMAL_FOOT = { cat: 0, dog: 0.021 };
+  const animalAssets = {};   // key → Promise<{ gltf, SkeletonUtils, url, ms }>
+
+  function loadAnimalAsset(key) {
+    if (animalAssets[key]) return animalAssets[key];
+    animalAssets[key] = (async () => {
+      const [{ GLTFLoader }, SkeletonUtils] = await Promise.all([
+        import('three/addons/loaders/GLTFLoader.js'),
+        import('three/addons/utils/SkeletonUtils.js')
+      ]);
+      const loader = new GLTFLoader();
+      let lastErr = null;
+      for (const url of ANIMAL_MODEL_URLS[key]) {
         const t0 = performance.now();
-        new GLTFLoader().load(CAT_MODEL_URL, gltf => resolve({ gltf, t0 }), undefined, reject);
-      }))
-      .then(({ gltf, t0 }) => mountRealCat(slot, gltf, t0))
-      .catch(err => { console.warn('고양이 모델을 불러오지 못해 블록 고양이를 그대로 둡니다.', err); });
+        try {
+          const gltf = await new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
+          return { gltf, SkeletonUtils, url, ms: Math.round(performance.now() - t0) };
+        } catch (err) { lastErr = err; }
+      }
+      throw lastErr || new Error('모델을 불러오지 못했습니다: ' + key);
+    })();
+    return animalAssets[key];
   }
 
-  function mountRealCat(slot, gltf, t0) {
-    const root = gltf.scene;
+  /* 방 안에 동물 자리들을 만든다. 모델이 오기 전까지는 블록 동물이 자리를 지킨다. */
+  function placeAnimals(g, key, routes) {
+    const standScale = key === 'dog' ? 0.92 : 0.85;
+    const make = key === 'dog' ? makeDog : makeCat;
+    const list = key === 'dog' ? dogSlots : catSlots;
+    routes.forEach(route => {
+      const holder = new THREE.Group();
+      let curve = null;
+      if (route.still) {
+        holder.position.set(route.still[0], route.yy || 0, route.still[1]);
+        holder.rotation.y = route.face || 0;
+      } else {
+        curve = new THREE.CatmullRomCurve3(route.pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'catmullrom', 0.5);
+        const p0 = curve.getPointAt(0), p1 = curve.getPointAt(0.02);
+        holder.position.set(p0.x, 0, p0.z);
+        holder.rotation.y = Math.atan2(p1.x - p0.x, p1.z - p0.z);
+      }
+      g.add(holder);
+      const stand = make(route.stand);
+      stand.root.scale.setScalar(standScale);
+      holder.add(stand.root);
+
+      const slot = {
+        key, holder, stand, curve, still: !!route.still,
+        size: route.size, tint: route.tint, clips: route.clips, phase: route.phase || 0,
+        speed: route.speed || 0, mixer: null, action: null, clipName: null, ms: null, tris: 0, url: null
+      };
+      list.push(slot);
+      loadAnimalAsset(key)
+        .then(asset => mountAnimal(slot, key, asset))
+        .catch(err => {
+          console.warn((key === 'dog' ? '강아지' : '고양이') + ' 모델을 불러오지 못해 블록 ' +
+            (key === 'dog' ? '강아지' : '고양이') + '를 그대로 둡니다.', err);
+        });
+    });
+  }
+
+  function mountAnimal(slot, key, asset) {
+    const root = asset.SkeletonUtils.clone(asset.gltf.scene);   // 같은 파일을 마리마다 복제
     let tris = 0;
     root.traverse(o => {
       if (!o.isMesh) return;
       if (/LOD1/.test(o.name)) { o.visible = false; return; }   // 같은 파일에 든 휴대폰용 낮은 메시는 숨긴다
+      o.frustumCulled = false;   // 스킨이 움직여도 화면 가장자리에서 사라지지 않게
       const geo = o.geometry;
       if (geo && geo.index) tris += geo.index.count / 3;
       else if (geo && geo.attributes.position) tris += geo.attributes.position.count / 3;
+      if (slot.tint) {
+        /* 마리마다 털색만 살짝 다르게: 알베도 텍스처에 색을 곱한다 */
+        if (Array.isArray(o.material)) o.material = o.material.map(m => tintMaterial(m, slot.tint));
+        else o.material = tintMaterial(o.material, slot.tint);
+      }
     });
-    root.scale.setScalar(1.5);   // 방 가구(소파·캣타워)에 맞춘 크기
+    root.scale.setScalar(slot.size);
+    root.position.y = ANIMAL_FOOT[key] * slot.size;   // 발끝을 방바닥에 맞춘다
     slot.holder.remove(slot.stand.root);
     slot.holder.add(root);
 
     const mixer = new THREE.AnimationMixer(root);
-    const clips = gltf.animations || [];
-    const walk = clips.find(c => /(^|\|)walk$/i.test(c.name)) || clips.find(c => /walk/i.test(c.name));
-    const idle = clips.find(c => /(^|\|)idle$/i.test(c.name)) || clips.find(c => /idle/i.test(c.name)) || clips[0];
-    const clip = walk || idle;
+    const clip = pickClip(asset.gltf.animations, slot.clips);
     if (clip) {
       const action = mixer.clipAction(clip);
       action.setLoop(THREE.LoopRepeat, Infinity);
       action.play();
+      action.time = slot.phase * clip.duration;   // 마리마다 걸음 박자를 살짝 어긋나게
       slot.action = action;
       slot.clipName = clip.name;
     }
     slot.mixer = mixer;
     slot.tris = Math.round(tris);
-    slot.ms = Math.round(performance.now() - t0);
+    slot.ms = asset.ms;
+    slot.url = asset.url;
 
     if (reduce) {
       /* 움직임 줄이기 설정이면 자리만 잡고 애니메이션은 멈춘 채로 둔다 */
       mixer.setTime(0.35);
       mixer.update(0);
     } else {
-      anims.push({ kind: 'catModel', slot, t: 0, speed: 0.055 });
+      anims.push({ kind: 'animal', slot, t: slot.phase, speed: slot.speed });
     }
-    const credit = $('#credit');
-    if (credit) credit.hidden = false;
+    revealCredit(key);
+  }
+
+  function tintMaterial(m, tint) {
+    if (tint === 0xffffff) return m;   // 원래 색 그대로
+    const c = m.clone();
+    c.color.multiply(new THREE.Color(tint));
+    return c;
+  }
+
+  /* 'walk' 처럼 짧은 이름으로 클립을 고른다 ("Armature|Idle" 같은 접두사 허용) */
+  function pickClip(clips, names) {
+    for (const n of names) {
+      const rx = new RegExp('(^|\\|)' + n + '$', 'i');
+      const hit = clips.find(c => rx.test(c.name));
+      if (hit) return hit;
+    }
+    return clips[0];
+  }
+
+  function revealCredit(key) {
+    const box = $('#credit'), line = $(key === 'dog' ? '#creditDog' : '#creditCat');
+    if (!box || !line) return;
+    line.hidden = false;
+    box.hidden = false;
   }
 
   /* 강아지 방 */
@@ -1147,20 +1227,20 @@ async function start(THREE) {
     /* 목줄 걸이 */
     add(g, GEO.box, 0xc7a173, [4.2, 1.9, 1.6], [0.06, 0.5, 0.06]);
     add(g, GEO.box, 0xc9604f, [4.2, 1.62, 1.6], [0.05, 0.28, 0.05]);
-    /* 강아지 3마리 */
-    const paths = [
-      [[-1.6, 0.8], [0.4, 1.6], [2.2, 1.0], [1.8, -1.9], [-1.2, -2.2]],
-      [[2.3, -0.4], [0.6, -2.7], [-2.3, -1.4], [-1.6, 1.5], [1.2, 1.7]],
-      [[-0.4, -2.7], [2.0, -1.2], [-0.2, 0.6], [-2.4, -0.2], [-0.9, 1.7]]
-    ];
-    const colors = [0xe0b07a, 0xf2e0c8, 0xa98a6a];
-    paths.forEach((pts, i) => {
-      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1] - 0.7)), true, 'catmullrom', 0.5);
-      const dog = makeDog(colors[i]);
-      dog.root.scale.setScalar(0.92);
-      g.add(dog.root);
-      anims.push({ kind: 'walker', root: dog.root, parts: dog, curve, t: i / 3, speed: 0.05 + i * 0.008, bob: dog.bob });
-    });
+    /* 강아지 네 마리: 모두 실제 3D 모델(CC0 · Quaternius)을 복제해 쓴다.
+       모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 강아지가 그대로 지킨다.
+       마리마다 털색·크기·걸음 빠르기·애니메이션 클립을 달리한다
+       (모델 원래 크기가 1.9 높이 정도라 방 가구에 맞춰 0.40~0.58배로 줄여 쓴다). */
+    placeAnimals(g, 'dog', [
+      { pts: [[-1.6, 0.1], [0.4, 0.9], [2.2, 0.3], [1.8, -2.6], [-1.2, -2.9]],
+        speed: 0.042, size: 0.54, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.00, stand: 0xe0b07a },
+      { pts: [[2.3, -1.1], [0.6, -3.4], [-2.05, -1.05], [-1.6, 0.8], [1.2, 1.0]],
+        speed: 0.034, size: 0.46, tint: 0xf4e4cf, clips: ['walk', 'idle'], phase: 0.40, stand: 0xf2e0c8 },
+      { pts: [[-0.4, -3.4], [2.0, -1.9], [-0.2, -0.1], [-2.4, -0.9], [-0.9, 1.0]],
+        speed: 0.061, size: 0.58, tint: 0xd3d9df, clips: ['run', 'walk'], phase: 0.72, stand: 0xa98a6a },
+      /* 네 번째는 밥그릇 앞에서 먹는다 */
+      { still: [1.5, 2.0], face: 0, size: 0.40, tint: 0xe9d4bb, clips: ['idle_eating', 'eat', 'idle'], phase: 0.15, stand: 0xd9c9b4 }
+    ]);
   }
 
   /* 명상 방: 소파·레코드 플레이어·책장·스탠드·창밖 노을 마을 */
@@ -1820,15 +1900,19 @@ async function start(THREE) {
           a.parts.tail.rotation.z = Math.sin(t * 5 + a.t * 12) * 0.35;
           if (a.parts.head) a.parts.head.rotation.y = Math.sin(t * 1.7 + a.t * 9) * 0.2;
         }
-      } else if (a.kind === 'catModel') {
-        /* 실제 모델 고양이: 커브를 따라 천천히 걷고, 걷기 애니메이션을 같이 돌린다 */
+      } else if (a.kind === 'animal') {
+        /* 실제 모델 동물: 커브를 따라 걸으며 걷기/뛰기 클립을 같이 돌린다.
+           방석·밥그릇 앞처럼 서 있는 자리는 자세 클립만 반복한다. */
         if (!reduce) {
-          a.t = (a.t + a.speed * dt) % 1;
-          const p = a.slot.curve.getPointAt(a.t);
-          const p2 = a.slot.curve.getPointAt((a.t + 0.01) % 1);
-          a.slot.holder.position.set(p.x, 0, p.z);
-          a.slot.holder.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
-          a.slot.mixer.update(dt);
+          const s = a.slot;
+          if (!s.still && s.curve) {
+            a.t = (a.t + a.speed * dt) % 1;
+            const p = s.curve.getPointAt(a.t);
+            const p2 = s.curve.getPointAt((a.t + 0.01) % 1);
+            s.holder.position.set(p.x, 0, p.z);
+            s.holder.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
+          }
+          if (s.mixer) s.mixer.update(dt);
         }
       } else if (a.kind === 'flicker') {
         const s = reduce ? 1 : 0.86 + Math.sin(performance.now() / 220 + a.phase) * 0.14;
@@ -1900,6 +1984,24 @@ async function start(THREE) {
   requestAnimationFrame(() => { veil.classList.add('gone'); });
 
   /* 시험용으로 상태를 열어 둔다 (화면에는 보이지 않음) */
+  function animalState(slot) {
+    if (!slot) return { loaded: false };
+    const a = slot.action;
+    return {
+      loaded: !!slot.mixer,
+      clip: slot.clipName,
+      time: a ? +a.time.toFixed(2) : null,
+      running: a ? a.isRunning() : false,
+      pos: slot.holder.position.toArray().map(v => +v.toFixed(2)),
+      still: slot.still,
+      size: slot.size,
+      tint: '#' + slot.tint.toString(16).padStart(6, '0'),
+      tris: slot.tris,
+      loadMs: slot.ms,
+      url: slot.url,
+      credit: !$('#credit').hidden
+    };
+  }
   window.__islandRooms = {
     get state() { return { x: player.pos.x, z: player.pos.z, room: player.room, firstPerson: player.firstPerson, fps: Math.round(fps) }; },
     goRoom, exitRoom, openShorts, closeShorts,
@@ -1932,20 +2034,9 @@ async function start(THREE) {
       $('#roombar').classList.remove('on');
     },
     stats() { return { walls: walls.length, anims: anims.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
-    cat3d() {
-      if (!realCat) return { loaded: false };
-      const a = realCat.action;
-      return {
-        loaded: !!realCat.mixer,
-        clip: realCat.clipName,
-        time: a ? +a.time.toFixed(2) : null,
-        running: a ? a.isRunning() : false,
-        pos: realCat.holder.position.toArray().map(v => +v.toFixed(2)),
-        tris: realCat.tris,
-        loadMs: realCat.ms,
-        credit: !$('#credit').hidden
-      };
-    },
+    cat3d() { return animalState(catSlots[0]); },
+    cats3d() { return catSlots.map(animalState); },
+    dogs3d() { return dogSlots.map(animalState); },
     debug() {
       const rooms = {};
       for (const k in roomObjs) rooms[k] = roomObjs[k].group.position.toArray();
