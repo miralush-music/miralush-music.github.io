@@ -37,6 +37,7 @@
   --el-su:#8fb8ff;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
@@ -143,7 +144,7 @@ option{background:#0d1226;color:var(--ink)}
 .el-row{display:grid;grid-template-columns:26px 1fr 22px;align-items:center;gap:10px;margin-bottom:9px}
 .el-row:last-child{margin-bottom:0}
 .el-row .n{font-family:var(--serif);font-size:15px}
-.el-row .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.el-row .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.11);overflow:hidden}
 .el-row .bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .el-row .num{text-align:right;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .reading{margin:14px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
@@ -722,7 +723,7 @@ if (typeof module !== 'undefined') module.exports = {computeSaju:computeSaju, so
     var dist = EL_ORDER.map(function(e){ return e + ' ' + counts[e]; }).join(' · ');
     var first = '여덟 글자의 오행은 ' + dist + '로 ' + (s.hasTime ? '여덟' : '여섯') + ' 자리에 나뉩니다. ';
     if (counts[most] === counts[order[1]]) first += '어느 하나가 유난히 많은 구성은 아니고, 여러 기운이 고르게 섞여 있습니다.';
-    else first += '가장 많은 기운은 ' + most + '(' + counts[most] + ')이고, ' + (missing.length ? '가장 적은 쪽은 ' + missing.join('·') + '(없음)입니다.' : '가장 적은 쪽은 ' + least + '(' + counts[least] + ')입니다.');
+    else first += '가장 많은 기운은 ' + most + '(' + counts[most] + ')이고, ' + (missing.length ? missing.join('·') + ' 기운은 ' + (s.hasTime ? '여덟' : '여섯') + ' 글자에 없습니다.' : '가장 적은 쪽은 ' + least + '(' + counts[least] + ')입니다.');
     lines.push(first);
 
     var dayDesc = {
