@@ -169,6 +169,9 @@ h1.wordmark span{
 .strip-head small b{color:#f4cf92;font-weight:700;font-variant-numeric:tabular-nums}
 .rail{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px 0}
 .rail::-webkit-scrollbar{display:none}
+@media(min-width:681px){
+  .rail{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
+}
 .chip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
   background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
