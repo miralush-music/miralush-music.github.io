@@ -436,6 +436,11 @@ function termParts(year, idx){
   var d = new Date(termSerial(year, idx)); // KST 벽시계를 UTC 필드로 담아 두었으므로 그대로 읽는다
   return {y:year, m:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds()};
 }
+/* 표시용: 분 단위로 반올림 (한국천문연구원 발표값과 같은 방식) */
+function termDisp(year, idx){
+  var d = new Date(termSerial(year, idx) + 30000);
+  return {y:year, m:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes()};
+}
 
 /* 윤년/월 길이 */
 function isLeapYear(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
@@ -550,7 +555,7 @@ function computeSaju(y, m, d, hh, mi, opt){
     dayPillar: {stem:dStem, zhi:dIdx % 12},
     hourPillar: hasTime ? {stem:hStem, zhi:hZhi} : null,
     sajuYear: sajuYear,
-    lichun: termParts(y, 2),
+    lichun: termDisp(y, 2),
     monthStart: {name:last.name, year:last.year, idx:last.idx, t:last.t},
     monthEnd: next ? {name:next.name, year:next.year, idx:next.idx, t:next.t} : null,
     nearMin: nearMin,
@@ -744,13 +749,13 @@ if (typeof module !== 'undefined') module.exports = {computeSaju:computeSaju, so
     if (s.monthEnd && s.monthEnd.year === y) markIdx[s.monthEnd.idx] = 1;
     markIdx[2] = 1; /* 입춘 */
     for (var t = 0; t < 24; t++){
-      var p = termParts(y, t);
+      var p = termDisp(y, t);
       rows += '<li class="' + (markIdx[t] ? 'on' : '') + '"><span>' + TERM_NAMES[t] + '</span><span class="t">' + pad2(p.m) + '.' + pad2(p.d) + ' ' + pad2(p.h) + ':' + pad2(p.mi) + '</span></li>';
     }
     $('termsBox').innerHTML = '<summary><span>' + y + '년 24절기 (금색: 이 사주의 경계)</span></summary>' +
       '<div class="body"><ul class="term-list">' + rows + '</ul>' +
       '<p class="fine">이 사주의 해는 입춘 ' + fmtTerm(s.lichun) + ' 기준으로 ' + s.sajuYear + '년, 달은 ' + s.monthStart.name +
-      ' ' + fmtTerm(termParts(s.monthStart.year, s.monthStart.idx)) + ' 이후로 계산했습니다.</p></div>';
+      ' ' + fmtTerm(termDisp(s.monthStart.year, s.monthStart.idx)) + ' 이후로 계산했습니다. 시각은 분 단위(반올림)입니다.</p></div>';
 
     result.hidden = false;
   }
