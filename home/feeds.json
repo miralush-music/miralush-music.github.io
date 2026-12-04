@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "uSbouMn6ycI",
+      "title": "☕ 그냥 틀어놓기만 해도, 그리운 마음이 포근해지는 음악",
+      "url": "https://www.youtube.com/watch?v=uSbouMn6ycI",
+      "published": "2026-12-04T22:00:04+00:00",
+      "thumb": "https://i.ytimg.com/vi/uSbouMn6ycI/hq720.jpg"
+    },
+    {
       "id": "0dwwnyLvkK0",
       "title": "☕ 그냥 틀어놓기만 해도, 설레는 마음이 반짝이는 음악",
       "url": "https://www.youtube.com/watch?v=0dwwnyLvkK0",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=XhArM_AqoZQ",
       "published": "2026-12-02T22:00:30+00:00",
       "thumb": "https://i.ytimg.com/vi/XhArM_AqoZQ/hq720.jpg"
-    },
-    {
-      "id": "Xi-pZr-XZtY",
-      "title": "☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악",
-      "url": "https://www.youtube.com/watch?v=Xi-pZr-XZtY",
-      "published": "2026-12-01T22:00:22+00:00",
-      "thumb": "https://i.ytimg.com/vi/Xi-pZr-XZtY/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/OTvIOiKSeQQ/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-04T10:11:04Z"
+  "updatedAt": "2026-12-04T22:14:04Z"
 }
