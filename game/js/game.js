@@ -657,5 +657,8 @@ renderPlayer();
 defaultTip();
 checkUnlocks(true);
 
+/* 개발/점검용 손잡이 — 콘솔에서 재생 상태를 확인할 때 쓴다 */
+window.__mlGame = { audio, state };
+
 window.addEventListener('pagehide', () => save(true));
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
