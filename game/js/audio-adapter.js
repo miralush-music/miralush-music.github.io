@@ -121,8 +121,8 @@ export function createAudioAdapter(options = {}) {
       mount.id = 'ml-yt-' + Math.random().toString(36).slice(2, 8);
       host.appendChild(mount);
       player = new YT.Player(mount.id, {
-        width: 150,
-        height: 84,
+        width: 118,
+        height: 66,
         playerVars: {
           autoplay: 0, controls: 0, playsinline: 1, rel: 0,
           modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin

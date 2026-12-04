@@ -291,7 +291,7 @@ function spawnNote() {
   btn.type = 'button';
   btn.className = 'floater' + (gold ? ' gold' : '');
   btn.style.left = (24 + Math.random() * 52) + '%';
-  btn.style.top = (30 + Math.random() * 26) + '%';
+  btn.style.top = (50 + Math.random() * 22) + '%';
   btn.style.setProperty('--sx', (Math.random() * 24 - 12).toFixed(0) + 'px');
   btn.style.setProperty('--rise', '-150px');
   btn.innerHTML = noteSvg(gold ? NOTE_GOLD : NOTE_WHITE);
