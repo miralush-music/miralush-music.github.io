@@ -31,6 +31,8 @@
   --sun:#ffe9a8;
   --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+  --sea-grad:radial-gradient(120% 46% at 50% 0%,#e4f8ff 0%,rgba(228,248,255,0) 52%),
+    linear-gradient(180deg,#a6e0f7 0%,#63c0e6 9%,#34a6d6 26%,#1d8ec2 48%,#1179ab 74%,#0c6d9d 100%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -118,15 +120,14 @@ h1.island-title span{display:block;font-size:.72em;letter-spacing:.28em;text-ind
 }
 
 /* 바다 */
-.sea{
+.stage-mid{position:relative}
+.sea-water{
   position:relative;height:clamp(520px,62vh,660px);overflow:hidden;
-  background:
-    radial-gradient(120% 46% at 50% 0%,#e4f8ff 0%,rgba(228,248,255,0) 52%),
-    linear-gradient(180deg,#a6e0f7 0%,#63c0e6 9%,#34a6d6 26%,#1d8ec2 48%,#1179ab 74%,#0c6d9d 100%);
+  background:var(--sea-grad);
 }
-.sea::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;
+.sea-water::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.62));}
-.sea .horizon{
+.sea-water .horizon{
   position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));
 }
@@ -135,7 +136,9 @@ h1.island-title span{display:block;font-size:.72em;letter-spacing:.28em;text-ind
 .sea-lines .sw{animation:sway 12s ease-in-out infinite alternate}
 .sea-lines .sw:nth-child(2n){animation-duration:16s;animation-direction:alternate-reverse}
 @keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+.sea-deck{position:absolute;inset:0}
 .isles{position:absolute;inset:0}
+#boats{position:absolute;inset:0;pointer-events:none}
 
 /* 섬 */
 .isle{
@@ -301,10 +304,103 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 .rank-table .ch:hover{color:#0e6f9f}
 .rank-table .ch small{display:block;font-size:9.5px;color:#6b8697;font-weight:400}
 
+/* ── PC 3단: 순위·이달의 플리를 바다 양옆에 ── */
+@media(min-width:1100px){
+  .sky{min-height:clamp(178px,20.5vh,256px);padding:18px 20px 20px}
+  h1.island-title{font-size:clamp(44px,5.4vw,80px)}
+  .stage-mid{
+    --stage-h:clamp(480px,58vh,620px);
+    position:relative;
+    display:grid;
+    grid-template-columns:
+      clamp(14px,3.2vw,54px) clamp(204px,18.4vw,284px) clamp(14px,1.3vw,22px)
+      minmax(0,1fr)
+      clamp(14px,1.3vw,22px) clamp(204px,18.4vw,284px) clamp(14px,3.2vw,54px);
+    grid-template-rows:var(--stage-h) auto;
+    align-items:stretch;
+    height:auto;
+    overflow:hidden;
+    background:var(--sea-grad);
+  }
+  .stage-mid::before{content:"";position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));}
+  .stage-mid::after{content:"";position:absolute;left:0;right:0;bottom:auto;top:calc(var(--stage-h) - 16px);
+    height:16px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.62));}
+  .sea-water{grid-column:4;grid-row:1;min-width:0;height:auto;margin:14px 0;background:none}
+  .sea-water::after{display:none}
+  .sea-water .horizon{display:none}
+  .sea-deck{position:absolute;inset:0}
+  .panel{grid-row:1;min-width:0;display:flex;margin:14px 0}
+  .panel.left{grid-column:2}
+  .panel.right{grid-column:6}
+  .set-sail{grid-column:1/-1;grid-row:2;padding:22px 20px 12px}
+  .panel>.section{
+    position:relative;display:flex;flex-direction:column;flex:1 1 auto;
+    min-height:0;max-width:none;margin:0;padding:14px 14px 46px;overflow:hidden;
+    border-radius:18px;scroll-margin-top:78px;
+    background:rgba(255,255,255,.70);
+    border:1px solid rgba(255,255,255,.82);
+    box-shadow:0 14px 36px rgba(6,48,76,.16),inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .panel .sec-head{display:block;margin:0 0 8px}
+  .panel .sec-head .kick{font-size:9px;letter-spacing:.19em;margin-bottom:2px}
+  .panel .sec-head h2{font-size:19px;letter-spacing:.01em;line-height:1.2}
+  .panel .sec-head p{font-size:10.5px;margin-top:3px;line-height:1.45;text-wrap:balance}
+  .panel .sec-link{
+    position:absolute;left:14px;right:14px;bottom:12px;
+    font-size:11px;padding:7px 10px;border-radius:10px;text-align:center;white-space:normal;
+    background:rgba(238,249,253,.92);border-color:rgba(14,111,159,.18);
+  }
+  /* 순위: 한 줄짜리 쫜쫜한 목록 */
+  .panel ol.rank-grid{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:0;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
+  .panel ol.rank-grid li:nth-child(n+9){display:none}
+  .panel ol.rank-grid button{
+    grid-template-columns:23px minmax(0,1fr) auto;gap:8px;
+    padding:5px 4px;border:0;border-radius:8px;background:none;
+  }
+  .panel ol.rank-grid button:hover,.panel ol.rank-grid button:focus-visible{
+    background:rgba(30,141,196,.09);border-color:transparent;transform:none;box-shadow:none;
+  }
+  .panel ol.rank-grid .n{font-size:14.5px;opacity:.9}
+  .panel ol.rank-grid .nm b{font-size:11.5px;line-height:1.25}
+  .panel ol.rank-grid .nm small{font-size:9.5px;margin-top:0;line-height:1.2}
+  .panel ol.rank-grid .f{font-size:10.5px}
+  /* 이달의 플리: 썸네일 + 두 줄 제목 */
+  .panel .pl-grid{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:0;flex:1 1 auto;min-height:0;overflow-y:auto}
+  .panel .pl-card{display:flex;align-items:center;gap:9px;border:0;background:none;border-radius:9px;padding:5px 4px}
+  .panel .pl-card:hover,.panel .pl-card:focus-visible{transform:none;box-shadow:none;background:rgba(30,141,196,.09);border-color:transparent}
+  .panel .pl-card .im{width:56px;flex:0 0 56px;aspect-ratio:16/9;border-radius:7px}
+  .panel .pl-card .im .play{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:8px;padding-left:1px}
+  .panel .pl-card .cap{padding:0;min-width:0;flex:1 1 auto}
+  .panel .pl-card .cap b{font-size:10.5px;line-height:1.35}
+  .panel .pl-card .cap small{font-size:9px;margin-top:1px}
+  .panel .pl-card:hover .im img{transform:scale(1.03)}
+}
+
+@media(min-width:1100px) and (max-height:820px){
+  .set-sail{padding-top:56px}
+}
+
+/* 세로가 짧은 PC(노트북)에서는 무대를 더 납작하게 */
+@media(min-width:1100px) and (max-height:780px){
+  .sky{min-height:0;padding:12px 20px 14px}
+  h1.island-title{font-size:clamp(38px,4.5vw,58px)}
+  .eyebrow{margin-bottom:6px}
+  .tagline{font-size:13.5px;margin-top:8px}
+  .stage-mid{--stage-h:clamp(430px,57vh,520px)}
+  .panel>.section{padding-top:12px;padding-bottom:42px}
+  .panel .sec-head h2{font-size:17px}
+  .panel .sec-head p{font-size:10px}
+  .panel ol.rank-grid button{padding:4px}
+  .panel .pl-card{padding:4px}
+}
+
 /* ── 반응형 ── */
 @media(max-width:900px){
   .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sea{height:clamp(560px,68vh,720px)}
+  .sea-water{height:clamp(560px,68vh,720px)}
 }
 @media(max-width:680px){
   .shell{padding:0 15px}
@@ -321,7 +417,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .tagline{font-size:13px;margin-top:11px;max-width:22em;line-height:1.55;text-wrap:balance}
   .cloud.c,.cloud.d{display:none}
   .sun{display:none}
-  .sea{height:clamp(580px,71vh,660px)}
+  .sea-water{height:clamp(580px,71vh,660px)}
   .isle-tag{padding:4px 9px 5px;border-radius:10px;margin-top:-6px}
   .isle-tag b{font-size:11px}
   .isle-tag small{font-size:8.5px}
@@ -358,7 +454,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   footer{font-size:11.5px;line-height:1.7;margin-top:48px}
 }
 @media(max-width:400px){
-  .sea{height:640px}
+  .sea-water{height:640px}
   h1.island-title{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -406,68 +502,76 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
       </div>
     </div>
 
-    <div class="sea" id="sea">
-      <span class="horizon" aria-hidden="true"></span>
-      <svg class="glitter" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="#ffffff">
-          <rect x="176" y="6" width="48" height="2.4" rx="1.2" opacity=".85"/>
-          <rect x="190" y="16" width="26" height="2" rx="1" opacity=".7"/>
-          <rect x="168" y="26" width="64" height="2.4" rx="1.2" opacity=".6"/>
-          <rect x="196" y="37" width="30" height="2" rx="1" opacity=".55"/>
-          <rect x="160" y="48" width="80" height="2.6" rx="1.3" opacity=".45"/>
-          <rect x="186" y="61" width="44" height="2" rx="1" opacity=".4"/>
-          <rect x="150" y="74" width="100" height="2.6" rx="1.3" opacity=".32"/>
-          <rect x="182" y="90" width="52" height="2" rx="1" opacity=".26"/>
-          <rect x="146" y="108" width="112" height="3" rx="1.5" opacity=".2"/>
-          <rect x="176" y="128" width="60" height="2.4" rx="1.2" opacity=".15"/>
-        </g>
-      </svg>
-      <svg class="sea-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#ffffff" stroke-linecap="round" vector-effect="non-scaling-stroke">
-          <path class="sw" d="M-40,86 q90,-9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".22"/>
-          <path class="sw" d="M-20,132 q80,8 160,0 t160,0 t160,0 t160,0 t160,0 t160,0" stroke-width="1.4" opacity=".16"/>
-          <path class="sw" d="M-60,196 q100,-10 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="1.8" opacity=".14"/>
-          <path class="sw" d="M-30,268 q90,9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".12"/>
-          <path class="sw" d="M-50,348 q100,-11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2" opacity=".11"/>
-          <path class="sw" d="M-40,436 q90,10 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.8" opacity=".10"/>
-          <path class="sw" d="M-60,528 q110,-12 220,0 t220,0 t220,0 t220,0 t220,0" stroke-width="2.2" opacity=".10"/>
-          <path class="sw" d="M-40,628 q100,11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2.4" opacity=".12"/>
-        </g>
-      </svg>
+    <div class="stage-mid" id="sea">
+      <div class="sea-water">
+        <span class="horizon" aria-hidden="true"></span>
+        <svg class="glitter" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#ffffff">
+            <rect x="176" y="6" width="48" height="2.4" rx="1.2" opacity=".85"/>
+            <rect x="190" y="16" width="26" height="2" rx="1" opacity=".7"/>
+            <rect x="168" y="26" width="64" height="2.4" rx="1.2" opacity=".6"/>
+            <rect x="196" y="37" width="30" height="2" rx="1" opacity=".55"/>
+            <rect x="160" y="48" width="80" height="2.6" rx="1.3" opacity=".45"/>
+            <rect x="186" y="61" width="44" height="2" rx="1" opacity=".4"/>
+            <rect x="150" y="74" width="100" height="2.6" rx="1.3" opacity=".32"/>
+            <rect x="182" y="90" width="52" height="2" rx="1" opacity=".26"/>
+            <rect x="146" y="108" width="112" height="3" rx="1.5" opacity=".2"/>
+            <rect x="176" y="128" width="60" height="2.4" rx="1.2" opacity=".15"/>
+          </g>
+        </svg>
+        <svg class="sea-lines" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-linecap="round" vector-effect="non-scaling-stroke">
+            <path class="sw" d="M-40,86 q90,-9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".22"/>
+            <path class="sw" d="M-20,132 q80,8 160,0 t160,0 t160,0 t160,0 t160,0 t160,0" stroke-width="1.4" opacity=".16"/>
+            <path class="sw" d="M-60,196 q100,-10 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="1.8" opacity=".14"/>
+            <path class="sw" d="M-30,268 q90,9 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.6" opacity=".12"/>
+            <path class="sw" d="M-50,348 q100,-11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2" opacity=".11"/>
+            <path class="sw" d="M-40,436 q90,10 180,0 t180,0 t180,0 t180,0 t180,0 t180,0" stroke-width="1.8" opacity=".10"/>
+            <path class="sw" d="M-60,528 q110,-12 220,0 t220,0 t220,0 t220,0 t220,0" stroke-width="2.2" opacity=".10"/>
+            <path class="sw" d="M-40,628 q100,11 200,0 t200,0 t200,0 t200,0 t200,0" stroke-width="2.4" opacity=".12"/>
+          </g>
+        </svg>
 
-      <div class="isles" id="isles"></div>
-      <div id="boats" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section class="set-sail">
-    <button class="enter" id="enterBtn" type="button">배 타고 들어가기 <span class="arw">▶</span></button>
-    <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 배를 타면 미라러쉬 섬의 오늘 음악부터 시작해요</p>
-    <div class="chips" id="chips"></div>
-  </section>
-
-  <section class="section shell" id="heard" aria-labelledby="heardTitle">
-    <div class="sec-head">
-      <div>
-        <span class="kick">MOST LISTENED</span>
-        <h2 id="heardTitle">많이 들은 섬</h2>
-        <p id="heardSub">요즘 가장 많이 열린 섬 순서예요</p>
+        <div class="sea-deck">
+          <div class="isles" id="isles"></div>
+          <div id="boats" aria-hidden="true"></div>
+        </div>
       </div>
-      <button class="sec-link" type="button" data-open="ranking">전체 순위 보기 →</button>
-    </div>
-    <ol class="rank-grid" id="rankGrid"></ol>
-  </section>
 
-  <section class="section shell" id="monthly" aria-labelledby="monthlyTitle">
-    <div class="sec-head">
-      <div>
-        <span class="kick">THIS MONTH PLAYLIST</span>
-        <h2 id="monthlyTitle">이달의 플레이리스트</h2>
-        <p>섬마다 가장 최근에 올라온 노래 한 곡씩</p>
-      </div>
-      <button class="sec-link" type="button" data-open="playlist">전체 보기 →</button>
+      <section class="set-sail">
+        <button class="enter" id="enterBtn" type="button">배 타고 들어가기 <span class="arw">▶</span></button>
+        <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 배를 타면 미라러쉬 섬의 오늘 음악부터 시작해요</p>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <aside class="panel left">
+        <section class="section shell" id="heard" aria-labelledby="heardTitle">
+          <div class="sec-head">
+            <div>
+              <span class="kick">MOST LISTENED</span>
+              <h2 id="heardTitle">많이 들은 섬</h2>
+              <p id="heardSub">요즘 가장 많이 열린 섬 순서예요</p>
+            </div>
+            <button class="sec-link" type="button" data-open="ranking">전체 순위 보기 →</button>
+          </div>
+          <ol class="rank-grid" id="rankGrid"></ol>
+        </section>
+      </aside>
+
+      <aside class="panel right">
+        <section class="section shell" id="monthly" aria-labelledby="monthlyTitle">
+          <div class="sec-head">
+            <div>
+              <span class="kick">THIS MONTH PLAYLIST</span>
+              <h2 id="monthlyTitle">이달의 플레이리스트</h2>
+              <p>섬마다 가장 최근에 올라온 노래 한 곡씩</p>
+            </div>
+            <button class="sec-link" type="button" data-open="playlist">전체 보기 →</button>
+          </div>
+          <div class="pl-grid" id="plGrid"></div>
+        </section>
+      </aside>
     </div>
-    <div class="pl-grid" id="plGrid"></div>
   </section>
 
 </main>
@@ -839,10 +943,17 @@ const LAYOUT = {
 };
 
 function isMobile(){ return innerWidth <= 680; }
+/* PC 3단일 때는 섬 무대가 좁아지므로, 1180px 무대 기준 비율로 섬 폭을 함께 줄인다 */
+function isleScale(deck){
+  if(innerWidth < 1100) return 1;
+  const w = (deck && deck.clientWidth) || 1180;
+  return Math.max(0.46, Math.min(1, w / 1180));
+}
 
 function renderIslands(){
   const box = $('#isles');
   const lay = isMobile() ? LAYOUT.mobile : LAYOUT.desktop;
+  const k = isleScale(box);
   const frag = document.createDocumentFragment();
   CHANNELS.forEach((c, i) => {
     const pos = lay[c.key] || [50, 50, 100];
@@ -853,7 +964,7 @@ function renderIslands(){
     b.className = 'isle' + (c.key === 'MiraLush' ? ' main' : '') + (c.pending ? ' pending' : '');
     b.style.setProperty('--x', pos[0] + '%');
     b.style.setProperty('--y', pos[1] + '%');
-    b.style.setProperty('--w', pos[2] + 'px');
+    b.style.setProperty('--w', Math.round(pos[2] * k) + 'px');
     b.style.setProperty('--z', String(2 + Math.round(pos[1] / 6)));
     b.style.setProperty('--d', (-i * 0.7).toFixed(1) + 's');
     b.setAttribute('data-key', c.key);
