@@ -130,6 +130,7 @@ export function createAudioAdapter(options = {}) {
         events: {
           onReady: () => {
             clearTimeout(timer);
+            sizeIframe();
             player.setVolume(volume);
             resolve(player);
           },
@@ -168,6 +169,19 @@ export function createAudioAdapter(options = {}) {
   }
 
   function clearWatchdog() { if (watchdog) { clearTimeout(watchdog); watchdog = null; } }
+
+  /* 유튜브가 넣은 width/height 속성보다 화면 크기에 맞는 크기를 우선한다 */
+  function sizeIframe() {
+    try {
+      const frame = player && player.getIframe && player.getIframe();
+      if (!frame) return;
+      const narrow = window.matchMedia('(max-width: 940px)').matches;
+      frame.style.width = narrow ? '96px' : '118px';
+      frame.style.height = narrow ? '54px' : '66px';
+      frame.style.borderRadius = '9px';
+      frame.style.display = 'block';
+    } catch (_) {}
+  }
 
   /* ── local 모드 (.mp3 / .ogg) ── */
   function ensureAudio() {
