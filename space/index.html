@@ -20,8 +20,8 @@
 :root{
   /* 밤하늘: 강제 다크모드가 색을 뒤집지 않도록 dark 를 분명히 선언한다 */
   color-scheme:dark;
-  --bg:#070a16;
-  --bg-2:#0b1024;
+  --bg:#03050c;
+  --bg-2:#070b18;
   --ink:#f6f1e6;
   --ink-2:#e2dbcd;
   --muted:#b9b2c6;
@@ -40,10 +40,10 @@ body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
   line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   background-image:
-    radial-gradient(120% 70% at 50% -8%,#1a2450 0%,rgba(26,36,80,0) 58%),
-    radial-gradient(80% 50% at 100% 8%,rgba(35,80,110,.55) 0%,rgba(35,80,110,0) 60%),
-    radial-gradient(80% 50% at 0% 30%,rgba(64,40,90,.45) 0%,rgba(64,40,90,0) 62%),
-    linear-gradient(180deg,#0a0f22 0%,#080c1c 40%,#060913 100%);
+    radial-gradient(120% 70% at 50% -8%,#0d1633 0%,rgba(13,22,51,0) 56%),
+    radial-gradient(80% 50% at 100% 8%,rgba(18,46,68,.40) 0%,rgba(18,46,68,0) 58%),
+    radial-gradient(80% 50% at 0% 30%,rgba(36,22,54,.34) 0%,rgba(36,22,54,0) 60%),
+    linear-gradient(180deg,#04060f 0%,#03050c 42%,#020309 100%);
   background-attachment:fixed;
 }
 img{max-width:100%}
@@ -53,7 +53,7 @@ button{font-family:inherit}
 .only-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ── 배경: 오로라 띠 ── */
-.aurora{position:fixed;inset:-10% -10% 0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(56px);opacity:.85}
+.aurora{position:fixed;inset:-10% -10% 0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(56px);opacity:.32}
 .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;will-change:transform}
 .aurora .a1{
   left:-14%;top:6%;width:112vw;height:30vh;transform:rotate(-9deg);
@@ -136,7 +136,7 @@ button{font-family:inherit}
 /* ── 상단 바 ── */
 .topbar{
   position:sticky;top:0;z-index:60;
-  background:rgba(7,10,22,.72);
+  background:rgba(3,5,12,.78);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid rgba(255,255,255,.09);
 }
@@ -191,7 +191,7 @@ h1.wordmark span{
 .legend .lg small{color:#b9b2c6;font-size:10px}
 
 /* ── 위쪽 띠: 오늘 밝은 별 ── */
-.strip{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,13,28,.55)}
+.strip{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(4,7,16,.62)}
 .strip .shell{display:flex;align-items:center;gap:16px;padding-top:9px;padding-bottom:9px;min-width:0}
 .strip-head{display:flex;flex-direction:column;flex:0 0 auto;padding-right:16px;border-right:1px solid rgba(255,255,255,.1)}
 .strip-head b{font-size:13px;color:#fff6e6;letter-spacing:.02em;font-weight:700;line-height:1.3}
@@ -318,19 +318,19 @@ h1.wordmark span{
 .star .dot{
   position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);border-radius:50%;
   transform:translate(-50%,-50%);
-  background:radial-gradient(circle,#ffffff 0 26%,var(--c) 46%,rgba(255,255,255,0) 74%);
-  box-shadow:0 0 10px 2px var(--soft),0 0 26px 6px var(--soft);
+  background:radial-gradient(circle,#ffffff 0 32%,var(--c) 50%,rgba(255,255,255,0) 76%);
+  box-shadow:0 0 12px 3px var(--soft),0 0 32px 9px var(--soft),0 0 64px 20px rgba(255,255,255,.05);
   animation:twinkle 7s ease-in-out infinite;animation-delay:var(--tw,0s);
 }
 .star .lbl{
   position:absolute;left:50%;top:calc(50% + var(--d) / 2 + 5px);transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:0;white-space:nowrap;
-  font-size:11px;line-height:1.2;color:#fbf6ea;letter-spacing:.01em;
-  text-shadow:0 1px 5px rgba(3,6,16,.95),0 0 12px rgba(3,6,16,.9),0 0 2px rgba(3,6,16,1);
+  font-size:11px;line-height:1.2;color:#fffdf6;letter-spacing:.01em;
+  text-shadow:0 1px 4px rgba(0,0,0,.96),0 0 12px rgba(2,4,10,.92),0 0 16px rgba(255,240,210,.22);
   transition:color .2s;
 }
-.star .lbl b{font-weight:600}
-.star .lbl small{font-size:8.5px;color:#b6b0c4;font-weight:400;letter-spacing:.06em;margin-top:1px;text-shadow:0 1px 4px rgba(3,6,16,.95),0 0 8px rgba(3,6,16,.9)}
+.star .lbl b{font-weight:700}
+.star .lbl small{font-size:8.5px;color:#d8d1e6;font-weight:400;letter-spacing:.06em;margin-top:1px;text-shadow:0 1px 4px rgba(0,0,0,.96),0 0 8px rgba(2,4,10,.9)}
 .star.up .lbl{top:auto;bottom:calc(50% + var(--d) / 2 + 7px)}
 .star:hover .dot,.star:focus-visible .dot{box-shadow:0 0 14px 4px var(--soft),0 0 40px 12px var(--soft)}
 .star:hover .lbl b,.star:focus-visible .lbl b{color:#fffdf6}
@@ -356,15 +356,15 @@ h1.wordmark span{
 /* 쉼표의 작은 쇼츠 별: 어느 채널 쇼츠인지 이름만 작게 */
 .star.mini .lbl{top:calc(50% + var(--d) / 2 + 4px)}
 .star.mini .lbl b{font-size:9.5px;font-weight:500;color:#f6ecd8;letter-spacing:.02em}
-@keyframes twinkle{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.88}50%{opacity:1}}
 @keyframes pulse{0%,100%{box-shadow:0 0 12px 3px var(--soft),0 0 30px 8px var(--soft)}50%{box-shadow:0 0 18px 6px var(--soft),0 0 54px 18px var(--soft)}}
 .cname{
   position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;
   font-family:var(--serif);font-size:clamp(12px,1.15vw,16px);letter-spacing:.3em;text-indent:.3em;
-  color:var(--c);opacity:.92;text-shadow:0 0 20px var(--soft);
+  color:var(--c);opacity:1;text-shadow:0 0 22px var(--soft),0 1px 6px rgba(0,0,0,.85);
 }
-.cname small{font-family:var(--sans);font-size:8px;letter-spacing:.22em;text-indent:.22em;color:rgba(240,238,248,.55);font-weight:500}
+.cname small{font-family:var(--sans);font-size:8px;letter-spacing:.22em;text-indent:.22em;color:rgba(244,242,252,.74);font-weight:500}
 .map .hint{
   position:absolute;left:18px;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;
   font-size:10.5px;color:#cfc9da;pointer-events:none;
@@ -381,7 +381,7 @@ h1.wordmark span{
 .map .reset:hover,.map .reset:focus-visible{border-color:rgba(111,227,211,.55);outline:none}
 
 /* ── 아래쪽 띠: 이달의 플레이리스트 ── */
-.strip-play{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.08);background:rgba(9,13,28,.5)}
+.strip-play{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.08);background:rgba(4,7,16,.58)}
 .strip-play .shell{padding-top:9px;padding-bottom:9px}
 .strip-play .head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .strip-play .head .t b{font-size:13px;color:#fff6e6;font-weight:700;letter-spacing:.02em}
@@ -950,10 +950,15 @@ function renderRail(){
 }
 
 /* ── 아래 띠: 이달의 플레이리스트 ── */
-/* 이달의 플레이리스트 순서: 미라러쉬를 맨 앞에, 조선 메들리는 뒤로 보내 띠 앞 8개에 들지 않게 한다 */
-const PL_LATE = ['JoseonMedley'];
+/* 이달의 플레이리스트 순서
+   - 한 채널은 한 곡만 (같은 채널 중복 금지)
+   - 미라러쉬를 맨 앞에, 조선 메들리·조선 K가요는 뒤로 보내 띠 앞 8개에 들지 않게 한다 */
+const PL_LATE = ['JoseonMedley', 'JoseonK-Gayo'];
 function plItems(){
-  const items = CHANNELS.filter(c => c.videos && c.videos.length).map(c => ({ch:c, v:c.videos[0]}));
+  const seen = new Set();
+  const items = CHANNELS
+    .filter(c => c.videos && c.videos.length && !seen.has(c.key) && seen.add(c.key))
+    .map(c => ({ch:c, v:c.videos[0]}));
   const rank = it => it.ch.key === 'MiraLush' ? 0 : (PL_LATE.indexOf(it.ch.key) >= 0 ? 2 : 1);
   return items.sort((a, b) => rank(a) - rank(b));
 }
