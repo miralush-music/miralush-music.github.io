@@ -753,8 +753,8 @@ function renderSky(){
     const col = g.color;
     const wrap = document.createElement('div');
     wrap.className = 'grp';
-    wrap.style.setProperty('--zline', soft(col, .04));
-    wrap.style.setProperty('--zfill', soft(col, .012));
+    wrap.style.setProperty('--zline', soft(col, .02));
+    wrap.style.setProperty('--zfill', soft(col, .006));
 
     const ps = g.stars.map(posOf);
     const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
