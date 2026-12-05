@@ -243,17 +243,15 @@ h1.wordmark span{
 }
 /* 은은한 성운 두 덩이 — 별밭에 깊이를 준다 */
 /* 지구: 우주 안에 하나, 조용히 도는 푸른 별 */
-.earth{position:absolute;left:8%;top:58%;width:clamp(74px,8.5vw,112px);aspect-ratio:1;z-index:3;display:block;pointer-events:none;
-  filter:drop-shadow(0 0 24px rgba(90,150,255,.30))}
-.isle-link{position:absolute;left:calc(8% + clamp(52px,6vw,80px));top:calc(58% + clamp(46px,5.4vw,70px));z-index:4;display:block;width:clamp(46px,5vw,64px);height:clamp(32px,3.4vw,44px);text-decoration:none;outline:none;
-  filter:drop-shadow(0 0 12px rgba(120,225,170,.55));transition:filter .3s ease,transform .3s ease}
-.isle-link:hover,.isle-link:focus-visible{filter:drop-shadow(0 0 20px rgba(150,240,190,.85));transform:scale(1.08)}
-.isle-link i{position:absolute;inset:0;border-radius:52% 44% 58% 42%/60% 54% 44% 50%;
+.earth{position:absolute;left:8%;top:58%;width:clamp(74px,8.5vw,112px);aspect-ratio:1;z-index:4;display:block;cursor:pointer;text-decoration:none;outline:none;
+  filter:drop-shadow(0 0 24px rgba(90,150,255,.30));transition:filter .3s ease,transform .3s ease}
+.earth:hover,.earth:focus-visible{filter:drop-shadow(0 0 38px rgba(150,220,255,.75));transform:scale(1.06)}
+.earth .isle{position:absolute;inset:0;border-radius:52% 44% 58% 42%/60% 54% 44% 50%;
   background:radial-gradient(ellipse at 38% 34%,#b7f0bf 0%,#6cbf86 40%,#317f57 76%,#1c5539 100%);
   box-shadow:inset 0 -3px 6px rgba(0,0,0,.4)}
-.isle-link i::after{content:"";position:absolute;left:46%;top:18%;width:34%;height:46%;border-radius:50%;
+.earth .isle::after{content:"";position:absolute;left:46%;top:18%;width:34%;height:46%;border-radius:50%;
   background:radial-gradient(circle,rgba(244,207,146,.95),rgba(244,207,146,0) 72%);animation:islepulse 6s ease-in-out infinite}
-.isle-link .tag{position:absolute;left:50%;top:104%;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:.1em;color:rgba(190,240,215,.78);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
+.earth .tag{position:absolute;left:50%;top:104%;transform:translateX(-50%);white-space:nowrap;font-size:11px;letter-spacing:.02em;color:rgba(215,245,230,.88);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
 @keyframes islepulse{0%,100%{opacity:.75}50%{opacity:1}}
 .earth .globe{position:absolute;inset:0;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 34% 30%,#8ec6ff 0%,#3f7fd8 26%,#1d4a92 58%,#0b1f45 84%,#050d1f 100%);
@@ -277,7 +275,7 @@ h1.wordmark span{
   box-shadow:0 0 8px rgba(140,230,150,.55),inset 0 -2px 4px rgba(0,0,0,.35)}
 .earth .isle::after{content:"";position:absolute;left:52%;top:34%;width:34%;height:44%;border-radius:50%;
   background:radial-gradient(circle,rgba(244,207,146,.9),rgba(244,207,146,0) 72%)}
-@media (max-width:760px){.earth{left:6%;top:66%;width:68px}.isle-link{left:calc(6% + 44px);top:calc(66% + 40px);width:40px;height:28px}.isle-link .tag{display:none}}
+@media (max-width:760px){.earth{left:6%;top:66%;width:72px}.earth .tag{display:none}}
 @media (prefers-reduced-motion:reduce){.earth .globe::before{animation:none}}
 /* 섬으로 들어가기: 지구에서 섬으로 확대되며 바다로 */
 .zoomer{position:fixed;z-index:200;pointer-events:none;border-radius:50%;overflow:hidden;
@@ -657,8 +655,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 
   <section class="map" id="sky" aria-label="별자리 지도">
     <div class="field" aria-hidden="true"><span class="mw"></span><span class="neb n1"></span><span class="neb n2"></span></div>
-    <a class="earth" aria-hidden="true" href="../universe/" tabindex="-1"><span class="globe"></span></a>
-    <a class="isle-link" id="isleLink" href="../universe/" title="미라러쉬 섬으로 들어가기" aria-label="미라러쉬 섬으로 들어가기"><i aria-hidden="true"></i><span class="tag" aria-hidden="true">MIRA LUSH ISLE</span></a>
+    <a class="earth" id="isleLink" href="../universe/" title="미라러쉬 섬으로 들어가기" aria-label="지구, 미라러쉬 섬으로 들어가기"><span class="globe"></span><span class="isle" aria-hidden="true"></span><span class="tag" aria-hidden="true">미라러쉬 섬</span></a>
     <div class="world" id="world">
       <div class="skyrot" id="skyrot">
         <div class="layers" id="layers"></div>
