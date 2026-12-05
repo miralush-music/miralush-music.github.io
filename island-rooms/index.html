@@ -1966,7 +1966,7 @@ async function start(THREE) {
     const h = hits[0].object;
     if (h.userData.shorts) {
       const far = Math.hypot(player.pos.x - ISLET_C.x, player.pos.z - ISLET_C.y);
-      if (far > ISLET_R + 3) { showToast('쉬어가는 섬은 다리를 걸어가서 눌러야 열려요'); return; }
+      if (far > 8.2) { showToast('다리를 걸어 섬 위로 올라가면 화면이 열려요'); return; }
       openShorts(); return;
     }
     if (h.userData.room) { walkToRoom(h.userData.room); return; }
@@ -2234,6 +2234,7 @@ async function start(THREE) {
      쇼츠 창
      ══════════════════════════════════════════════════════════════ */
   const sheet = $('#sheet');
+  let isletArmed = true;
   function openShorts() {
     $('#sheetPlayer').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + shorts.id +
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="미라러쉬 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
@@ -2392,6 +2393,17 @@ async function start(THREE) {
       const o = roomObjs[player.room];
       const l = roomLocal(player.room, player.pos.x, player.pos.z);
       if (l.z > o.D / 2 + 0.5 || Math.abs(l.x) > o.W / 2 + 0.6) exitRoom();
+    }
+
+    /* 쉬어가는 섬: 방에 들어가듯 섬 위로 걸어 올라가면 화면이 열린다 */
+    {
+      const dIslet = Math.hypot(player.pos.x - ISLET_C.x, player.pos.z - ISLET_C.y);
+      if (isletArmed && dIslet < 8.2 && !player.room) {
+        isletArmed = false;
+        openShorts();
+      } else if (dIslet > 11.5) {
+        isletArmed = true;
+      }
     }
 
     /* 캐릭터·카메라 */
