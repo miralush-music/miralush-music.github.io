@@ -110,6 +110,35 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   max-width:24ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .roombar .music[hidden],.roombar .next[hidden],.roombar .track[hidden]{display:none}
+/* 방 안 조작 단추 — 방에 들어가면 화면 아래에 크게 보인다 */
+.roomdock{
+  position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(140%);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
+  padding:8px;border-radius:18px;background:rgba(255,255,255,.86);
+  border:1px solid rgba(160,200,225,.55);box-shadow:0 10px 26px rgba(7,52,84,.18);
+  backdrop-filter:blur(6px);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  pointer-events:auto;max-width:calc(100vw - 24px);z-index:4;
+}
+.roomdock.on{transform:translateX(-50%) translateY(0)}
+.roomdock button{
+  border:0;border-radius:13px;padding:12px 16px;cursor:pointer;font-family:inherit;
+  font-size:14px;font-weight:800;background:#e8f4fb;color:#0d3350;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.roomdock button[hidden]{display:none}
+.roomdock .music{background:#fdeee8;color:#a8452a}
+.roomdock .music[data-on="1"]{background:#e9f7ef;color:#1d6b45}
+.roomdock .exit{background:#eef1fa;color:#3b4270}
+.roomdock small{font-size:11.5px;color:#2f5f7d;font-weight:700;padding:0 6px}
+.toast{
+  position:absolute;left:50%;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 78px);
+  transform:translateX(-50%) translateY(8px);opacity:0;pointer-events:none;
+  background:rgba(13,51,80,.9);color:#eaf6ff;font-size:13px;font-weight:700;
+  padding:10px 14px;border-radius:12px;transition:opacity .3s,transform .3s;z-index:5;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
 
 /* ── 아래 조작 ── */
 .dock{
@@ -251,6 +280,13 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
       <button class="next" id="rbNext" type="button" hidden aria-label="다음 곡">다음 곡 ›</button>
       <button class="exit" id="rbExit" type="button">← 나가기</button>
     </div>
+
+    <div class="roomdock" id="roomdock">
+      <button class="music" id="rdMusic" type="button" data-on="0">♪ 레코드 틀기</button>
+      <button id="rdNext" type="button" hidden>다음 곡 ›</button>
+      <button class="exit" id="rdExit" type="button">← 방 나가기</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <div class="stick" id="stick" aria-hidden="true"><span class="knob" id="knob"></span><span class="lbl">이동</span></div>
 
@@ -1655,12 +1691,11 @@ async function start(THREE) {
     makeFrame(g, 4.2, 2.1, 2.4, -Math.PI / 2, 0.5, 0.66);
     makeFrame(g, -3.05, 2.05, -D / 2 + 0.22, 0, 0.5, 0.68);
     makeArt(g, 4.2, 1.85, -1.9, -Math.PI / 2, 0.66, 0.86, 2);
-    /* 러그 + 방석 + 등받이 돌 */
+    /* 러그 + 방석 */
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.5, 26), mat(0x6b5c62));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0.3, 0.035, 0.9); g.add(rug);
     add(g, GEO.cylLow, 0x8b7f9e, [0.3, 0.16, 0.9], [1.05, 0.26, 1.05]);
     add(g, GEO.cylLow, 0x6e6486, [0.3, 0.3, 0.9], [0.68, 0.14, 0.68]);
-    add(g, GEO.sphLow, 0x7d8199, [0.3, 0.55, 3.0], [1.3, 0.6, 0.9]);
     /* 촛불 */
     [[-1.7, 1.6], [1.9, 1.5]].forEach(p => {
       add(g, GEO.cylLow, 0xf3ead2, [p[0], 0.3, p[1]], [0.15, 0.6, 0.15]);
@@ -1952,6 +1987,23 @@ async function start(THREE) {
     hideHint();
   }
 
+  /* 방 안 조작 단추 */
+  {
+    const rdM = $('#rdMusic'), rdN = $('#rdNext'), rdE = $('#rdExit');
+    if (rdM) rdM.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(); });
+    if (rdN) rdN.addEventListener('click', (e) => { e.stopPropagation(); nextTrack(); });
+    if (rdE) rdE.addEventListener('click', (e) => { e.stopPropagation(); exitRoom(); });
+  }
+  let toastTimer = null;
+  function showToast(text) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 3800);
+  }
+
   /* 조이스틱 */
   const stick = $('#stick'), knob = $('#knob');
   let stickId = null, stickCenter = { x: 0, y: 0 };
@@ -2050,9 +2102,14 @@ async function start(THREE) {
     paintCredit();
     paintTodLabel(todNow);
     const musicBtn = $('#rbMusic');
+    const dock = $('#roomdock'), rdMusic = $('#rdMusic'), rdNext = $('#rdNext');
+    if (dock) dock.classList.add('on');
+    if (rdMusic) rdMusic.hidden = (key !== 'zen');
+    if (rdNext) rdNext.hidden = (key !== 'zen');
     if (key === 'zen') {
       musicBtn.hidden = false;
       paintMusic();
+      showToast('레코드판을 눌러도 음악이 켜져요');
       /* 방에 들어가면 방 안이 조금 더 어둡게 느껴지도록 */
       if (o.light) o.light.intensity = 1.5;
     } else {
@@ -2072,6 +2129,8 @@ async function start(THREE) {
     player.firstPerson = false;
     player.room = null;
     $('#roombar').classList.remove('on');
+    const dock2 = $('#roomdock');
+    if (dock2) dock2.classList.remove('on');
     stopMusic();
     paintCredit();
     paintTodLabel(todNow);
@@ -2121,6 +2180,8 @@ async function start(THREE) {
   function paintMusic() {
     const btn = $('#rbMusic'), next = $('#rbNext'), lbl = $('#rbTrack');
     if (btn) { btn.dataset.on = musicOn ? '1' : '0'; btn.textContent = musicOn ? '음악 끄기' : '레코드 틀기'; }
+    const rd = $('#rdMusic');
+    if (rd) { rd.dataset.on = musicOn ? '1' : '0'; rd.textContent = musicOn ? '음악 끄기' : '♪ 레코드 틀기'; }
     if (next) next.hidden = !(player.room === 'zen');
     if (lbl) {
       lbl.hidden = !musicOn;
