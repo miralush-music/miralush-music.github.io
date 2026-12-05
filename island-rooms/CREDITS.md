@@ -36,8 +36,8 @@
 ### 강아지 방 (`assets/models/`)
 
 - **갈색 블록 강아지** — Quaternius, 「Cube World Kit」 Dog, CC0 1.0 · https://poly.pizza/m/2kUk0QqpCg (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · `dog_quaternius_cubeworld.glb` (297 KB, 3,604 tri)
-- **시바** — Quaternius, Shiba Inu, CC0 1.0 · https://poly.pizza/m/y4wdQpg767 (「Animated Animal Pack」) · `dog_quaternius_shiba.glb` (851 KB)
-- **허스키** — Quaternius, Husky, CC0 1.0 · https://poly.pizza/m/wcWiuEqwzq (「Animated Animal Pack」) · `dog_quaternius_husky.glb` (928 KB)
+- **시바** — Quaternius, Shiba Inu, CC0 1.0 · https://poly.pizza/m/y4wdQpg767 (「Animated Animal Pack」) · `dog_quaternius_shiba.glb` (523 KB · 겹친 클립 사본 정리)
+- **허스키** — Quaternius, Husky, CC0 1.0 · https://poly.pizza/m/wcWiuEqwzq (「Animated Animal Pack」) · `dog_quaternius_husky.glb` (558 KB · 겹친 클립 사본 정리)
 - **퍼그(밥그릇 앞)** — Quaternius, Pug, CC0 1.0 · https://poly.pizza/m/1gXKv15ik8 (「Farm Animal Pack」) · `dog_quaternius_pug.glb` (147 KB)
 
 모델은 모델마다 한 번만 내려받아 복제(SkeletonUtils.clone)해 쓰고, 배율·발끝 높이·걸음 빠르기·애니메이션 클립만 자리마다 다르게 줍니다. Kenney 파일은 원래 텍스처(colormap.png)를 밖에서 따로 읽는 형식이라, 페이지가 파일 하나만 받아도 되도록 텍스처를 GLB 안에 넣었습니다.
