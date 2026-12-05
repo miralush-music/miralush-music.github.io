@@ -421,6 +421,9 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .isle-tag{padding:4px 9px 5px;border-radius:10px;margin-top:-6px}
   .isle-tag b{font-size:11px}
   .isle-tag small{font-size:8.5px}
+  /* 입구는 좁은 화면에서 이름만 또렷하게 (준비 중 표시는 남긴다) */
+  .isle.entry .isle-tag small{display:none}
+  .isle.entry.pending .isle-tag small{display:block}
   .isle.main .isle-tag{padding:6px 14px 7px}
   .isle.main .isle-tag b{font-size:16px}
   .isle.main .isle-tag small{font-size:9.5px}
@@ -541,7 +544,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 
       <section class="set-sail">
         <button class="enter" id="enterBtn" type="button">배 타고 들어가기 <span class="arw">▶</span></button>
-        <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 배를 타면 미라러쉬 섬의 오늘 음악부터 시작해요</p>
+        <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 돛단배는 쇼츠 섬, 사주와 한글 CCM 입구도 섬 안에 있어요</p>
         <div class="chips" id="chips"></div>
       </section>
 
@@ -624,12 +627,14 @@ const PALM = (x,y,s,flip) => '<g transform="translate(' + x + ',' + y + ') scale
     '<path d="M2,-36 C9,-48 15,-52 21,-52 C14,-46 8,-40 3,-32 Z" opacity=".85"/>' +
   '</g></g>';
 
-const BOAT_SVG = () => '<svg viewBox="0 0 64 52" aria-hidden="true">' +
+/* 돛단배 그림 조각: 섬 소품과 '쇼츠 섬' 입구가 같은 배를 함께 쓴다 */
+const BOAT_SHAPES = () =>
   '<path d="M6,32 q26,10 52,0 l-7,11 q-19,7 -38,0 z" fill="#fdf8ec" stroke="#c9b79a" stroke-width="1.4"/>' +
   '<path d="M32,6 v26" stroke="#a9784b" stroke-width="2.2" stroke-linecap="round"/>' +
   '<path d="M33,9 l15,21 h-15 z" fill="#ffffff" stroke="#d8c9ae" stroke-width="1.2"/>' +
   '<path d="M31,12 l-13,18 h13 z" fill="#ffe9d0" stroke="#e2c9a4" stroke-width="1.2"/>' +
-  '<path d="M2,46 q8,4 16,0 M20,49 q8,4 16,0" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".55"/></svg>';
+  '<path d="M2,46 q8,4 16,0 M20,49 q8,4 16,0" stroke="#ffffff" stroke-width="1.4" fill="none" opacity=".55"/>';
+const BOAT_SVG = () => '<svg viewBox="0 0 64 52" aria-hidden="true">' + BOAT_SHAPES() + '</svg>';
 
 /* 섬 공통 바탕 — 잔디·모래·물보라 */
 function isleBase(){
@@ -906,6 +911,92 @@ const ART = {
   }
 };
 
+/* ── 이름표를 단 입구들 ───────────────────────────────────────────────
+   섬 안에서 음악 섬이 아닌 곳으로 가는 입구.
+   · 쇼츠 섬: 이름 없던 돛단배에 이름표를 붙여, 두 쇼츠 채널로 들어가는 입구로 쓴다
+   · 사주: 섬 밖 /saju/ 페이지로 가는 입구 — 쇼츠 섬 바로 뒤쪽에 나란히
+   · 한글 CCM: 새로 만들 채널 자리(지금은 준비 중) — 수미야룸 옆, 사주와는 반대편 멀리
+   채널이 생기면 SHORTS_CHANNELS·CCM의 url만 채우면 된다. */
+const SHORTS_CHANNELS = [
+  { key: 'goreumyeon', name: '고르면 보여요', handle: '@고르면보여요', genre: '심리학 · 게임 쇼츠',
+    url: 'https://www.youtube.com/@고르면보여요',
+    shorts: [
+      { id: 'Z6oQPz9Fi7g', title: '숲속 길 하나만 고르면? 🤔 고르면 보여요 #심리게임 #재미로보는', date: '2026-12-03' },
+      { id: 'oN3A8MGEgH8', title: '해돋이 명소 하나만! 🤔 고르면 보여요 #심리게임 #재미로보는', date: '2026-12-02' },
+      { id: 'YI5NIh8Gvrg', title: '놀이공원 첫 번째 놀이기구는? 🤔 고르면 보여요 #심리게임 #재미로보는', date: '2026-12-02' }
+    ] },
+  { key: 'algomeok', name: '알고 먹으면 더 맛있다', handle: '@알고먹으면더맛있다', genre: '오늘 뭐 먹지 · 먹거리 쇼츠',
+    url: 'https://www.youtube.com/@알고먹으면더맛있다',
+    shorts: [
+      { id: 'vPjRfyHIzts', title: '식혜 vs 수정과, 오늘 마실 건? 🥤 #둘중뭐먹지', date: '2026-12-03' },
+      { id: 'IeZI3YaG8oE', title: "돈가스는 왜 '돈가스'일까? 🍽️ #알고보니유래", date: '2026-12-02' },
+      { id: 'LH5NNCCj_o8', title: '돈가스 vs 스파게티, 오늘 점심은? 🍝 #둘중뭐먹지', date: '2026-12-02' }
+    ] }
+];
+/* 한글 CCM: 채널을 만들면 url을 채우고 pending을 false로 바꾼다 */
+const KOREAN_CCM = { name: '한글 CCM', url: '', pending: true };
+
+/* ── 입구 그림: 쇼츠 섬(돛단배) · 사주 · 한글 CCM ─────────────────── */
+/* 쇼츠 섬: 이름 없이 떠 있던 돛단배에 돛 표시를 달아 '들어가는 배'로 만든다 */
+function artShortsBoat(){
+  return '<ellipse cx="60" cy="84" rx="42" ry="7" fill="#ffffff" opacity=".22"/>' +
+    '<g stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6">' +
+      '<path d="M8,86 q16,7 34,7"/><path d="M82,92 q18,-2 28,-9"/>' +
+    '</g>' +
+    '<g transform="translate(9,10) scale(1.36)">' + BOAT_SHAPES() +
+      '<circle cx="40" cy="30" r="7.6" fill="#ffffff" opacity=".96"/>' +
+      '<path d="M37.4,26.4 l6,3.6 -6,3.6 z" fill="#1590c4"/>' +
+    '</g>';
+}
+/* 사주: 작은 정자와 돌탑, 그 뒤로 둥근 달 */
+function artSaju(){
+  return '<circle cx="120" cy="46" r="30" fill="#fff4d2" opacity=".8"/>' +
+    '<circle cx="120" cy="46" r="30" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".55"/>' +
+    isleBase() +
+    '<g transform="translate(120,118)"> ' +
+      '<rect x="-30" y="-6" width="60" height="9" rx="3" fill="#d9b27a"/>' +
+      '<rect x="-22" y="-38" width="6" height="34" rx="2" fill="#b08b5c"/>' +
+      '<rect x="16" y="-38" width="6" height="34" rx="2" fill="#b08b5c"/>' +
+      '<path d="M-34,-36 L0,-64 L34,-36 Z" fill="#7f8aa8"/>' +
+      '<path d="M-34,-36 L0,-64 L34,-36 Z" fill="none" stroke="#6b7692" stroke-width="2" stroke-linejoin="round"/>' +
+      '<rect x="-9" y="-32" width="18" height="26" rx="2" fill="#cfeaf6"/>' +
+      '<circle cx="0" cy="-19" r="5.4" fill="#fff0c6"/>' +
+    '</g>' +
+    '<g transform="translate(66,126)">' +
+      '<rect x="-13" y="-4" width="26" height="8" rx="4" fill="#d8c6a2"/>' +
+      '<rect x="-10" y="-13" width="20" height="8" rx="4" fill="#e6d7b8"/>' +
+      '<rect x="-6" y="-21" width="12" height="8" rx="4" fill="#efe4cb"/>' +
+    '</g>' + shoreBits();
+}
+/* 한글 CCM: 작은 예배당과 음표, 창에 따뜻한 빛 */
+function artCCM(){
+  return isleBase() +
+    '<g transform="translate(120,124)">' +
+      '<rect x="-34" y="-34" width="68" height="34" rx="3" fill="#fdf7ea"/>' +
+      '<rect x="-34" y="-34" width="68" height="34" rx="3" fill="none" stroke="#e6d6b8" stroke-width="1.6"/>' +
+      '<path d="M-42,-32 L0,-62 L42,-32 Z" fill="#9fb8d8"/>' +
+      '<path d="M-42,-32 L0,-62 L42,-32 Z" fill="none" stroke="#89a5c8" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M0,-92 v20 M-8,-84 h16" stroke="#e6b45c" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M-11,-24 a11,11 0 0 1 22,0 v24 h-22 z" fill="#ffd98a"/>' +
+      '<path d="M-11,-24 a11,11 0 0 1 22,0 v24 h-22 z" fill="none" stroke="#d9b27a" stroke-width="2"/>' +
+      '<circle cx="-26" cy="-22" r="1.8" fill="#8a7ac0"/>' +
+    '</g>' +
+    '<g transform="translate(172,92)" opacity=".9">' +
+      '<path d="M0,0 v-22 M0,-22 v0" stroke="#3f7fb8" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="-4" cy="2" rx="6" ry="4.6" fill="#3f7fb8"/>' +
+    '</g>' + shoreBits();
+}
+
+/* 입구 목록: 그림·이름표·누르면 할 일 */
+const ENTRIES = [
+  { key: 'shortsIsle', tag: '쇼츠 섬', sub: '심리학·게임 · 먹거리',
+    aria: '쇼츠 섬 · 고르면 보여요와 알고 먹으면 더 맛있다 쇼츠 열기', art: artShortsBoat() },
+  { key: 'saju', tag: '사주', sub: '사주팔자 보기',
+    aria: '사주 · 사주팔자 페이지로 이동', art: artSaju() },
+  { key: 'ccm', tag: KOREAN_CCM.name, sub: '준비 중', pending: true,
+    aria: '한글 CCM · 준비 중', art: artCCM() }
+];
+
 /* 섬 위치: PC / 모바일 따로 잡아 겹치지 않게 한다.
    [x%, y%, 폭px] — y가 클수록 가깝고 크게 보이는 비스듬한 시점 */
 const LAYOUT = {
@@ -923,7 +1014,11 @@ const LAYOUT = {
     golmokhouse:        [16, 68, 168],
     soomiyaroom:        [30, 87, 172],
     AfternoonParisJazz: [68, 87, 178],
-    JoseonMedley:       [84, 71, 168]
+    JoseonMedley:       [84, 71, 168],
+    /* 입구: 쇼츠 섬(돛단배)과 사주는 한 쌍 — 사주가 뒤쪽(위), CCM은 수미야룸 옆 */
+    saju:               [41, 12, 92],
+    shortsIsle:         [59, 21, 104],
+    ccm:                [13, 90, 92]
   },
   mobile: {
     MiraLush:           [52, 46, 214],
@@ -939,7 +1034,11 @@ const LAYOUT = {
     golmokhouse:        [12, 59, 96],
     soomiyaroom:        [29, 76, 100],
     AfternoonParisJazz: [69, 76, 104],
-    JoseonMedley:       [88, 66, 88]
+    JoseonMedley:       [88, 66, 88],
+    /* 입구: 사주가 뒤쪽(위), 쇼츠 섬이 앞쪽 — CCM은 수미야룸 옆 */
+    saju:               [56, 89, 68],
+    shortsIsle:         [80, 91, 74],
+    ccm:                [11, 88, 70]
   }
 };
 
@@ -975,11 +1074,35 @@ function renderIslands(){
     b.addEventListener('click', () => openChannel(c));
     frag.appendChild(b);
   });
+
+  /* 입구: 쇼츠 섬(돛단배) · 사주 · 한글 CCM — 음악 섬과 같은 모양으로 이름표를 단다 */
+  ENTRIES.forEach((e, i) => {
+    const pos = lay[e.key] || [50, 50, 100];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'isle entry' + (e.pending ? ' pending' : '');
+    b.style.setProperty('--x', pos[0] + '%');
+    b.style.setProperty('--y', pos[1] + '%');
+    b.style.setProperty('--w', Math.round(pos[2] * k) + 'px');
+    b.style.setProperty('--z', String(2 + Math.round(pos[1] / 6)));
+    b.style.setProperty('--d', (-(i + 2) * 0.7).toFixed(1) + 's');
+    b.setAttribute('data-key', e.key);
+    b.setAttribute('aria-label', e.aria);
+    b.innerHTML = '<svg class="isle-art" viewBox="' + (e.key === 'shortsIsle' ? '0 0 112 100' : '0 0 240 170') + '" aria-hidden="true">' + e.art + '</svg>' +
+      '<span class="isle-tag"><b>' + esc(e.tag) + '</b><small>' + esc(e.sub) + '</small></span>';
+    b.addEventListener('click', () => {
+      if (e.key === 'shortsIsle') openShortsIsle();
+      else if (e.key === 'saju') location.href = '../saju/';
+      else if (KOREAN_CCM.url) location.href = KOREAN_CCM.url;   /* 채널이 생기면 링크만 채운다 */
+      else openCCM();
+    });
+    frag.appendChild(b);
+  });
+
   box.innerHTML = '';
   box.appendChild(frag);
 
   const boats = [
-    ['44%', '25%', '46px', '0s'],
     ['70%', '59%', '38px', '-3s']
   ];
   $('#boats').innerHTML = boats.map(b =>
@@ -1077,6 +1200,26 @@ function openChannel(c){
     const first = sheet.querySelector('.vt');
     if(first) playInline(first);
   });
+}
+
+function openShortsIsle(){
+  const head = '<div class="mhead"><div><p class="kicker">SHORTS ISLAND · 쇼츠 섬</p><h3 id="modalLabel">쇼츠 섬</h3>' +
+      '<p class="mmeta">심리학·게임 쇼츠와 오늘 뭐 먹지 쇼츠 — 두 채널의 새 쇼츠</p></div>' + closeBtn() + '</div>';
+  let body = '';
+  SHORTS_CHANNELS.forEach(c => {
+    body += '<h4 class="msec">' + esc(c.name) + '</h4>' +
+      '<p class="mmeta" style="margin:-2px 0 10px;font-size:11.5px;color:#5f8094">' + esc(c.genre) + ' · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 ↗</a></p>' +
+      '<div class="sgrid">' + c.shorts.slice(0, 3).map(v => videoTile(v, null, true)).join('') + '</div>';
+  });
+  body += '<p class="mnote">쇼츠를 누르면 이 화면에서 바로 재생됩니다. 새 쇼츠는 각 채널에 먼저 올라와요.</p>';
+  openModal(head + body);
+}
+
+function openCCM(){
+  openModal('<div class="mhead"><div><p class="kicker">COMING SOON · 준비 중</p><h3 id="modalLabel">한글 CCM</h3>' +
+      '<p class="mmeta">수미야룸 옆에 놓일 한글 CCM 자리</p></div>' + closeBtn() + '</div>' +
+    '<p class="empty">한글 CCM 채널은 아직 준비 중이에요. 채널이 문을 열면 이 자리에서 바로 들어갈 수 있게 연결해 둘게요.</p>' +
+    '<p class="mnote">그동안은 옆의 수미야룸에서 기도와 쉼을 위한 재즈를 들을 수 있어요.</p>');
 }
 
 function openRanking(){
