@@ -1,21 +1,26 @@
 고양이·강아지 모델 (miralush island-rooms 적용)
 ================================================
 
-이 폴더는 `island-rooms/index.html` 한 장과 모델 두 개로 이루어져 있다.
+이 폴더는 `island-rooms/index.html` 한 장과 동물 모델 8개로 이루어져 있다.
 저장소에 넣을 때는 index.html 을 사이트 루트에, 모델은 `assets/models/` 아래에 두면
-페이지가 참조하는 상대 경로(`assets/models/cat_vuena.glb`,
-`assets/models/dog_quaternius_cubeworld.glb`)와 그대로 맞는다.
+페이지가 참조하는 상대 경로(`assets/models/<파일 이름>`)와 그대로 맞는다.
 (모델을 index.html 과 같은 폴더에 두더라도 페이지가 파일 이름만으로 한 번 더 찾는다.)
+
+※ 2026-12-05: 방마다 네 마리가 서로 다른 동물이 되도록 모델을 늘렸다.
+   고양이 방 — cat_quaternius_chibi / cat_quaternius_cubeworld / cat_kenney_cubepets / cat_vuena(방석)
+   강아지 방 — dog_quaternius_cubeworld / dog_quaternius_shiba / dog_quaternius_husky / dog_quaternius_pug(밥그릇)
+   출처·라이선스는 ../CREDITS.md 참고. cat_kenney_cubepets.glb 는 원래 밖의 colormap.png 를
+   따로 읽는 파일이라, 텍스처를 GLB 안에 넣어 한 파일로 받게 해 두었다.
 
 
 [페이지에 반영한 내용]
-· 고양이 방: 블록 고양이 세 마리 자리까지 모두 cat_vuena.glb 복제로 바꿨다.
-  네 마리 모두 같은 파일을 복제(SkeletonUtils.clone)해 쓰고,
-  털색(재질 color 배수)·크기(1.42~1.58배)·걸음 빠르기·클립만 다르다.
-  세 마리는 방 안 커브를 걸으며 walk/walk/run, 네 번째는 방석 위에서 sit.
-· 강아지 방: 블록 강아지 세 마리를 dog_quaternius_cubeworld.glb 복제로 바꿨다.
-  크기 0.40~0.58배(모델 원래 높이 1.9 기준), 털색·걸음 빠르기·클립만 다르다.
-  세 마리는 커브를 걸으며 walk/walk/run, 네 번째는 밥그릇 앞에서 Idle_Eating.
+· 고양이 방: 마리마다 다른 모델 네 개. 세 마리는 방 안 커브를 걸으며 walk/run,
+  네 번째(Vuena)는 방석 위에서 sit, 밤이면 창가 러그로 옮겨 잔다.
+· 강아지 방: 마리마다 다른 모델 네 개. 세 마리는 커브를 걸으며 walk/gallop,
+  네 번째(퍼그)는 밥그릇 앞에서 Idle, 밤이면 담요 위로 옮겨 잔다.
+· 모델마다 원래 크기가 달라(높이 1.7~3.2) 배율을 자리마다 따로 주고(고양이 0.42~0.46,
+  강아지 0.30~0.54), 발끝은 모델을 놓은 뒤 경계상자로 방바닥에 맞춘다.
+· 클립 이름이 모델마다 달라 pickClip 이 뜻으로 고른다(walk·gallop·idle·sit·eat…).
 · 모델이 늦거나 실패하면 그 자리의 블록 동물이 그대로 남는다(페이지가 비지 않음).
 · prefers-reduced-motion 이면 모델은 자리만 잡고 애니메이션·이동을 멈춘다.
 · 페이지 아래 출처 표기에 강아지 모델 줄(Quaternius · CC0)을 같은 양식으로 더했다.
