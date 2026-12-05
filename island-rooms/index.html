@@ -532,10 +532,14 @@ async function start(THREE) {
     const dark = 1 - Math.min(1, Math.max(0, t.glow));
     for (let i = 0; i < hallLamps.length; i++) {
       const L = hallLamps[i];
-      L.light.intensity = 0.5 + dark * 4.2;
+      L.light.intensity = 0.6 + dark * 5.4;
       L.bulb.material.color.setHex(dark > 0.45 ? 0xfff3d2 : 0xfff8e6);
       L.halo.material.opacity = 0.08 + dark * 0.34;
       L.halo.scale.setScalar(1 + dark * 0.5);
+      if (L.pool) {
+        L.pool.material.opacity = 0.06 + dark * 0.5;
+        L.pool.scale.setScalar(0.85 + dark * 0.45);
+      }
     }
   }
 
@@ -752,6 +756,19 @@ async function start(THREE) {
   });
   /* 가로등 — 밤이 어두워질수록 불빛과 주변 조명이 세진다 */
   const hallLamps = [];
+  /* 바닥에 깔리는 둥근 불빛 — 가로등 아래를 밝게 (가벼운 방법) */
+  const poolTex = (function () {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d');
+    const g2 = x.createRadialGradient(64, 64, 2, 64, 64, 62);
+    g2.addColorStop(0, 'rgba(255,231,183,.95)');
+    g2.addColorStop(0.45, 'rgba(255,214,150,.45)');
+    g2.addColorStop(1, 'rgba(255,210,140,0)');
+    x.fillStyle = g2; x.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  })();
   function hallLamp(x, z, h = 3.2) {
     const g = new THREE.Group();
     g.position.set(x, GROUND, z);
@@ -765,8 +782,13 @@ async function start(THREE) {
     halo.position.copy(bulb.position); g.add(halo);
     const pl = new THREE.PointLight(0xffd9a0, 0.6, 15, 1.6);
     pl.position.set(0, h - 0.1, 0); g.add(pl);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 7.6),
+      new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.02, 0);
+    g.add(pool);
     island.add(g);
-    hallLamps.push({ light: pl, bulb, halo });
+    hallLamps.push({ light: pl, bulb, halo, pool });
     return g;
   }
   /* 홀 둘레 8곳 */
