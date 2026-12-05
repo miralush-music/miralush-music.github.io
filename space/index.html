@@ -278,13 +278,16 @@ h1.wordmark span{
 @media (max-width:760px){.earth{left:6%;top:66%;width:72px}.earth .tag{display:none}}
 @media (prefers-reduced-motion:reduce){.earth .globe::before{animation:none}}
 /* 섬으로 들어가기: 지구에서 섬으로 확대되며 바다로 */
-.zoomer{position:fixed;z-index:200;pointer-events:none;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 50% 46%,#8fd0ef 0%,#61b4e1 34%,#3e95ca 66%,#2a84c0 100%);
-  box-shadow:0 0 0 1px rgba(190,235,255,.35),0 0 40px rgba(90,170,230,.5);
-  transition:left .9s cubic-bezier(.22,.7,.18,1),top .9s cubic-bezier(.22,.7,.18,1),
-             width .9s cubic-bezier(.22,.7,.18,1),height .9s cubic-bezier(.22,.7,.18,1),
-             border-radius .9s ease,box-shadow .9s ease}
+.zoomer{position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:radial-gradient(circle at 52% 44%,#a9dff6 0%,#8fd0ef 22%,#61b4e1 50%,#3e95ca 76%,#2a84c0 100%);
+  animation:isledive .9s cubic-bezier(.35,.05,.25,1) forwards}
+@keyframes isledive{
+  from{clip-path:circle(var(--r0) at var(--cx) var(--cy));opacity:.92}
+  to{clip-path:circle(calc(1.6 * var(--far)) at var(--cx) var(--cy));opacity:1}
+}
 body.zooming{overflow:hidden}
+body.zooming .earth{transform:scale(1.5);transition:transform .9s cubic-bezier(.35,.05,.25,1)}
+body.zooming main{transition:opacity .9s ease;opacity:.15}
 @media (prefers-reduced-motion:reduce){.zoomer{display:none}}
 .map .field .neb{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}
 .map .field .neb.n1{left:-8%;top:-16%;width:56%;height:92%;background:radial-gradient(circle at 50% 50%,rgba(74,100,196,.12) 0%,rgba(74,100,196,.05) 44%,rgba(74,100,196,0) 72%)}
@@ -1159,36 +1162,36 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
 
-  /* 섬으로 들어가기: 작은 섬이 화면 가득 바다로 확대된 뒤 섬 페이지로 */
+  /* 섬으로 들어가기: 지구 위 섬이 화면 가득 바다로 열린 뒤 섬 페이지로 */
   (function(){
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var diving = false;
     function diveIntoIsle(e){
-      var el = this;
-      if(e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;
+      if(e.metaKey || e.ctrlKey || e.shiftKey || reduce || diving) return;
+      if(e && e.type === 'click' && e.button !== 0) return;
       e.preventDefault();
-      var r = el.getBoundingClientRect();
+      diving = true;
+      var href = this.getAttribute('href');
+      var r = this.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var far = Math.max(window.innerWidth, window.innerHeight);
       var z = document.createElement('div');
       z.className = 'zoomer';
-      z.style.left = r.left + 'px';
-      z.style.top = r.top + 'px';
-      z.style.width = r.width + 'px';
-      z.style.height = r.height + 'px';
+      z.style.setProperty('--cx', cx.toFixed(1) + 'px');
+      z.style.setProperty('--cy', cy.toFixed(1) + 'px');
+      z.style.setProperty('--r0', (r.width * 0.55).toFixed(1) + 'px');
+      z.style.setProperty('--far', (far * 1.1).toFixed(1) + 'px');
       document.body.appendChild(z);
       document.body.classList.add('zooming');
       var done = false;
-      function go(){ if(done) return; done = true; location.href = el.getAttribute('href'); }
-      z.addEventListener('transitionend', function(ev){ if(ev.propertyName === 'width') go(); });
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        z.style.left = '0px';
-        z.style.top = '0px';
-        z.style.width = window.innerWidth + 'px';
-        z.style.height = window.innerHeight + 'px';
-        z.style.borderRadius = '0px';
-        z.style.boxShadow = '0 0 0 0 rgba(0,0,0,0)';
-      }); });
-      setTimeout(go, 1200);
+      function go(){ if(done) return; done = true; window.location.href = href; }
+      z.addEventListener('animationend', go);
+      setTimeout(go, 1100);
     }
-    document.querySelectorAll('#isleLink, .earth').forEach(function(a){ a.addEventListener('click', diveIntoIsle); });
+    var isle = document.getElementById('isleLink');
+    if(isle) isle.addEventListener('click', diveIntoIsle);
+    window.addEventListener('pageshow', function(){ diving = false; });
   })();
 
 });
