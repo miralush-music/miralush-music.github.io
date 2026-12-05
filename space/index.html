@@ -236,6 +236,11 @@ h1.wordmark span{
 }
 .map .field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .map .field .mw{display:none}
+/* 넓은 화면에서는 안개·오로라가 넓게 퍼져 뿌옇게 보이므로 더 옅게 */
+@media (min-width:1000px){
+  .aurora{opacity:.08}
+  .map .field .neb{opacity:.45}
+}
 /* 은은한 성운 두 덩이 — 별밭에 깊이를 준다 */
 .map .field .neb{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}
 .map .field .neb.n1{left:-8%;top:-16%;width:56%;height:92%;background:radial-gradient(circle at 50% 50%,rgba(74,100,196,.12) 0%,rgba(74,100,196,.05) 44%,rgba(74,100,196,0) 72%)}
