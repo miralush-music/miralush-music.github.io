@@ -87,6 +87,8 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .roombar .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
 .roombar b{font-size:14.5px;line-height:1.25;color:#0d3350}
 .roombar small{font-size:11.5px;color:#4e7488;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roombar .tod{font-style:normal;font-size:11px;font-weight:700;color:#1e8dc4;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roombar .tod[hidden]{display:none}
 .roombar .exit{
   flex:0 0 auto;border:0;border-radius:11px;padding:9px 13px;cursor:pointer;
   background:#e8f4fb;color:#0d3350;font-size:12.5px;font-weight:700;font-family:inherit;
@@ -225,6 +227,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .roombar .track{font-size:10.5px;max-width:100%}
   .roombar .music,.roombar .next,.roombar .exit{padding:8px;font-size:11px;border-radius:10px;white-space:nowrap}
   .roombar small{display:none}
+  .roombar .tod{font-size:10.5px}
   .credit{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 122px);font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -243,7 +246,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     <a class="back" href="../universe/">섬 지도 <span aria-hidden="true">↗</span></a>
 
     <div class="roombar" id="roombar" role="status" aria-live="polite">
-      <span class="txt"><b id="rbName">방</b><small id="rbDesc"></small><em class="track" id="rbTrack" hidden></em></span>
+      <span class="txt"><b id="rbName">방</b><small id="rbDesc"></small><em class="tod" id="rbTod" hidden></em><em class="track" id="rbTrack" hidden></em></span>
       <button class="music" id="rbMusic" type="button" hidden>레코드 틀기</button>
       <button class="next" id="rbNext" type="button" hidden aria-label="다음 곡">다음 곡 ›</button>
       <button class="exit" id="rbExit" type="button">← 나가기</button>
@@ -392,11 +395,160 @@ async function start(THREE) {
   const GROUND = 1.14;   // 홀 마루 윗면 높이
 
   /* ── 빛 (그림자 없이 가볍게) ── */
-  scene.add(new THREE.HemisphereLight(0xdff3ff, 0xe6dcc2, 1.15));
+  const hemi = new THREE.HemisphereLight(0xdff3ff, 0xe6dcc2, 1.15);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff5dd, 1.25);
   sun.position.set(48, 80, 34);
   scene.add(sun);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+  const amb = new THREE.AmbientLight(0xffffff, 0.22);
+  scene.add(amb);
+
+  /* ══════════════════════════════════════════════════════════════
+     하루의 빛 · 시간대
+     실제 시계를 읽어 새벽·아침·낮·저녁·밤 사이를 계속 섞는다.
+     바깥 하늘·해·안개와 방 안 조명·창밖 풍경이 같은 시각을 함께 따른다.
+     고양이 방과 강아지 방이 같은 시간대를 나눠 쓴다.
+     ══════════════════════════════════════════════════════════════ */
+  const NIGHT_LIGHT = {
+    sky: ['#0b1a38', '#15264c', '#22385f', '#31506f'],
+    fog: 0x1b3050, sun: 0.16, sunC: 0xa9c2f2,
+    hemiS: 0x2a436e, hemiG: 0x1d2436, hemiI: 0.56,
+    amb: 0.26, glow: 0.22, lamp: 1.45
+  };
+  const DAY_STOPS = [
+    Object.assign({ h: 0, key: 'night', name: '밤' }, NIGHT_LIGHT),
+    { h: 5, key: 'dawn', name: '새벽', sky: ['#263a63', '#5b5a86', '#a07a8e', '#eab08c'], fog: 0x8f7a8a, sun: 0.52, sunC: 0xffc7a3, hemiS: 0x9a8fbb, hemiG: 0x7a6455, hemiI: 0.8, amb: 0.2, glow: 0.55, lamp: 0.95 },
+    { h: 7.5, key: 'morning', name: '아침', sky: ['#4f9ed6', '#7fc2e8', '#b4ddf5', '#e8f6ff'], fog: 0xd3eaf8, sun: 1.12, sunC: 0xfff1d2, hemiS: 0xdaf2ff, hemiG: 0xe9dfc6, hemiI: 1.04, amb: 0.21, glow: 0.9, lamp: 0.42 },
+    { h: 12, key: 'day', name: '낮', sky: ['#2f8ec6', '#4ea8d9', '#79c6e9', '#e8f7ff'], fog: 0xd9effb, sun: 1.3, sunC: 0xfff9ea, hemiS: 0xdff3ff, hemiG: 0xe6dcc2, hemiI: 1.15, amb: 0.22, glow: 1, lamp: 0.22 },
+    { h: 17, key: 'dusk', name: '저녁', sky: ['#40406f', '#8a5b84', '#dd8f6c', '#f7cf95'], fog: 0xc79b86, sun: 0.6, sunC: 0xffb37c, hemiS: 0xb793b3, hemiG: 0xa5806c, hemiI: 0.84, amb: 0.2, glow: 0.72, lamp: 0.92 },
+    Object.assign({ h: 20, key: 'night', name: '밤' }, NIGHT_LIGHT),
+    Object.assign({ h: 24, key: 'night', name: '밤' }, NIGHT_LIGHT)
+  ];
+
+  /* 시험용: 실제 시계 대신 이 시각으로 그린다 (주소창에는 드러나지 않음) */
+  let hourOverride = null;
+  function currentHour() {
+    if (hourOverride !== null) return hourOverride;
+    const d = new Date();
+    return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+  }
+
+  const _c1 = new THREE.Color(), _c2 = new THREE.Color();
+  function todAt(hour) {
+    const H = ((hour % 24) + 24) % 24;
+    let i = DAY_STOPS.length - 2;
+    for (let k = 0; k < DAY_STOPS.length - 1; k++) {
+      if (H >= DAY_STOPS[k].h && H < DAY_STOPS[k + 1].h) { i = k; break; }
+    }
+    const a = DAY_STOPS[i], b = DAY_STOPS[i + 1];
+    const f = (H - a.h) / Math.max(0.001, b.h - a.h);
+    const mix = (x, y) => x + (y - x) * f;
+    const col = (x, y) => { _c1.set(x); _c2.set(y); return _c1.lerp(_c2, f).getHex(); };
+    const hex = n => '#' + n.toString(16).padStart(6, '0');
+    return {
+      h: H, phase: a.key, name: a.name,
+      sky: a.sky.map((c, j) => hex(col(c, b.sky[j]))),
+      fog: col(a.fog, b.fog), sun: mix(a.sun, b.sun), sunC: col(a.sunC, b.sunC),
+      hemiS: col(a.hemiS, b.hemiS), hemiG: col(a.hemiG, b.hemiG), hemiI: mix(a.hemiI, b.hemiI),
+      amb: mix(a.amb, b.amb), glow: mix(a.glow, b.glow), lamp: mix(a.lamp, b.lamp)
+    };
+  }
+  /* 창밖 그림은 다섯 빛을 네 그림(새벽·낮·저녁·밤)으로 나눠 쓴다 */
+  const WIN_TOD = { dawn: 'dawn', morning: 'day', day: 'day', dusk: 'dusk', night: 'night' };
+
+  const skyEl = $('#sky'), glowEl = $('#sunGlow');
+  let todNow = null, todPhase = null, todPaintedAt = -1e9;
+
+  function applyTod(t) {
+    todNow = t;
+    skyEl.style.background = 'linear-gradient(180deg,' + t.sky[0] + ' 0%,' + t.sky[1] + ' 24%,' +
+      t.sky[2] + ' 56%,' + t.sky[3] + ' 86%,' + t.sky[3] + ' 100%)';
+    /* 해는 아침에 떠서 저녁에 지고, 밤에는 달빛 무리가 된다 */
+    if (t.phase === 'night') {
+      glowEl.style.left = '72%'; glowEl.style.top = '6%';
+      glowEl.style.opacity = '0.34';
+      glowEl.style.background = 'radial-gradient(circle,rgba(228,239,255,.9) 0%,rgba(202,222,255,.42) 26%,rgba(180,205,255,.14) 52%,rgba(170,200,255,0) 72%)';
+    } else {
+      const p = Math.min(1, Math.max(0, (t.h - 5.6) / 12.8));
+      const arc = Math.sin(p * Math.PI);
+      glowEl.style.left = (6 + 86 * p).toFixed(1) + '%';
+      glowEl.style.top = (34 - 30 * arc).toFixed(1) + '%';
+      glowEl.style.opacity = (0.3 + 0.7 * arc).toFixed(2);
+      glowEl.style.background = 'radial-gradient(circle,rgba(255,253,232,.95) 0%,rgba(255,248,208,.55) 26%,rgba(255,246,196,.18) 52%,rgba(255,244,190,0) 72%)';
+    }
+    /* 바깥 빛 */
+    scene.fog.color.setHex(t.fog);
+    hemi.color.setHex(t.hemiS);
+    hemi.groundColor.setHex(t.hemiG);
+    hemi.intensity = t.hemiI;
+    sun.color.setHex(t.sunC);
+    sun.intensity = t.sun;
+    if (t.phase === 'night') {
+      sun.position.set(-52, 68, -26);
+    } else {
+      const a = Math.PI * Math.min(1, Math.max(0, (t.h - 5.6) / 12.8));
+      sun.position.set(Math.cos(a) * 86, 26 + Math.sin(a) * 76, 34);
+    }
+    amb.intensity = t.amb;
+  }
+
+  /* 방 안: 창으로 들어오는 빛과 스탠드 불빛을 시각에 맞춘다 */
+  function applyRoomLight(t, key) {
+    const o = roomObjs[key];
+    if (!o) return;
+    if (o.windowLight) {
+      o.windowLight.color.setHex(t.sunC);
+      o.windowLight.intensity = 0.1 + t.glow * 0.62;
+    }
+    if (o.lampLight) {
+      const flick = reduce ? 1 : 1 + Math.sin(performance.now() / 900 + key.length) * 0.02;
+      o.lampLight.intensity = (0.22 + t.lamp) * flick;
+    }
+  }
+
+  const TOD_ROOM_TEXT = {
+    cat: { dawn: '눈 그친 새벽', morning: '눈 덮인 아침', day: '눈 덮인 낮', dusk: '노을 진 눈밭', night: '눈 내리는 밤' },
+    dog: { dawn: '잔잔한 새벽 바다', morning: '반짝이는 아침 바다', day: '맑은 낮 바다', dusk: '노을 지는 바다', night: '달빛 어린 밤바다' }
+  };
+  function paintTodLabel(t) {
+    const el = $('#rbTod');
+    if (!el) return;
+    const room = player.room;
+    if (!room || !TOD_ROOM_TEXT[room]) { el.hidden = true; return; }
+    el.hidden = false;
+    const txt = '지금은 ' + t.name + ' · 창밖 ' + TOD_ROOM_TEXT[room][t.phase];
+    if (el.textContent !== txt) el.textContent = txt;   /* 같은 문장을 되풀이해 읽지 않게 */
+  }
+
+  /* 시간대가 바뀔 때: 창밖 그림과 동물의 자세·자리를 함께 바꾼다 */
+  function applyPhase(t) {
+    const winTod = WIN_TOD[t.phase] || 'day';
+    for (const w of windowsOf) {
+      if (w.tod === winTod) continue;
+      w.tod = winTod;
+      w.glass.material.map = winTexture(w.kind, winTod);
+      w.glass.material.needsUpdate = true;
+    }
+    catSlots.concat(dogSlots).forEach(s => { if (s && s.still) syncStillSlot(s); });
+  }
+
+  /* 방석·밥그릇 앞에 머무는 동물: 낮에는 제자리, 밤에는 창가·담요로 옮겨 잔다 */
+  function syncStillSlot(s) {
+    if (!todNow || !s.still) return;
+    const pose = (todNow.phase === 'night' && s.nightPose) ? s.nightPose : s.dayPose;
+    if (pose) {
+      s.holder.position.set(pose.x, pose.y, pose.z);
+      s.holder.rotation.y = pose.face;
+    }
+    if (s.mixer) {
+      playClip(s, s.key === 'cat'
+        ? (todNow.phase === 'night' ? ['sleep', 'sit', 'idle'] : ['sit', 'idle', 'idle_alt', 'eat'])
+        : (todNow.phase === 'night' ? ['Idle', 'Idle_Eating'] : ['Idle_Eating', 'Idle']));
+    }
+  }
+
+  /* 방을 만들기 전에 지금 시각의 빛을 한 번 잡아 둔다 (창밖 그림이 이 시각으로 시작) */
+  applyTod(todAt(currentHour()));
 
   /* ── 재질·지오메트리 공용 (메모리·성능) ── */
   const GEO = {
@@ -719,61 +871,136 @@ async function start(THREE) {
     return t;
   }
 
-  /* 창밖 풍경 그림: 겨울밤 마을 / 낮 바다 / 노을 */
-  function windowTexture(kind) {
+  /* 창밖 풍경 그림: 눈 내리는 마을 / 바다 / 노을 마을
+     같은 그림이라도 시간대(tod)에 따라 하늘·물빛·해·달이 달라진다.
+     · snow: 고양이 방 창 (새벽·낮·저녁·밤)
+     · sea : 강아지 방 창 (새벽·낮·저녁·밤)
+     · town/noir: 명상 방 창과 벽 액자 (그대로) */
+  const WINSKY = {
+    snow: {
+      night: { sky: ['#101a36', '#22305c', '#3c4a76'], mtn: '#2b3557', house: '#1b2440', roof: '#dfe9ff', win: '#ffcf7a', stars: 60, moon: true, sun: null, flakes: 110 },
+      dawn:  { sky: ['#3b3f6d', '#8b6a8e', '#f2b99c'], mtn: '#6a5d78', house: '#3a3448', roof: '#f6e6ea', win: '#ffd28a', stars: 14, moon: false, sun: '#ffe0b6', flakes: 58 },
+      day:   { sky: ['#6fb6e0', '#a6d6f0', '#eaf6ff'], mtn: '#a3b9c9', house: '#6b5a52', roof: '#ffffff', win: '#ffe6a8', stars: 0, moon: false, sun: '#fff8dc', flakes: 34 },
+      dusk:  { sky: ['#3b2c53', '#8d4f6c', '#f0985f'], mtn: '#4a3c58', house: '#33283f', roof: '#ecd8da', win: '#ffcf7a', stars: 20, moon: false, sun: '#ffbb84', flakes: 70 }
+    },
+    sea: {
+      night: { sky: ['#0a1730', '#132647', '#24405f'], water: ['#12314f', '#0b1f38'], stars: 70, moon: true, sun: null, cloud: 0, sparkle: 'rgba(198,222,255,.5)' },
+      dawn:  { sky: ['#2f3a63', '#8f6f8f', '#f0b596'], water: ['#6b6a8c', '#33324f'], stars: 10, moon: false, sun: '#ffe0b6', cloud: 1, sparkle: 'rgba(255,226,190,.55)' },
+      day:   { sky: ['#8fd2f2', '#cfeaf9'], water: ['#4fb3dd', '#1d7fae'], stars: 0, moon: false, sun: '#fffce1', cloud: 2, sparkle: 'rgba(255,255,255,.5)' },
+      dusk:  { sky: ['#3a2c52', '#8b4f6b', '#f09a63'], water: ['#7d5a7a', '#33294a'], stars: 18, moon: false, sun: '#ffc08a', cloud: 1, sparkle: 'rgba(255,214,160,.6)' }
+    }
+  };
+  function drawWindowSun(g, x, y, r, color, glow) {
+    /* 빛무리는 가장자리로 갈수록 사라지는 원으로 그려 회색 테가 남지 않게 한다 */
+    const halo = g.createRadialGradient(x, y, r * 0.5, x, y, r * 3);
+    halo.addColorStop(0, glow);
+    halo.addColorStop(0.55, glow.replace(/[\d.]+\)$/, '0.12)'));
+    halo.addColorStop(1, 'rgba(255,244,214,0)');
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(x, y, r * 3, 0, 6.28); g.fill();
+    g.fillStyle = color;
+    g.beginPath(); g.arc(x, y, r, 0, 6.28); g.fill();
+  }
+  function windowTexture(kind, tod = 'day') {
     const W = 512, H = 320;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d');
     if (kind === 'snow') {
+      const P = WINSKY.snow[tod] || WINSKY.snow.day;
       const sky = g.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#101a36'); sky.addColorStop(.55, '#22305c'); sky.addColorStop(1, '#3c4a76');
+      sky.addColorStop(0, P.sky[0]); sky.addColorStop(.55, P.sky[1]); sky.addColorStop(1, P.sky[2]);
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
       /* 별 */
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < P.stars; i++) {
         g.fillStyle = 'rgba(255,255,255,' + (0.25 + Math.random() * 0.6) + ')';
         const r = 0.8 + Math.random() * 1.4;
         g.beginPath(); g.arc(Math.random() * W, Math.random() * H * 0.6, r, 0, 6.28); g.fill();
       }
-      /* 달 */
-      g.fillStyle = '#fff6d8';
-      g.beginPath(); g.arc(392, 66, 30, 0, 6.28); g.fill();
-      g.fillStyle = 'rgba(255,246,216,.16)';
-      g.beginPath(); g.arc(392, 66, 60, 0, 6.28); g.fill();
+      if (P.moon) {
+        g.fillStyle = 'rgba(255,246,216,.16)';
+        g.beginPath(); g.arc(392, 66, 60, 0, 6.28); g.fill();
+        g.fillStyle = '#fff6d8';
+        g.beginPath(); g.arc(392, 66, 30, 0, 6.28); g.fill();
+      }
+      if (P.sun) {
+        const sx = tod === 'dawn' ? 92 : tod === 'dusk' ? 420 : 392;
+        const sy = tod === 'day' ? 54 : 152;
+        drawWindowSun(g, sx, sy, tod === 'day' ? 26 : 22, P.sun, 'rgba(255,236,196,.55)');
+      }
       /* 먼 산 */
-      g.fillStyle = '#2b3557';
+      g.fillStyle = P.mtn;
       g.beginPath(); g.moveTo(0, 210);
       for (let x = 0; x <= W; x += 40) g.lineTo(x, 196 + Math.sin(x * 0.012) * 26);
       g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
       /* 눈 덮인 지붕들 */
       for (let i = 0; i < 9; i++) {
         const bx = 20 + i * 54, by = 232 + (i % 3) * 10, bw = 44, bh = 40;
-        g.fillStyle = '#1b2440'; g.fillRect(bx, by, bw, bh);
-        g.fillStyle = '#dfe9ff';
+        g.fillStyle = P.house; g.fillRect(bx, by, bw, bh);
+        g.fillStyle = P.roof;
         g.beginPath(); g.moveTo(bx - 5, by); g.lineTo(bx + bw / 2, by - 20); g.lineTo(bx + bw + 5, by); g.closePath(); g.fill();
-        if (i % 2 === 0) { g.fillStyle = '#ffcf7a'; g.fillRect(bx + 10, by + 12, 9, 11); }
+        if (i % 2 === 0) { g.fillStyle = P.win; g.fillRect(bx + 10, by + 12, 9, 11); }
       }
       /* 눈 내리는 결 */
-      for (let i = 0; i < 110; i++) {
+      for (let i = 0; i < P.flakes; i++) {
         g.fillStyle = 'rgba(255,255,255,' + (0.3 + Math.random() * 0.6) + ')';
         const r = 0.9 + Math.random() * 2.1;
         g.beginPath(); g.arc(Math.random() * W, Math.random() * H, r, 0, 6.28); g.fill();
       }
     } else if (kind === 'sea') {
-      const sky = g.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#8fd2f2'); sky.addColorStop(.5, '#cfeaf9'); sky.addColorStop(.52, '#4fb3dd'); sky.addColorStop(1, '#1d7fae');
-      g.fillStyle = sky; g.fillRect(0, 0, W, H);
-      g.fillStyle = 'rgba(255,252,225,.95)';
-      g.beginPath(); g.arc(400, 70, 26, 0, 6.28); g.fill();
+      const P = WINSKY.sea[tod] || WINSKY.sea.day;
+      const horizon = H * 0.52;
+      const sky = g.createLinearGradient(0, 0, 0, horizon);
+      sky.addColorStop(0, P.sky[0]); sky.addColorStop(1, P.sky[P.sky.length - 1]);
+      g.fillStyle = sky; g.fillRect(0, 0, W, horizon);
+      const water = g.createLinearGradient(0, horizon, 0, H);
+      water.addColorStop(0, P.water[0]); water.addColorStop(1, P.water[1]);
+      g.fillStyle = water; g.fillRect(0, horizon, W, H - horizon);
+      /* 별 (밤·새벽·저녁) */
+      for (let i = 0; i < P.stars; i++) {
+        g.fillStyle = 'rgba(255,255,255,' + (0.25 + Math.random() * 0.6) + ')';
+        g.beginPath(); g.arc(Math.random() * W, Math.random() * horizon * 0.8, 0.7 + Math.random() * 1.3, 0, 6.28); g.fill();
+      }
+      /* 해·달과 물 위의 반짝임 */
+      const cx = P.moon ? 392 : (tod === 'dawn' ? 104 : 400);
+      const cy = P.moon ? 60 : (tod === 'dusk' ? horizon - 46 : horizon - 62);
+      g.save();
+      g.globalAlpha = P.moon ? 0.14 : 0.2;
+      g.fillStyle = P.moon ? '#cfe0ff' : '#ffe6b0';
+      g.beginPath(); g.ellipse(cx, horizon + 46, 13, 62, 0, 0, 6.28); g.fill();
+      g.restore();
+      if (P.moon) {
+        g.fillStyle = 'rgba(226,238,255,.2)';
+        g.beginPath(); g.arc(cx, cy, 46, 0, 6.28); g.fill();
+        g.fillStyle = '#f2f7ff';
+        g.beginPath(); g.arc(cx, cy, 22, 0, 6.28); g.fill();
+        g.fillStyle = 'rgba(226,238,255,.18)';
+        for (let i = 0; i < 16; i++) {
+          const y = horizon + 8 + Math.random() * 100;
+          g.fillRect(cx - 18 + Math.random() * 30, y, 12, 1.4);
+        }
+      } else if (P.sun) {
+        drawWindowSun(g, cx, cy, 24, P.sun, 'rgba(255,232,190,.5)');
+        g.fillStyle = P.sparkle;
+        for (let i = 0; i < 12; i++) {
+          const y = horizon + 6 + Math.random() * 90;
+          g.fillRect(cx - 22 + Math.random() * 40, y, 10 + Math.random() * 14, 1.6);
+        }
+      }
+      /* 구름 */
+      if (P.cloud) {
+        g.fillStyle = 'rgba(255,255,255,' + (tod === 'day' ? 0.85 : 0.4) + ')';
+        g.beginPath(); g.arc(120, 66, 30, 0, 6.28); g.arc(150, 60, 24, 0, 6.28); g.fill();
+        if (P.cloud > 1) { g.beginPath(); g.arc(252, 122, 18, 0, 6.28); g.arc(274, 116, 14, 0, 6.28); g.fill(); }
+      }
+      /* 물결 */
       for (let i = 0; i < 26; i++) {
-        g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.4;
-        const y = 180 + Math.random() * 130;
+        g.strokeStyle = P.sparkle; g.lineWidth = 1.4;
+        const y = horizon + 8 + Math.random() * (H - horizon - 10);
         g.beginPath(); g.moveTo(Math.random() * W, y); g.quadraticCurveTo(Math.random() * W, y - 3, Math.random() * W, y); g.stroke();
       }
-      g.fillStyle = 'rgba(255,255,255,.85)';
-      g.beginPath(); g.arc(120, 66, 30, 0, 6.28); g.arc(150, 60, 24, 0, 6.28); g.fill();
     } else {
-      /* 노을 + 마을 불빛 */
+      /* 노을 + 마을 불빛 (명상 방 창·벽 액자) */
       const sky = g.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#2a2440'); sky.addColorStop(.45, '#7b4a63'); sky.addColorStop(.75, '#e08a5f'); sky.addColorStop(1, '#f6c98a');
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
@@ -795,13 +1022,23 @@ async function start(THREE) {
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   }
-
-  /* 창문: 틀 + 유리(그림) + 창턱 */
+  /* 창문: 틀 + 유리(그림) + 창턱
+     유리 그림은 시간대가 바뀔 때 applyPhase 가 갈아 끼운다 */
+  const windowsOf = [];   // { glass, kind, tod }
+  const winTexCache = new Map();
+  function winTexture(kind, tod) {
+    if (kind !== 'snow' && kind !== 'sea') return windowTexture(kind);
+    const key = kind + '|' + tod;
+    if (!winTexCache.has(key)) winTexCache.set(key, windowTexture(kind, tod));
+    return winTexCache.get(key);
+  }
   function makeWindow(parent, { x = 0, y = 2.0, z = -3.83, w = 3.4, h = 1.9, kind = 'snow', rotY = 0 }) {
     const g = new THREE.Group();
     g.position.set(x, y, z); g.rotation.y = rotY;
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: windowTexture(kind) }));
+    const tod = WIN_TOD[(todNow && todNow.phase) || 'day'] || 'day';
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: winTexture(kind, tod) }));
     g.add(glass);
+    if (kind === 'snow' || kind === 'sea') windowsOf.push({ glass, kind, tod });
     const frame = 0xf7efdd;
     add(g, GEO.box, frame, [0, h / 2 + 0.07, 0.03], [w + 0.3, 0.14, 0.14]);
     add(g, GEO.box, frame, [0, -h / 2 - 0.07, 0.03], [w + 0.3, 0.14, 0.14]);
@@ -981,8 +1218,12 @@ async function start(THREE) {
     /* 나무 마루 */
     const floor = new THREE.Mesh(new THREE.BoxGeometry(W - 0.1, 0.06, D - 0.1), new THREE.MeshLambertMaterial({ map: plankTexture('#ecd9b6', '#d9c096', 5) }));
     floor.position.set(0, 0.0, 0); g.add(floor);
-    /* 창밖엔 눈 내리는 밤 */
+    /* 창밖엔 눈 내리는 마을 — 때에 따라 새벽·낮·저녁·밤으로 바뀐다 */
     makeWindow(g, { x: 0, y: 2.05, z: -D / 2 + 0.21, w: 3.2, h: 1.8, kind: 'snow' });
+    /* 창으로 스며드는 빛 (시간대에 따라 색과 세기가 달라진다) */
+    const winLight = new THREE.PointLight(0xfff2d8, 0.75, 10, 2);
+    winLight.position.set(0, 2.0, -D / 2 + 0.9);
+    g.add(winLight);
     /* 소파 (왼쪽 벽) */
     makeSofa(g, -2.55, 1.0, Math.PI / 2, 0xd9c3a8);
     /* 협탁 + 찻잔 + 스탠드 */
@@ -1012,6 +1253,13 @@ async function start(THREE) {
     add(tower, GEO.cylLow, 0xd8c0a0, [0.1, 2.2, 0], [0.17, 0.85, 0.17]);
     add(tower, GEO.box, 0xf0d9b6, [0.1, 2.66, 0], [0.85, 0.12, 0.85]);
     g.add(tower);
+    /* 캣타워에 매단 방울 장난감 — 가만히 있어도 살랑살랑 흔들린다 */
+    const toy = new THREE.Group();
+    toy.position.set(1.62, 2.6, -2.95);
+    add(toy, GEO.box, 0x9a8a78, [0, -0.24, 0], [0.02, 0.48, 0.02]);
+    add(toy, GEO.sphLow, 0xe07b6a, [0, -0.54, 0], [0.11, 0.11, 0.11]);
+    g.add(toy);
+    anims.push({ kind: 'swing', obj: toy, amp: 0.22, speed: 1.15, phase: 0.6 });
     /* 방석 */
     [[1.4, 2.3], [-0.4, -1.9], [2.1, 0.5]].forEach((p, i) => {
       const c = [0xf6c7b8, 0xbfe0d2, 0xf7e0a8][i];
@@ -1046,11 +1294,14 @@ async function start(THREE) {
         speed: 0.030, size: 1.42, tint: 0xf0e0cf, clips: ['walk', 'idle'], phase: 0.35, stand: 0x9aa4ae },
       { pts: [[2.2, 0.8], [0.4, 0.2], [-1.6, 0.8], [-1.9, -1.3], [0.6, -1.9], [2.4, -0.9]],
         speed: 0.051, size: 1.58, tint: 0xdde3ea, clips: ['run', 'walk'], phase: 0.70, stand: 0xf7d6a8 },
-      /* 네 번째는 방석 위에 앉아 방 안을 바라본다 */
-      { still: [1.4, 2.3], face: -2.6, yy: 0.2, size: 1.44, tint: 0xe8cdb2, clips: ['sit', 'idle'], phase: 0.20, stand: 0xd8c9b6 }
+      /* 네 번째는 방석 위에 앉아 방 안을 바라본다. 밤이면 창가 러그로 옮겨 잔다 */
+      { still: [1.4, 2.3], face: -2.6, yy: 0.2, size: 1.44, tint: 0xe8cdb2, clips: ['sit', 'idle'], phase: 0.20, stand: 0xd8c9b6,
+        night: [0.2, 0.04, -2.5, 0.15] }
     ]);
 
-    return { lamp };
+    const obj = roomObjs.cat;
+    if (obj) { obj.lampLight = lamp.light; obj.windowLight = winLight; }
+    return { lamp, winLight };
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -1118,6 +1369,12 @@ async function start(THREE) {
         size: route.size, tint: route.tint, clips: route.clips, phase: route.phase || 0,
         speed: route.speed || 0, mixer: null, action: null, clipName: null, ms: null, tris: 0, url: null
       };
+      if (route.still) {
+        slot.dayPose = { x: route.still[0], y: route.yy || 0, z: route.still[1], face: route.face || 0 };
+        slot.nightPose = route.night
+          ? { x: route.night[0], y: route.night[1] || 0, z: route.night[2], face: route.night[3] || 0 }
+          : null;
+      }
       list.push(slot);
       loadAnimalAsset(key)
         .then(asset => mountAnimal(slot, key, asset))
@@ -1146,6 +1403,12 @@ async function start(THREE) {
     });
     root.scale.setScalar(slot.size);
     root.position.y = ANIMAL_FOOT[key] * slot.size;   // 발끝을 방바닥에 맞춘다
+    /* 꼬리뼈를 찾아 둔다: 걷기를 멈춰도 꼬리는 계속 흔들 수 있게 */
+    const tails = [];
+    root.traverse(o => { if (o.isBone && /^Tail/i.test(o.name)) tails.push(o); });
+    tails.forEach(b => { b.userData.restQ = b.quaternion.clone(); });
+    slot.tails = tails;
+    slot.root = root;
     slot.holder.remove(slot.stand.root);
     slot.holder.add(root);
 
@@ -1172,7 +1435,14 @@ async function start(THREE) {
     } else {
       anims.push({ kind: 'animal', slot, t: slot.phase, speed: slot.speed });
     }
+    slot.tailAnimated = clipAnimatedTails(clip);
+    syncStillSlot(slot);
     revealCredit(key);
+  }
+
+  /* 지금 클립이 꼬리뼈 회전을 직접 움직이는지 (움직이지 않으면 쉬는 자세를 기준으로 흔든다) */
+  function clipAnimatedTails(clip) {
+    return !!(clip && clip.tracks && clip.tracks.some(t => /Tail[^.]*\.quaternion$/i.test(t.name)));
   }
 
   /* 걷다가 서거나 다시 걸을 때 클립을 부드럽게 바꾼다 (idle·sit·먹기 등) */
@@ -1187,6 +1457,26 @@ async function start(THREE) {
     if (slot.action && slot.action !== next) slot.action.crossFadeTo(next, 0.45, false);
     slot.action = next;
     slot.clipName = clip.name;
+    slot.tailAnimated = clipAnimatedTails(clip);
+  }
+
+  /* 꼬리 흔들기와 숨쉬기: 같은 자세가 계속 이어져도 몸은 살아 있게 */
+  const _wagE = new THREE.Euler(), _wagQ = new THREE.Quaternion();
+  function animateAnimalExtras(s, t) {
+    if (!s || !s.root) return;
+    const night = !!(todNow && todNow.phase === 'night');
+    /* 숨쉬기: 몸이 아주 조금씩 오르내린다 */
+    s.root.scale.setScalar(s.size * (1 + Math.sin(t * (s.key === 'dog' ? 2.1 : 1.6) + s.phase * 7) * 0.012));
+    if (!s.tails || !s.tails.length) return;
+    const amp = (s.key === 'dog' ? 0.42 : 0.18) * (night ? 0.55 : 1);
+    const spd = (s.key === 'dog' ? 7.4 : 3.0) * (night ? 0.6 : 1);
+    s.tails.forEach((b, i) => {
+      const w = Math.sin(t * spd + s.phase * 8 + i * 0.9) * amp * (i ? 0.75 : 1);
+      _wagE.set(w * 0.3, w, 0);
+      _wagQ.setFromEuler(_wagE);
+      if (s.tailAnimated) b.quaternion.multiply(_wagQ);
+      else { b.quaternion.copy(b.userData.restQ); b.quaternion.multiply(_wagQ); }
+    });
   }
 
   function tintMaterial(m, tint) {
@@ -1227,8 +1517,12 @@ async function start(THREE) {
     const W = 8.6, D = 8.0;
     const floor = new THREE.Mesh(new THREE.BoxGeometry(W - 0.1, 0.06, D - 0.1), new THREE.MeshLambertMaterial({ map: plankTexture('#efdcc0', '#dcc3a0', 5) }));
     floor.position.set(0, 0.0, 0); g.add(floor);
-    /* 창밖엔 맑은 바다 */
+    /* 창밖엔 바다 — 때에 따라 새벽·낮·저녁·밤으로 바뀐다 */
     makeWindow(g, { x: 0, y: 1.95, z: -D / 2 + 0.21, w: 2.8, h: 1.6, kind: 'sea' });
+    /* 창으로 스며드는 빛 (시간대에 따라 색과 세기가 달라진다) */
+    const winLight = new THREE.PointLight(0xfff2d8, 0.75, 10, 2);
+    winLight.position.set(0, 1.95, -D / 2 + 0.9);
+    g.add(winLight);
     /* 개집 */
     const kennel = new THREE.Group();
     kennel.position.set(-2.75, 0, -2.75);
@@ -1266,6 +1560,29 @@ async function start(THREE) {
     /* 목줄 걸이 */
     add(g, GEO.box, 0xc7a173, [4.2, 1.9, 1.6], [0.06, 0.5, 0.06]);
     add(g, GEO.box, 0xc9604f, [4.2, 1.62, 1.6], [0.05, 0.28, 0.05]);
+    /* 목줄 옆에 매단 장난감 — 가만히 있어도 천천히 흔들린다 */
+    const toy = new THREE.Group();
+    toy.position.set(4.02, 1.62, 1.15);
+    add(toy, GEO.box, 0xd8c8a8, [0, -0.2, 0], [0.02, 0.4, 0.02]);
+    add(toy, GEO.sphLow, 0x7fb9d6, [0, -0.46, 0], [0.12, 0.12, 0.12]);
+    g.add(toy);
+    anims.push({ kind: 'swing', obj: toy, amp: 0.18, speed: 0.95, phase: 1.4 });
+    /* 창가에 떠다니는 먼지 — 화면이 멈춘 듯 보이지 않게 */
+    {
+      const N = 30, pos = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 3.6;
+        pos[i * 3 + 1] = 0.5 + Math.random() * 2.2;
+        pos[i * 3 + 2] = -3.4 + Math.random() * 2.2;
+      }
+      const dg = new THREE.BufferGeometry();
+      dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffe9c4, size: 0.028, transparent: true, opacity: 0.34, depthWrite: false }));
+      g.add(dust);
+      anims.push({ kind: 'dust', points: dust, base: pos.slice(0), t: 0 });
+    }
+    /* 스탠드 (저녁·밤에 따뜻한 빛을 더한다) */
+    const lamp = makeLamp(g, 3.55, -3.35, true, 0.8, 8.5);
     /* 강아지 네 마리: 모두 실제 3D 모델(CC0 · Quaternius)을 복제해 쓴다.
        모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 강아지가 그대로 지킨다.
        마리마다 털색·크기·걸음 빠르기·애니메이션 클립을 달리한다
@@ -1277,9 +1594,12 @@ async function start(THREE) {
         speed: 0.034, size: 0.46, tint: 0xf4e4cf, clips: ['walk', 'idle'], phase: 0.40, stand: 0xf2e0c8 },
       { pts: [[-0.4, -3.4], [2.0, -1.9], [-0.2, -0.1], [-2.4, -0.9], [-0.9, 1.0]],
         speed: 0.061, size: 0.58, tint: 0xd3d9df, clips: ['run', 'walk'], phase: 0.72, stand: 0xa98a6a },
-      /* 네 번째는 밥그릇 앞에서 먹는다 */
-      { still: [1.5, 2.0], face: 0, size: 0.40, tint: 0xe9d4bb, clips: ['idle_eating', 'eat', 'idle'], phase: 0.15, stand: 0xd9c9b4 }
+      /* 네 번째는 밥그릇 앞에서 먹다가, 밤이면 담요 위로 옮겨 잔다 */
+      { still: [1.5, 2.0], face: 0, size: 0.40, tint: 0xe9d4bb, clips: ['idle_eating', 'eat', 'idle'], phase: 0.15, stand: 0xd9c9b4,
+        night: [0.9, 0.13, -2.6, 0.5] }
     ]);
+    const obj = roomObjs.dog;
+    if (obj) { obj.lampLight = lamp.light; obj.windowLight = winLight; }
   }
 
   /* 명상 방: 소파·레코드 플레이어·책장·스탠드·창밖 노을 마을 */
@@ -1687,6 +2007,7 @@ async function start(THREE) {
     $('#rbDesc').textContent = copy.desc;
     $('#roombar').classList.add('on');
     paintCredit();
+    paintTodLabel(todNow);
     const musicBtn = $('#rbMusic');
     if (key === 'zen') {
       musicBtn.hidden = false;
@@ -1699,7 +2020,7 @@ async function start(THREE) {
     }
     /* 보는 방향: 방 안쪽(문 반대편 벽) */
     player.camYaw = o.yaw;
-    player.camPitch = (key === 'cat') ? 0.30 : -0.06;   // 고양이 방만 바닥의 동물까지 같이 보이게 살짝 아래로
+    player.camPitch = (key === 'cat') ? 0.30 : (key === 'dog' ? 0.16 : -0.06);   // 고양이·강아지 방은 바닥의 동물까지 같이 보이게 살짝 아래로
     hideHint();
   }
 
@@ -1712,6 +2033,7 @@ async function start(THREE) {
     $('#roombar').classList.remove('on');
     stopMusic();
     paintCredit();
+    paintTodLabel(todNow);
     if (o.light) o.light.intensity = 1.15;
     /* 문 밖(홀 쪽)으로 물러난다 */
     const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
@@ -1845,6 +2167,18 @@ async function start(THREE) {
   function tick() {
     const dt = Math.min(clock.getDelta(), 0.05);
     window.__irDt = dt; window.__irT = (window.__irT || 0) + 1;
+
+    /* 하루의 빛: 몇 번에 나눠 조명·하늘을 부드럽게 옮긴다 */
+    const nowMs = performance.now();
+    if (nowMs - todPaintedAt > (reduce ? 30000 : 400)) {
+      todPaintedAt = nowMs;
+      const t = todAt(currentHour());
+      applyTod(t);
+      applyRoomLight(t, 'cat');
+      applyRoomLight(t, 'dog');
+      if (t.phase !== todPhase) { todPhase = t.phase; applyPhase(t); }
+      paintTodLabel(t);
+    }
 
     /* 입력 → 이동 */
     let ix = input.x, iz = input.z;
@@ -1996,7 +2330,8 @@ async function start(THREE) {
               s.pauseLeft -= dt;
               if (s.pauseLeft <= 0) playClip(s, s.clips);          /* 다시 걷기 */
             } else {
-              a.t = (a.t + a.speed * dt) % 1;
+              const slow = (todNow && todNow.phase === 'night') ? 0.55 : 1;   // 밤에는 천천히 걷는다
+              a.t = (a.t + a.speed * dt * slow) % 1;
               const p = s.curve.getPointAt(a.t);
               const p2 = s.curve.getPointAt((a.t + 0.01) % 1);
               s.holder.position.set(p.x, 0, p.z);
@@ -2004,17 +2339,20 @@ async function start(THREE) {
               s.walkLeft -= dt;
               if (s.walkLeft <= 0) {
                 s.walkLeft = 8 + Math.random() * 8;
-                s.pauseLeft = 2.5 + Math.random() * 4.5;
-                /* 서 있는 동안: 고양이는 앉기·그루밍, 강아지는 앉아 쉬기·먹기 */
+                s.pauseLeft = ((todNow && todNow.phase === 'night') ? 5 : 2.5) + Math.random() * 4.5;
+                /* 서 있는 동안: 고양이는 앉기·그루밍·잠, 강아지는 앉아 쉬기·먹기 */
                 const rest = (s.key === 'cat')
-                  ? ['idle', 'sit', 'idle_alt', 'eat']
+                  ? ((todNow && todNow.phase === 'night') ? ['sleep', 'sit', 'idle'] : ['idle', 'sit', 'idle_alt', 'eat'])
                   : ['Idle', 'Idle', 'Idle_Eating'];
                 playClip(s, [rest[Math.floor(Math.random() * rest.length)]]);
               }
             }
           }
           if (s.mixer) s.mixer.update(dt);
+          animateAnimalExtras(s, performance.now() / 1000);
         }
+      } else if (a.kind === 'swing' && !reduce) {
+        a.obj.rotation.z = Math.sin(performance.now() / 1000 * a.speed + a.phase) * a.amp;
       } else if (a.kind === 'flicker') {
         const s = reduce ? 1 : 0.86 + Math.sin(performance.now() / 220 + a.phase) * 0.14;
         a.mesh.scale.setScalar(a.base * s * 1.2);
@@ -2077,6 +2415,15 @@ async function start(THREE) {
   onResize();
 
   /* 첫 프레임 */
+  (function initTod() {
+    const t = todAt(currentHour());
+    applyTod(t);
+    todPhase = t.phase;
+    applyPhase(t);
+    applyRoomLight(t, 'cat');
+    applyRoomLight(t, 'dog');
+    paintTodLabel(t);
+  })();
   renderer.render(scene, camera);
   tick();
   booted = true;
@@ -2102,6 +2449,9 @@ async function start(THREE) {
       url: slot.url,
       walkLeft: slot.walkLeft === undefined ? null : +slot.walkLeft.toFixed(1),
       pauseLeft: slot.pauseLeft === undefined ? null : +slot.pauseLeft.toFixed(1),
+      tails: slot.tails ? slot.tails.length : 0,
+      tailTurn: slot.tails && slot.tails.length ? +slot.tails[0].quaternion.y.toFixed(3) : null,
+      breath: slot.root ? +slot.root.scale.y.toFixed(4) : null,
       credit: !$('#credit').hidden
     };
   }
@@ -2110,6 +2460,29 @@ async function start(THREE) {
     goRoom, exitRoom, openShorts, closeShorts,
     setView(yaw, pitch, dist) { player.camYaw = yaw; player.camPitch = pitch; camDist = dist; },
     turn(d) { player.camYaw += d; },
+    /* 시험용: 실제 시계 대신 이 시각으로 그린다 (null 이면 실제 시계로 돌아간다) */
+    setHour(h) {
+      hourOverride = (h === null || h === undefined) ? null : h;
+      todPaintedAt = -1e9;
+      const t = todAt(currentHour());
+      applyTod(t);
+      if (t.phase !== todPhase) { todPhase = t.phase; applyPhase(t); }
+      applyRoomLight(t, 'cat');
+      applyRoomLight(t, 'dog');
+      paintTodLabel(t);
+      return this.tod;
+    },
+    get tod() {
+      return todNow ? { h: +todNow.h.toFixed(2), phase: todNow.phase, name: todNow.name, window: WIN_TOD[todNow.phase] } : null;
+    },
+    lightInfo() {
+      return {
+        sun: +sun.intensity.toFixed(2), hemi: +hemi.intensity.toFixed(2),
+        catLamp: roomObjs.cat && roomObjs.cat.lampLight ? +roomObjs.cat.lampLight.intensity.toFixed(2) : null,
+        dogLamp: roomObjs.dog && roomObjs.dog.lampLight ? +roomObjs.dog.lampLight.intensity.toFixed(2) : null,
+        label: $('#rbTod').textContent
+      };
+    },
     doorScreen(key) {
       const o = roomObjs[key]; if (!o) return null;
       const v = new THREE.Vector3(0, 1.3, o.D / 2 + 0.1).applyMatrix4(o.group.matrixWorld);
