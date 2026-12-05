@@ -83,6 +83,17 @@ nav ul a:hover{color:var(--ink)}
 .enter-isle h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,40px);margin:8px 0 6px;letter-spacing:-.01em}
 .enter-isle p{margin:0;color:var(--muted);font-size:14px}
 .enter-isle .go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:14px;font-weight:600;color:#ffe3bd}
+/* 넓은 화면에서는 별자리(/space/)로 — 형님 12/5 21:05 */
+.enter-isle[data-mode="space"]{
+  border-color:rgba(120,170,235,.42);
+  background:
+    radial-gradient(120% 160% at 12% 0%,rgba(96,132,224,.34),transparent 62%),
+    radial-gradient(110% 150% at 92% 20%,rgba(158,120,232,.26),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+}
+.enter-isle[data-mode="space"]:hover,.enter-isle[data-mode="space"]:focus-visible{box-shadow:0 16px 40px rgba(120,170,235,.18);border-color:rgba(140,185,245,.8)}
+.enter-isle[data-mode="space"] .k{color:#9ec8ff}
+.enter-isle[data-mode="space"] .go{color:#d3e4ff}
 .enter-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .enter-card{
   display:flex;flex-direction:column;justify-content:space-between;gap:10px;
@@ -606,6 +617,39 @@ footer .mail{color:var(--ink)}
   } else {
     load();
   }
+})();
+</script>
+
+<script>
+/* 입구 카드: PC(넓은 화면)=별자리 /space/, 폰(가로 600px 이하)=섬 /universe/  (형님 12/5 21:05) */
+(function () {
+  var card = document.querySelector('.enter-isle');
+  if (!card) return;
+  var mq = window.matchMedia('(max-width: 600px)');
+  var k = card.querySelector('.k'),
+      h2 = card.querySelector('h2'),
+      p = card.querySelector('p'),
+      go = card.querySelector('.go');
+  function apply() {
+    if (mq.matches) {
+      card.href = '../universe/';
+      card.removeAttribute('data-mode');
+      if (k) k.textContent = 'MIRA LUSH ISLAND';
+      if (h2) h2.textContent = '미라러쉬 섬 입장';
+      if (p) p.textContent = '채널과 방이 모여 있는 섬으로 들어갑니다.';
+      if (go) go.textContent = '섬으로 들어가기 →';
+    } else {
+      card.href = '../space/';
+      card.setAttribute('data-mode', 'space');
+      if (k) k.textContent = 'MIRA LUSH CONSTELLATION';
+      if (h2) h2.textContent = '미라러쉬 별자리 입장';
+      if (p) p.textContent = '채널과 방이 별자리로 모여 있는 우주로 들어갑니다.';
+      if (go) go.textContent = '별자리로 들어가기 →';
+    }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+  else if (mq.addListener) mq.addListener(apply);
 })();
 </script>
 
