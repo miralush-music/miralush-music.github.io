@@ -66,6 +66,38 @@ nav ul a:hover{color:var(--ink)}
   .universe-link{padding:8px 14px;font-size:13.5px;gap:6px}
 }
 
+/* entrance */
+.enter{padding:6px 0 10px}
+.enter .wrap{display:grid;gap:14px}
+.enter-isle{
+  display:block;position:relative;overflow:hidden;border-radius:26px;
+  padding:34px 30px;border:1px solid rgba(240,181,122,.42);
+  background:
+    radial-gradient(120% 160% at 12% 0%,rgba(240,181,122,.34),transparent 62%),
+    radial-gradient(110% 150% at 92% 20%,rgba(120,150,220,.28),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  transition:.25s;
+}
+.enter-isle:hover,.enter-isle:focus-visible{transform:translateY(-2px);box-shadow:0 16px 40px rgba(240,181,122,.16);border-color:rgba(240,181,122,.8);outline:none}
+.enter-isle .k{font-size:11.5px;letter-spacing:.26em;color:var(--amber)}
+.enter-isle h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,40px);margin:8px 0 6px;letter-spacing:-.01em}
+.enter-isle p{margin:0;color:var(--muted);font-size:14px}
+.enter-isle .go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:14px;font-weight:600;color:#ffe3bd}
+.enter-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enter-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  padding:22px;border-radius:20px;border:1px solid var(--line);
+  background:var(--card);transition:.22s;
+}
+.enter-card:hover,.enter-card:focus-visible{border-color:rgba(240,181,122,.5);transform:translateY(-2px);outline:none}
+.enter-card .k{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.enter-card h3{margin:4px 0 0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.enter-card span.go{font-size:13px;color:var(--amber)}
+@media(max-width:560px){
+  .enter-isle{padding:26px 20px;border-radius:22px}
+  .enter-row{grid-template-columns:1fr}
+}
+
 /* hero */
 header.hero{padding:78px 0 54px;text-align:center}
 .tag{display:inline-block;font-size:12px;letter-spacing:.28em;color:var(--amber);margin-bottom:22px}
@@ -215,6 +247,33 @@ footer .mail{color:var(--ink)}
     </div>
   </div>
 </header>
+
+<section class="enter" aria-label="미라러쉬 입장">
+  <div class="wrap">
+    <a class="enter-isle" href="../universe/">
+      <div class="k">MIRA LUSH ISLAND</div>
+      <h2>미라러쉬 섬 입장</h2>
+      <p>채널과 방이 모여 있는 섬으로 들어갑니다.</p>
+      <span class="go">섬으로 들어가기 →</span>
+    </a>
+    <div class="enter-row">
+      <a class="enter-card" href="../island-rooms/">
+        <div>
+          <div class="k">ROOM</div>
+          <h3>미라러쉬 방 입장</h3>
+        </div>
+        <span class="go">고양이 · 강아지 방 →</span>
+      </a>
+      <a class="enter-card" href="https://www.youtube.com/@MiraLush/videos" target="_blank" rel="noopener">
+        <div>
+          <div class="k">YOUTUBE</div>
+          <h3>최신 영상 재생</h3>
+        </div>
+        <span class="go">유튜브에서 보기 →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section id="playlist">
   <div class="wrap">
