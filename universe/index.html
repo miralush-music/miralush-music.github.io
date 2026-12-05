@@ -271,6 +271,14 @@ footer .c{letter-spacing:.03em}
   border:1px solid rgba(14,111,159,.3);background:#eef9fd;color:#0e6f9f;font-size:11.5px;font-weight:600;
 }
 .mactions .lnk:hover{background:#ddf3fb}
+.mactions .lnk.isle-go{
+  padding:11px 22px;font-size:13.5px;font-weight:700;color:#0b3d24;
+  border-color:rgba(60,150,100,.45);
+  background:linear-gradient(100deg,#cdf3d8,#dff5e6 55%,#c9eef5);
+  box-shadow:0 6px 18px rgba(60,150,100,.16);
+}
+.mactions .lnk.isle-go:hover{background:linear-gradient(100deg,#b9edc9,#d2f2dc 55%,#b8e8f2)}
+@media(max-width:680px){.mactions .lnk.isle-go{padding:11px 18px;font-size:13px}}
 h4.msec{margin:22px 0 10px;font-size:10.5px;letter-spacing:.18em;color:#0e6f9f;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(13,51,80,.16),transparent)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
@@ -1180,7 +1188,8 @@ function openChannel(c){
       '<p class="mmeta">' + (c.followers == null ? '신규 섬' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
     '</div>' + closeBtn() + '</div>' +
     '<div class="mactions"><a class="lnk" href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a>' +
-    (vids.length ? '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button>' : '') + '</div>';
+    (vids.length ? '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button>' : '') +
+    '<a class="lnk isle-go" href="../island-rooms/">미라러쉬 섬 입장 ↗</a></div>';
 
   let body = '';
   if(vids.length){
