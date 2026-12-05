@@ -750,12 +750,13 @@ const SKY = [
     tag:{x:79, y:12, mx:76, my:42}
   },
   {
-    id:'story', name:'이야기 별', en:'STORY STARS', color:'#ffa3c9', count:2,
+    id:'story', name:'이야기 별', en:'STORY STARS', color:'#ffa3c9', count:3,
     stars:[
       {key:'고르면보여요',       x:65, y:19, mx:60, my:26},
-      {key:'알고먹으면더맛있다', x:69, y:33, mx:67, my:34}
+      {key:'알고먹으면더맛있다', x:69, y:33, mx:67, my:34},
+      {key:'saju',               x:62.5, y:31, mx:56, my:35}
     ],
-    links:[[0,1]],
+    links:[[0,1],[1,2]],
     tag:{x:67, y:10.5, mx:63, my:18}
   }
 ];
@@ -775,8 +776,10 @@ const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;
 const thumb = (id, vert) => 'https://i.ytimg.com/vi/' + id + '/' + (vert ? 'oar2' : 'hq720') + '.jpg';
 const fmtN = n => n == null ? null : n.toLocaleString('ko-KR');
 const vText = n => n == null || n === 0 ? '—' : (n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
+/* 음악 채널이 아니라 섬 안 페이지로 가는 별 */
+const SAJU = {key:'saju', name:'사주', genre:'사주팔자', desc:'섬 안의 사주 보기 — 생년월일시로 보는 팔자', url:'../saju/', local:true, views:0, followers:null, videos:[], shorts:[]};
 const core = CHANNELS.find(c => c.key === 'MiraLush');
-const byKey = k => CHANNELS.find(c => c.key === k);
+const byKey = k => (k === 'saju' ? SAJU : CHANNELS.find(c => c.key === k));
 const hexRGB = h => { const n = parseInt(h.replace('#',''),16); return [n>>16&255, n>>8&255, n&255]; };
 const soft = (h, a) => { const [r,g,b] = hexRGB(h); return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')'; };
 const skyOf = k => SKY.find(s => s.stars.some(st => st.key === k));
@@ -1149,7 +1152,7 @@ document.addEventListener('click', e => {
   const sh = e.target.closest('[data-short]');
   if(sh){ openShort(+sh.dataset.short); return; }
   const st = e.target.closest('.star');
-  if(st && st.dataset.key){ openChannel(byKey(st.dataset.key)); return; }
+  if(st && st.dataset.key){ const c = byKey(st.dataset.key); if(c && c.local){ window.location.href = c.url; return; } openChannel(c); return; }
   const chBtn = e.target.closest('[data-ch]');
   if(chBtn){ openChannel(byKey(chBtn.dataset.ch)); return; }
   const plBtn = e.target.closest('[data-play]');
