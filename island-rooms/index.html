@@ -465,6 +465,11 @@ async function start(THREE) {
 
   /* 시험용: 실제 시계 대신 이 시각으로 그린다 (주소창에는 드러나지 않음) */
   let hourOverride = null;
+  /* 시험용: 주소 뒤에 ?hour=22 처럼 붙이면 그 시각으로 그린다 (평소에는 쓰지 않음) */
+  (function () {
+    const q = new URLSearchParams(location.search).get('hour');
+    if (q !== null && q !== '' && isFinite(+q)) hourOverride = ((+q) % 24 + 24) % 24;
+  })();
   function currentHour() {
     if (hourOverride !== null) return hourOverride;
     const d = new Date();
@@ -528,17 +533,17 @@ async function start(THREE) {
       sun.position.set(Math.cos(a) * 86, 26 + Math.sin(a) * 76, 34);
     }
     amb.intensity = t.amb;
-    /* 가로등: 어두울수록 불빛이 세지고, 주변 바닥도 밝아진다 */
+    /* 가로등: 어두울수록 불빛이 세지고, 주변 바닥도 밝아진다 (더 밝게) */
     const dark = 1 - Math.min(1, Math.max(0, t.glow));
     for (let i = 0; i < hallLamps.length; i++) {
       const L = hallLamps[i];
-      L.light.intensity = 0.6 + dark * 5.4;
+      L.light.intensity = 0.85 + dark * 7.4;
       L.bulb.material.color.setHex(dark > 0.45 ? 0xfff3d2 : 0xfff8e6);
-      L.halo.material.opacity = 0.08 + dark * 0.34;
-      L.halo.scale.setScalar(1 + dark * 0.5);
+      L.halo.material.opacity = 0.08 + dark * 0.42;
+      L.halo.scale.setScalar(1 + dark * 0.55);
       if (L.pool) {
-        L.pool.material.opacity = 0.06 + dark * 0.5;
-        L.pool.scale.setScalar(0.85 + dark * 0.45);
+        L.pool.material.opacity = 0.07 + dark * 0.6;
+        L.pool.scale.setScalar(0.9 + dark * 0.5);
       }
     }
   }
@@ -634,6 +639,78 @@ async function start(THREE) {
     return m;
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     소품 3D 모델 (CC0 · Quaternius)
+     · 파일은 assets/models/props/ 에 두고, 한 파일을 한 번만 받아 복제한다.
+     · 텍스처 없는 저폴리라 재질을 Lambert 로 바꿔 휴대폰에서도 가볍게 그린다
+       (glTF 기본 PBR 재질은 금속 부분이 어둡고 셰이더가 무겁다).
+     · 모델이 늦거나 실패하면 그 자리의 기본 도형이 그대로 남는다(fallback).
+     ══════════════════════════════════════════════════════════════ */
+  const PROP_DIR = 'assets/models/props/';
+  const propCache = new Map();     // 이름 → Promise<원본(Object3D)>
+  let propLoaderP = null;
+
+  function loadProp(name) {
+    if (propCache.has(name)) return propCache.get(name);
+    const p = (async () => {
+      if (!propLoaderP) propLoaderP = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
+      const loader = await propLoaderP;
+      const gltf = await new Promise((res, rej) => loader.load(PROP_DIR + name + '.glb', res, undefined, rej));
+      const root = gltf.scene;
+      const conv = new Map();
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        o.castShadow = false; o.receiveShadow = false;
+        const one = (m) => {
+          if (!m) return m;
+          if (conv.has(m)) return conv.get(m);
+          const glow = /light|lamp|bulb|glow|emit/i.test(m.name || '');
+          const lm = new THREE.MeshLambertMaterial({ color: m.color ? m.color.clone() : 0xffffff });
+          if (glow) { lm.emissive.setHex(0xffe9bd); lm.emissiveIntensity = 0.6; }
+          conv.set(m, lm);
+          return lm;
+        };
+        o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material);
+      });
+      return root;
+    })();
+    propCache.set(name, p);
+    return p;
+  }
+
+  /* 기본 도형만 숨긴다 (같은 그룹에 든 불빛은 그대로 살린다) */
+  function hideMeshes(o) { if (o) o.traverse(n => { if (n.isMesh) n.visible = false; }); }
+
+  /* 모델을 그 자리에 놓고, 도착하면 old(기본 도형)를 숨긴다 */
+  function propMesh(name, parent, opt = {}) {
+    const holder = new THREE.Group();
+    holder.position.set(opt.x || 0, opt.y || 0, opt.z || 0);
+    holder.rotation.y = opt.ry || 0;
+    parent.add(holder);
+    const sx = opt.sx !== undefined ? opt.sx : (opt.s || 1);
+    const sy = opt.sy !== undefined ? opt.sy : (opt.s || 1);
+    const sz = opt.sz !== undefined ? opt.sz : (opt.s || 1);
+    loadProp(name).then(src => {
+      const root = src.clone(true);
+      root.scale.set(sx, sy, sz);
+      if (opt.tint) {
+        root.traverse(o => {
+          if (!o.isMesh || !o.material) return;
+          o.material = o.material.clone();
+          if (o.material.color) o.material.color.multiply(new THREE.Color(opt.tint));
+        });
+      }
+      holder.add(root);
+      (opt.old || []).forEach(o => { if (o) o.visible = false; });
+      if (opt.onReady) opt.onReady(root, holder);
+    }).catch(err => {
+      /* 모델을 못 받으면 그 자리의 기본 도형을 그대로 둔다 */
+      console.warn('소품 모델을 불러오지 못해 기본 도형을 둡니다: ' + name, err);
+      holder.visible = false;
+    });
+    return holder;
+  }
+
   /* ── 바다 ── */
   function waterTexture() {
     const c = document.createElement('canvas');
@@ -714,7 +791,7 @@ async function start(THREE) {
     add(island, GEO.box, 0xffffff, [x, 1.25, z], [1.3, 0.26, 0.26], -a);
   }
 
-  /* 나무·바위·벤치 같은 작은 소품 */
+  /* 나무·바위·벤치 같은 작은 소품 (모델이 오면 그 자리를 대신한다) */
   function tree(x, z, s) {
     const g = new THREE.Group();
     g.position.set(x, 0.86, z);
@@ -723,12 +800,23 @@ async function start(THREE) {
     add(g, GEO.sphLow, 0x92d67f, [0.5 * s, 2.85 * s, 0.2 * s], [0.72 * s, 0.66 * s, 0.72 * s]);
     add(g, GEO.sphLow, 0x6fbb62, [-0.55 * s, 2.6 * s, -0.25 * s], [0.6 * s, 0.56 * s, 0.6 * s]);
     island.add(g);
+    return g;
   }
-  [[-20.5, -3, 1.0], [-19, 8, 0.85], [20.5, -4, 0.95], [19, 9, 0.9], [-10, -20, 0.95], [11, -20, 1.0], [-20.5, 15, 0.85], [21, 15, 0.8], [6, 19, 0.9], [-7, 19.5, 0.85]].forEach(t => tree(t[0], t[1], t[2]));
+  const TREE_MODELS = ['tree_1', 'tree_2', 'tree_3', 'tree_4'];
+  [[-20.5, -3, 1.0], [-19, 8, 0.85], [20.5, -4, 0.95], [19, 9, 0.9], [-10, -20, 0.95], [11, -20, 1.0], [-20.5, 15, 0.85], [21, 15, 0.8], [6, 19, 0.9], [-7, 19.5, 0.85]].forEach((t, i) => {
+    const old = tree(t[0], t[1], t[2]);
+    propMesh(TREE_MODELS[i % 4], island, {
+      x: t[0], y: 0.86, z: t[1], s: 0.82 * t[2], ry: i * 1.7 + 0.3, old: [old]
+    });
+  });
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2 + 0.4;
     const r = 21.5 + Math.random() * 4.5;
-    add(island, GEO.sphLow, i % 2 ? 0xb9c6cf : 0xcfd8dd, [Math.cos(a) * r, 0.9, Math.sin(a) * r], [0.85 + Math.random(), 0.55, 0.85 + Math.random()], Math.random() * 3);
+    const rock = add(island, GEO.sphLow, i % 2 ? 0xb9c6cf : 0xcfd8dd, [Math.cos(a) * r, 0.9, Math.sin(a) * r], [0.85 + Math.random(), 0.55, 0.85 + Math.random()], Math.random() * 3);
+    propMesh('rock_1', island, {
+      x: Math.cos(a) * r, y: 0.72, z: Math.sin(a) * r,
+      s: 0.3 + Math.random() * 0.28, ry: Math.random() * 6.28, old: [rock]
+    });
   }
   /* 홀 가운데 작은 꽃밭 */
   add(island, GEO.cylLow, 0xe6d0ad, [0, 1.3, 0], [1.5, 0.5, 1.5]);
@@ -747,13 +835,29 @@ async function start(THREE) {
     add(g, GEO.box, 0xc9a87c, [1.4, 0.2, 0], [0.24, 0.4, 0.7]);
     add(g, GEO.box, 0xc9a87c, [-1.4, 0.2, 0], [0.24, 0.4, 0.7]);
     island.add(g);
+    return g;
   }
-  bench(-6.0, 6.2, 0.45); bench(6.0, 6.2, -0.45);
+  [[-6.0, 6.2, 0.45], [6.0, 6.2, -0.45]].forEach((b, i) => {
+    const old = bench(b[0], b[1], b[2]);
+    propMesh(i ? 'bench_2' : 'bench_1', island, {
+      x: b[0], y: 1.1, z: b[1], sx: 3.4, sy: 2.2, sz: 2.2, ry: b[2] + Math.PI, old: [old]
+    });
+  });
   /* 홀 가장자리 화분·등불 */
+  const HALL_PLANTS = [
+    { name: 'houseplant_8', s: 1.15 },
+    { name: 'houseplant_6', s: 1.45 },
+    { name: 'houseplant_7', s: 1.55 },
+    { name: 'houseplant_3', s: 1.85 }
+  ];
   [[-7.2, -9.5], [7.2, -9.5], [-8.6, 7.0], [8.6, 7.0]].forEach((p, i) => {
-    add(island, GEO.cylLow, 0xd9c9ae, [p[0], 1.5, p[1]], [1.1, 0.8, 1.1]);
-    add(island, GEO.sphLow, 0x7cc86c, [p[0], 2.3, p[1]], [1.0, 0.8, 1.0]);
-    add(island, GEO.sphLow, 0x92d67f, [p[0] + 0.35, 2.7, p[1] + 0.2], [0.6, 0.5, 0.6]);
+    const old = [
+      add(island, GEO.cylLow, 0xd9c9ae, [p[0], 1.5, p[1]], [1.1, 0.8, 1.1]),
+      add(island, GEO.sphLow, 0x7cc86c, [p[0], 2.3, p[1]], [1.0, 0.8, 1.0]),
+      add(island, GEO.sphLow, 0x92d67f, [p[0] + 0.35, 2.7, p[1] + 0.2], [0.6, 0.5, 0.6])
+    ];
+    const m = HALL_PLANTS[i % HALL_PLANTS.length];
+    propMesh(m.name, island, { x: p[0], y: 1.14, z: p[1], s: m.s, ry: i * 1.3, old });
   });
   /* 가로등 — 밤이 어두워질수록 불빛과 주변 조명이 세진다 */
   /* 바닥에 깔리는 둥근 불빛 — 가로등 아래를 밝게 (가벼운 방법) */
@@ -772,22 +876,25 @@ async function start(THREE) {
   function hallLamp(x, z, h = 3.2) {
     const g = new THREE.Group();
     g.position.set(x, GROUND, z);
-    add(g, GEO.cylLow, 0x8d7c66, [0, 0.16, 0], [0.36, 0.32, 0.36]);            /* 받침 */
-    add(g, GEO.cylLow, 0xb5a68d, [0, h / 2, 0], [0.11, h, 0.11]);                /* 기둥 */
+    const base = add(g, GEO.cylLow, 0x8d7c66, [0, 0.16, 0], [0.36, 0.32, 0.36]);            /* 받침 */
+    const pole = add(g, GEO.cylLow, 0xb5a68d, [0, h / 2, 0], [0.11, h, 0.11]);                /* 기둥 */
     const hood = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.34, 8), mat(0x6f6152));
     hood.position.set(0, h + 0.18, 0); g.add(hood);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff3d2 }));
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff3d2 }));
     bulb.position.set(0, h - 0.02, 0); g.add(bulb);
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.22, depthWrite: false }));
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.22, depthWrite: false }));
     halo.position.copy(bulb.position); g.add(halo);
-    const pl = new THREE.PointLight(0xffd9a0, 0.6, 15, 1.6);
+    const pl = new THREE.PointLight(0xffd9a0, 0.6, 16, 1.6);
     pl.position.set(0, h - 0.1, 0); g.add(pl);
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 7.6),
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 8.4),
       new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
     pool.rotation.x = -Math.PI / 2;
     pool.position.set(0, 0.02, 0);
     g.add(pool);
     island.add(g);
+    /* 가로등 모델(높이 1.09m)을 기둥 높이에 맞춰 놓고, 기본 기둥은 숨긴다 */
+    const s = h / 1.09;
+    propMesh('lamp_street', g, { y: 0, s, ry: (x * 3 + z * 7) % 6.28, old: [base, pole, hood] });
     hallLamps.push({ light: pl, bulb, halo, pool });
     return g;
   }
@@ -896,10 +1003,11 @@ async function start(THREE) {
     g.add(roof);
     add(g, GEO.box, def.roof, [0, H + 0.06, 0], [W + 0.6, 0.16, D + 0.6]);
 
-    /* 천장 조명 (작게, 방 안쪽에) */
+    /* 천장 조명 (작게, 방 안쪽에) — 모델이 오면 그 자리를 대신한다 */
     const lamp = add(g, GEO.sphLow, 0xfff2cc, [0, H - 0.42, -1.6], [0.13, 0.15, 0.13]);
     lamp.material = new THREE.MeshBasicMaterial({ color: 0xfff4d2 });
-    add(g, GEO.box, 0x8a6a49, [0, H - 0.16, -1.6], [0.05, 0.3, 0.05]);
+    const lampStem = add(g, GEO.box, 0x8a6a49, [0, H - 0.16, -1.6], [0.05, 0.3, 0.05]);
+    propMesh('lamp_ceiling', g, { x: 0, y: H - 0.05, z: -1.6, s: 0.62, old: [lamp, lampStem] });
 
     /* 간판 */
     const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(def.name, { sub: def.desc }), transparent: true, depthWrite: false }));
@@ -926,10 +1034,19 @@ async function start(THREE) {
     hit.userData.room = def.key;
     g.add(hit);
 
-    /* 문 옆 화분과 발매트 */
-    makePlant(g, -doorW / 2 - 0.75, D / 2 + 0.55, 0.8, 0xb98a6a);
-    makePlant(g, doorW / 2 + 0.75, D / 2 + 0.55, 0.8, 0xb98a6a);
+    /* 문 옆 화분과 발매트 — 화분은 모델로 */
+    const dp1 = makePlant(g, -doorW / 2 - 0.75, D / 2 + 0.55, 0.8, 0xb98a6a);
+    const dp2 = makePlant(g, doorW / 2 + 0.75, D / 2 + 0.55, 0.8, 0xb98a6a);
+    propMesh('houseplant_1', g, { x: -doorW / 2 - 0.75, y: 0, z: D / 2 + 0.55, s: 0.95, old: [dp1] });
+    propMesh('houseplant_1', g, { x: doorW / 2 + 0.75, y: 0, z: D / 2 + 0.55, s: 0.85, ry: 2.1, old: [dp2] });
     add(g, GEO.box, 0xd8c3a4, [0, 0.04, D / 2 + 1.0], [2.0, 0.06, 0.9]);
+
+    /* 문: 3D 문 모델을 안쪽으로 열어 둔다 (모델이 늦으면 지금처럼 트인 문) */
+    propMesh('door_1', g, { x: -doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: -1.25 });
+    propMesh('door_1', g, { x: doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: Math.PI + 1.25 });
+    /* 앞벽 창문도 모델로 (밖에서 집처럼 보이게) */
+    propMesh('window_1', g, { x: -2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15 });
+    propMesh('window_1', g, { x: 2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15 });
 
     roomObjs[def.key] = { def, group: g, yaw, W, D, H, sign, hit, light: null, musicId: null };
 
@@ -1331,16 +1448,22 @@ async function start(THREE) {
     winLight.position.set(0, 2.0, -D / 2 + 0.9);
     g.add(winLight);
     /* 소파 (왼쪽 벽) */
-    makeSofa(g, -2.55, 1.0, Math.PI / 2, 0xd9c3a8);
+    const sofa = makeSofa(g, -2.55, 1.0, Math.PI / 2, 0xd9c3a8);
+    propMesh('couch_large', g, { x: -2.55, y: 0.02, z: 1.0, s: 0.4, ry: Math.PI / 2, old: [sofa] });
     /* 협탁 + 찻잔 + 스탠드 */
-    makeTable(g, -1.35, 2.75, 0.85, 0.55);
-    makeCup(g, -1.35, 0.59, 2.75);
+    const table = makeTable(g, -1.35, 2.75, 0.85, 0.55);
+    propMesh('nightstand', g, { x: -1.35, y: 0, z: 2.75, s: 0.78, ry: -0.35, old: [table] });
+    makeCup(g, -1.35, 0.64, 2.75);
     const lamp = makeLamp(g, -3.55, -2.7, true, 0.8, 8);
+    propMesh('lamp_floor', g, { x: -3.55, y: 0, z: -2.7, s: 1.0, ry: 0.7, onReady: () => hideMeshes(lamp.group) });
     /* 책장 (오른쪽 벽) */
-    makeShelf(g, 3.85, -0.6, -Math.PI / 2, 3);
+    const shelf = makeShelf(g, 3.85, -0.6, -Math.PI / 2, 3);
+    propMesh('bookshelf', g, { x: 3.85, y: 0, z: -0.6, s: 0.55, ry: -Math.PI / 2, old: [shelf] });
     /* 화분 두 개 */
-    makePlant(g, 3.45, 2.9, 1.05, 0xc98f74);
-    makePlant(g, -3.5, -3.2, 0.8, 0xb98a6a);
+    const cp1 = makePlant(g, 3.45, 2.9, 1.05, 0xc98f74);
+    const cp2 = makePlant(g, -3.5, -3.2, 0.8, 0xb98a6a);
+    propMesh('houseplant_8', g, { x: 3.45, y: 0, z: 2.9, s: 1.1, old: [cp1] });
+    propMesh('houseplant_6', g, { x: -3.5, y: 0, z: -3.2, s: 1.25, ry: 1.6, old: [cp2] });
     /* 벽 액자·선반 소품 */
     makeFrame(g, -4.2, 2.0, -1.4, Math.PI / 2, 0.55, 0.72);
     makeFrame(g, -3.15, 2.05, -D / 2 + 0.22, 0, 0.5, 0.66);
@@ -1375,6 +1498,7 @@ async function start(THREE) {
     /* 러그 */
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), mat(0xf2dfc6));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0.2, 0.035, 0.2); g.add(rug);
+    propMesh('carpet_round', g, { x: 0.2, y: 0.045, z: 0.2, s: 1.85, ry: 0.4, old: [rug] });
     /* 장난감 쥐 */
     add(g, GEO.sphLow, 0xb7b0a6, [-1.0, 0.14, 1.9], [0.26, 0.18, 0.38]);
     /* 창밖 눈이 방 안으로 잠깐 흩날린다 */
@@ -1648,6 +1772,7 @@ async function start(THREE) {
     add(benchG, GEO.box, 0xf6ddc4, [-0.5, 0.55, 0], [0.7, 0.1, 0.66]);
     add(benchG, GEO.box, 0xd9ecd8, [0.5, 0.55, 0], [0.7, 0.1, 0.66]);
     g.add(benchG);
+    propMesh('bench_1', g, { x: 2.95, y: 0, z: 0.7, sx: 3.2, sy: 2.2, sz: 2.2, ry: -Math.PI / 2, old: [benchG] });
     /* 밥그릇·공·담요·러그 */
     add(g, GEO.cylLow, 0x9fd6ea, [1.2, 0.1, 2.5], [0.4, 0.14, 0.4]);
     add(g, GEO.cylLow, 0xf0a58c, [1.85, 0.1, 2.5], [0.4, 0.14, 0.4]);
@@ -1656,9 +1781,12 @@ async function start(THREE) {
     add(g, GEO.box, 0xe9d3b8, [0.9, 0.06, -2.6], [2.0, 0.14, 1.3]);
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.2, 24), mat(0xf5e3c8));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.035, 0.3); g.add(rug);
+    propMesh('carpet_round', g, { x: 0, y: 0.045, z: 0.3, s: 1.75, ry: 1.1, old: [rug] });
     /* 화분 + 액자 */
-    makePlant(g, 3.5, 2.9, 0.95, 0xb98a6a);
-    makePlant(g, -3.4, -3.3, 0.75, 0xb98a6a);
+    const gp1 = makePlant(g, 3.5, 2.9, 0.95, 0xb98a6a);
+    const gp2 = makePlant(g, -3.4, -3.3, 0.75, 0xb98a6a);
+    propMesh('houseplant_7', g, { x: 3.5, y: 0, z: 2.9, s: 1.45, old: [gp1] });
+    propMesh('houseplant_1', g, { x: -3.4, y: 0, z: -3.3, s: 1.15, ry: 0.9, old: [gp2] });
     makeFrame(g, -4.18, 1.95, 2.0, Math.PI / 2, 0.66, 0.86);
     makeFrame(g, 4.2, 2.05, -1.7, -Math.PI / 2, 0.58, 0.74);
     makeArt(g, 4.2, 1.85, 2.6, -Math.PI / 2, 0.7, 0.9, 0);
@@ -1689,6 +1817,7 @@ async function start(THREE) {
     }
     /* 스탠드 (저녁·밤에 따뜻한 빛을 더한다) */
     const lamp = makeLamp(g, 3.55, -3.35, true, 0.8, 8.5);
+    propMesh('lamp_floor', g, { x: 3.55, y: 0, z: -3.35, s: 1.0, ry: -0.5, onReady: () => hideMeshes(lamp.group) });
     /* 강아지 네 마리: 모두 실제 3D 모델(CC0 · Quaternius)을 복제해 쓴다.
        모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 강아지가 그대로 지킨다.
        마리마다 털색·크기·걸음 빠르기·애니메이션 클립을 달리한다
@@ -1726,19 +1855,25 @@ async function start(THREE) {
     add(g, GEO.box, 0xb8553f, [1.35, 0.63, -2.95], [0.22, 0.06, 0.3]);
     add(g, GEO.box, 0x4f6f9c, [1.35, 0.69, -2.95], [0.21, 0.06, 0.29]);
     /* 소파 (왼쪽 벽, 창 쪽을 바라보게) */
-    makeSofa(g, -2.5, 0.9, Math.PI / 2, 0x8f8398);
-    add(g, GEO.box, 0xe8c79a, [-2.5, 0.78, 1.9], [0.4, 0.34, 0.14]);
+    const zsofa = makeSofa(g, -2.5, 0.9, Math.PI / 2, 0x8f8398);
+    const zpil = add(g, GEO.box, 0xe8c79a, [-2.5, 0.78, 1.9], [0.4, 0.34, 0.14]);
+    propMesh('couch_medium', g, { x: -2.5, y: 0.02, z: 0.9, s: 0.45, ry: Math.PI / 2, old: [zsofa, zpil] });
     /* 스탠드 (따뜻한 빛) */
     const lamp = makeLamp(g, -3.5, -2.4, true, 1.15, 10);
     obj.light = lamp.light;
+    propMesh('lamp_floor', g, { x: -3.5, y: 0, z: -2.4, s: 1.1, ry: 1.2, onReady: () => hideMeshes(lamp.group) });
     /* 책장 (오른쪽 벽) */
-    makeShelf(g, 3.9, -0.4, -Math.PI / 2, 3);
+    const zshelf = makeShelf(g, 3.9, -0.4, -Math.PI / 2, 3);
+    propMesh('bookshelf', g, { x: 3.9, y: 0, z: -0.4, s: 0.55, ry: -Math.PI / 2, old: [zshelf] });
     /* 협탁 + 찻잔 */
-    makeTable(g, -1.1, 2.7, 0.8, 0.52, 0x8a7156);
-    makeCup(g, -1.1, 0.56, 2.7);
+    const ztbl = makeTable(g, -1.1, 2.7, 0.8, 0.52, 0x8a7156);
+    propMesh('nightstand', g, { x: -1.1, y: 0, z: 2.7, s: 0.72, ry: 0.12, old: [ztbl] });
+    makeCup(g, -1.1, 0.59, 2.7);
     /* 화분 */
-    makePlant(g, 3.45, 2.95, 1.0, 0x9a7a63);
-    makePlant(g, -3.45, -3.2, 0.8, 0x8a6a52);
+    const zp1 = makePlant(g, 3.45, 2.95, 1.0, 0x9a7a63);
+    const zp2 = makePlant(g, -3.45, -3.2, 0.8, 0x8a6a52);
+    propMesh('houseplant_3', g, { x: 3.45, y: 0, z: 2.95, s: 1.55, old: [zp1] });
+    propMesh('houseplant_8', g, { x: -3.45, y: 0, z: -3.2, s: 0.85, ry: 2.4, old: [zp2] });
     /* 바구니·담요 */
     add(g, GEO.cylLow, 0x9a7a55, [2.6, 0.2, 2.9], [0.4, 0.4, 0.4]);
     add(g, GEO.box, 0xd8c3a4, [2.6, 0.44, 2.9], [0.55, 0.12, 0.55]);
@@ -1750,6 +1885,7 @@ async function start(THREE) {
     /* 러그 + 방석 */
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.5, 26), mat(0x6b5c62));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0.3, 0.035, 0.9); g.add(rug);
+    propMesh('carpet_rect', g, { x: 0.3, y: 0.045, z: 0.9, s: 1.7, ry: Math.PI / 2, old: [rug] });
     add(g, GEO.cylLow, 0x8b7f9e, [0.3, 0.16, 0.9], [1.05, 0.26, 1.05]);
     add(g, GEO.cylLow, 0x6e6486, [0.3, 0.3, 0.9], [0.68, 0.14, 0.68]);
     /* 촛불 */

@@ -2,6 +2,26 @@
 
 `/island-rooms/` 페이지에 쓰인 외부 저작물과 라이선스입니다. 모두 자유 이용(CC0·퍼블릭 도메인)이거나 직접 만든 것입니다.
 
+## 3D 소품 모델 (홀·방 가구·가로등·나무)
+
+모두 **Quaternius** 의 CC0 팩에서 가져왔습니다. 텍스처 없이 색만 있는 저폴리라 파일이 작고 휴대폰에서도 가볍습니다. 원본 팩은 FBX·OBJ·Blend 이고, 페이지에 넣은 것은 공개 GLB 변환본(`trebeljahr/quaternius-showcase` 의 `public/glb/`)입니다.
+
+- **가로등** — Quaternius, 「Modular Streets Pack」 Streetlight_Single, CC0 1.0 · https://quaternius.com/packs/modularstreets.html · `assets/models/props/lamp_street.glb` (1,028 tri · 58 KB) — 홀 둘레·다리 입구 12곳, 한 파일을 복제해 씀
+- **나무** — Quaternius, 「Simple Nature Pack」 Tree1~Tree4, CC0 1.0 · https://quaternius.com/packs/simplenature.html · `assets/models/props/tree_1~4.glb` (199~752 tri · 17~49 KB) — 섬 둘레 나무 10그루
+- **돌** — Quaternius, 「Simple Nature Pack」 Rock1, CC0 1.0 · 같은 팩 · `assets/models/props/rock_1.glb` (34 tri · 4 KB) — 섬 둘레 돌 12개
+- **벤치** — Quaternius, 「Medieval Village Pack」 Bench_1·Bench_2, CC0 1.0 · https://quaternius.com/packs/medievalvillage.html · `assets/models/props/bench_1.glb`, `bench_2.glb` (376·276 tri · 22·16 KB) — 홀 벤치 2개, 강아지 방 긴 의자
+- **소파** — Quaternius, 「Ultimate House Interior Pack」 Couch_Large1·Couch_Medium1, CC0 1.0 · https://quaternius.com/packs/ultimatehomeinterior.html · `assets/models/props/couch_large.glb`, `couch_medium.glb` (1,460·1,012 tri · 31·23 KB) — 고양이 방·명상 방
+- **책장** — 같은 팩 Bookshelf · `assets/models/props/bookshelf.glb` (120 tri · 8 KB) — 고양이 방·명상 방
+- **협탁** — 같은 팩 NightStand_1 · `assets/models/props/nightstand.glb` (172 tri · 10 KB) — 방마다 찻잔 놓는 탁자
+- **화분·화초** — 같은 팩 Houseplant_1·3·6·7·8 · `assets/models/props/houseplant_1,3,6,7,8.glb` (245~652 tri · 10~26 KB) — 홀 화분 4개, 방 안 화초 7개, 문 옆 화분 6개
+- **러그** — 같은 팩 Carpet_Round·Carpet_1 · `assets/models/props/carpet_round.glb`, `carpet_rect.glb` (128·108 tri · 7·6 KB) — 방바닥 러그
+- **스탠드** — 같은 팩 Light_Floor1 · `assets/models/props/lamp_floor.glb` (226 tri · 10 KB) — 방 안 스탠드 3개(불빛은 코드의 점광원을 그대로 씀)
+- **천장 조명** — 같은 팩 Light_Ceiling3 · `assets/models/props/lamp_ceiling.glb` (820 tri · 26 KB) — 방 세 개 천장
+- **문** — 같은 팩 Door_1 · `assets/models/props/door_1.glb` (456 tri · 24 KB) — 방 세 개 입구에 양쪽으로 열어 둠
+- **창문** — 같은 팩 Window_Large1 · `assets/models/props/window_1.glb` (252 tri · 14 KB) — 방 앞벽 바깥 창 6개
+
+합계 23개 파일 · 484 KB. 한 파일을 한 번만 내려받아 `.clone()` 으로 복제해 여러 곳에 쓰고, 실패하면 그 자리의 기본 도형이 그대로 남습니다.
+
 ## 3D 동물 모델
 
 - **고양이** — Vuena, 「Free Low-Poly Animals」 cat, CC0 1.0 (퍼블릭 도메인) · https://github.com/Vuena/free-low-poly-animals-cc0 · 파일 `assets/models/cat_vuena.glb` (7,188 tri, LOD0)
