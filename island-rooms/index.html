@@ -603,6 +603,7 @@ async function start(THREE) {
   }
 
   /* 방을 만들기 전에 지금 시각의 빛을 한 번 잡아 둔다 (창밖 그림이 이 시각으로 시작) */
+  const hallLamps = [];   /* applyTod가 먼저 불리므로 미리 선언해 둔다 */
   applyTod(todAt(currentHour()));
 
   /* ── 재질·지오메트리 공용 (메모리·성능) ── */
@@ -755,7 +756,6 @@ async function start(THREE) {
     add(island, GEO.sphLow, 0x92d67f, [p[0] + 0.35, 2.7, p[1] + 0.2], [0.6, 0.5, 0.6]);
   });
   /* 가로등 — 밤이 어두워질수록 불빛과 주변 조명이 세진다 */
-  const hallLamps = [];
   /* 바닥에 깔리는 둥근 불빛 — 가로등 아래를 밝게 (가벼운 방법) */
   const poolTex = (function () {
     const c = document.createElement('canvas'); c.width = c.height = 128;
