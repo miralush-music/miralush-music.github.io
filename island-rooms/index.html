@@ -1921,8 +1921,22 @@ async function start(THREE) {
     if (!hits.length) { walkTo(cx, cy); return; }
     const h = hits[0].object;
     if (h.userData.shorts) { openShorts(); return; }
-    if (h.userData.room) goRoom(h.userData.room);
+    if (h.userData.room) { walkToRoom(h.userData.room); return; }
     if (h.userData.action === 'music') toggleMusic();
+  }
+
+  /* 방을 클릭하면 문 앞까지 걸어간 뒤 들어간다 */
+  function walkToRoom(key) {
+    const o = roomObjs[key];
+    if (!o) { goRoom(key); return; }
+    const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
+    const lz = o.D / 2 + 1.7, lx = 0;
+    const gx = o.group.position.x + lx * cs + lz * sn;
+    const gz = o.group.position.z - lx * sn + lz * cs;
+    const p = collide(gx, gz);
+    if (Math.hypot(p[0] - player.pos.x, p[1] - player.pos.z) < 0.6) { goRoom(key); return; }
+    auto = { pts: [[p[0], p[1]]], i: 0, arrive: () => goRoom(key) };
+    hideHint();
   }
 
   /* 바닥을 클릭하면 그 자리로 걸어간다 */
