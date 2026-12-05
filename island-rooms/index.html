@@ -2402,6 +2402,7 @@ async function start(THREE) {
     if (key === 'zen') {
       musicBtn.hidden = false;
       paintMusic();
+      prepareZenMusic();
       showToast('레코드판을 눌러도 음악이 켜져요');
       /* 방에 들어가면 방 안이 조금 더 어둡게 느껴지도록 */
       if (o.light) o.light.intensity = 1.5;
@@ -2439,19 +2440,139 @@ async function start(THREE) {
   $('#rbExit').addEventListener('click', exitRoom);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (player.room) exitRoom(); else closeShorts(); } });
 
-  /* 명상 방 음악: 유튜브 임베드를 쓰지 않고 직접 음원(mp3)을 재생한다.
-     임베드 앞에 자동으로 붙던 광고가 나오지 않는다.
+  /* 명상 방 음악: 미라러쉬 유튜브 발표곡을 유튜브 IFrame 플레이어로 재생한다.
+     - 화면 밖(1x1)에 숨긴 플레이어 하나로 곡만 바꿔 튼다. 영상 화면은 보이지 않는다
      - 방에 들어왔다고 저절로 소리가 나지 않는다. 레코드 플레이어·액자를 눌렀을 때만 재생
-     - 다시 누르면 정지, 곡이 끝나면 다음 곡으로 넘어간다. 방을 나가거나 화면을 가리면 정지 */
+     - 다시 누르면 정지, 곡이 끝나면 다음 발표곡으로 넘어간다. 방을 나가거나 화면을 가리면 정지
+     - 유튜브를 못 쓰는 곳(차단·오프라인·재생 실패)에서는 예전 mp3 로 대신 튼다 */
   const ZEN_TRACKS = [
+    { title: '그리운 마음이 포근해지는 음악',  youtubeId: 'uSbouMn6ycI' },   /* 최신 발표곡부터 */
+    { title: '설레는 마음이 반짝이는 음악',    youtubeId: '0dwwnyLvkK0' },
+    { title: '생각이 맑아지는 음악',          youtubeId: 'XhArM_AqoZQ' },
+    { title: '마음이 따뜻하게 차오르는 음악',  youtubeId: 'Xi-pZr-XZtY' },
+    { title: '눈밭 속 작은 유리 온실',        youtubeId: 'Mk09-NctFB8' },
+    { title: '아무 일 없어도 마음이 좋은 음악', youtubeId: 'PBrPG1ZKKCM' },
+    { title: '시원해지는 음악',               youtubeId: 'LBoxgXOE1q4' },
+    { title: '오늘이 괜찮아지는 음악',         youtubeId: 'Gz2LRSH2Nt4' },
+    { title: '먼 길 온 당신, 이제 쉬어요',     youtubeId: 'WWdT8PIqgQw' },
+    { title: '서운했던 하루 끝에',             youtubeId: '9Ahl2m3P0LY' },
+    { title: '봄을 기다리는 당신에게',         youtubeId: '69w9Nq-TOug' }
+  ];
+  /* 유튜브를 못 쓸 때 쓰는 예전 음원 (그대로 남겨 둔다) */
+  const ZEN_FALLBACK = [
     { title: '고요한 저녁', src: 'audio/zen-1-goyohan-jeonyeok.mp3' },
     { title: '창가의 빛',   src: 'audio/zen-2-changga-ui-bit.mp3' },
     { title: '숨 고르기',   src: 'audio/zen-3-sum-goreugi.mp3' },
     { title: '밤의 물결',   src: 'audio/zen-4-bam-ui-mulgyeol.mp3' },
     { title: '작은 새벽',   src: 'audio/zen-5-jageun-saebyeok.mp3' }
   ];
-  let zenAudio = null, musicOn = false, trackIdx = 0;
+  const ZEN_YT_API = 'https://www.youtube.com/iframe_api';
+  let zenAudio = null;              /* mp3 플레이어 (대신 틀 때) */
+  let zenPlayer = null;             /* 유튜브 플레이어 (화면 밖 1x1) */
+  let zenYt = null;                 /* YT 네임스페이스 */
+  let zenApiPromise = null, zenPlayerPromise = null;
+  let zenReady = false;             /* 플레이어가 곡을 틀 준비됐는지 */
+  let zenMode = 'yt';               /* 'yt' 유튜브 발표곡 | 'mp3' 예전 음원 */
+  let zenErrStreak = 0;             /* 연달아 재생에 실패한 곡 수 */
+  let zenWatchdog = null;           /* 눌렀는데 소리가 안 나면 mp3 로 넘어가는 타이머 */
+  let musicOn = false, trackIdx = 0;
 
+  const zenList = () => (zenMode === 'mp3' ? ZEN_FALLBACK : ZEN_TRACKS);
+  const zenCur = () => zenList()[trackIdx % zenList().length];
+
+  /* ── 유튜브 IFrame 플레이어 ── */
+  function zenHostEl() {
+    let host = document.getElementById('zenYtHost');
+    if (host) return host;
+    host = document.createElement('div');
+    host.id = 'zenYtHost';
+    /* display:none 이면 브라우저가 재생을 막는 경우가 있어, 화면 밖으로 밀어 둔 1x1 크기로 숨긴다 */
+    host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none;';
+    document.body.appendChild(host);
+    return host;
+  }
+  function loadZenApi() {
+    if (window.YT && window.YT.Player) { zenYt = window.YT; return Promise.resolve(window.YT); }
+    if (zenApiPromise) return zenApiPromise;
+    zenApiPromise = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('youtube api timeout')), 8000);
+      const done = () => {
+        clearTimeout(timer);
+        if (window.YT && window.YT.Player) { zenYt = window.YT; resolve(window.YT); }
+        else reject(new Error('youtube api unavailable'));
+      };
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { try { if (typeof prev === 'function') prev(); } catch (err) { /* 무시 */ } done(); };
+      const tag = document.createElement('script');
+      tag.src = ZEN_YT_API;
+      tag.async = true;
+      tag.onerror = () => { clearTimeout(timer); reject(new Error('youtube api blocked')); };
+      document.head.appendChild(tag);
+    }).catch((err) => { zenApiPromise = null; throw err; });
+    return zenApiPromise;
+  }
+  function ensureZenPlayer() {
+    if (zenPlayer && zenReady) return Promise.resolve(zenPlayer);
+    if (zenPlayerPromise) return zenPlayerPromise;
+    zenPlayerPromise = loadZenApi().then((YT) => new Promise((resolve, reject) => {
+      const mount = document.createElement('div');
+      mount.id = 'zenYtPlayer';
+      zenHostEl().appendChild(mount);
+      const timer = setTimeout(() => reject(new Error('player timeout')), 10000);
+      zenPlayer = new YT.Player(mount.id, {
+        width: 200, height: 120,
+        videoId: ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId,
+        playerVars: {
+          autoplay: 0, controls: 0, playsinline: 1, rel: 0,
+          modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin
+        },
+        events: {
+          onReady: () => {
+            clearTimeout(timer);
+            zenReady = true;
+            try { zenPlayer.setVolume(70); } catch (err) { /* 무시 */ }
+            resolve(zenPlayer);
+          },
+          onStateChange: onZenState,
+          onError: onZenError
+        }
+      });
+    })).catch((err) => { zenPlayerPromise = null; throw err; });
+    return zenPlayerPromise;
+  }
+  function onZenState(e) {
+    const S = zenYt && zenYt.PlayerState;
+    if (!S || !e) return;
+    if (e.data === S.PLAYING) {
+      zenErrStreak = 0;
+      clearTimeout(zenWatchdog);
+      if (zenMode === 'mp3') {                    /* mp3 로 넘어간 뒤 유튜브가 뒤늦게 붙으면 겹치지 않게 멈춘다 */
+        try { zenPlayer.stopVideo(); } catch (err) { /* 무시 */ }
+      }
+    } else if (e.data === S.ENDED) {
+      if (!musicOn || zenMode === 'mp3') return;
+      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;   /* 끝나면 다음 발표곡으로 */
+      playTrack();
+    }
+  }
+  function onZenError() {
+    if (zenMode === 'mp3') return;
+    zenErrStreak += 1;
+    console.info('[zen] 유튜브 재생 실패(' + zenErrStreak + ') — 다음 곡을 시도합니다.');
+    if (zenErrStreak < ZEN_TRACKS.length && musicOn) {
+      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;
+      playTrack();
+      return;
+    }
+    console.info('[zen] 유튜브를 쓸 수 없어 예전 음원으로 재생합니다.');
+    zenMode = 'mp3';
+    trackIdx = 0;
+    clearTimeout(zenWatchdog);
+    try { if (zenPlayer && zenPlayer.stopVideo) zenPlayer.stopVideo(); } catch (err) { /* 무시 */ }
+    if (musicOn) playZenMp3();
+  }
+
+  /* ── 예전 mp3 ── */
   function zenEl() {
     if (zenAudio) return zenAudio;
     const a = new Audio();
@@ -2459,7 +2580,7 @@ async function start(THREE) {
     a.volume = 0.6;
     a.addEventListener('ended', () => {
       if (!musicOn) return;
-      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;   /* 끝나면 다음 곡으로 */
+      trackIdx = (trackIdx + 1) % zenList().length;   /* 끝나면 다음 곡으로 */
       playTrack();
     });
     a.addEventListener('error', () => {                /* 음원을 못 불러오면 조용히 멈춘다 */
@@ -2470,6 +2591,17 @@ async function start(THREE) {
     zenAudio = a;
     return a;
   }
+  function playZenMp3() {
+    const a = zenEl();
+    const t = zenCur();
+    a.src = t.src;
+    musicOn = true;
+    paintMusic();
+    /* 클릭(사용자 제스처) 안에서 바로 play()를 불러야 모바일에서도 소리가 난다 */
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { musicOn = false; paintMusic(); });
+  }
+
   function paintMusic() {
     const btn = $('#rbMusic'), next = $('#rbNext'), lbl = $('#rbTrack');
     if (btn) { btn.dataset.on = musicOn ? '1' : '0'; btn.textContent = musicOn ? '음악 끄기' : '레코드 틀기'; }
@@ -2478,17 +2610,48 @@ async function start(THREE) {
     if (next) next.hidden = !(player.room === 'zen');
     if (lbl) {
       lbl.hidden = !musicOn;
-      lbl.textContent = musicOn ? ('♪ ' + ZEN_TRACKS[trackIdx].title) : '';
+      lbl.textContent = musicOn ? ('♪ ' + zenCur().title) : '';
     }
   }
   function playTrack() {
-    const a = zenEl();
-    a.src = ZEN_TRACKS[trackIdx].src;
     musicOn = true;
     paintMusic();
-    /* 클릭(사용자 제스처) 안에서 바로 play()를 불러야 모바일에서도 소리가 난다 */
-    const p = a.play();
-    if (p && p.catch) p.catch(() => { musicOn = false; paintMusic(); });
+    if (zenMode === 'mp3') { playZenMp3(); return; }
+    const id = ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId;
+    /* 이미 만들어 둔 플레이어면 클릭 안에서 곧바로 재생을 부른다 (모바일 자동재생 정책) */
+    if (zenPlayer && zenReady) {
+      try {
+        zenPlayer.loadVideoById(id);
+        zenPlayer.playVideo();
+        armZenWatchdog();
+        return;
+      } catch (err) { /* 아래 준비 경로로 */ }
+    }
+    ensureZenPlayer().then((p) => {
+      if (!musicOn) return;
+      p.loadVideoById(ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId);
+      p.playVideo();
+      armZenWatchdog();
+      paintMusic();
+    }).catch(() => {
+      console.info('[zen] 유튜브 플레이어를 쓰지 못해 예전 음원으로 재생합니다.');
+      zenMode = 'mp3'; trackIdx = 0;
+      if (musicOn) playZenMp3();
+    });
+  }
+  /* 눌렀는데 10초 안에 소리가 시작되지 않으면(임베드 차단·모바일 정책) mp3 로 넘어간다 */
+  function armZenWatchdog() {
+    clearTimeout(zenWatchdog);
+    zenWatchdog = setTimeout(() => {
+      if (!musicOn || zenMode !== 'yt' || !zenPlayer) return;
+      let s = -1;
+      try { s = zenPlayer.getPlayerState(); } catch (err) { /* 무시 */ }
+      if (s === 1 || s === 3) return;           /* 재생 중·준비 중이면 그대로 둔다 */
+      console.info('[zen] 유튜브가 소리를 내지 못해 예전 음원으로 재생합니다.');
+      zenMode = 'mp3'; trackIdx = 0;
+      try { zenPlayer.stopVideo(); } catch (err) { /* 무시 */ }
+      playZenMp3();
+    }, 10000);
   }
   function toggleMusic() {
     if (musicOn) { stopMusic(); return; }
@@ -2497,15 +2660,22 @@ async function start(THREE) {
   }
   function nextTrack() {
     if (!musicOn) { playTrack(); return; }
-    trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;
+    trackIdx = (trackIdx + 1) % zenList().length;
     playTrack();
   }
   function stopMusic() {
     musicOn = false;
+    clearTimeout(zenWatchdog);
     if (zenAudio) {
       try { zenAudio.pause(); zenAudio.removeAttribute('src'); zenAudio.load(); } catch (err) { /* 무시 */ }
     }
+    try { if (zenPlayer && zenPlayer.stopVideo) zenPlayer.stopVideo(); } catch (err) { /* 무시 */ }
     paintMusic();
+  }
+  /* 방에 들어오면 플레이어만 미리 만들어 둔다 — 첫 클릭에 곧바로 소리가 나도록 (소리는 나지 않는다) */
+  function prepareZenMusic() {
+    if (zenMode !== 'yt' || zenPlayer || zenPlayerPromise) return;
+    ensureZenPlayer().catch(() => { /* 클릭할 때 다시 시도하고, 그래도 안 되면 mp3 로 튼다 */ });
   }
   $('#rbMusic').addEventListener('click', toggleMusic);
   $('#rbNext').addEventListener('click', nextTrack);
@@ -2954,8 +3124,15 @@ async function start(THREE) {
     },
     stats() { return { walls: walls.length, anims: anims.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     music() {
+      let ytState = null, ytId = '';
+      try {
+        if (zenPlayer && zenPlayer.getPlayerState) ytState = zenPlayer.getPlayerState();
+        if (zenPlayer && zenPlayer.getVideoData) ytId = (zenPlayer.getVideoData() || {}).video_id || '';
+      } catch (err) { /* 무시 */ }
       return {
-        on: musicOn, idx: trackIdx,
+        on: musicOn, idx: trackIdx, mode: zenMode,
+        title: zenCur().title,
+        ytReady: zenReady, ytState, ytId,
         src: zenAudio ? zenAudio.currentSrc.split('/').pop() : '',
         paused: zenAudio ? zenAudio.paused : null,
         t: zenAudio ? +zenAudio.currentTime.toFixed(2) : 0,
@@ -2964,6 +3141,8 @@ async function start(THREE) {
         err: (zenAudio && zenAudio.error) ? zenAudio.error.code : null
       };
     },
+    musicNext: () => nextTrack(),
+    musicToggle: () => toggleMusic(),
     musicSeek(t) { if (zenAudio && isFinite(zenAudio.duration)) zenAudio.currentTime = t; },
     cat3d() { return animalState(catSlots[0]); },
     cats3d() { return catSlots.map(animalState); },
