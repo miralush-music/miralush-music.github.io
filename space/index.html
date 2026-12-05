@@ -279,6 +279,15 @@ h1.wordmark span{
   background:radial-gradient(circle,rgba(244,207,146,.9),rgba(244,207,146,0) 72%)}
 @media (max-width:760px){.earth{left:6%;top:66%;width:68px}.isle-link{left:calc(6% + 44px);top:calc(66% + 40px);width:40px;height:28px}.isle-link .tag{display:none}}
 @media (prefers-reduced-motion:reduce){.earth .globe::before{animation:none}}
+/* 섬으로 들어가기: 지구에서 섬으로 확대되며 바다로 */
+.zoomer{position:fixed;z-index:200;pointer-events:none;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#8fd0ef 0%,#61b4e1 34%,#3e95ca 66%,#2a84c0 100%);
+  box-shadow:0 0 0 1px rgba(190,235,255,.35),0 0 40px rgba(90,170,230,.5);
+  transition:left .9s cubic-bezier(.22,.7,.18,1),top .9s cubic-bezier(.22,.7,.18,1),
+             width .9s cubic-bezier(.22,.7,.18,1),height .9s cubic-bezier(.22,.7,.18,1),
+             border-radius .9s ease,box-shadow .9s ease}
+body.zooming{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.zoomer{display:none}}
 .map .field .neb{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}
 .map .field .neb.n1{left:-8%;top:-16%;width:56%;height:92%;background:radial-gradient(circle at 50% 50%,rgba(74,100,196,.12) 0%,rgba(74,100,196,.05) 44%,rgba(74,100,196,0) 72%)}
 .map .field .neb.n2{right:-6%;bottom:-22%;width:50%;height:86%;background:radial-gradient(circle at 50% 50%,rgba(128,80,166,.10) 0%,rgba(128,80,166,.04) 46%,rgba(128,80,166,0) 74%)}
@@ -1152,6 +1161,39 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+
+  /* 섬으로 들어가기: 작은 섬이 화면 가득 바다로 확대된 뒤 섬 페이지로 */
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function diveIntoIsle(e){
+      var el = this;
+      if(e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;
+      e.preventDefault();
+      var r = el.getBoundingClientRect();
+      var z = document.createElement('div');
+      z.className = 'zoomer';
+      z.style.left = r.left + 'px';
+      z.style.top = r.top + 'px';
+      z.style.width = r.width + 'px';
+      z.style.height = r.height + 'px';
+      document.body.appendChild(z);
+      document.body.classList.add('zooming');
+      var done = false;
+      function go(){ if(done) return; done = true; location.href = el.getAttribute('href'); }
+      z.addEventListener('transitionend', function(ev){ if(ev.propertyName === 'width') go(); });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        z.style.left = '0px';
+        z.style.top = '0px';
+        z.style.width = window.innerWidth + 'px';
+        z.style.height = window.innerHeight + 'px';
+        z.style.borderRadius = '0px';
+        z.style.boxShadow = '0 0 0 0 rgba(0,0,0,0)';
+      }); });
+      setTimeout(go, 1200);
+    }
+    document.querySelectorAll('#isleLink, .earth').forEach(function(a){ a.addEventListener('click', diveIntoIsle); });
+  })();
+
 });
 document.addEventListener('keydown', e => {
   if(e.key !== 'Tab' || !modal.classList.contains('open')) return;
