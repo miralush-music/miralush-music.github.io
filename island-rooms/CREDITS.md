@@ -25,22 +25,25 @@
 ## 3D 동물 모델
 
 방마다 네 마리가 서로 다른 모델입니다. 모두 CC0 1.0(퍼블릭 도메인)이라 상업적 이용·수정·재배포가 가능하고 출처 표기는 의무가 아니지만, 페이지 아래와 이 파일에 밝혀 둡니다.
+2026-12-05에 성훈 님이 고른 귀여운 모델 8종으로 교체했습니다(이전 저폴리 모델은 비교용으로 파일만 남겨 둠).
 
 ### 고양이 방 (`assets/models/`)
 
-- **줄무늬 새끼고양이(방석에 앉음)** — Vuena, 「Free Low-Poly Animals」 cat, CC0 1.0 · https://github.com/Vuena/free-low-poly-animals-cc0 · `cat_vuena.glb` (942 KB, 7,188 tri, LOD0/LOD1 동봉)
-- **오렌지 태비(치비)** — Quaternius, Cat, CC0 1.0 · https://poly.pizza/m/2f54vbV0In · `cat_quaternius_chibi.glb` (112 KB)
-- **회색 블록 고양이** — Quaternius, 「Cube World Kit」 Cat, CC0 1.0 · https://poly.pizza/m/qKICY6xla2 (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · `cat_quaternius_cubeworld.glb` (239 KB)
-- **알록달록 블록 고양이** — Kenney, 「Cube Pets」 Animal Cat, CC0 1.0 · https://kenney.nl/assets/cube-pets · `cat_kenney_cubepets.glb` (176 KB · 텍스처 내장)
+- **오렌지 치비 고양이(러그를 걷는다)** — Vuena, 「Cute Pets & Wildlife」 FREE sample, Cat, CC0 1.0 · https://vuena.itch.io/blocky-pets-free (GLB/animal_cat.glb) · `cat_1_chibi_toy_cat_vuena.glb` (720 KB, 7,188 tri, 클립 13개, LOD0/LOD1 동봉 → 페이지는 LOD1을 숨김)
+- **흰 아기고양이(방석)** — Mint, Cute Kitten, CC0 1.0 · https://mint.gg/free-3d-models/cute-kitten · `cat_2_cute_kitten_white_mint.glb` (822 KB, 19,956 tri, 정적)
+- **검은 고양이(오른쪽 방석)** — Mint, Black Cat, CC0 1.0 · https://mint.gg/free-3d-models/black-cat · `cat_3_black_cat_mint.glb` (792 KB, 19,964 tri, 정적)
+- **잠든 고양이(캣타워 판 위)** — Mint, Sleeping Curled Cat, CC0 1.0 · https://mint.gg/free-3d-models/sleeping-curled-cat · `cat_4_sleeping_curled_cat_mint.glb` (846 KB, 19,446 tri, 정적)
 
 ### 강아지 방 (`assets/models/`)
 
-- **갈색 블록 강아지** — Quaternius, 「Cube World Kit」 Dog, CC0 1.0 · https://poly.pizza/m/2kUk0QqpCg (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · `dog_quaternius_cubeworld.glb` (297 KB, 3,604 tri)
-- **시바** — Quaternius, Shiba Inu, CC0 1.0 · https://poly.pizza/m/y4wdQpg767 (「Animated Animal Pack」) · `dog_quaternius_shiba.glb` (523 KB · 겹친 클립 사본 정리)
-- **허스키** — Quaternius, Husky, CC0 1.0 · https://poly.pizza/m/wcWiuEqwzq (「Animated Animal Pack」) · `dog_quaternius_husky.glb` (558 KB · 겹친 클립 사본 정리)
-- **퍼그(밥그릇 앞)** — Quaternius, Pug, CC0 1.0 · https://poly.pizza/m/1gXKv15ik8 (「Farm Animal Pack」) · `dog_quaternius_pug.glb` (147 KB)
+- **빨간 목걸이 카툰 강아지(개집 앞)** — Mint, Cartoon Dog, CC0 1.0 · https://mint.gg/free-3d-models/cartoon-dog · `dog_01_cartoon_dog.glb` (777 KB, 18,456 tri, 정적)
+- **눈웃음 코기(긴 의자 끝)** — Mint, Corgi Dog (stylized), CC0 1.0 · https://mint.gg/free-3d-models/corgi-dog · `dog_02_corgi_cartoon.glb` (893 KB, 19,926 tri, 정적)
+- **골든리트리버 강아지(창가)** — Mint, Golden Retriever Puppy, CC0 1.0 · https://mint.gg/free-3d-models/golden-retriever-puppy · `dog_03_golden_puppy.glb` (785 KB, 19,964 tri, 정적)
+- **치비 카툰 강아지(러그 가운데)** — Mint, Cartoon Puppy, CC0 1.0 · https://mint.gg/free-3d-models/cartoon-puppy · `dog_04_cartoon_puppy.glb` (809 KB, 19,846 tri, 정적)
 
-모델은 모델마다 한 번만 내려받아 복제(SkeletonUtils.clone)해 쓰고, 배율·발끝 높이·걸음 빠르기·애니메이션 클립만 자리마다 다르게 줍니다. Kenney 파일은 원래 텍스처(colormap.png)를 밖에서 따로 읽는 형식이라, 페이지가 파일 하나만 받아도 되도록 텍스처를 GLB 안에 넣었습니다.
+모델은 모델마다 한 번만 내려받아 복제(SkeletonUtils.clone)해 쓰고, 배율·발끝 높이·애니메이션 클립만 자리마다 다르게 줍니다. Vuena 고양이만 걷기·앉기·잠 클립이 있고 나머지 7종은 클립이 없는 정적 메시라, 페이지는 정적 모델에 애니메이션 믹서를 만들지 않고 방석·개집 앞처럼 고정된 자리에만 배치합니다(걷는 자리에 두면 발이 미끄러짐).
+
+새 모델은 2048² 텍스처를 3장씩 들고 있어 그대로 올리면 11.9 MB이고 휴대폰 텍스처 메모리도 커서, 지오메트리는 손대지 않고 텍스처만 알베도 1024² · 노멀/ORM 512² 로 줄여 6.3 MB로 올렸습니다(그 밖의 비트는 원본 그대로).
 
 ## 명상 방 음악 (`audio/`)
 

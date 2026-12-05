@@ -293,8 +293,8 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 바닥을 누르면 그리로 걸어가요</p>
 
     <div class="credit" id="credit" hidden>
-      <p id="creditCat" hidden>고양이 모델 <a href="https://poly.pizza/u/Quaternius" target="_blank" rel="noopener">Quaternius</a> · <a href="https://kenney.nl/assets/cube-pets" target="_blank" rel="noopener">Kenney</a> · <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena</a> · CC0</p>
-      <p id="creditDog" hidden>강아지 모델 <a href="https://poly.pizza/u/Quaternius" target="_blank" rel="noopener">Quaternius</a> · CC0</p>
+      <p id="creditCat" hidden>고양이 모델 <a href="https://vuena.itch.io/blocky-pets-free" target="_blank" rel="noopener">Vuena</a> · <a href="https://mint.gg/free-3d-models" target="_blank" rel="noopener">Mint</a> · CC0</p>
+      <p id="creditDog" hidden>강아지 모델 <a href="https://mint.gg/free-3d-models" target="_blank" rel="noopener">Mint</a> · CC0</p>
     </div>
 
     <div class="dock" role="group" aria-label="방 고르기">
@@ -961,8 +961,8 @@ async function start(THREE) {
      방 세 개: 홀 가운데서 서로 떨어져, 걸어가야 닿는 거리
      ══════════════════════════════════════════════════════════════ */
   const ROOMS = [
-    { key: 'cat', name: '고양이 방', desc: '고양이들이 저마다 돌아다녀요', pos: [-10.5, -5], color: 0xf3efe0, roof: 0x8fd3c4, accent: 0xf0a58c, floor: 0xe8dcc0 },
-    { key: 'dog', name: '강아지 방', desc: '강아지들이 꼬리를 흔들어요', pos: [10.5, -5], color: 0xf6ecdc, roof: 0xf0b184, accent: 0x7fb9d6, floor: 0xe6d2b4 },
+    { key: 'cat', name: '고양이 방', desc: '고양이 네 마리가 방에서 쉬고 있어요', pos: [-10.5, -5], color: 0xf3efe0, roof: 0x8fd3c4, accent: 0xf0a58c, floor: 0xe8dcc0 },
+    { key: 'dog', name: '강아지 방', desc: '강아지 네 마리가 방에서 기다려요', pos: [10.5, -5], color: 0xf6ecdc, roof: 0xf0b184, accent: 0x7fb9d6, floor: 0xe6d2b4 },
     { key: 'zen', name: '명상 방', desc: '조용히 앉아 음악을 들어요', pos: [0, -12.5], color: 0xc9c2d8, roof: 0x5d6a92, accent: 0xf4cf92, floor: 0x3f4460 }
   ];
   const walls = [];   // 충돌용 벽 조각 (월드 좌표)
@@ -1551,22 +1551,23 @@ async function start(THREE) {
     anims.push({ kind: 'snow', points: snow, t: 0 });
 
     /* 고양이 네 마리: 마리마다 서로 다른 고양이 모델(모두 CC0)을 쓴다.
-       · 첫째 오렌지 태비(Quaternius 치비) · 둘째 회색 블록(Quaternius 큐브월드)
-       · 셋째 알록달록 블록(Kenney 큐브펫) · 넷째 줄무늬 새끼고양이(Vuena, 방석에 앉음)
-       모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 고양이가 그대로 지킨다. */
+       · 첫째 오렌지 치비 고양이(Vuena) — 러그를 걸어 다니며 걷기·앉기를 오간다
+       · 둘째 흰 아기고양이(Mint) — 창가 앞 방석에 앉아 방을 본다
+       · 셋째 검은 고양이(Mint) — 오른쪽 방석에 앉아 있고, 밤이면 창가 러그로 옮겨 앉는다
+       · 넷째 둥글게 말고 잠든 고양이(Mint) — 캣타워 가운데 판 위에서 잠만 잔다
+       둘째~넷째는 애니메이션 클립이 없는 정적 모델이라 걷는 자리에 두지 않고 방석에 앉힌다
+       (걸어 다니면 발이 미끄러진다). 모델이 도착하기 전에는 그 자리의 블록 고양이가 자리를 지킨다. */
     placeAnimals(g, 'cat', [
-      { model: 'cat_chibi',
+      { model: 'cat_chibi_toy',
         pts: [[-0.1, 0.5], [0.0, 1.2], [0.7, 1.0], [1.1, 0.2], [0.5, -0.6], [-0.6, -0.7], [-1.4, 0.0], [-1.0, 0.8]],
-        speed: 0.034, size: 0.42, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.00, stand: 0xf2b48c },
-      { model: 'cat_cube',
-        pts: [[-1.2, -3.1], [0.9, -3.6], [2.4, -2.1], [2.2, 0.3], [-0.2, 0.9], [-1.9, 0.3]],
-        speed: 0.030, size: 0.45, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.35, stand: 0x9aa4ae },
-      { model: 'cat_kenney',
-        pts: [[2.2, 0.8], [0.4, 0.2], [-1.6, 0.8], [-1.9, -1.3], [0.6, -1.9], [2.4, -0.9]],
-        speed: 0.051, size: 0.46, tint: 0xffffff, clips: ['run', 'walk'], phase: 0.70, stand: 0xf7d6a8 },
-      /* 네 번째는 방석 위에 앉아 방 안을 바라본다. 밤이면 창가 러그로 옮겨 잔다 */
-      { model: 'cat_vuena', still: [1.4, 2.3], face: -2.6, yy: 0.2, size: 1.44, tint: 0xffffff, clips: ['sit', 'idle'], phase: 0.20, stand: 0xd8c9b6,
-        night: [0.2, 0.04, -2.5, 0.15] }
+        speed: 0.034, size: 1.08, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.00, stand: 0xf2b48c },
+      /* 방석 위에 앉아 방 가운데를 바라본다 */
+      { model: 'cat_kitten_white', still: [-0.4, -1.9], face: 0.28, yy: 0.2, size: 0.33, tint: 0xffffff, clips: ['sit'], phase: 0.10, stand: 0xe9e7e3 },
+      /* 오른쪽 방석의 검은 고양이 — 밤이면 창가 러그로 옮겨 앉아 있다 */
+      { model: 'cat_black', still: [2.1, 0.5], face: -1.73, yy: 0.2, size: 0.325, tint: 0xffffff, clips: ['sit'], phase: 0.55, stand: 0x8a8a8f,
+        night: [0.2, 0.05, -2.5, 0.15] },
+      /* 둥글게 말고 잠든 고양이 — 캣타워 가운데 판 위에서 잠만 잔다 */
+      { model: 'cat_sleeping', still: [2.55, -3.05], face: 2.2, yy: 1.73, size: 0.40, tint: 0xffffff, clips: ['sleep'], phase: 0.30, stand: 0xd8b48c }
     ]);
 
     const obj = roomObjs.cat;
@@ -1576,25 +1577,26 @@ async function start(THREE) {
 
   /* ══════════════════════════════════════════════════════════════
      실제 3D 동물 모델 (모두 CC0) — 방마다 네 마리가 서로 다른 모델을 쓴다.
-     · 고양이 방: Quaternius 치비 · Quaternius 큐브월드 · Kenney 큐브펫 · Vuena(방석)
-     · 강아지 방: Quaternius 큐브월드 · 시바 · 허스키 · 퍼그(밥그릇)
+     · 고양이 방: Vuena 치비 고양이(걷기·앉기 클립 13개) · Mint 흰 아기고양이 ·
+                Mint 검은 고양이 · Mint 잠든 고양이(뒤 셋은 정적)
+     · 강아지 방: Mint 카툰 강아지 · Mint 코기 · Mint 골든리트리버 · Mint 치비 강아지(모두 정적)
      모델 하나를 한 번만 내려받아(animalAssets 캐시) 마리마다 복제해 쓴다.
      모델마다 원래 크기·발끝 높이·클립 이름이 달라, 배율은 자리마다 따로 주고
      발끝은 모델을 놓은 뒤 실제 경계상자로 방바닥에 맞춘다.
      모델이 늦거나 실패하면 자리마다 남긴 블록 동물이 그대로 페이지를 지킨다.
      ══════════════════════════════════════════════════════════════ */
   const ANIMAL_MODELS = {
-    /* kind: 블록 동물 대신 쓸 때 고르던 종(고양이·강아지) */
-    cat_vuena:    { kind: 'cat', urls: ['assets/models/cat_vuena.glb', 'cat_vuena.glb'] },
-    cat_chibi:    { kind: 'cat', urls: ['assets/models/cat_quaternius_chibi.glb', 'cat_quaternius_chibi.glb'] },
-    cat_cube:     { kind: 'cat', urls: ['assets/models/cat_quaternius_cubeworld.glb', 'cat_quaternius_cubeworld.glb'] },
-    cat_kenney:   { kind: 'cat', urls: ['assets/models/cat_kenney_cubepets.glb?v=2', 'cat_kenney_cubepets.glb?v=2'] },
-    dog_cube:     { kind: 'dog', urls: ['assets/models/dog_quaternius_cubeworld.glb', 'dog_quaternius_cubeworld.glb'] },
-    dog_shiba:    { kind: 'dog', urls: ['assets/models/dog_quaternius_shiba.glb', 'dog_quaternius_shiba.glb'] },
-    dog_husky:    { kind: 'dog', urls: ['assets/models/dog_quaternius_husky.glb', 'dog_quaternius_husky.glb'] },
-    dog_pug:      { kind: 'dog', urls: ['assets/models/dog_quaternius_pug.glb', 'dog_quaternius_pug.glb'] }
+    /* kind: 블록 동물 대신 쓸 때 고르던 종(고양이·강아지). 애니 클립이 없는 모델은 정적(still) 자리에만 쓴다 */
+    cat_chibi_toy:    { kind: 'cat', urls: ['assets/models/cat_1_chibi_toy_cat_vuena.glb?v=3', 'cat_1_chibi_toy_cat_vuena.glb?v=3'] },
+    cat_kitten_white: { kind: 'cat', urls: ['assets/models/cat_2_cute_kitten_white_mint.glb?v=3', 'cat_2_cute_kitten_white_mint.glb?v=3'] },
+    cat_black:        { kind: 'cat', urls: ['assets/models/cat_3_black_cat_mint.glb?v=3', 'cat_3_black_cat_mint.glb?v=3'] },
+    cat_sleeping:     { kind: 'cat', urls: ['assets/models/cat_4_sleeping_curled_cat_mint.glb?v=3', 'cat_4_sleeping_curled_cat_mint.glb?v=3'] },
+    dog_cartoon:      { kind: 'dog', urls: ['assets/models/dog_01_cartoon_dog.glb?v=3', 'dog_01_cartoon_dog.glb?v=3'] },
+    dog_corgi:        { kind: 'dog', urls: ['assets/models/dog_02_corgi_cartoon.glb?v=3', 'dog_02_corgi_cartoon.glb?v=3'] },
+    dog_golden:       { kind: 'dog', urls: ['assets/models/dog_03_golden_puppy.glb?v=3', 'dog_03_golden_puppy.glb?v=3'] },
+    dog_puppy:        { kind: 'dog', urls: ['assets/models/dog_04_cartoon_puppy.glb?v=3', 'dog_04_cartoon_puppy.glb?v=3'] }
   };
-  const ANIMAL_DEFAULT = { cat: 'cat_vuena', dog: 'dog_cube' };
+  const ANIMAL_DEFAULT = { cat: 'cat_chibi_toy', dog: 'dog_puppy' };
   const animalAssets = {};   // model → Promise<{ gltf, SkeletonUtils, url, ms }>
 
   function loadAnimalAsset(key) {
@@ -1696,10 +1698,12 @@ async function start(THREE) {
     slot.holder.remove(slot.stand.root);
     slot.holder.add(root);
 
-    /* 클립은 모델마다 이름이 달라 pickClip 이 같은 뜻(walk·gallop·idle…)으로 골라 준다 */
-    const mixer = new THREE.AnimationMixer(root);
-    const clip = pickClip(asset.gltf.animations || [], slot.clips);
-    if (clip) {
+    /* 클립은 모델마다 이름이 달라 pickClip 이 같은 뜻(walk·gallop·idle…)으로 골라 준다.
+       Mint 카툰 동물처럼 클립이 하나도 없는 정적 모델은 믹서를 만들지 않는다. */
+    const clips = asset.gltf.animations || [];
+    const mixer = clips.length ? new THREE.AnimationMixer(root) : null;
+    const clip = clips.length ? pickClip(clips, slot.clips) : null;
+    if (mixer && clip) {
       const action = mixer.clipAction(clip);
       action.setLoop(THREE.LoopRepeat, Infinity);
       action.play();
@@ -1708,15 +1712,14 @@ async function start(THREE) {
       slot.clipName = clip.name;
     }
     slot.mixer = mixer;
-    slot.anims = asset.gltf.animations;
+    slot.anims = clips;
     slot.tris = Math.round(tris);
     slot.ms = asset.ms;
     slot.url = asset.url;
 
     if (reduce) {
       /* 움직임 줄이기 설정이면 자리만 잡고 애니메이션은 멈춘 채로 둔다 */
-      mixer.setTime(0.35);
-      mixer.update(0);
+      if (mixer) { mixer.setTime(0.35); mixer.update(0); }
     } else {
       anims.push({ kind: 'animal', slot, t: slot.phase, speed: slot.speed });
     }
@@ -1890,24 +1893,22 @@ async function start(THREE) {
     /* 스탠드 (저녁·밤에 따뜻한 빛을 더한다) */
     const lamp = makeLamp(g, 3.55, -3.35, true, 0.8, 8.5);
     propMesh('lamp_floor', g, { x: 3.55, y: 0, z: -3.35, s: 1.0, ry: -0.5, onReady: () => hideMeshes(lamp.group) });
-    /* 강아지 네 마리: 마리마다 서로 다른 강아지 모델(모두 CC0)을 쓴다.
-       · 첫째 갈색 블록(Quaternius 큐브월드) · 둘째 시바(Quaternius)
-       · 셋째 허스키(Quaternius) · 넷째 퍼그(Quaternius, 밥그릇 앞)
-       모델이 도착하기 전이나 불러오지 못했을 때는 그 자리의 블록 강아지가 그대로 지킨다.
-       모델 원래 크기가 저마다 달라(1.9~3.2 높이) 방 가구에 맞춰 배율을 따로 잡았다. */
+    /* 강아지 네 마리: 마리마다 서로 다른 동글동글한 카툰 강아지(모두 CC0)를 쓴다.
+       · 첫째 빨간 목걸이 카툰 강아지(Mint) — 개집 앞을 지킨다
+       · 둘째 눈웃음 코기(Mint) — 긴 의자 끝에서 방 안을 본다
+       · 셋째 골든리트리버 강아지(Mint) — 창가 담요 옆에 앉는다
+       · 넷째 치비 카툰 강아지(Mint, 가장 마음에 들어 한 모델) — 러그 가운데서 기다리고,
+         밤이면 담요 위로 옮겨 앉아 있다
+       네 모델 모두 애니메이션 클립이 없어 걷지 않고 제자리에 세운다(걸으면 발이 미끄러진다).
+       대신 숨쉬기와 방 안 빛·시간대 변화로 화면이 멈춘 듯 보이지 않게 한다.
+       모델이 도착하기 전에는 그 자리의 블록 강아지가 그대로 자리를 지킨다. */
     placeAnimals(g, 'dog', [
-      { model: 'dog_cube',
-        pts: [[-1.6, 0.1], [0.4, 0.9], [2.2, 0.3], [1.8, -2.6], [-1.2, -2.9]],
-        speed: 0.042, size: 0.54, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.00, stand: 0xe0b07a },
-      { model: 'dog_shiba',
-        pts: [[2.3, -1.1], [0.6, -3.4], [-2.05, -1.05], [-1.6, 0.8], [1.2, 1.0]],
-        speed: 0.034, size: 0.33, tint: 0xffffff, clips: ['walk', 'idle'], phase: 0.40, stand: 0xf2e0c8 },
-      { model: 'dog_husky',
-        pts: [[-0.4, -3.4], [2.0, -1.9], [-0.2, -0.1], [-2.4, -0.9], [-0.9, 1.0]],
-        speed: 0.061, size: 0.33, tint: 0xffffff, clips: ['run', 'walk'], phase: 0.72, stand: 0xa98a6a },
-      /* 네 번째는 밥그릇 앞에서 먹다가, 밤이면 담요 위로 옮겨 잔다 */
-      { model: 'dog_pug', still: [1.5, 2.0], face: 0, size: 0.30, tint: 0xffffff, clips: ['idle_eating', 'eat', 'idle'], phase: 0.15, stand: 0xd9c9b4,
-        night: [0.9, 0.13, -2.6, 0.5] }
+      { model: 'dog_cartoon', still: [-2.85, -1.15], face: 0.9, size: 0.55, tint: 0xffffff, clips: ['idle'], phase: 0.00, stand: 0xc98f5c },
+      { model: 'dog_corgi', still: [2.2, -1.5], face: -1.35, size: 0.59, tint: 0xffffff, clips: ['idle'], phase: 0.40, stand: 0xf2e0c8 },
+      { model: 'dog_golden', still: [-1.15, -3.15], face: 0.35, size: 0.55, tint: 0xffffff, clips: ['idle'], phase: 0.72, stand: 0xa98a6a },
+      /* 네 번째는 러그 가운데서 기다리다가, 밤이면 담요 위로 옮겨 앉는다 */
+      { model: 'dog_puppy', still: [0.15, -0.15], face: 0.06, size: 0.57, tint: 0xffffff, clips: ['idle'], phase: 0.15, stand: 0xd9c9b4,
+        night: [1.45, 0.13, -2.75, 0.35] }
     ]);
     const obj = roomObjs.dog;
     if (obj) { obj.lampLight = lamp.light; obj.windowLight = winLight; }
@@ -2353,8 +2354,8 @@ async function start(THREE) {
      방 들어가기 / 나오기
      ══════════════════════════════════════════════════════════════ */
   const ROOM_COPY = {
-    cat: { name: '고양이 방', desc: '고양이들이 저마다 돌아다녀요' },
-    dog: { name: '강아지 방', desc: '강아지들이 꼬리를 흔들어요' },
+    cat: { name: '고양이 방', desc: '고양이 네 마리가 방에서 쉬고 있어요' },
+    dog: { name: '강아지 방', desc: '강아지 네 마리가 방에서 기다려요' },
     zen: { name: '명상 방', desc: '조용히 앉아 음악을 들어요' }
   };
 
@@ -3049,7 +3050,8 @@ async function start(THREE) {
     if (!slot) return { loaded: false };
     const a = slot.action;
     return {
-      loaded: !!slot.mixer,
+      loaded: !!slot.root,
+      animated: !!slot.mixer,
       clip: slot.clipName,
       time: a ? +a.time.toFixed(2) : null,
       running: a ? a.isRunning() : false,
