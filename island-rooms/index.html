@@ -406,7 +406,7 @@ async function start(THREE) {
   /* 아주 오래된 기기: WebGL 이 없으면 안내만 */
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 1.6, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     fail('이 브라우저에서는 3D 화면이 열리지 않아요.', '크롬·삼성 인터넷 최신 버전에서 열어 주세요.');
     return;
@@ -416,6 +416,8 @@ async function start(THREE) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;   /* 하이라이트를 부드럽게 눌러 준다 */
+  renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xd9effb, 62, 260);
@@ -446,10 +448,10 @@ async function start(THREE) {
      고양이 방과 강아지 방이 같은 시간대를 나눠 쓴다.
      ══════════════════════════════════════════════════════════════ */
   const NIGHT_LIGHT = {
-    sky: ['#0b1a38', '#15264c', '#22385f', '#31506f'],
-    fog: 0x1b3050, sun: 0.16, sunC: 0xa9c2f2,
-    hemiS: 0x2a436e, hemiG: 0x1d2436, hemiI: 0.62,
-    amb: 0.32, glow: 0.22, lamp: 1.5
+    sky: ['#122348', '#1d3058', '#2a4269', '#3a5a7c'],
+    fog: 0x25405f, sun: 0.34, sunC: 0xb6cdf7,
+    hemiS: 0x445f92, hemiG: 0x2c3444, hemiI: 1.02,
+    amb: 0.52, glow: 0.3, lamp: 1.5
   };
   const DAY_STOPS = [
     Object.assign({ h: 0, key: 'night', name: '밤' }, NIGHT_LIGHT),
@@ -530,7 +532,7 @@ async function start(THREE) {
     const dark = 1 - Math.min(1, Math.max(0, t.glow));
     for (let i = 0; i < hallLamps.length; i++) {
       const L = hallLamps[i];
-      L.light.intensity = 0.35 + dark * 3.1;
+      L.light.intensity = 0.5 + dark * 4.2;
       L.bulb.material.color.setHex(dark > 0.45 ? 0xfff3d2 : 0xfff8e6);
       L.halo.material.opacity = 0.08 + dark * 0.34;
       L.halo.scale.setScalar(1 + dark * 0.5);
@@ -602,12 +604,12 @@ async function start(THREE) {
   /* ── 재질·지오메트리 공용 (메모리·성능) ── */
   const GEO = {
     box: new THREE.BoxGeometry(1, 1, 1),
-    sph: new THREE.SphereGeometry(1, 10, 8),
-    sphLow: new THREE.SphereGeometry(1, 7, 5),
-    cone: new THREE.ConeGeometry(1, 1, 8),
-    cyl: new THREE.CylinderGeometry(1, 1, 1, 12),
-    cylLow: new THREE.CylinderGeometry(1, 1, 1, 7),
-    circle: new THREE.CircleGeometry(1, 20),
+    sph: new THREE.SphereGeometry(1, 20, 14),
+    sphLow: new THREE.SphereGeometry(1, 14, 10),
+    cone: new THREE.ConeGeometry(1, 1, 18),
+    cyl: new THREE.CylinderGeometry(1, 1, 1, 28),
+    cylLow: new THREE.CylinderGeometry(1, 1, 1, 18),
+    circle: new THREE.CircleGeometry(1, 36),
     plane: new THREE.PlaneGeometry(1, 1)
   };
   const matCache = new Map();
