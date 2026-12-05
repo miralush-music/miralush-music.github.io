@@ -98,6 +98,16 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   background:#fdeee8;color:#a8452a;font-size:12.5px;font-weight:700;font-family:inherit;
 }
 .roombar .music[data-on="1"]{background:#e9f7ef;color:#1d6b45}
+.roombar .next{
+  flex:0 0 auto;border:0;border-radius:11px;padding:9px 12px;cursor:pointer;
+  background:#eef1fa;color:#3b4270;font-size:12.5px;font-weight:700;font-family:inherit;
+}
+.roombar .next:hover{background:#e3e8f7}
+.roombar .track{
+  font-style:normal;font-size:11.5px;font-weight:600;color:#2f5f7d;
+  max-width:24ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.roombar .music[hidden],.roombar .next[hidden],.roombar .track[hidden]{display:none}
 
 /* ── 아래 조작 ── */
 .dock{
@@ -207,9 +217,13 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .dock button i{display:block;margin:0 0 2px;font-size:14px;line-height:1}
   .roombar{top:auto;left:auto;right:max(12px,env(safe-area-inset-right));
     bottom:max(14px,env(safe-area-inset-bottom));
-    transform:translateY(200%);max-width:calc(100vw - 150px);
-    padding:8px 8px 8px 12px}
+    transform:translateY(320%);max-width:calc(100vw - 152px);
+    padding:8px 9px 8px 11px;flex-wrap:wrap;justify-content:flex-end;gap:6px 5px}
   .roombar.on{transform:translateY(0)}
+  .roombar .txt{flex:1 1 100%}
+  .roombar b{font-size:13.5px}
+  .roombar .track{font-size:10.5px;max-width:100%}
+  .roombar .music,.roombar .next,.roombar .exit{padding:8px;font-size:11px;border-radius:10px;white-space:nowrap}
   .roombar small{display:none}
   .credit{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 122px);font-size:10px}
 }
@@ -229,8 +243,9 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     <a class="back" href="../universe/">섬 지도 <span aria-hidden="true">↗</span></a>
 
     <div class="roombar" id="roombar" role="status" aria-live="polite">
-      <span class="txt"><b id="rbName">방</b><small id="rbDesc"></small></span>
+      <span class="txt"><b id="rbName">방</b><small id="rbDesc"></small><em class="track" id="rbTrack" hidden></em></span>
       <button class="music" id="rbMusic" type="button" hidden>레코드 틀기</button>
+      <button class="next" id="rbNext" type="button" hidden aria-label="다음 곡">다음 곡 ›</button>
       <button class="exit" id="rbExit" type="button">← 나가기</button>
     </div>
 
@@ -1650,8 +1665,7 @@ async function start(THREE) {
     const musicBtn = $('#rbMusic');
     if (key === 'zen') {
       musicBtn.hidden = false;
-      musicBtn.dataset.on = '0';
-      musicBtn.textContent = '레코드 틀기';
+      paintMusic();
       /* 방에 들어가면 방 안이 조금 더 어둡게 느껴지도록 */
       if (o.light) o.light.intensity = 1.5;
     } else {
@@ -1684,30 +1698,74 @@ async function start(THREE) {
   $('#rbExit').addEventListener('click', exitRoom);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (player.room) exitRoom(); else closeShorts(); } });
 
-  /* 명상 방 음악: 기존 사이트와 같은 유튜브 임베드 (새 음원 만들지 않음)
-     - 방에 들어왔다고 저절로 소리가 나지 않는다. 레코드 플레이어·액자를 눌렀을 때만 재생 */
-  const ZEN_VIDEO = 'XhArM_AqoZQ';   // 미라러쉬 · '생각이 맑아지는 음악'
-  let musicFrame = null, musicOn = false;
+  /* 명상 방 음악: 유튜브 임베드를 쓰지 않고 직접 음원(mp3)을 재생한다.
+     임베드 앞에 자동으로 붙던 광고가 나오지 않는다.
+     - 방에 들어왔다고 저절로 소리가 나지 않는다. 레코드 플레이어·액자를 눌렀을 때만 재생
+     - 다시 누르면 정지, 곡이 끝나면 다음 곡으로 넘어간다. 방을 나가거나 화면을 가리면 정지 */
+  const ZEN_TRACKS = [
+    { title: '고요한 저녁', src: 'audio/zen-1-goyohan-jeonyeok.mp3' },
+    { title: '창가의 빛',   src: 'audio/zen-2-changga-ui-bit.mp3' },
+    { title: '숨 고르기',   src: 'audio/zen-3-sum-goreugi.mp3' },
+    { title: '밤의 물결',   src: 'audio/zen-4-bam-ui-mulgyeol.mp3' },
+    { title: '작은 새벽',   src: 'audio/zen-5-jageun-saebyeok.mp3' }
+  ];
+  let zenAudio = null, musicOn = false, trackIdx = 0;
+
+  function zenEl() {
+    if (zenAudio) return zenAudio;
+    const a = new Audio();
+    a.preload = 'none';      /* 누르기 전에는 내려받지 않는다 */
+    a.volume = 0.6;
+    a.addEventListener('ended', () => {
+      if (!musicOn) return;
+      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;   /* 끝나면 다음 곡으로 */
+      playTrack();
+    });
+    a.addEventListener('error', () => {                /* 음원을 못 불러오면 조용히 멈춘다 */
+      if (!musicOn) return;
+      musicOn = false;
+      paintMusic();
+    });
+    zenAudio = a;
+    return a;
+  }
+  function paintMusic() {
+    const btn = $('#rbMusic'), next = $('#rbNext'), lbl = $('#rbTrack');
+    if (btn) { btn.dataset.on = musicOn ? '1' : '0'; btn.textContent = musicOn ? '음악 끄기' : '레코드 틀기'; }
+    if (next) next.hidden = !(player.room === 'zen');
+    if (lbl) {
+      lbl.hidden = !musicOn;
+      lbl.textContent = musicOn ? ('♪ ' + ZEN_TRACKS[trackIdx].title) : '';
+    }
+  }
+  function playTrack() {
+    const a = zenEl();
+    a.src = ZEN_TRACKS[trackIdx].src;
+    musicOn = true;
+    paintMusic();
+    /* 클릭(사용자 제스처) 안에서 바로 play()를 불러야 모바일에서도 소리가 난다 */
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { musicOn = false; paintMusic(); });
+  }
   function toggleMusic() {
     if (musicOn) { stopMusic(); return; }
     if (player.room !== 'zen') { goRoom('zen'); return; }
-    musicFrame = document.createElement('iframe');
-    musicFrame.src = 'https://www.youtube-nocookie.com/embed/' + ZEN_VIDEO + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&loop=1&playlist=' + ZEN_VIDEO;
-    musicFrame.title = '미라러쉬 명상 음악';
-    musicFrame.allow = 'autoplay; encrypted-media';
-    musicFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none';
-    document.body.appendChild(musicFrame);
-    musicOn = true;
-    const btn = $('#rbMusic');
-    btn.dataset.on = '1'; btn.textContent = '음악 끄기';
+    playTrack();
+  }
+  function nextTrack() {
+    if (!musicOn) { playTrack(); return; }
+    trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;
+    playTrack();
   }
   function stopMusic() {
-    if (musicFrame) { musicFrame.remove(); musicFrame = null; }
     musicOn = false;
-    const btn = $('#rbMusic');
-    if (btn) { btn.dataset.on = '0'; btn.textContent = '레코드 틀기'; }
+    if (zenAudio) {
+      try { zenAudio.pause(); zenAudio.removeAttribute('src'); zenAudio.load(); } catch (err) { /* 무시 */ }
+    }
+    paintMusic();
   }
   $('#rbMusic').addEventListener('click', toggleMusic);
+  $('#rbNext').addEventListener('click', nextTrack);
 
   /* ══════════════════════════════════════════════════════════════
      쇼츠 창
@@ -2034,6 +2092,18 @@ async function start(THREE) {
       $('#roombar').classList.remove('on');
     },
     stats() { return { walls: walls.length, anims: anims.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
+    music() {
+      return {
+        on: musicOn, idx: trackIdx,
+        src: zenAudio ? zenAudio.currentSrc.split('/').pop() : '',
+        paused: zenAudio ? zenAudio.paused : null,
+        t: zenAudio ? +zenAudio.currentTime.toFixed(2) : 0,
+        dur: (zenAudio && isFinite(zenAudio.duration)) ? +zenAudio.duration.toFixed(1) : null,
+        vol: zenAudio ? zenAudio.volume : null,
+        err: (zenAudio && zenAudio.error) ? zenAudio.error.code : null
+      };
+    },
+    musicSeek(t) { if (zenAudio && isFinite(zenAudio.duration)) zenAudio.currentTime = t; },
     cat3d() { return animalState(catSlots[0]); },
     cats3d() { return catSlots.map(animalState); },
     dogs3d() { return dogSlots.map(animalState); },
