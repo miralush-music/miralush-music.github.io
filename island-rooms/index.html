@@ -1206,11 +1206,20 @@ async function start(THREE) {
     return clips[0];
   }
 
+  const creditShown = { cat: false, dog: false };
+  /* 출처는 그 방에 들어가 있을 때만 보인다 (명상 방·홀에서는 숨김) */
+  function paintCredit() {
+    const box = $('#credit'), cat = $('#creditCat'), dog = $('#creditDog');
+    if (!box || !cat || !dog) return;
+    const inCat = player.room === 'cat' && creditShown.cat;
+    const inDog = player.room === 'dog' && creditShown.dog;
+    cat.hidden = !inCat;
+    dog.hidden = !inDog;
+    box.hidden = !(inCat || inDog);
+  }
   function revealCredit(key) {
-    const box = $('#credit'), line = $(key === 'dog' ? '#creditDog' : '#creditCat');
-    if (!box || !line) return;
-    line.hidden = false;
-    box.hidden = false;
+    if (key === 'cat' || key === 'dog') creditShown[key] = true;
+    paintCredit();
   }
 
   /* 강아지 방 */
@@ -1677,6 +1686,7 @@ async function start(THREE) {
     $('#rbName').textContent = copy.name;
     $('#rbDesc').textContent = copy.desc;
     $('#roombar').classList.add('on');
+    paintCredit();
     const musicBtn = $('#rbMusic');
     if (key === 'zen') {
       musicBtn.hidden = false;
@@ -1701,6 +1711,7 @@ async function start(THREE) {
     player.room = null;
     $('#roombar').classList.remove('on');
     stopMusic();
+    paintCredit();
     if (o.light) o.light.intensity = 1.15;
     /* 문 밖(홀 쪽)으로 물러난다 */
     const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
