@@ -290,7 +290,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 
     <div class="stick" id="stick" aria-hidden="true"><span class="knob" id="knob"></span><span class="lbl">이동</span></div>
 
-    <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 방을 눌러도 들어가요</p>
+    <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 바닥을 누르면 그리로 걸어가요</p>
 
     <div class="credit" id="credit" hidden>
       <p id="creditCat" hidden>고양이 모델 <a href="https://github.com/Vuena/free-low-poly-animals-cc0" target="_blank" rel="noopener">Vuena</a> · CC0</p>
@@ -1783,7 +1783,7 @@ async function start(THREE) {
   let shorts = FALLBACK_SHORTS;
 
   const islet = new THREE.Group();
-  islet.position.set(-43, 0, 31);
+  islet.position.set(-30.0, -0.48, 21.6);
   islet.rotation.y = Math.atan2(43, -31);   // 화면이 홀 쪽을 바라보게
   islet.scale.setScalar(1.25);
   scene.add(islet);
@@ -1813,6 +1813,15 @@ async function start(THREE) {
   isletSign.scale.set(5.4, 1.68, 1);
   isletSign.position.set(0, 6.3, 0.1);
   islet.add(isletSign);
+  /* 홀에서 섬까지 디딤돌 다리 — 걸어서 건너갈 수 있게 */
+  const ISLET_C = new THREE.Vector2(islet.position.x, islet.position.z);
+  const bridgeDir = ISLET_C.clone().normalize();
+  for (let i = 0; i < 9; i++) {
+    const f = 17.2 + i * 1.55;
+    const px = bridgeDir.x * f, pz = bridgeDir.y * f;
+    add(island, GEO.cylLow, 0xf7efdd, [px, GROUND - 0.06, pz], [1.05, 0.16, 1.05]);
+  }
+
   /* 클릭 영역 */
   const isletHit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 6.4, 1.6), new THREE.MeshBasicMaterial({ visible: false }));
   isletHit.position.set(0, 3.6, 0.2);
@@ -1955,7 +1964,11 @@ async function start(THREE) {
     const hits = ray.intersectObjects(targets, false);
     if (!hits.length) { walkTo(cx, cy); return; }
     const h = hits[0].object;
-    if (h.userData.shorts) { openShorts(); return; }
+    if (h.userData.shorts) {
+      const far = Math.hypot(player.pos.x - ISLET_C.x, player.pos.z - ISLET_C.y);
+      if (far > ISLET_R + 3) { showToast('쉬어가는 섬은 다리를 걸어가서 눌러야 열려요'); return; }
+      openShorts(); return;
+    }
     if (h.userData.room) { walkToRoom(h.userData.room); return; }
     if (h.userData.action === 'music') toggleMusic();
   }
@@ -2237,10 +2250,45 @@ async function start(THREE) {
   /* ══════════════════════════════════════════════════════════════
      이동·충돌
      ══════════════════════════════════════════════════════════════ */
+  const ISLET_R = 10.2;          // 섬 잔디 위를 걸을 수 있는 반지름
+  const BRIDGE_W = 2.0;          // 다리 폭(중심에서)
+  function onIsletOrBridge(x, z) {
+    const ix = x - ISLET_C.x, iz = z - ISLET_C.y;
+    if (Math.hypot(ix, iz) <= ISLET_R) return true;
+    /* 다리: 홀 가장자리(반지름 18) → 섬 중심 선분에서 BRIDGE_W 안쪽 */
+    const ax = bridgeDir.x * 18, az = bridgeDir.y * 18;
+    const vx = ISLET_C.x - ax, vz = ISLET_C.y - az;
+    const wx = x - ax, wz = z - az;
+    const len2 = vx * vx + vz * vz || 1;
+    let t = (wx * vx + wz * vz) / len2;
+    t = Math.max(0, Math.min(1, t));
+    const cx = ax + vx * t, cz = az + vz * t;
+    return Math.hypot(x - cx, z - cz) <= BRIDGE_W;
+  }
   function collide(px, pz) {
-    /* 홀 밖으로 나가지 않게 */
+    /* 홀·섬·다리 밖으로는 나가지 않게 */
     const d = Math.hypot(px, pz);
-    if (d > HALL_R) { px = (px / d) * HALL_R; pz = (pz / d) * HALL_R; }
+    if (d > HALL_R && !onIsletOrBridge(px, pz)) {
+      /* 홀 원·섬 원·다리 선분 중 가장 가까운 곳으로 밀어 넣는다 */
+      let bestX = (px / (d || 1)) * HALL_R, bestZ = (pz / (d || 1)) * HALL_R;
+      let bestD = Math.hypot(px - bestX, pz - bestZ);
+      const ix = px - ISLET_C.x, iz = pz - ISLET_C.y, id = Math.hypot(ix, iz) || 1;
+      const sx = ISLET_C.x + (ix / id) * ISLET_R, sz = ISLET_C.y + (iz / id) * ISLET_R;
+      const sd = Math.hypot(px - sx, pz - sz);
+      if (sd < bestD) { bestD = sd; bestX = sx; bestZ = sz; }
+      const ax = bridgeDir.x * 18, az = bridgeDir.y * 18;
+      const vx = ISLET_C.x - ax, vz = ISLET_C.y - az;
+      let t = ((px - ax) * vx + (pz - az) * vz) / (vx * vx + vz * vz || 1);
+      t = Math.max(0, Math.min(1, t));
+      const bx = ax + vx * t, bz = az + vz * t;
+      const bd = Math.hypot(px - bx, pz - bz);
+      if (bd - BRIDGE_W < bestD) {
+        const k = (bd ? (BRIDGE_W / bd) : 0);
+        bestX = bx + (px - bx) * Math.min(1, k);
+        bestZ = bz + (pz - bz) * Math.min(1, k);
+      }
+      px = bestX; pz = bestZ;
+    }
     /* 벽 조각과의 충돌 */
     for (let i = 0; i < walls.length; i++) {
       const w = walls[i];
@@ -2302,8 +2350,8 @@ async function start(THREE) {
       } else {
         const sp = Math.min(9, dist * 3.4 + 2.2);
         const step = Math.min(dist, sp * dt);
-        player.pos.x += (dx / dist) * step;
-        player.pos.z += (dz / dist) * step;
+        const cA = collide(player.pos.x + (dx / dist) * step, player.pos.z + (dz / dist) * step);
+        player.pos.x = cA[0]; player.pos.z = cA[1];
         player.yaw = Math.atan2(dx, dz);
       }
       /* 걸어가는 동안 카메라가 따라 돈다 */
@@ -2372,7 +2420,8 @@ async function start(THREE) {
       /* 카메라가 홀 밖(난간 너머)으로 나가면 플레이어 쪽으로 당긴다 */
       const maxR = 17.8;
       const cd = Math.hypot(desired.x, desired.z);
-      if (cd > maxR) {
+      const playerInHall = Math.hypot(player.pos.x, player.pos.z) < 17.5;
+      if (playerInHall && cd > maxR) {
         const ox = player.pos.x, oz = player.pos.z;
         const dx = desired.x - ox, dz = desired.z - oz;
         const a = dx * dx + dz * dz;
