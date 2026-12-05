@@ -693,11 +693,19 @@ async function start(THREE) {
     loadProp(name).then(src => {
       const root = src.clone(true);
       root.scale.set(sx, sy, sz);
-      if (opt.tint) {
+      if (opt.tint || opt.paint) {
+        /* 색만 바꿔 쓰는 자리는 재질을 복제해 이 자리만 다른 색으로 */
         root.traverse(o => {
           if (!o.isMesh || !o.material) return;
-          o.material = o.material.clone();
-          if (o.material.color) o.material.color.multiply(new THREE.Color(opt.tint));
+          const fix = (m) => {
+            let out = m;
+            const hex = opt.paint && m.name !== undefined ? opt.paint[m.name] : undefined;
+            if (hex !== undefined) { out = out.clone(); out.color.setHex(hex); }
+            else if (opt.tint && out === m) { out = out.clone(); }
+            if (opt.tint && out.color) out.color.multiply(new THREE.Color(opt.tint));
+            return out;
+          };
+          o.material = Array.isArray(o.material) ? o.material.map(fix) : fix(o.material);
         });
       }
       holder.add(root);
@@ -709,6 +717,32 @@ async function start(THREE) {
       holder.visible = false;
     });
     return holder;
+  }
+
+  /* 책장 모델의 빈 선반에 책을 꽂는다 (선반 높이는 모델 실측값 × 배율) */
+  function addBooks(holder, s = 0.55) {
+    const cols = [0xc9604f, 0xe0a13c, 0x5f8f7a, 0x4f6f9c, 0xa8719c, 0xd7b26a, 0x8d6e58];
+    const levels = [0.61, 1.24, 1.87, 2.5];   // 모델 안 선반 윗면 높이(1배 기준)
+    const innerW = 0.5;
+    const items = [];
+    levels.forEach((ly, li) => {
+      let x = -innerW;
+      while (x < innerW - 0.05) {
+        const w = 0.045 + Math.random() * 0.04;
+        const h = 0.16 + Math.random() * 0.08;
+        items.push({ x: x + w / 2, y: ly * s + h / 2, w, h, c: cols[(li * 5 + items.length * 3) % cols.length] });
+        x += w + 0.008;
+      }
+    });
+    const im = new THREE.InstancedMesh(GEO.box, new THREE.MeshLambertMaterial(), items.length);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), col = new THREE.Color();
+    items.forEach((bk, i) => {
+      m4.compose(v.set(bk.x, bk.y, 0), q, new THREE.Vector3(bk.w, bk.h, 0.16));
+      im.setMatrixAt(i, m4);
+      im.setColorAt(i, col.set(bk.c));
+    });
+    im.instanceMatrix.needsUpdate = true;
+    holder.add(im);
   }
 
   /* ── 바다 ── */
@@ -839,7 +873,7 @@ async function start(THREE) {
   }
   [[-6.0, 6.2, 0.45], [6.0, 6.2, -0.45]].forEach((b, i) => {
     const old = bench(b[0], b[1], b[2]);
-    propMesh(i ? 'bench_2' : 'bench_1', island, {
+    propMesh('bench_1', island, {
       x: b[0], y: 1.1, z: b[1], sx: 3.4, sy: 2.2, sz: 2.2, ry: b[2] + Math.PI, old: [old]
     });
   });
@@ -1042,11 +1076,12 @@ async function start(THREE) {
     add(g, GEO.box, 0xd8c3a4, [0, 0.04, D / 2 + 1.0], [2.0, 0.06, 0.9]);
 
     /* 문: 3D 문 모델을 안쪽으로 열어 둔다 (모델이 늦으면 지금처럼 트인 문) */
-    propMesh('door_1', g, { x: -doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: -1.25 });
-    propMesh('door_1', g, { x: doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: Math.PI + 1.25 });
+    propMesh('door_1', g, { x: -doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: -1.25, paint: { White: 0xf1e4cd } });
+    propMesh('door_1', g, { x: doorW / 2, y: 0, z: D / 2 - 0.02, s: 0.55, ry: Math.PI + 1.25, paint: { White: 0xf1e4cd } });
     /* 앞벽 창문도 모델로 (밖에서 집처럼 보이게) */
-    propMesh('window_1', g, { x: -2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15 });
-    propMesh('window_1', g, { x: 2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15 });
+    const winPaint = { Glass: 0x9fcde8, White: 0xfdf6e6 };
+    propMesh('window_1', g, { x: -2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15, paint: winPaint });
+    propMesh('window_1', g, { x: 2.55, y: 1.72, z: D / 2 + 0.19, s: 1.15, paint: winPaint });
 
     roomObjs[def.key] = { def, group: g, yaw, W, D, H, sign, hit, light: null, musicId: null };
 
@@ -1449,7 +1484,7 @@ async function start(THREE) {
     g.add(winLight);
     /* 소파 (왼쪽 벽) */
     const sofa = makeSofa(g, -2.55, 1.0, Math.PI / 2, 0xd9c3a8);
-    propMesh('couch_large', g, { x: -2.55, y: 0.02, z: 1.0, s: 0.4, ry: Math.PI / 2, old: [sofa] });
+    propMesh('couch_large', g, { x: -2.55, y: 0.02, z: 1.0, s: 0.4, ry: Math.PI / 2, old: [sofa], paint: { DarkRed: 0xcfae8c, Red: 0xdcc0a2 } });
     /* 협탁 + 찻잔 + 스탠드 */
     const table = makeTable(g, -1.35, 2.75, 0.85, 0.55);
     propMesh('nightstand', g, { x: -1.35, y: 0, z: 2.75, s: 0.78, ry: -0.35, old: [table] });
@@ -1458,11 +1493,11 @@ async function start(THREE) {
     propMesh('lamp_floor', g, { x: -3.55, y: 0, z: -2.7, s: 1.0, ry: 0.7, onReady: () => hideMeshes(lamp.group) });
     /* 책장 (오른쪽 벽) */
     const shelf = makeShelf(g, 3.85, -0.6, -Math.PI / 2, 3);
-    propMesh('bookshelf', g, { x: 3.85, y: 0, z: -0.6, s: 0.55, ry: -Math.PI / 2, old: [shelf] });
+    propMesh('bookshelf', g, { x: 3.85, y: 0, z: -0.6, s: 0.55, ry: -Math.PI / 2, old: [shelf], paint: { White: 0xc9a87c }, onReady: (r, h) => addBooks(h, 0.55) });
     /* 화분 두 개 */
     const cp1 = makePlant(g, 3.45, 2.9, 1.05, 0xc98f74);
     const cp2 = makePlant(g, -3.5, -3.2, 0.8, 0xb98a6a);
-    propMesh('houseplant_8', g, { x: 3.45, y: 0, z: 2.9, s: 1.1, old: [cp1] });
+    propMesh('houseplant_7', g, { x: 3.45, y: 0, z: 2.9, s: 1.4, old: [cp1] });
     propMesh('houseplant_6', g, { x: -3.5, y: 0, z: -3.2, s: 1.25, ry: 1.6, old: [cp2] });
     /* 벽 액자·선반 소품 */
     makeFrame(g, -4.2, 2.0, -1.4, Math.PI / 2, 0.55, 0.72);
@@ -1498,7 +1533,7 @@ async function start(THREE) {
     /* 러그 */
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), mat(0xf2dfc6));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0.2, 0.035, 0.2); g.add(rug);
-    propMesh('carpet_round', g, { x: 0.2, y: 0.045, z: 0.2, s: 1.85, ry: 0.4, old: [rug] });
+    propMesh('carpet_round', g, { x: 0.2, y: 0.045, z: 0.2, s: 1.85, ry: 0.4, old: [rug], paint: { DarkRed: 0xe6cbb0, LightOrange: 0xf3e2cc } });
     /* 장난감 쥐 */
     add(g, GEO.sphLow, 0xb7b0a6, [-1.0, 0.14, 1.9], [0.26, 0.18, 0.38]);
     /* 창밖 눈이 방 안으로 잠깐 흩날린다 */
@@ -1817,7 +1852,7 @@ async function start(THREE) {
     add(g, GEO.box, 0xe9d3b8, [0.9, 0.06, -2.6], [2.0, 0.14, 1.3]);
     const rug = new THREE.Mesh(new THREE.CircleGeometry(2.2, 24), mat(0xf5e3c8));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.035, 0.3); g.add(rug);
-    propMesh('carpet_round', g, { x: 0, y: 0.045, z: 0.3, s: 1.75, ry: 1.1, old: [rug] });
+    propMesh('carpet_round', g, { x: 0, y: 0.045, z: 0.3, s: 1.75, ry: 1.1, old: [rug], paint: { DarkRed: 0xdcc0a4, LightOrange: 0xf0dfc8 } });
     /* 화분 + 액자 */
     const gp1 = makePlant(g, 3.5, 2.9, 0.95, 0xb98a6a);
     const gp2 = makePlant(g, -3.4, -3.3, 0.75, 0xb98a6a);
@@ -1904,7 +1939,7 @@ async function start(THREE) {
     propMesh('lamp_floor', g, { x: -3.5, y: 0, z: -2.4, s: 1.1, ry: 1.2, onReady: () => hideMeshes(lamp.group) });
     /* 책장 (오른쪽 벽) */
     const zshelf = makeShelf(g, 3.9, -0.4, -Math.PI / 2, 3);
-    propMesh('bookshelf', g, { x: 3.9, y: 0, z: -0.4, s: 0.55, ry: -Math.PI / 2, old: [zshelf] });
+    propMesh('bookshelf', g, { x: 3.9, y: 0, z: -0.4, s: 0.55, ry: -Math.PI / 2, old: [zshelf], paint: { White: 0x8f7a62 }, onReady: (r, h) => addBooks(h, 0.55) });
     /* 협탁 + 찻잔 */
     const ztbl = makeTable(g, -1.1, 2.7, 0.8, 0.52, 0x8a7156);
     propMesh('nightstand', g, { x: -1.1, y: 0, z: 2.7, s: 0.72, ry: 0.12, old: [ztbl] });
@@ -1913,7 +1948,7 @@ async function start(THREE) {
     const zp1 = makePlant(g, 3.45, 2.95, 1.0, 0x9a7a63);
     const zp2 = makePlant(g, -3.45, -3.2, 0.8, 0x8a6a52);
     propMesh('houseplant_3', g, { x: 3.45, y: 0, z: 2.95, s: 1.55, old: [zp1] });
-    propMesh('houseplant_8', g, { x: -3.45, y: 0, z: -3.2, s: 0.85, ry: 2.4, old: [zp2] });
+    propMesh('houseplant_1', g, { x: -3.45, y: 0, z: -3.2, s: 1.2, ry: 2.4, old: [zp2] });
     /* 바구니·담요 */
     add(g, GEO.cylLow, 0x9a7a55, [2.6, 0.2, 2.9], [0.4, 0.4, 0.4]);
     add(g, GEO.box, 0xd8c3a4, [2.6, 0.44, 2.9], [0.55, 0.12, 0.55]);
