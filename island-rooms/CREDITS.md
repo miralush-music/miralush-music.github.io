@@ -24,10 +24,23 @@
 
 ## 3D 동물 모델
 
-- **고양이** — Vuena, 「Free Low-Poly Animals」 cat, CC0 1.0 (퍼블릭 도메인) · https://github.com/Vuena/free-low-poly-animals-cc0 · 파일 `assets/models/cat_vuena.glb` (7,188 tri, LOD0)
-- **강아지** — Quaternius, 「Cube World Kit」 Dog, CC0 1.0 (퍼블릭 도메인) · https://poly.pizza/m/2kUk0QqpCg (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · 파일 `assets/models/dog_quaternius_cubeworld.glb` (3,604 tri)
+방마다 네 마리가 서로 다른 모델입니다. 모두 CC0 1.0(퍼블릭 도메인)이라 상업적 이용·수정·재배포가 가능하고 출처 표기는 의무가 아니지만, 페이지 아래와 이 파일에 밝혀 둡니다.
 
-같은 파일을 복제(SkeletonUtils.clone)해 마리마다 털색·크기·걸음 빠르기만 달리해 씁니다.
+### 고양이 방 (`assets/models/`)
+
+- **줄무늬 새끼고양이(방석에 앉음)** — Vuena, 「Free Low-Poly Animals」 cat, CC0 1.0 · https://github.com/Vuena/free-low-poly-animals-cc0 · `cat_vuena.glb` (942 KB, 7,188 tri, LOD0/LOD1 동봉)
+- **오렌지 태비(치비)** — Quaternius, Cat, CC0 1.0 · https://poly.pizza/m/2f54vbV0In · `cat_quaternius_chibi.glb` (112 KB)
+- **회색 블록 고양이** — Quaternius, 「Cube World Kit」 Cat, CC0 1.0 · https://poly.pizza/m/qKICY6xla2 (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · `cat_quaternius_cubeworld.glb` (239 KB)
+- **알록달록 블록 고양이** — Kenney, 「Cube Pets」 Animal Cat, CC0 1.0 · https://kenney.nl/assets/cube-pets · `cat_kenney_cubepets.glb` (165 KB)
+
+### 강아지 방 (`assets/models/`)
+
+- **갈색 블록 강아지** — Quaternius, 「Cube World Kit」 Dog, CC0 1.0 · https://poly.pizza/m/2kUk0QqpCg (원본 팩 https://quaternius.com/packs/cubeworldkit.html) · `dog_quaternius_cubeworld.glb` (297 KB, 3,604 tri)
+- **시바** — Quaternius, Shiba Inu, CC0 1.0 · https://poly.pizza/m/y4wdQpg767 (「Animated Animal Pack」) · `dog_quaternius_shiba.glb` (851 KB)
+- **허스키** — Quaternius, Husky, CC0 1.0 · https://poly.pizza/m/wcWiuEqwzq (「Animated Animal Pack」) · `dog_quaternius_husky.glb` (928 KB)
+- **퍼그(밥그릇 앞)** — Quaternius, Pug, CC0 1.0 · https://poly.pizza/m/1gXKv15ik8 (「Farm Animal Pack」) · `dog_quaternius_pug.glb` (147 KB)
+
+모델은 모델마다 한 번만 내려받아 복제(SkeletonUtils.clone)해 쓰고, 배율·발끝 높이·걸음 빠르기·애니메이션 클립만 자리마다 다르게 줍니다.
 
 ## 명상 방 음악 (`audio/`)
 
