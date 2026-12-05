@@ -20,8 +20,8 @@
 :root{
   /* 밤하늘: 강제 다크모드가 색을 뒤집지 않도록 dark 를 분명히 선언한다 */
   color-scheme:dark;
-  --bg:#03050c;
-  --bg-2:#070b18;
+  --bg:#01020a;
+  --bg-2:#04060f;
   --ink:#f6f1e6;
   --ink-2:#e2dbcd;
   --muted:#b9b2c6;
@@ -40,10 +40,10 @@ body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
   line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   background-image:
-    radial-gradient(120% 70% at 50% -8%,#0d1633 0%,rgba(13,22,51,0) 56%),
-    radial-gradient(80% 50% at 100% 8%,rgba(18,46,68,.40) 0%,rgba(18,46,68,0) 58%),
-    radial-gradient(80% 50% at 0% 30%,rgba(36,22,54,.34) 0%,rgba(36,22,54,0) 60%),
-    linear-gradient(180deg,#04060f 0%,#03050c 42%,#020309 100%);
+    radial-gradient(95% 62% at 50% -8%,#060a1a 0%,rgba(6,10,26,0) 56%),
+    radial-gradient(80% 50% at 100% 8%,rgba(18,46,68,.14) 0%,rgba(18,46,68,0) 58%),
+    radial-gradient(80% 50% at 0% 30%,rgba(36,22,54,.12) 0%,rgba(36,22,54,0) 60%),
+    linear-gradient(180deg,#02040a 0%,#01020a 42%,#000206 100%);
   background-attachment:fixed;
 }
 img{max-width:100%}
@@ -53,7 +53,7 @@ button{font-family:inherit}
 .only-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ── 배경: 오로라 띠 ── */
-.aurora{position:fixed;inset:-10% -10% 0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(56px);opacity:.32}
+.aurora{position:fixed;inset:-10% -10% 0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(56px);opacity:.18}
 .aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;will-change:transform}
 .aurora .a1{
   left:-14%;top:6%;width:112vw;height:30vh;transform:rotate(-9deg);
@@ -229,9 +229,9 @@ h1.wordmark span{
   position:relative;z-index:2;height:clamp(400px,52vh,560px);
   overflow:hidden;isolation:isolate;
   background:
-    radial-gradient(58% 46% at 46% 46%,rgba(38,54,110,.42) 0%,rgba(38,54,110,0) 70%),
-    radial-gradient(40% 34% at 74% 76%,rgba(44,86,120,.34) 0%,rgba(44,86,120,0) 72%),
-    radial-gradient(40% 40% at 18% 60%,rgba(72,50,104,.34) 0%,rgba(72,50,104,0) 70%),
+    radial-gradient(58% 46% at 46% 46%,rgba(38,54,110,.13) 0%,rgba(38,54,110,0) 70%),
+    radial-gradient(40% 34% at 74% 76%,rgba(44,86,120,.11) 0%,rgba(44,86,120,0) 72%),
+    radial-gradient(40% 40% at 18% 60%,rgba(72,50,104,.11) 0%,rgba(72,50,104,0) 70%),
     linear-gradient(180deg,rgba(6,9,20,0) 0%,rgba(6,9,20,.35) 78%,rgba(6,9,20,.7) 100%);
 }
 .map .field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -242,8 +242,8 @@ h1.wordmark span{
 }
 /* 은은한 성운 두 덩이 — 별밭에 깊이를 준다 */
 .map .field .neb{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}
-.map .field .neb.n1{left:-8%;top:-16%;width:56%;height:92%;background:radial-gradient(circle at 50% 50%,rgba(74,100,196,.22) 0%,rgba(74,100,196,.08) 44%,rgba(74,100,196,0) 72%)}
-.map .field .neb.n2{right:-6%;bottom:-22%;width:50%;height:86%;background:radial-gradient(circle at 50% 50%,rgba(128,80,166,.20) 0%,rgba(128,80,166,.07) 46%,rgba(128,80,166,0) 74%)}
+.map .field .neb.n1{left:-8%;top:-16%;width:56%;height:92%;background:radial-gradient(circle at 50% 50%,rgba(74,100,196,.12) 0%,rgba(74,100,196,.05) 44%,rgba(74,100,196,0) 72%)}
+.map .field .neb.n2{right:-6%;bottom:-22%;width:50%;height:86%;background:radial-gradient(circle at 50% 50%,rgba(128,80,166,.10) 0%,rgba(128,80,166,.04) 46%,rgba(128,80,166,0) 74%)}
 /* ── 북극성(미라러시)을 축으로 나머지 별자리가 아주 천천히 돈다 ──
    회전축을 미라러시 별 자리에 두었으므로 미라러시는 제자리에 머문다 */
 .skyrot{position:absolute;inset:0}
@@ -310,7 +310,7 @@ h1.wordmark span{
 .map.dragging .world{cursor:grabbing}
 .map svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .map svg.lines path.base{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.5}
-.map svg.lines path.halo{fill:none;stroke-width:3.4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.12}
+.map svg.lines path.halo{fill:none;stroke-width:3.4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.20}
 .star{
   position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:0;padding:0;border:0;background:none;
   transform:translate(-50%,-50%);overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;
@@ -318,8 +318,8 @@ h1.wordmark span{
 .star .dot{
   position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);border-radius:50%;
   transform:translate(-50%,-50%);
-  background:radial-gradient(circle,#ffffff 0 32%,var(--c) 50%,rgba(255,255,255,0) 76%);
-  box-shadow:0 0 12px 3px var(--soft),0 0 32px 9px var(--soft),0 0 64px 20px rgba(255,255,255,.05);
+  background:radial-gradient(circle,#ffffff 0 40%,var(--c) 56%,rgba(255,255,255,0) 78%);
+  box-shadow:0 0 3px 1px rgba(255,255,255,.85),0 0 10px 2px var(--soft),0 0 26px 7px var(--soft);
   animation:twinkle 7s ease-in-out infinite;animation-delay:var(--tw,0s);
 }
 .star .lbl{
@@ -356,7 +356,7 @@ h1.wordmark span{
 /* 쉼표의 작은 쇼츠 별: 어느 채널 쇼츠인지 이름만 작게 */
 .star.mini .lbl{top:calc(50% + var(--d) / 2 + 4px)}
 .star.mini .lbl b{font-size:9.5px;font-weight:500;color:#f6ecd8;letter-spacing:.02em}
-@keyframes twinkle{0%,100%{opacity:.88}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.94}50%{opacity:1}}
 @keyframes pulse{0%,100%{box-shadow:0 0 12px 3px var(--soft),0 0 30px 8px var(--soft)}50%{box-shadow:0 0 18px 6px var(--soft),0 0 54px 18px var(--soft)}}
 .cname{
   position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
