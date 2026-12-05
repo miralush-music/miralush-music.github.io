@@ -1160,6 +1160,7 @@ async function start(THREE) {
       slot.clipName = clip.name;
     }
     slot.mixer = mixer;
+    slot.anims = asset.gltf.animations;
     slot.tris = Math.round(tris);
     slot.ms = asset.ms;
     slot.url = asset.url;
@@ -1172,6 +1173,20 @@ async function start(THREE) {
       anims.push({ kind: 'animal', slot, t: slot.phase, speed: slot.speed });
     }
     revealCredit(key);
+  }
+
+  /* 걷다가 서거나 다시 걸을 때 클립을 부드럽게 바꾼다 (idle·sit·먹기 등) */
+  function playClip(slot, names) {
+    if (!slot.mixer || !slot.anims || !slot.anims.length) return;
+    const clip = pickClip(slot.anims, names);
+    if (!clip || slot.clipName === clip.name) return;
+    const next = slot.mixer.clipAction(clip);
+    next.reset();
+    next.setLoop(THREE.LoopRepeat, Infinity);
+    next.play();
+    if (slot.action && slot.action !== next) slot.action.crossFadeTo(next, 0.45, false);
+    slot.action = next;
+    slot.clipName = clip.name;
   }
 
   function tintMaterial(m, tint) {
@@ -1964,11 +1979,28 @@ async function start(THREE) {
         if (!reduce) {
           const s = a.slot;
           if (!s.still && s.curve) {
-            a.t = (a.t + a.speed * dt) % 1;
-            const p = s.curve.getPointAt(a.t);
-            const p2 = s.curve.getPointAt((a.t + 0.01) % 1);
-            s.holder.position.set(p.x, 0, p.z);
-            s.holder.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
+            /* 천천히 걷다가 한참 서 있고(가끔 앉기·먹기), 다시 걷는다 */
+            if (s.walkLeft === undefined) { s.walkLeft = 6 + s.phase * 9; s.pauseLeft = 0; }
+            if (s.pauseLeft > 0) {
+              s.pauseLeft -= dt;
+              if (s.pauseLeft <= 0) playClip(s, s.clips);          /* 다시 걷기 */
+            } else {
+              a.t = (a.t + a.speed * dt) % 1;
+              const p = s.curve.getPointAt(a.t);
+              const p2 = s.curve.getPointAt((a.t + 0.01) % 1);
+              s.holder.position.set(p.x, 0, p.z);
+              s.holder.rotation.y = Math.atan2(p2.x - p.x, p2.z - p.z);
+              s.walkLeft -= dt;
+              if (s.walkLeft <= 0) {
+                s.walkLeft = 8 + Math.random() * 8;
+                s.pauseLeft = 2.5 + Math.random() * 4.5;
+                /* 서 있는 동안: 고양이는 앉기·그루밍, 강아지는 앉아 쉬기·먹기 */
+                const rest = (s.key === 'cat')
+                  ? ['idle', 'sit', 'idle_alt', 'eat']
+                  : ['Idle', 'Idle', 'Idle_Eating'];
+                playClip(s, [rest[Math.floor(Math.random() * rest.length)]]);
+              }
+            }
           }
           if (s.mixer) s.mixer.update(dt);
         }
@@ -2057,6 +2089,8 @@ async function start(THREE) {
       tris: slot.tris,
       loadMs: slot.ms,
       url: slot.url,
+      walkLeft: slot.walkLeft === undefined ? null : +slot.walkLeft.toFixed(1),
+      pauseLeft: slot.pauseLeft === undefined ? null : +slot.pauseLeft.toFixed(1),
       credit: !$('#credit').hidden
     };
   }
