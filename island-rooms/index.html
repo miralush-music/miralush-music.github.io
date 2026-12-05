@@ -1966,7 +1966,15 @@ async function start(THREE) {
     const h = hits[0].object;
     if (h.userData.shorts) {
       const far = Math.hypot(player.pos.x - ISLET_C.x, player.pos.z - ISLET_C.y);
-      if (far > 8.2) { showToast('다리를 걸어 섬 위로 올라가면 화면이 열려요'); return; }
+      if (far > 8.2) {
+        /* 방을 누를 때처럼: 섬까지 걸어가면 화면이 열린다 */
+        const tx = ISLET_C.x + (player.pos.x - ISLET_C.x) * 0.45;
+        const tz = ISLET_C.y + (player.pos.z - ISLET_C.y) * 0.45;
+        const p2 = collide(tx, tz);
+        auto = { pts: [[p2[0], p2[1]]], i: 0, arrive: () => { if (isletArmed) { isletArmed = false; openShorts(); } } };
+        hideHint();
+        return;
+      }
       openShorts(); return;
     }
     if (h.userData.room) { walkToRoom(h.userData.room); return; }
