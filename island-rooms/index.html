@@ -5516,18 +5516,26 @@ async function start(THREE) {
     const g = new THREE.Group();
     g.position.set(x, y, z);
     g.scale.setScalar(s);
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.056, 0.13, 16, 1, true),
-      new THREE.MeshStandardMaterial({ color: 0xf3e6cd, roughness: 0.35, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
-    glass.position.y = 0.065; g.add(glass);
-    const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.048, 0.09, 14),
-      new THREE.MeshStandardMaterial({ color: 0xf7ecd6, roughness: 0.85 }));
-    wax.position.y = 0.05; g.add(wax);
-    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd08a }));
-    flame.scale.set(1, 1.5, 1);
-    flame.position.y = 0.135;
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.056, 0.1, 16, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xf6ead4, roughness: 0.3, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+    glass.position.y = 0.05; g.add(glass);
+    const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.048, 0.07, 14),
+      new THREE.MeshStandardMaterial({ color: 0xf9eeda, roughness: 0.85 }));
+    wax.position.y = 0.04; g.add(wax);
+    /* 심지와 불꽃 — 잔 위로 올라와 밤에 또렷이 보이게 */
+    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 5),
+      new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 1 }));
+    wick.position.y = 0.085; g.add(wick);
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffd493 }));
+    flame.scale.set(1, 1.9, 1);
+    flame.position.y = 0.125;
     g.add(flame);
-    const glow = glowSprite(g, 0, 0.14, 0.02, 0.8, 0xffc07a, 0.3);
-    glow.userData.base = 0.3;
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.016, 6, 5), new THREE.MeshBasicMaterial({ color: 0xfff4d0 }));
+    core.scale.set(1, 1.6, 1);
+    core.position.y = 0.12;
+    g.add(core);
+    const glow = glowSprite(g, 0, 0.13, 0.02, 1.0, 0xffc07a, 0.34);
+    glow.userData.base = 0.34;
     anims.push({ kind: 'flicker', mesh: flame, base: 0.026, phase: Math.random() * 6.28 });
     parent.add(g);
     return { group: g, glow, flame };
