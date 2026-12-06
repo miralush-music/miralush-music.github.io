@@ -137,7 +137,9 @@ h1.island-title span{display:block;font-size:.72em;letter-spacing:.28em;text-ind
 .sea-lines .sw:nth-child(2n){animation-duration:16s;animation-direction:alternate-reverse}
 @keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
 .sea-deck{position:absolute;inset:0}
-.isles{position:absolute;inset:0}
+.isles{position:absolute;inset:0;animation:mapIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mapIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.isles{animation:none}}
 #boats{position:absolute;inset:0;pointer-events:none}
 
 /* 섬 */
@@ -155,7 +157,7 @@ h1.island-title span{display:block;font-size:.72em;letter-spacing:.28em;text-ind
 .isle:hover .isle-art,.isle:focus-visible .isle-art{filter:drop-shadow(0 22px 18px rgba(3,44,68,.32))}
 .isle-tag{
   display:inline-flex;flex-direction:column;align-items:center;margin-top:-4px;
-  background:#ffffff;color:#0d3350;border:1px solid rgba(13,51,80,.12);
+  background:linear-gradient(180deg,#ffffff,#fbfdff);color:#0d3350;border:1px solid rgba(13,51,80,.12);
   border-radius:12px;padding:5px 12px 6px;white-space:nowrap;
   box-shadow:0 8px 18px rgba(5,50,80,.22);
 }

@@ -330,9 +330,12 @@ main{
 /* 소품 목록 */
 .shop li{
   display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:11px;
-  padding:9px 8px;border-radius:14px;transition:background .18s;
+  padding:10px 9px;border-radius:16px;border:1px solid transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(248,252,255,.45));
+  margin-bottom:6px;
+  transition:background .18s,transform .18s,box-shadow .18s,border-color .18s;
 }
-.shop li:hover{background:#f4fafd}
+.shop li:hover{background:#f4fafd;border-color:rgba(30,141,196,.16);box-shadow:0 8px 18px rgba(13,51,80,.07);transform:translateY(-1px)}
 .shop li.placing{background:#e8f6fc;box-shadow:inset 0 0 0 1px rgba(30,141,196,.35)}
 .shop .thumb{
   width:46px;height:46px;border-radius:12px;display:grid;place-items:center;

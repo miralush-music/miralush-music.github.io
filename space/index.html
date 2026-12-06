@@ -404,6 +404,11 @@ body.zooming main{transition:opacity .9s ease;opacity:.15}
 /* 쉼표의 작은 쇼츠 별: 어느 채널 쇼츠인지 이름만 작게 */
 .star.mini .lbl{top:calc(50% + var(--d) / 2 + 4px)}
 .star.mini .lbl b{font-size:9.5px;font-weight:500;color:#f6ecd8;letter-spacing:.02em}
+/* 겹칠 때 장르 줄을 접은 이름표 */
+.star.tinylabel .lbl small{display:none}
+.star.tinylabel .lbl b{font-size:10px;letter-spacing:0}
+/* 별 이름과 겹치는 별자리 묶음 이름은 잠깐 접는다 */
+.cname.lean{display:none}
 @keyframes twinkle{0%,100%{opacity:.94}50%{opacity:1}}
 @keyframes pulse{0%,100%{box-shadow:0 0 12px 3px var(--soft),0 0 30px 8px var(--soft)}50%{box-shadow:0 0 18px 6px var(--soft),0 0 54px 18px var(--soft)}}
 .cname{
@@ -583,10 +588,12 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .map .hint{font-size:10px;bottom:8px}
   .star .dot{transform:translate(-50%,-50%) scale(.88)}
   .lp{left:46%;top:38%;width:96px}
+  /* 좁은 화면에서는 별자리 묶음 이름을 접고, 별 이름만 또렷하게 (장르는 별을 누르면 보인다) */
+  .cname{display:none}
+  .star .lbl small{display:none}
   .star .lbl{font-size:10px}
   .star .lbl small{font-size:8px}
-  .star.main .lbl b{font-size:12px}
-  .strip-play .shell{padding-top:9px;padding-bottom:9px}
+  .star.main .lbl b{font-size:12px}  .strip-play .shell{padding-top:9px;padding-bottom:9px}
   .strip-play .head{margin-bottom:8px}
   .strip-play .head .t small{display:none}
   .cta{font-size:11.5px;padding:7px 14px}
@@ -944,6 +951,54 @@ function renderNorth(){
   host.appendChild(b);
 }
 
+/* ── 이름표가 서로 겹치지 않게 다듬기 (좁은 화면에서 특히) ──
+   · 겹치는 두 이름 중 아래쪽 것을 별 위로 올리고(up),
+   · 그래도 겹치면 장르 줄(small)을 숨겨 한 줄로 만든다. */
+function relaxLabels(){
+  const stars = Array.prototype.slice.call(document.querySelectorAll('#skyrot .star, #layers .star'));
+  if (!stars.length) return;
+  const items = stars.map(el => ({ el: el, lbl: el.querySelector('.lbl') }))
+    .filter(it => it.lbl);
+  items.forEach(it => { it.el.classList.remove('up'); it.el.classList.remove('tinylabel'); });
+  const boxes = () => items.map(it => it.lbl.getBoundingClientRect());
+  /* 이름표끼리 바짝 붙어도 답답하므로 3px 여유를 두고 겹침으로 본다 */
+  const hit = (a, b) => !(a.right + 3 <= b.left || a.left >= b.right + 3 || a.bottom + 3 <= b.top || a.top >= b.bottom + 3);
+  let bs = boxes();
+  /* 1) 아래쪽 이름표를 별 위로 올린다 */
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        if (!hit(bs[i], bs[j])) continue;
+        const t = bs[i].top > bs[j].top ? i : j;
+        if (!items[t].el.classList.contains('up')) {
+          items[t].el.classList.add('up');
+          bs = boxes();
+        }
+      }
+    }
+  }
+  /* 2) 그래도 겹치면 이름표를 작게 (장르 줄 숨김) */
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      if (!hit(bs[i], bs[j])) continue;
+      const t = bs[i].bottom > bs[j].bottom ? i : j;
+      if (!items[t].el.classList.contains('tinylabel')) {
+        items[t].el.classList.add('tinylabel');
+        bs = boxes();
+      }
+    }
+  }
+  /* 3) 별자리 묶음 이름(.cname)이 별 이름과 겹치면 그 묶음 이름만 접는다 */
+  const cnames = Array.prototype.slice.call(document.querySelectorAll('#layers .cname'));
+  cnames.forEach(c => {
+    c.classList.remove('lean');
+    const cb = c.getBoundingClientRect();
+    for (let i = 0; i < items.length; i++) {
+      if (hit(cb, bs[i])) { c.classList.add('lean'); break; }
+    }
+  });
+}
+
 /* ── 배경 별밭: 원반에 별을 뿌려 두고 아주 느리게 돌린다 ── */
 function renderStarsky(){
   const host = $('#starsky');
@@ -1285,6 +1340,9 @@ function snapshotLatest(){
 renderStarsky();
 renderSky();
 renderNorth();
+requestAnimationFrame(relaxLabels);
+/* 글꼴이 늦게 도착하면 이름표 폭이 달라지므로 한 번 더 맞춘다 */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(relaxLabels));
 renderRail();
 renderPl();
 enablePan();
@@ -1292,9 +1350,9 @@ setLatest(snapshotLatest());
 let rt = null;
 addEventListener('resize', () => {
   clearTimeout(rt);
-  rt = setTimeout(() => { renderSky(); renderNorth(); enablePan(); setPan(panX); }, 160);
+  rt = setTimeout(() => { renderSky(); renderNorth(); requestAnimationFrame(relaxLabels); enablePan(); setPan(panX); }, 160);
 }, {passive:true});
-const onNarrow = () => { renderSky(); renderNorth(); enablePan(); setPan(0); };
+const onNarrow = () => { renderSky(); renderNorth(); requestAnimationFrame(relaxLabels); enablePan(); setPan(0); };
 NARROW.addEventListener ? NARROW.addEventListener('change', onNarrow) : NARROW.addListener(onNarrow);
 /* 4시간마다 바뀌는 쉼표 쇼츠: 페이지를 열어 둔 상태에서도 슬롯이 넘어가면 갱신 */
 setInterval(() => {
@@ -1324,6 +1382,7 @@ setInterval(() => {
         if(SHORTS[i]){ SHORTS[i].id = v.id; SHORTS[i].title = v.title; SHORTS[i].url = v.url || ('https://www.youtube.com/shorts/' + v.id); SHORTS[i].date = (v.published || '').slice(0, 10); }
       });
       renderSky();
+      requestAnimationFrame(relaxLabels);
     }
     if(d.updatedAt){
       const t = Date.parse(d.updatedAt);
