@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "ict9OyQ1Utc",
+      "title": "🚌 그냥 틀어놓기만 해도, 출근길마저 포근해지는 음악 | Music for Cozier Commutes | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=ict9OyQ1Utc",
+      "published": "2026-12-06T22:00:21+00:00",
+      "thumb": "https://i.ytimg.com/vi/ict9OyQ1Utc/hq720.jpg"
+    },
+    {
       "id": "FsfCC1oqvwM",
       "title": "☕ 그냥 틀어놓기만 해도, 기다림마저 행복해지는 음악",
       "url": "https://www.youtube.com/watch?v=FsfCC1oqvwM",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=uSbouMn6ycI",
       "published": "2026-12-04T22:00:04+00:00",
       "thumb": "https://i.ytimg.com/vi/uSbouMn6ycI/hq720.jpg"
-    },
-    {
-      "id": "0dwwnyLvkK0",
-      "title": "☕ 그냥 틀어놓기만 해도, 설레는 마음이 반짝이는 음악",
-      "url": "https://www.youtube.com/watch?v=0dwwnyLvkK0",
-      "published": "2026-12-03T22:00:23+00:00",
-      "thumb": "https://i.ytimg.com/vi/0dwwnyLvkK0/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/YHbWbxlP5o4/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-06T10:49:38Z"
+  "updatedAt": "2026-12-06T22:37:47Z"
 }
