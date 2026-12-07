@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "-CdFhsQ33Lg",
+      "title": "🧶 그냥 틀어놓기만 해도, 창가의 저녁마저 따뜻해지는 음악 | Music to Warm Evenings | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=-CdFhsQ33Lg",
+      "published": "2026-12-07T22:00:20+00:00",
+      "thumb": "https://i.ytimg.com/vi/-CdFhsQ33Lg/hq720.jpg"
+    },
+    {
       "id": "ict9OyQ1Utc",
       "title": "🚌 그냥 틀어놓기만 해도, 출근길마저 포근해지는 음악 | Music for Cozier Commutes | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=ict9OyQ1Utc",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=FsfCC1oqvwM",
       "published": "2026-12-05T22:00:17+00:00",
       "thumb": "https://i.ytimg.com/vi/FsfCC1oqvwM/hq720.jpg"
-    },
-    {
-      "id": "uSbouMn6ycI",
-      "title": "☕ 그냥 틀어놓기만 해도, 그리운 마음이 포근해지는 음악",
-      "url": "https://www.youtube.com/watch?v=uSbouMn6ycI",
-      "published": "2026-12-04T22:00:04+00:00",
-      "thumb": "https://i.ytimg.com/vi/uSbouMn6ycI/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/himZDwb9x1I/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-07T10:37:08Z"
+  "updatedAt": "2026-12-07T22:38:38Z"
 }
