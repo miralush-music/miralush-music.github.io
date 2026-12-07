@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b1a">
+<title>쇼츠 섬 광장 — MIRA LUSH SHORTS PLAZA</title>
+<meta name="description" content="밤하늘 아래 일곱 개의 쇼츠 부스와 야외 스크린이 있는 미라러쉬 쇼츠 섬 광장. 부스를 누르면 세로 영화관이 열립니다.">
+<meta property="og:title" content="쇼츠 섬 광장 — MIRA LUSH SHORTS PLAZA">
+<meta property="og:description" content="일곱 개의 쇼츠 부스, 가운데 야외 스크린, 그리고 곧 개봉할 숏 부스.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1026'/%3E%3Ccircle cx='46' cy='17' r='6' fill='%23ffe6b0'/%3E%3Cpath d='M8 30h48v6H8z' fill='%23f6e6c8'/%3E%3Cpath d='M10 36h44l-4 18H14z' fill='%23b8553c'/%3E%3Ccircle cx='22' cy='45' r='3' fill='%23ffe6b0'/%3E%3Ccircle cx='32' cy='45' r='3' fill='%23ffe6b0'/%3E%3Ccircle cx='42' cy='45' r='3' fill='%23ffe6b0'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   쇼츠 섬 광장 · shorts-plaza/index.html
+   그림 0장 — 하늘·별·줄전구·부스·포스터를 모두 CSS/SVG/Canvas 로 그립니다.
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --ink:#f7efe1; --ink-2:#d8cbb7; --muted:#a2958a;
+  --night-0:#04060f; --night-1:#070c1e; --night-2:#0d1637; --night-3:#1a2750;
+  --stone-0:#221d29; --stone-1:#171320;
+  --amber:#ffcf8f; --amber-2:#f2a65a; --ember:#e07b3a;
+  --paper:#f8ecd6;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Nanum Myeongjo","Cormorant Garamond",ui-serif,Georgia,"Times New Roman",serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{
+  margin:0;background:var(--night-0);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- 장면(하늘) ---------- */
+.scene{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:clamp(26px,5vw,54px) 0 0;
+  background:
+    radial-gradient(120% 78% at 50% -8%, #24356e 0%, #16224a 30%, #0b1330 58%, #05080f 88%),
+    var(--night-0);
+}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{
+  position:absolute;right:clamp(10px,3.6vw,64px);top:clamp(4px,1.6vw,22px);
+  width:clamp(42px,6.4vw,92px);aspect-ratio:1;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 36% 32%,#fffdf2 0%,#f8f4e0 42%,#e7e6d4 74%,#cfd4cc 100%);
+  box-shadow:0 0 24px 8px rgba(255,246,214,.28), 0 0 90px 40px rgba(196,214,255,.10);
+}
+.moon::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 64% 34%, rgba(190,197,188,.55) 0 10%, transparent 11%),
+    radial-gradient(circle at 44% 62%, rgba(190,197,188,.42) 0 7%, transparent 8%),
+    radial-gradient(circle at 70% 68%, rgba(190,197,188,.30) 0 5%, transparent 6%);
+}
+.shooting{
+  position:absolute;top:12%;left:8%;width:120px;height:2px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,240,210,.9));
+  filter:drop-shadow(0 0 6px rgba(255,230,180,.9));
+  opacity:0;transform:rotate(18deg);
+  animation:shoot 13s cubic-bezier(.4,.1,.6,.9) infinite;
+}
+.shooting.b{top:26%;left:46%;width:80px;animation-duration:19s;animation-delay:7s}
+@keyframes shoot{
+  0%,88%{opacity:0;transform:translate3d(0,0,0) rotate(18deg)}
+  90%{opacity:.9}
+  96%{opacity:0;transform:translate3d(320px,120px,0) rotate(18deg)}
+  100%{opacity:0}
+}
+/* 줄전구 */
+.wires{position:absolute;left:0;right:0;top:clamp(4px,1.4vw,14px);width:100%;height:clamp(90px,14vw,150px);z-index:1;pointer-events:none;overflow:visible}
+.wires path.wire{fill:none;stroke:rgba(255,226,186,.22);stroke-width:1.1}
+.wires circle.bulb{fill:#ffd79c;filter:drop-shadow(0 0 5px rgba(255,198,120,.95)) drop-shadow(0 0 14px rgba(255,170,90,.45))}
+.wires circle.bulb.g{fill:#ffe8bd}
+@keyframes bulb{
+  0%,100%{opacity:.52}
+  50%{opacity:1}
+}
+
+/* ---------- 머리글 ---------- */
+.hero{position:relative;z-index:2;text-align:center;padding:clamp(40px,7vw,68px) 0 clamp(12px,2.2vw,20px)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#cbb691;
+  padding:6px 14px;border-radius:999px;border:1px solid rgba(255,214,160,.22);
+  background:rgba(10,14,32,.45);backdrop-filter:blur(4px);
+}
+.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+h1{
+  margin:0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(32px,6.4vw,56px);line-height:1.1;letter-spacing:-.01em;
+  color:#fff6e6;text-shadow:0 0 46px rgba(255,190,120,.35),0 2px 30px rgba(0,0,0,.6);
+}
+h1 .thin{font-family:var(--sans);font-weight:200;font-size:.46em;letter-spacing:.06em;color:#d9c7a8;display:block;margin-top:8px}
+.lede{margin:13px auto 0;max-width:min(100%,44em);color:#d3c8b6;font-size:clamp(14px,1.6vw,16.5px);line-height:1.75;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f3e7d3;
+  padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(12,16,36,.55);
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:#8de0a4;box-shadow:0 0 8px #8de0a4;font-style:normal}
+.chip.warm i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+/* ---------- 야외 스크린 ---------- */
+.stage{position:relative;z-index:2;padding:clamp(18px,2.6vw,30px) 0 clamp(20px,4vw,34px)}
+.screen-wrap{position:relative;width:min(880px,100%);margin:0 auto}
+.screen-glow{
+  position:absolute;inset:-8% -14% -18%;z-index:-1;border-radius:50%;
+  background:radial-gradient(60% 60% at 50% 45%,rgba(120,180,255,.16),rgba(20,30,70,0) 70%);
+  filter:blur(14px);
+}
+.screen{
+  position:relative;border-radius:18px;padding:clamp(8px,1.4vw,13px);
+  background:linear-gradient(180deg,#2b2536 0%,#1b1725 55%,#141020 100%);
+  box-shadow:
+    0 40px 80px -34px #000,
+    inset 0 0 0 1px rgba(255,255,255,.09),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 0 0 1px rgba(0,0,0,.5);
+}
+.screen::before{ /* 전구 테두리 — 네 면에 같은 간격으로 */
+  content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:3;
+  background-image:
+    radial-gradient(circle 2.3px at 10px 4.6px, #ffd79c 96%, transparent 100%),
+    radial-gradient(circle 2.3px at 10px 4.6px, #ffd79c 96%, transparent 100%),
+    radial-gradient(circle 2.3px at 4.6px 10px, #ffd79c 96%, transparent 100%),
+    radial-gradient(circle 2.3px at 4.6px 10px, #ffd79c 96%, transparent 100%);
+  background-size:20px 9px, 20px 9px, 9px 20px, 9px 20px;
+  background-position:0 0, 0 100%, 0 0, 100% 0;
+  background-repeat:repeat-x, repeat-x, repeat-y, repeat-y;
+  filter:drop-shadow(0 0 4px rgba(255,190,120,.8));
+  opacity:.92;
+}
+.screen .plate{
+  position:absolute;left:50%;top:-14px;transform:translateX(-50%);z-index:4;
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#e5cfa6;white-space:nowrap;
+  background:#100c18;padding:3px 13px;border-radius:8px 8px 0 0;border:1px solid rgba(255,214,160,.2);border-bottom:0;
+}
+.sc-inner{
+  position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%,#1d2a52 0%,#0b1128 55%,#05070f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 60px rgba(0,0,0,.7);
+}
+.sc-inner img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .5s}
+.sc-inner.noimg img{opacity:0}
+.sc-inner iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,14,.58) 0%,rgba(4,6,14,0) 34%,rgba(4,6,14,.82) 100%)}
+.sc-inner.playing .sc-shade,.sc-inner.playing .sc-cap,.sc-inner.playing .sc-play{opacity:0;visibility:hidden}
+.sc-cap{position:absolute;inset:auto 0 0;padding:clamp(12px,2vw,20px);display:grid;gap:8px;pointer-events:none;transition:opacity .3s}
+.sc-live{align-self:start;justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#ffdcaa;border:1px solid rgba(255,210,150,.42);padding:3px 9px;border-radius:999px}
+.sc-live::before{content:"";width:5px;height:5px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 8px #ff6b5e;animation:blip 2s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+.sc-cap b{font-family:var(--serif);font-weight:700;font-size:clamp(15px,2.3vw,22px);line-height:1.35;color:#fff8ec;text-shadow:0 2px 18px rgba(0,0,0,.9);display:block}
+.sc-play{
+  position:absolute;inset:0;margin:auto;width:clamp(58px,8vw,76px);height:clamp(58px,8vw,76px);border-radius:50%;
+  display:grid;place-items:center;font-size:clamp(18px,2.4vw,22px);color:#2a1606;z-index:2;
+  background:linear-gradient(180deg,#fff4dd,#f0c98d);
+  box-shadow:0 0 0 8px rgba(255,220,170,.12), 0 12px 30px -8px rgba(0,0,0,.8), 0 0 42px rgba(255,190,120,.55);
+  transition:transform .25s, box-shadow .25s;
+}
+.sc-play span{padding-left:4px}
+.sc-play:hover{transform:scale(1.07);box-shadow:0 0 0 12px rgba(255,220,170,.16),0 14px 34px -8px #000,0 0 60px rgba(255,190,120,.7)}
+.sc-bar{display:flex;align-items:center;gap:10px;padding:10px 4px 2px;min-height:34px}
+.sc-dots{display:flex;gap:6px}
+.sc-dots button{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.24);transition:.25s}
+.sc-dots button[aria-current="true"]{width:22px;border-radius:4px;background:var(--amber);box-shadow:0 0 12px rgba(255,207,143,.7)}
+.sc-status{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sc-status.live{color:#9ee0b4}
+.sc-stop{font-size:11.5px;color:#ffd7ae;border:1px solid rgba(255,210,160,.3);border-radius:999px;padding:3px 10px}
+.sc-stand{position:relative;height:clamp(18px,3vw,30px);margin:0 auto;width:min(46%,360px)}
+.sc-stand::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#231d2e,#12101a);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:0 0 6px 6px}
+.sc-stand::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:120%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,110,.28),transparent 72%);filter:blur(3px)}
+
+/* ---------- 지평선 ---------- */
+.horizon{position:relative;z-index:1;margin-top:-6px;line-height:0;pointer-events:none}
+.horizon svg{width:100%;height:clamp(58px,9vw,112px);display:block}
+.horizon .haze{position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(180deg,rgba(255,160,90,0) 0%,rgba(224,123,58,.13) 62%,rgba(255,170,90,.05) 100%)}
+.village circle{fill:#ffcf90;animation:bulb 6s ease-in-out infinite}
+
+/* ---------- 광장 바닥 ---------- */
+.ground{
+  position:relative;padding:clamp(22px,3.4vw,40px) 0 0;
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgba(255,160,90,.10), transparent 62%),
+    linear-gradient(180deg,#1c1826 0%,#211c2a 34%,#15121c 100%);
+}
+.ground::before{ /* 돌바닥 타일 */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,236,214,.055) 0 1px, transparent 1px 78px),
+    repeating-linear-gradient(0deg, rgba(255,236,214,.045) 0 1px, transparent 1px 54px);
+  -webkit-mask:linear-gradient(180deg,transparent 0%,#000 12%,#000 100%);mask:linear-gradient(180deg,transparent 0%,#000 12%,#000 100%);
+}
+.ground::after{ /* 타일 사이 이끼/잔디 결 */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(60% 30% at 12% 22%, rgba(74,110,80,.18), transparent 70%),
+    radial-gradient(50% 26% at 86% 46%, rgba(74,110,80,.14), transparent 70%);
+}
+.ground .wrap{position:relative;z-index:2}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 clamp(18px,3vw,28px)}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(22px,3.4vw,32px);letter-spacing:-.01em;color:#fff3df}
+.sec-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.sec-head .hint-key{font-size:12px;color:#c9b79c;display:flex;gap:6px;align-items:center}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#f0e2cc;background:rgba(255,255,255,.05)}
+
+/* ---------- 부스 ---------- */
+.booths{display:grid;gap:clamp(14px,2vw,20px);grid-template-columns:repeat(4,1fr)}
+.booth{
+  --a:#f2a65a; --a2:#f8e6c4; --deep:#3b2716; --glow:rgba(255,180,110,.42);
+  position:relative;display:block;width:100%;text-align:left;border-radius:14px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.booth .body{
+  display:block;position:relative;border-radius:16px 16px 10px 10px;overflow:hidden;
+  background:linear-gradient(180deg,#2b2334 0%,#1e1928 44%,#171320 100%);
+  box-shadow:
+    0 22px 40px -22px rgba(0,0,0,.95),
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    inset 0 1px 0 rgba(255,255,255,.1);
+  transition:box-shadow .35s, transform .35s;
+}
+.booth .roof{
+  display:block;position:relative;height:clamp(40px,5vw,56px);
+  background:repeating-linear-gradient(90deg,var(--a) 0 20px,var(--a2) 20px 40px);
+  clip-path:polygon(0 100%,11% 0,89% 0,100% 100%);
+  filter:brightness(.9) saturate(.92);
+}
+.booth .roof::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 62%)}
+.booth .garland{
+  position:absolute;left:10%;right:10%;top:calc(clamp(40px,5vw,56px) - 5px);height:6px;z-index:3;
+  background:repeating-radial-gradient(circle 2px at 5px 3px,#ffe0ae 0 2px,transparent 2px 13px);
+  filter:drop-shadow(0 0 5px rgba(255,200,130,.9));opacity:.9;
+}
+.booth .sign{
+  position:relative;z-index:3;display:flex;align-items:center;gap:8px;
+  margin:-12px 9px 0;padding:7px 10px;border-radius:9px;
+  background:linear-gradient(180deg,#fdf3dd,#e9d3ac);color:#2b1c11;
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.8), inset 0 0 0 1px rgba(96,64,30,.28);
+}
+.booth .sign .ico{flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--deep);color:var(--a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.booth .sign .ico svg{width:15px;height:15px}
+.booth .sign .nm{font-weight:800;font-size:13.5px;line-height:1.25;letter-spacing:-.01em;word-break:keep-all}
+.booth .sign .sb{display:block;font-weight:600;font-size:10px;color:#6d5334;letter-spacing:0}
+.booth .win{
+  display:block;position:relative;margin:10px 10px 0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;
+  background:radial-gradient(130% 110% at 50% 0%,#3d2b1c 0%,#1a1420 68%,#0e0a14 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,190,120,.16), inset 0 0 30px rgba(255,150,70,.22);
+}
+.booth .win::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,rgba(255,196,120,.30),transparent 62%)}
+.booth .win .play{
+  position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;z-index:2;
+  display:grid;place-items:center;font-size:11px;color:#2a1606;
+  background:rgba(255,241,214,.94);box-shadow:0 0 20px rgba(255,190,110,.7);
+}
+.booth .win .play span{padding-left:2px}
+.booth .win .tag{
+  position:absolute;left:6px;top:6px;z-index:2;font-size:10px;letter-spacing:.06em;
+  padding:2px 7px;border-radius:999px;background:rgba(8,7,14,.62);color:#ffdfae;
+  border:1px solid rgba(255,205,150,.28);
+}
+.booth .shelf{display:block;height:9px;margin:8px 10px 10px;border-radius:3px;background:linear-gradient(180deg,#5d4029,#2e2014);box-shadow:0 3px 8px -4px #000}
+.booth .hint{
+  position:absolute;left:50%;bottom:-13px;transform:translate(-50%,6px);opacity:0;z-index:4;
+  font-size:11px;color:#2a1606;background:linear-gradient(180deg,#ffeecd,#f3cb92);
+  padding:3px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;
+  box-shadow:0 6px 14px -6px #000;transition:opacity .28s, transform .28s;
+}
+.booth:hover,.booth:focus-visible{transform:translateY(-6px)}
+.booth:hover .body,.booth:focus-visible .body{box-shadow:0 30px 52px -22px #000, inset 0 0 0 1px rgba(255,205,150,.28), 0 0 44px -10px var(--glow)}
+.booth:hover .hint,.booth:focus-visible .hint{opacity:1;transform:translate(-50%,0)}
+.booth:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.booth::after{ /* 바닥 빛무리 */
+  content:"";position:absolute;left:12%;right:12%;bottom:-16px;height:20px;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,var(--glow),transparent 74%);filter:blur(3px);opacity:.75;
+}
+.booth.live-off .win::after{background:radial-gradient(circle at 50% 34%,rgba(180,190,220,.16),transparent 62%)}
+.booth.live-off .win .play{background:rgba(232,236,248,.8);color:#20263a;box-shadow:none}
+.booth .soon{
+  position:absolute;left:6px;top:6px;z-index:2;font-size:9.5px;letter-spacing:.12em;
+  padding:2px 7px;border-radius:4px;color:#ffe2ae;background:rgba(120,26,26,.72);
+  border:1px solid rgba(255,200,140,.4);
+}
+/* 숏 부스 */
+.booth.bust{--a:#b8322f;--a2:#54100f;--deep:#2a0a0a;--glow:rgba(255,120,90,.45)}
+.booth.bust .body{background:linear-gradient(180deg,#312030 0%,#211724 46%,#160f1a 100%)}
+.booth.bust .win{background:radial-gradient(120% 100% at 50% 0%,#5d1416 0%,#2a0b12 62%,#120710 100%)}
+.booth.bust .win::after{
+  background:
+    linear-gradient(90deg,rgba(168,38,34,.92) 0 14%,transparent 14% 86%,rgba(168,38,34,.92) 86%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,transparent 3px 11px),
+    radial-gradient(circle at 50% 40%,rgba(255,190,120,.28),transparent 60%);
+}
+.booth.bust .marq{
+  position:absolute;inset:0;display:grid;place-content:center;gap:4px;text-align:center;z-index:2;
+}
+.booth.bust .marq b{font-family:var(--serif);font-size:13px;letter-spacing:.16em;color:#ffe3ad;text-shadow:0 0 16px rgba(255,190,110,.8)}
+.booth.bust .marq span{font-size:9px;letter-spacing:.28em;color:#ffc7b3}
+
+/* ---------- 안내 · 발 ---------- */
+.guide{
+  margin:clamp(26px,4vw,40px) 0 0;padding:14px 16px;border-radius:12px;
+  border:1px dashed rgba(255,214,160,.22);background:rgba(12,10,20,.5);
+  color:#c6b7a3;font-size:12.5px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;
+}
+.guide b{color:#ffdcaa;font-weight:700}
+footer{position:relative;z-index:2;margin-top:clamp(34px,5vw,54px);padding:26px 0 34px;border-top:1px solid rgba(255,255,255,.07);color:#8e8377;font-size:12px}
+footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer .dot{opacity:.5}
+
+/* ---------- 다른 섬으로 가는 길 ---------- */
+.plaza-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 clamp(14px,2.2vw,20px)}
+.plaza-nav a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:600;color:#e9d9bd;letter-spacing:-.01em;text-decoration:none;
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(255,214,160,.26);
+  background:rgba(8,11,26,.55);backdrop-filter:blur(4px);
+  transition:background .25s,border-color .25s,transform .25s,color .25s;
+}
+.plaza-nav a:hover,.plaza-nav a:focus-visible{
+  color:#fff3df;background:rgba(255,207,143,.18);border-color:rgba(255,207,143,.55);
+  transform:translateY(-1px);outline:none;
+}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.foot-nav a{color:#cbb691;text-decoration:none;border-bottom:1px solid rgba(203,182,145,.28);padding-bottom:1px}
+.foot-nav a:hover,.foot-nav a:focus-visible{color:#ffe0ae;border-color:rgba(255,224,174,.7);outline:none}
+
+/* ---------- 영화관(모달) ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;display:none;place-items:center;
+  padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 90% at 50% 0%,rgba(9,10,22,.86),rgba(3,3,8,.96));
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  overscroll-behavior:contain;
+}
+.overlay.on{display:grid;animation:fade .26s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.cine{width:min(468px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%}
+.cine-head{display:flex;align-items:center;gap:10px;width:100%;color:#f3e6d0}
+.cine-head .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--deep,#2a2016);color:var(--a,#ffcf8f);flex:0 0 auto}
+.cine-head .ico svg{width:17px;height:17px}
+.cine-head .nm{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.cine-head .cnt{margin-left:auto;font-size:11.5px;color:#bcaa92;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.cine-head .x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#e8d9c3;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px}
+.cine-head .x:hover{background:rgba(255,255,255,.14)}
+.reel-area{position:relative;display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.reel{
+  position:relative;height:min(62vh,540px);aspect-ratio:9/16;max-width:100%;
+  border-radius:16px;overflow:hidden;background:#08070e;
+  box-shadow:0 30px 70px -26px #000, inset 0 0 0 1px rgba(255,255,255,.12), 0 0 60px -18px rgba(255,190,120,.35);
+}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slide{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;animation:slideIn .3s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.slide .poster{
+  position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 50% 0%,#2b3a6d 0%,#141a34 46%,#080a16 100%);
+}
+.slide .poster.bust-art{background:radial-gradient(120% 80% at 50% 0%,#5a1526 0%,#25101c 52%,#0b0710 100%)}
+.slide .inner{position:relative;z-index:2;display:grid;gap:12px;justify-items:center;max-width:86%}
+.slide .sic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:2px;box-shadow:0 10px 26px -12px #000, inset 0 0 0 1px rgba(255,255,255,.14)}
+.slide .sic svg{width:27px;height:27px}
+.slide .big{font-family:var(--serif);font-size:clamp(17px,4.4vw,23px);line-height:1.42;color:#fff7ea;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.slide .meta{font-size:11.5px;color:#c8b8a4;letter-spacing:.05em}
+.slide .tap{
+  margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#2a1606;
+  background:linear-gradient(180deg,#fff3da,#efc78b);padding:10px 18px;border-radius:999px;
+  box-shadow:0 12px 26px -12px #000,0 0 34px rgba(255,190,120,.32);
+}
+.slide.empty .big{font-size:clamp(15px,3.8vw,19px)}
+.slide.empty .tagline{font-size:12px;color:#d9c8b2}
+.nav{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  color:#f6e8d2;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);
+  font-size:13px;transition:.2s;
+}
+.nav:hover:not(:disabled){background:rgba(255,255,255,.18);transform:scale(1.06)}
+.nav:disabled{opacity:.25;cursor:not-allowed}
+.cine-title{width:100%;text-align:center;font-size:13px;color:#e6d6c0;min-height:20px;line-height:1.5}
+.cine-title b{font-weight:600}
+.cine-foot{display:flex;gap:10px;width:100%;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:999px;font-weight:700;font-size:14px;
+  border:1px solid rgba(255,255,255,.22);color:#f2e5d0;background:rgba(255,255,255,.07);
+  transition:.2s;text-decoration:none;
+}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.primary{background:linear-gradient(180deg,#fff1d8,#eec489);color:#2b1706;border-color:transparent;box-shadow:0 12px 26px -14px #000,0 0 30px rgba(255,190,120,.28)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.cine-hint{font-size:11.5px;color:#9b8e7e;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+
+/* ---------- 숏 부스(모달) ---------- */
+.bust-card{
+  width:min(720px,100%);max-height:100%;overflow:auto;border-radius:20px;padding:clamp(16px,3vw,26px);
+  background:linear-gradient(180deg,#241a26 0%,#160f1c 100%);
+  box-shadow:0 40px 90px -30px #000, inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.bust-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bust-head h2{margin:0;font-family:var(--serif);font-size:clamp(18px,2.6vw,22px);color:#ffeccf}
+.bust-head p{margin:0;font-size:11.5px;color:#b9a894}
+.bust-head .x{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px;flex-wrap:wrap}
+.tab{
+  padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;color:#cbb9a3;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#8d1f28,#5b1119);color:#ffe6c6;border-color:rgba(255,190,140,.45);box-shadow:0 0 26px -8px rgba(220,90,70,.7)}
+.poster-panel{display:grid;gap:12px;justify-items:center;text-align:center}
+.poster-panel[hidden]{display:none}
+@media (min-width:720px){
+  .poster-panel{grid-template-columns:212px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:24px}
+  .poster-panel .poster-art{width:212px;grid-row:span 3}
+}
+.poster-art{
+  position:relative;width:min(100%,300px);aspect-ratio:2/3;border-radius:14px;overflow:hidden;
+  box-shadow:0 26px 50px -24px #000, inset 0 0 0 1px rgba(255,255,255,.14);
+  background:radial-gradient(120% 90% at 50% 0%,#7c1a24 0%,#3d0d18 46%,#12070e 100%);
+}
+.poster-art .curtain{position:absolute;top:0;bottom:0;width:22%;background:linear-gradient(90deg,#a3272c,#5d1016 62%,#360a10);filter:brightness(.9)}
+.poster-art .curtain.l{left:0}
+.poster-art .curtain.r{right:0;transform:scaleX(-1)}
+.poster-art .curtain::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 7px,transparent 7px 20px)}
+.poster-art .spot{position:absolute;left:50%;top:-10%;width:90%;height:70%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,226,180,.34),transparent 72%)}
+.poster-art .ptitle{position:absolute;inset:auto 12% 34%;font-family:var(--serif);font-size:clamp(19px,4vw,26px);line-height:1.34;color:#fff3dc;text-shadow:0 3px 22px rgba(0,0,0,.9);letter-spacing:-.01em}
+.poster-art .psub{position:absolute;inset:auto 8% 22%;font-size:9.5px;line-height:1.6;letter-spacing:.05em;color:#f0c9a4}
+.poster-art .stamp{
+  position:absolute;right:12%;top:9%;transform:rotate(9deg);
+  font-size:12px;font-weight:800;letter-spacing:.14em;color:#ffe0b3;
+  padding:5px 11px;border:2px solid rgba(255,214,160,.75);border-radius:6px;
+  background:rgba(60,10,14,.5);text-shadow:0 0 12px rgba(255,190,120,.7);
+}
+.poster-art.movie{background:radial-gradient(120% 90% at 50% 0%,#26406e 0%,#131b36 48%,#070911 100%)}
+.poster-art.movie .strip{position:absolute;left:0;right:0;height:9%;background:repeating-linear-gradient(90deg,#0a0a12 0 10px,#efe6d4 10px 26px);opacity:.9}
+.poster-art.movie .strip.t{top:0}.poster-art.movie .strip.b{bottom:0}
+.poster-art.movie .ptitle{inset:auto 10% 32%;text-align:center}
+.poster-art.movie .psub{inset:auto 10% 20%;text-align:center}
+.poster-title{margin:0;font-size:15px;font-weight:800;color:#ffe9cd}
+.poster-title span{font-weight:500;font-size:12px;color:#b7a692;display:block;margin-top:3px}
+.notice{
+  margin:0;font-size:12.5px;color:#c6b4a0;line-height:1.7;max-width:44ch;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:12px;
+}
+.notice b{color:#ffd8a6}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1024px){
+  .booths{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  .booths{grid-template-columns:repeat(2,1fr);gap:12px}
+  .booth .sign{padding:6px 8px;gap:6px;margin:-10px 7px 0}
+  .booth .sign .nm{font-size:12px}
+  .booth .sign .ico{width:21px;height:21px;border-radius:6px}
+  .booth .sign .ico svg{width:13px;height:13px}
+  .booth .win{margin:8px 8px 0;aspect-ratio:16/11}
+  .booth .shelf{margin:7px 8px 8px}
+  .sec-head .hint-key{display:none}
+  .reel{height:min(52vh,460px)}
+  .reel-area{gap:6px}
+  .nav{width:38px;height:38px}
+  .cine-title{font-size:12.5px}
+  .sc-cap b{font-size:14px}
+}
+@media (max-width:400px){
+  .booths{gap:10px}
+  .booth .sign .nm{font-size:11.5px}
+  .btn{padding:10px 16px;font-size:13px}
+}
+@media (max-width:560px){
+  /* 좁은 화면에서는 달과 줄전구를 가리지 않게 한 줄짜리 작은 표지판으로 */
+  .plaza-nav{gap:6px;margin-top:4px}
+  .plaza-nav a{padding:6px 11px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .shooting,.wires circle.bulb,.village circle,.sc-live::before{animation:none!important}
+  .slide,.overlay.on{animation:none!important}
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 아이콘 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="ic-base" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></g>
+  </defs>
+  <symbol id="i-pick" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.6h16.8V20H3.6z"/><path d="M3 7.4h18v3.2H3z"/><path d="M12 7.4V20"/><path d="M12 7.4C10.6 7.4 8 6.9 8 5.1S10.6 2.6 12 7.4Z"/><path d="M12 7.4c1.4 0 4-.5 4-2.3S13.4 2.6 12 7.4Z"/></g></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 11.2h17.6c0 4.5-3.6 8.1-8 8.1h-1.6c-4.4 0-8-3.6-8-8.1Z"/><path d="M8.6 15.6h6.8"/><path d="M9.2 7.6c0-1 1-1.4 1-2.4M13.4 7.6c0-1 1-1.4 1-2.4"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.4 2.3 3.7 5.2 3.7 8.4s-1.3 6.1-3.7 8.4c-2.4-2.3-3.7-5.2-3.7-8.4S9.6 5.9 12 3.6Z"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.2c3 2.9 4.6 5.5 4.6 8.1a5 5 0 0 1-10 0c0-1.3.5-2.5 1.5-3.7.2 1.1.8 1.8 1.7 2.1-.4-2.5.4-4.7 2.2-6.5Z"/><path d="M12 20.4v.2"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.4 2.5 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.3 2.8 1.2-5.9L3.5 9.6l6-.7z"/></g></symbol>
+  <symbol id="i-clap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.2h17.2V20H3.4z"/><path d="M3.9 10.2 4.8 6l15.9 2.4-.6 1.8"/><path d="m7.4 9.6.7-3.3M11.4 9.9l.7-3.2M15.4 10.1l.6-3"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6a8.4 8.4 0 1 0 5.1 12.9 7 7 0 0 1-5.1-12.9Z"/><path d="M17.8 9.2v5.6"/><circle cx="16.4" cy="15.8" r="1.5"/></g></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 8.4h16.8v2.2a1.9 1.9 0 0 0 0 3.8v2.2H3.6v-2.2a1.9 1.9 0 0 0 0-3.8z"/><path d="M9.6 8.4v10.2"/><path d="M14.6 12h2"/></g></symbol>
+</svg>
+
+<!-- ===== 하늘 · 야외 스크린 ===== -->
+<div class="scene" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="shooting" aria-hidden="true"></div>
+  <div class="shooting b" aria-hidden="true"></div>
+  <svg class="wires" id="wires" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path class="wire" id="w1" d="M-10 26 Q 300 118 600 30 T 1210 24"/>
+    <path class="wire" id="w2" d="M-10 60 Q 260 146 560 66 T 1210 58"/>
+  </svg>
+
+  <div class="wrap">
+    <nav class="plaza-nav" aria-label="다른 섬으로 가기">
+      <a href="../universe/"><span aria-hidden="true">←</span> 섬 지도</a>
+      <a href="../space/"><span aria-hidden="true">✦</span> 별자리</a>
+      <a href="../home/"><span aria-hidden="true">🏠</span> 미라러쉬</a>
+    </nav>
+    <header class="hero">
+      <p class="eyebrow">Mira Lush · Shorts Island</p>
+      <h1>쇼츠 섬 광장<span class="thin">SHORTS PLAZA</span></h1>
+      <p class="lede">밤이 되면 섬 광장의 일곱 부스에 불이 켜집니다.<br>부스를 누르면 세로 영화관이 열리고, 가운데 스크린에 오늘의 쇼츠가 걸립니다.</p>
+      <div class="chips">
+        <span class="chip"><i></i>쇼츠 부스 <b id="openCount">7</b>곳 영업 중</span>
+        <span class="chip warm"><i></i><span id="dateChip">오늘</span></span>
+        <span class="chip">🎬 숏 부스 · 곧 개봉</span>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="가운데 야외 스크린">
+      <div class="screen-wrap">
+        <div class="screen-glow" aria-hidden="true"></div>
+        <div class="screen" id="screen">
+          <div class="sc-inner" id="scInner">
+            <img id="scThumb" alt="" decoding="async" referrerpolicy="no-referrer">
+            <div class="sc-shade" aria-hidden="true"></div>
+            <div class="sc-cap">
+              <span class="sc-live">오늘의 쇼츠</span>
+              <b id="scTitle">오늘의 쇼츠를 불러오는 중…</b>
+            </div>
+            <button class="sc-play" id="scPlay" type="button" aria-label="야외 스크린에서 재생"><span>▶</span></button>
+          </div>
+          <div class="sc-bar">
+            <div class="sc-dots" id="scDots" role="tablist" aria-label="오늘의 쇼츠 선택"></div>
+            <span class="sc-status" id="scStatus">피드 확인 중…</span>
+            <button class="sc-stop" id="scStop" type="button" hidden>정지</button>
+          </div>
+          <div class="plate">MIRA LUSH CINEMA</div>
+        </div>
+        <div class="sc-stand" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true">
+    <div class="haze"></div>
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path d="M0 128 L84 104 L150 118 L232 88 L304 112 L372 96 L452 120 L540 78 L628 112 L712 94 L800 118 L884 86 L968 114 L1052 96 L1132 122 L1216 92 L1300 116 L1380 100 L1440 110 L1440 150 L0 150 Z" fill="#0b0e1c"/>
+      <path d="M0 140 L110 128 L196 136 L300 118 L402 138 L512 126 L620 140 L744 120 L860 138 L980 124 L1090 140 L1210 126 L1320 140 L1440 128 L1440 150 L0 150 Z" fill="#070913"/>
+      <g class="village">
+        <circle cx="240" cy="122" r="1.6" style="animation-delay:.4s"/><circle cx="262" cy="125" r="1.4" style="animation-delay:1.6s"/>
+        <circle cx="548" cy="114" r="1.5" style="animation-delay:2.4s"/><circle cx="566" cy="117" r="1.3" style="animation-delay:.9s"/>
+        <circle cx="886" cy="120" r="1.6" style="animation-delay:3.2s"/><circle cx="904" cy="122" r="1.3" style="animation-delay:1.1s"/>
+        <circle cx="1244" cy="126" r="1.5" style="animation-delay:2.1s"/><circle cx="1262" cy="123" r="1.3" style="animation-delay:3.9s"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== 광장 바닥 · 부스 ===== -->
+<div class="ground">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>부스 둘러보기</h2>
+        <p>부스를 누르면 그 채널의 세로 영화관이 열립니다.</p>
+      </div>
+      <div class="hint-key"><kbd>↑</kbd><kbd>↓</kbd> 넘기기 · <kbd>Esc</kbd> 닫기</div>
+    </div>
+    <div class="booths" id="booths"></div>
+
+    <div class="guide">
+      <b>이용 안내</b>
+      <span>부스를 고르면 화면이 어두워지고 세로 쇼츠가 크게 열립니다. 위아래 화살표·키보드·손가락 스와이프로 다음 쇼츠로 넘기고, <b>구독</b>을 누르면 유튜브 채널이 새 탭에서 열립니다. 영상은 재생을 누를 때만 불러오고, 넘기거나 닫으면 바로 정리합니다.</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>© 2026 Mira Lush · 미라러쉬 · 쇼츠 섬 광장</div>
+      <nav class="foot-nav" aria-label="섬 지도·별자리·미라러쉬로 가기">
+        <a href="../universe/">섬 지도로</a><span class="dot">·</span>
+        <a href="../space/">별자리로</a><span class="dot">·</span>
+        <a href="../home/">미라러쉬로</a>
+      </nav>
+      <div>하늘·별·줄전구·부스는 모두 CSS · SVG · Canvas 로 그렸습니다 <span class="dot">·</span> 사진 0장</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== 영화관 모드 ===== -->
+<div class="overlay" id="cinema" role="dialog" aria-modal="true" aria-labelledby="cineName">
+  <div class="cine">
+    <div class="cine-head">
+      <span class="ico" id="cineIco"></span>
+      <span class="nm" id="cineName">부스</span>
+      <span class="cnt" id="cineCnt">1 / 1</span>
+      <button class="x" id="cineClose" type="button" aria-label="영화관 닫기">✕</button>
+    </div>
+    <div class="reel-area">
+      <button class="nav up" id="cineUp" type="button" aria-label="이전 쇼츠">▲</button>
+      <div class="reel" id="reel" tabindex="-1" aria-label="세로 쇼츠 화면"></div>
+      <button class="nav down" id="cineDown" type="button" aria-label="다음 쇼츠">▼</button>
+    </div>
+    <div class="cine-title" id="cineTitle"></div>
+    <div class="cine-foot">
+      <a class="btn primary" id="cineSub" href="#" target="_blank" rel="noopener">구독</a>
+      <button class="btn" id="cineBack" type="button">돌아가기</button>
+    </div>
+    <div class="cine-hint"><span>↑ ↓ · 스와이프로 넘기기</span><span>·</span><span>Esc 로 닫기</span></div>
+  </div>
+</div>
+
+<!-- ===== 숏 부스 ===== -->
+<div class="overlay" id="bust" role="dialog" aria-modal="true" aria-labelledby="bustName">
+  <div class="bust-card">
+    <div class="bust-head">
+      <span class="ico" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#2a0a0a;color:#ffcf8f"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+      <div>
+        <h2 id="bustName">숏 부스</h2>
+        <p>조선 숏드라마 · 곧 개봉</p>
+      </div>
+      <button class="x" id="bustClose" type="button" aria-label="숏 부스 닫기">✕</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="숏 부스 갈래">
+      <button class="tab" role="tab" id="tabDrama" aria-selected="true" aria-controls="panelDrama" type="button">📺 숏드라마</button>
+      <button class="tab" role="tab" id="tabMovie" aria-selected="false" aria-controls="panelMovie" type="button">🎞️ 숏영화</button>
+    </div>
+
+    <div class="poster-panel" id="panelDrama" role="tabpanel" aria-labelledby="tabDrama">
+      <article class="poster-art">
+        <div class="curtain l"></div><div class="curtain r"></div>
+        <div class="spot"></div>
+        <div class="ptitle">AI가 써 준<br>문자</div>
+        <div class="psub">조선 숏드라마 · 첫 번째 이야기</div>
+        <div class="stamp">곧 개봉</div>
+      </article>
+      <p class="poster-title">《AI가 써 준 문자》<span>상영 준비 중 · 포스터만 먼저 걸어 두었어요</span></p>
+      <p class="notice">공개 전이라 아직 영상을 상영하지 않습니다. <b>곧 개봉</b>하면 이 부스에서 가장 먼저 알려 드릴게요. 먼저 채널에서 기다려 주세요.</p>
+      <a class="btn primary" href="https://www.youtube.com/@joseonshortdrama" target="_blank" rel="noopener">📺 채널 보기</a>
+    </div>
+
+    <div class="poster-panel" id="panelMovie" role="tabpanel" aria-labelledby="tabMovie" hidden>
+      <article class="poster-art movie">
+        <div class="strip t"></div><div class="strip b"></div>
+        <div class="spot"></div>
+        <div class="ptitle">숏영화</div>
+        <div class="psub">조선 숏드라마 · 준비 중</div>
+        <div class="stamp">곧 개봉</div>
+      </article>
+      <p class="poster-title">숏영화 · 준비 중<span>상영 준비 중 · 포스터만 먼저 걸어 두었어요</span></p>
+      <p class="notice">짧지만 오래 남는 영화를 준비하고 있습니다. <b>곧 개봉</b> 포스터가 완성되면 이 자리에서 알려 드릴게요.</p>
+      <a class="btn primary" href="https://www.youtube.com/@joseonshortdrama" target="_blank" rel="noopener">📺 채널 보기</a>
+    </div>
+
+    <div class="cine-foot" style="margin-top:16px">
+      <button class="btn" id="bustBack" type="button">돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:auto 0 0;background:#1a1020;color:#ffe6bd;padding:14px;text-align:center;z-index:99">
+    이 광장은 부스와 영화관 모드에 자바스크립트를 사용합니다. 스크립트를 켜면 불이 들어옵니다.
+  </div>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ==========================================================
+     1. 데이터 — 부스 8곳
+     · shorts(미라러쉬)는 feeds.json 을 실시간으로 불러오고,
+       실패하면 아래 저장 목록으로 조용히 대체합니다.
+     ========================================================== */
+  var FEED_URL = 'https://miralush-music.github.io/home/feeds.json';
+
+  var SNAP = {
+  goreum: [
+    {id:'MWgWBTxWSAw', title:'산책길 의자, 어디 앉을래요? 🤔 고르면 보여요', date:'2026-12-07'},
+    {id:'kMbunGPXb4w', title:'새 집 조명 하나만! 🤔 고르면 보여요', date:'2026-12-06'},
+    {id:'cD6kARm0YyQ', title:'가을 공원에서 주워 갈 것은? 🤔 고르면 보여요', date:'2026-12-06'},
+    {id:'U_f5OBLBxsk', title:'안아 볼 아기 동물은? 🤔 고르면 보여요', date:'2026-12-06'},
+    {id:'ycEbdMiFyX4', title:'키울 화분 하나만! 🤔 고르면 보여요', date:'2026-12-05'},
+    {id:'WfjSqoIP6jM', title:'선물 포장, 어떤 걸로? 🤔 고르면 보여요', date:'2026-12-05'},
+    {id:'qsUYfcD4oEA', title:'나무 하나만 고르면? 🤔 고르면 보여요', date:'2026-12-05'},
+    {id:'zH5uOg3N8W4', title:'겨울 창밖 풍경 하나만! 🤔 고르면 보여요', date:'2026-12-04'},
+    {id:'u-ZQT0CLf3I', title:'바닷가 모자 하나만! 🤔 고르면 보여요', date:'2026-12-04'},
+    {id:'jymy8RSXcYQ', title:'과일 하나만 고르면? 🤔 고르면 보여요', date:'2026-12-04'},
+    {id:'-auKIPSCeDQ', title:'바다에서 하나만 한다면? 🤔 고르면 보여요', date:'2026-12-03'},
+    {id:'rtvLNuUxmiA', title:'아침밥 하나만 고르면? 🤔 고르면 보여요', date:'2026-12-03'},
+    {id:'Z6oQPz9Fi7g', title:'숲속 길 하나만 고르면? 🤔 고르면 보여요', date:'2026-12-03'},
+    {id:'oN3A8MGEgH8', title:'해돋이 명소 하나만! 🤔 고르면 보여요', date:'2026-12-02'},
+    {id:'YI5NIh8Gvrg', title:'놀이공원 첫 번째 놀이기구는? 🤔 고르면 보여요', date:'2026-12-02'},
+  ],
+  food: [
+    {id:'KRSO-sMK1jk', title:'순대국 vs 돼지국밥, 오늘 점심은? 🍲', date:'2026-12-07'},
+    {id:'j4J8fboyM2w', title:'족발 vs 보쌈, 오늘 저녁은? 🐷', date:'2026-12-06'},
+    {id:'DPJW3uD_o6g', title:'피자 vs 치킨, 오늘 점심은? 🍕', date:'2026-12-06'},
+    {id:'yohMeBu2xXk', title:'삼겹살은 왜 ’삼겹살’일까? 🥓', date:'2026-12-05'},
+    {id:'iveScg-2oVc', title:'삼겹살 vs 갈비, 오늘 점심은? 🥩', date:'2026-12-05'},
+    {id:'yweuap_SrcY', title:'쫄면 vs 우동, 오늘 저녁은? 🥢', date:'2026-12-04'},
+    {id:'6wUBm7bghwM', title:'라면 vs 김밥, 오늘 점심은? 🍜', date:'2026-12-04'},
+    {id:'TtUDpx4eHYc', title:'식혜는 왜 달콤할까? 🍚', date:'2026-12-03'},
+    {id:'vPjRfyHIzts', title:'식혜 vs 수정과, 오늘 마실 건? 🥤', date:'2026-12-03'},
+    {id:'IeZI3YaG8oE', title:'돈가스는 왜 ’돈가스’일까? 🍽️', date:'2026-12-02'},
+    {id:'LH5NNCCj_o8', title:'돈가스 vs 스파게티, 오늘 점심은? 🍝', date:'2026-12-02'},
+    {id:'ZRGFG_6HZkM', title:'붕어빵은 왜 붕어 모양일까? 🐟', date:'2026-12-01'},
+    {id:'fwpo2M9Cj_w', title:'붕어빵 vs 호떡, 오늘 점심은? 🐟', date:'2026-12-01'},
+    {id:'-ZJ-lZmO3jU', title:'양념치킨은 어떻게 생겼을까? 🍗', date:'2026-11-30'},
+    {id:'E7vkskeP16w', title:'후라이드 vs 양념, 오늘 점심은? 🍗', date:'2026-11-30'},
+  ],
+  world: [
+  ],
+  issue: [
+    {id:'ZIZiMIcnyko', title:'308억, 프로야구 FA 최고 기록', date:'2026-12-07'},
+  ],
+  star: [
+  ],
+  week: [
+  ],
+  miralush: [
+    {id:'htqT-vsEP2w', title:'오래 간직한 답장 같은 노래', date:'2026-12-07'},
+    {id:'himZDwb9x1I', title:'하루 끝에 듣는 토닥토닥 위로 한 곡 🧡', date:'2026-12-06'},
+    {id:'HtpV49VBsEY', title:'저녁 먹으러 오라는 그 목소리', date:'2026-12-06'},
+  ],
+};
+
+  var BOOTHS = [
+    { key:'goreum', name:'고르면 보여요', sub:'둘 중 하나 고르기', icon:'i-pick',
+      a:'#f2a65a', deep:'#3b2716', channel:'https://www.youtube.com/@고르면보여요', videos:SNAP.goreum },
+    { key:'food', name:'알고 먹으면 더 맛있다', sub:'먹거리 이야기', icon:'i-bowl',
+      a:'#e8875b', deep:'#3d2318', channel:'https://www.youtube.com/@알고먹으면더맛있다', videos:SNAP.food },
+    { key:'world', name:'오늘의 세계 한 컷', sub:'1분 세계 뉴스', icon:'i-globe',
+      a:'#6fb6d8', deep:'#17303f', channel:'https://www.youtube.com/@segyehancut', videos:SNAP.world },
+    { key:'issue', name:'오늘 왜 난리야', sub:'오늘의 화제', icon:'i-flame',
+      a:'#f07a5a', deep:'#3a1a14', channel:'https://www.youtube.com/@oneulwaenanriya', videos:SNAP.issue },
+    { key:'star', name:'오늘의 연예 한 줄', sub:'1분 연예 소식', icon:'i-star',
+      a:'#e8b35c', deep:'#3a2a12', channel:'https://www.youtube.com/@yeonyehanjul', videos:SNAP.star },
+    { key:'week', name:'이번 주 볼 거리', sub:'이번 주 영화·드라마', icon:'i-clap',
+      a:'#b39cd8', deep:'#2a2140', channel:'https://www.youtube.com/@ibeonjubolgeori', videos:SNAP.week },
+    { key:'miralush', name:'미라러쉬 쇼츠', sub:'음악 쇼츠', icon:'i-moon',
+      a:'#8fd0b8', deep:'#16302c', channel:'https://www.youtube.com/@MiraLush/shorts', videos:SNAP.miralush, live:true }
+  ];
+  /* 숏 부스는 부스 목록에 별도로 붙입니다(영상 대신 포스터). */
+
+  /* ==========================================================
+     2. 밤하늘 별 — Canvas 한 장, 반짝임은 가볍게
+     ========================================================== */
+  (function stars(){
+    var cv = $('#stars'); if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var pts = [], tw = [], dpr = 1, w = 0, h = 0;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function build(){
+      var r = cv.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.round(Math.min(230, Math.max(90, w * h / 6200)));
+      pts = []; tw = [];
+      for(var i=0;i<n;i++){
+        var p = { x:Math.random()*w, y:Math.pow(Math.random(),1.25)*h, s:Math.random()*1.25+.35,
+                  a:.25+Math.random()*.65 };
+        pts.push(p);
+        if(i % 5 === 0) tw.push({ p:p, ph:Math.random()*Math.PI*2, sp:.6+Math.random()*1.6 });
+      }
+      draw(0);
+    }
+    function draw(t){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p = pts[i]; ctx.globalAlpha = p.a; ctx.fillStyle = '#fff6e4';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.s,0,6.2832); ctx.fill();
+      }
+      for(var j=0;j<tw.length;j++){
+        var s = tw[j], k = .45 + .55*Math.sin(t*s.sp + s.ph);
+        ctx.globalAlpha = Math.max(0, k) * .9; ctx.fillStyle = '#fff2d0';
+        ctx.beginPath(); ctx.arc(s.p.x,s.p.y,s.p.s*1.55,0,6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    build();
+    var raf = 0, last = 0;
+    function loop(ts){
+      if(document.hidden) return;
+      if(ts - last > 110){ draw(ts/1000); last = ts; }
+      raf = requestAnimationFrame(loop);
+    }
+    if(!reduce) raf = requestAnimationFrame(loop);
+    var to = 0;
+    window.addEventListener('resize', function(){ clearTimeout(to); to = setTimeout(function(){
+      cancelAnimationFrame(raf); build(); if(!reduce) raf = requestAnimationFrame(loop);
+    }, 180); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ cancelAnimationFrame(raf); }
+      else if(!reduce){ raf = requestAnimationFrame(loop); }
+    });
+  })();
+
+  /* ==========================================================
+     3. 줄전구 — 두 줄의 곡선을 따라 전구를 박습니다
+     ========================================================== */
+  (function lights(){
+    var svg = $('#wires'); if(!svg || !svg.getTotalLength) return;
+    [['#w1',64],['#w2',78]].forEach(function(cfg, si){
+      var path = $(cfg[0]); if(!path) return;
+      var L = path.getTotalLength(), gap = cfg[1];
+      var n = Math.max(6, Math.round(L / gap));
+      var g = document.createElementNS('http://www.w3.org/2000/svg','g');
+      for(var i=0;i<=n;i++){
+        var pt = path.getPointAtLength(L * i / n);
+        var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx', pt.x.toFixed(1));
+        c.setAttribute('cy', (pt.y + 4).toFixed(1));
+        c.setAttribute('r', si ? 2.5 : 2.9);
+        c.setAttribute('class','bulb' + (i % 3 === 0 ? ' g' : ''));
+        c.style.animation = 'bulb ' + (4.6 + (i % 4) * .7).toFixed(1) + 's ease-in-out ' + (i * .17).toFixed(2) + 's infinite';
+        g.appendChild(c);
+      }
+      svg.appendChild(g);
+    });
+  })();
+
+  /* ==========================================================
+     4. 작은 도구들
+     ========================================================== */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function cleanTitle(t){
+    return String(t || '').replace(/#\S+/g,'').replace(/\s{2,}/g,' ').trim();
+  }
+  function icon(id, cls){
+    return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  }
+  function fmtDate(){
+    try{
+      return new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+    }catch(e){ return '오늘'; }
+  }
+  $('#dateChip').textContent = fmtDate();
+
+  var lastFocus = null;
+  function lock(on){
+    document.documentElement.classList.toggle('lock', !!on);
+  }
+
+  /* ==========================================================
+     5. 부스 그리기
+     ========================================================== */
+  function boothEl(b){
+    var n = b.videos ? b.videos.length : 0;
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'booth' + (n ? '' : ' live-off');
+    el.style.setProperty('--a', b.a);
+    el.style.setProperty('--deep', b.deep);
+    el.style.setProperty('--glow', hexGlow(b.a));
+    el.setAttribute('data-booth', b.key);
+    el.setAttribute('aria-label', b.name + ' 부스 열기' + (n ? ' · 쇼츠 ' + n + '편' : ' · 준비 중'));
+    el.innerHTML =
+      '<span class="body">' +
+        '<span class="roof" aria-hidden="true"></span>' +
+        '<span class="garland" aria-hidden="true"></span>' +
+        '<span class="sign">' +
+          '<span class="ico">' + icon(b.icon) + '</span>' +
+          '<span class="nm">' + esc(b.name) + '<span class="sb">' + esc(b.sub) + '</span></span>' +
+        '</span>' +
+        '<span class="win">' +
+          '<span class="play" aria-hidden="true"><span>▶</span></span>' +
+          '<span class="tag">' + (n ? n + '편' : '준비 중') + '</span>' +
+        '</span>' +
+        '<span class="shelf" aria-hidden="true"></span>' +
+      '</span>' +
+      '<span class="hint">영화관 모드로 열기 →</span>';
+    el.addEventListener('click', function(){ openCinema(b); });
+    return el;
+  }
+  function hexGlow(hex){
+    var h = hex.replace('#','');
+    if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',.42)';
+  }
+
+  function bustEl(){
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'booth bust';
+    el.style.setProperty('--glow','rgba(255,120,90,.45)');
+    el.setAttribute('data-booth','bust');
+    el.setAttribute('aria-label','숏 부스 열기 · 숏드라마와 숏영화 곧 개봉');
+    el.innerHTML =
+      '<span class="body">' +
+        '<span class="roof" aria-hidden="true"></span>' +
+        '<span class="garland" aria-hidden="true"></span>' +
+        '<span class="sign">' +
+          '<span class="ico">' + icon('i-ticket') + '</span>' +
+          '<span class="nm">숏 부스<span class="sb">숏드라마 · 숏영화</span></span>' +
+        '</span>' +
+        '<span class="win">' +
+          '<span class="marq"><b>COMING SOON</b><span>곧 개봉</span></span>' +
+        '</span>' +
+        '<span class="shelf" aria-hidden="true"></span>' +
+      '</span>' +
+      '<span class="hint">곧 개봉 포스터 보기 →</span>';
+    el.addEventListener('click', openBust);
+    return el;
+  }
+
+  var boothsBox = $('#booths');
+  BOOTHS.forEach(function(b){ boothsBox.appendChild(boothEl(b)); });
+  boothsBox.appendChild(bustEl());
+
+  /* ==========================================================
+     6. 야외 스크린 · feeds.json
+     ========================================================== */
+  var feed = { live:false, items: SNAP.miralush.slice(), at:0 };
+
+  function renderScreen(){
+    var v = feed.items[feed.at] || null;
+    var inner = $('#scInner'), img = $('#scThumb');
+    $('#scStatus').textContent = (feed.live ? '방금 업데이트 · ' : '저장된 목록 · ') + feed.items.length + '편';
+    $('#scStatus').classList.toggle('live', feed.live);
+    if(!v){
+      $('#scTitle').textContent = '오늘의 쇼츠를 준비하고 있어요';
+      inner.classList.add('noimg');
+      return;
+    }
+    $('#scTitle').textContent = v.title || '오늘의 쇼츠';
+    img.alt = v.title || '';
+    inner.classList.remove('noimg');
+    img.onerror = function(){ inner.classList.add('noimg'); };
+    img.src = v.thumb || ('https://i.ytimg.com/vi/' + v.id + '/oar2.jpg');
+    var dots = $('#scDots'); dots.innerHTML = '';
+    feed.items.forEach(function(it, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.role = 'tab';
+      b.setAttribute('aria-current', i === feed.at ? 'true' : 'false');
+      b.setAttribute('aria-label', (i+1) + '번째 쇼츠');
+      b.addEventListener('click', function(){ stopScreen(); feed.at = i; renderScreen(); });
+      dots.appendChild(b);
+    });
+  }
+
+  function stopScreen(){
+    var f = $('#scInner iframe');
+    if(f){ try{ f.src = 'about:blank'; }catch(e){} f.remove(); }
+    $('#scInner').classList.remove('playing');
+    $('#scStop').hidden = true;
+    var btn = $('#scPlay'); if(btn) btn.hidden = false;
+  }
+
+  function playScreen(){
+    var v = feed.items[feed.at]; if(!v) return;
+    var inner = $('#scInner');
+    var old = inner.querySelector('iframe');
+    if(old){ try{ old.src = 'about:blank'; }catch(e){} old.remove(); }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
+            '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + encodeURIComponent(v.id);
+    f.title = v.title || void 0;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    inner.appendChild(f);
+    inner.classList.add('playing');
+    $('#scStop').hidden = false;
+  }
+
+  $('#scPlay').addEventListener('click', playScreen);
+  $('#scStop').addEventListener('click', stopScreen);
+  renderScreen();
+  $('#openCount').textContent = BOOTHS.length;
+
+  (function loadFeed(){
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 8000);
+    fetch(FEED_URL, { cache:'no-store', signal: ctrl ? ctrl.signal : void 0 })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        var list = (d && Array.isArray(d.shorts)) ? d.shorts.filter(function(v){ return v && v.id; }) : [];
+        if(!list.length) throw new Error('empty');
+        feed.live = true;
+        feed.items = list.map(function(v){
+          return {
+            id: v.id,
+            title: cleanTitle(v.title || ''),
+            thumb: v.thumb || ('https://i.ytimg.com/vi/' + v.id + '/oar2.jpg')
+          };
+        });
+        feed.at = 0;
+        /* 미라러쉬 부스도 같은 목록을 씁니다 */
+        var ml = BOOTHS[BOOTHS.length - 1];
+        if(ml && ml.live){
+          ml.videos = feed.items.map(function(v){ return { id:v.id, title:v.title, date:'' }; });
+          var tag = document.querySelector('.booth[data-booth="miralush"] .tag');
+          if(tag) tag.textContent = feed.items.length + '편';
+        }
+      })
+      .catch(function(){ /* 저장된 목록 그대로 */ })
+      .then(function(){ clearTimeout(timer); renderScreen(); });
+  })();
+
+  /* ==========================================================
+     7. 영화관 모드
+     ========================================================== */
+  var cine = { open:false, b:null, i:0, playing:false, muted:true };
+  var cineBox = $('#cinema'), reel = $('#reel');
+
+  function renderCine(){
+    var b = cine.b; if(!b) return;
+    var list = b.videos || [], n = list.length, v = list[cine.i];
+
+    $('#cineIco').style.setProperty('--a', b.a);
+    $('#cineIco').style.setProperty('--deep', b.deep);
+    $('#cineIco').innerHTML = icon(b.icon);
+    $('#cineName').textContent = b.name;
+    $('#cineCnt').textContent = n ? (cine.i + 1) + ' / ' + n : '준비 중';
+    $('#cineSub').href = b.channel;
+    $('#cineUp').disabled = n < 2;
+    $('#cineDown').disabled = n < 2;
+
+    var old = reel.querySelector('iframe');
+    if(old){ try{ old.src = 'about:blank'; }catch(e){} old.remove(); }
+
+    if(!n){
+      $('#cineTitle').textContent = '아직 공개된 쇼츠가 없어요';
+      reel.innerHTML =
+        '<div class="slide empty">' +
+          '<div class="poster" style="background:radial-gradient(120% 80% at 50% 0%,' + b.a +
+            '55 0%,#131a30 48%,#070a14 100%)"></div>' +
+          '<div class="inner">' +
+            '<div class="meta">' + esc(b.name) + '</div>' +
+            '<div class="big">첫 편을 준비하고 있어요</div>' +
+            '<div class="tagline">아직 공개된 쇼츠가 없습니다.<br>구독을 눌러 채널을 먼저 만나 보세요.</div>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    if(cine.playing){
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
+              '?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&mute=' + (cine.muted ? 1 : 0) +
+              '&playlist=' + encodeURIComponent(v.id);
+      f.title = v.title || void 0;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      reel.appendChild(f);
+    } else {
+      reel.innerHTML =
+        '<div class="slide">' +
+          '<div class="poster" style="background:radial-gradient(120% 80% at 50% 0%,' + b.a +
+            '3d 0%,#0f1730 46%,#06080f 100%)"></div>' +
+          '<div class="inner">' +
+            '<span class="sic" style="background:' + b.deep + ';color:' + b.a + '">' + icon(b.icon) + '</span>' +
+            '<div class="big">' + esc(v.title || '쇼츠') + '</div>' +
+            '<button class="tap" type="button" id="reelPlay">▶ 눌러서 재생</button>' +
+          '</div>' +
+        '</div>';
+      var pb = $('#reelPlay');
+      if(pb) pb.addEventListener('click', function(){ cine.playing = true; renderCine(); });
+    }
+    $('#cineTitle').textContent = cine.playing
+      ? (v.title || '')
+      : (v.date ? v.date.replace(/-/g,'.') + ' · ' : '') + (b.name || '');
+  }
+
+  function openCinema(b){
+    cine.b = b; cine.i = 0; cine.playing = false;
+    lastFocus = document.activeElement;
+    cineBox.classList.add('on');
+    cineBox.setAttribute('aria-hidden','false');
+    cine.open = true; lock(true);
+    renderCine();
+    stopScreen();
+    setTimeout(function(){ $('#cineClose').focus(); }, 40);
+  }
+  function closeCinema(){
+    var f = reel.querySelector('iframe');
+    if(f){ try{ f.src = 'about:blank'; }catch(e){} f.remove(); }
+    reel.innerHTML = '';
+    cineBox.classList.remove('on');
+    cineBox.setAttribute('aria-hidden','true');
+    cine.open = false; cine.playing = false; cine.b = null;
+    lock(false);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(d){
+    var n = (cine.b && cine.b.videos) ? cine.b.videos.length : 0;
+    if(n < 2) return;
+    cine.i = (cine.i + d + n) % n;
+    renderCine();
+  }
+
+  $('#cineClose').addEventListener('click', closeCinema);
+  $('#cineBack').addEventListener('click', closeCinema);
+  $('#cineUp').addEventListener('click', function(){ step(-1); });
+  $('#cineDown').addEventListener('click', function(){ step(1); });
+  cineBox.addEventListener('click', function(e){ if(e.target === cineBox) closeCinema(); });
+
+  /* 스와이프 */
+  (function swipe(){
+    var y0 = null, x0 = null;
+    var target = $('.reel-area');
+    target.addEventListener('touchstart', function(e){
+      if(e.target.closest('iframe')) { y0 = null; return; }
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+    }, { passive:true });
+    target.addEventListener('touchend', function(e){
+      if(y0 === null) return;
+      var dy = e.changedTouches[0].clientY - y0;
+      var dx = e.changedTouches[0].clientX - x0;
+      if(Math.abs(dy) > 46 && Math.abs(dy) > Math.abs(dx)){ step(dy < 0 ? 1 : -1); }
+      y0 = null;
+    }, { passive:true });
+  })();
+
+  /* ==========================================================
+     8. 숏 부스
+     ========================================================== */
+  var bustBox = $('#bust');
+  function openBust(){
+    lastFocus = document.activeElement;
+    bustBox.classList.add('on');
+    bustBox.setAttribute('aria-hidden','false');
+    lock(true);
+    selectTab('drama');
+    setTimeout(function(){ $('#bustClose').focus(); }, 40);
+  }
+  function closeBust(){
+    bustBox.classList.remove('on');
+    bustBox.setAttribute('aria-hidden','true');
+    lock(false);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function selectTab(kind){
+    var drama = kind === 'drama';
+    $('#tabDrama').setAttribute('aria-selected', drama ? 'true' : 'false');
+    $('#tabMovie').setAttribute('aria-selected', drama ? 'false' : 'true');
+    $('#panelDrama').hidden = !drama;
+    $('#panelMovie').hidden = drama;
+  }
+  $('#tabDrama').addEventListener('click', function(){ selectTab('drama'); });
+  $('#tabMovie').addEventListener('click', function(){ selectTab('movie'); });
+  $('#bustClose').addEventListener('click', closeBust);
+  $('#bustBack').addEventListener('click', closeBust);
+  bustBox.addEventListener('click', function(e){ if(e.target === bustBox) closeBust(); });
+
+  /* ==========================================================
+     9. 키보드
+     ========================================================== */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(bustBox.classList.contains('on')) { closeBust(); e.preventDefault(); return; }
+      if(cine.open) { closeCinema(); e.preventDefault(); return; }
+    }
+    if(cine.open){
+      if(e.key === 'ArrowDown' || e.key === 'PageDown'){ step(1); e.preventDefault(); }
+      if(e.key === 'ArrowUp' || e.key === 'PageUp'){ step(-1); e.preventDefault(); }
+    }
+  });
+
+  /* 페이지를 떠날 때 재생 정리 */
+  window.addEventListener('pagehide', function(){ stopScreen(); });
+})();
+</script>
+</body>
+</html>

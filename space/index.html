@@ -498,6 +498,14 @@ footer .c{letter-spacing:.04em}
   border:1px solid rgba(111,227,211,.35);background:rgba(111,227,211,.1);color:#9ff0e2;font-size:11.5px;font-weight:600;
 }
 .mactions .lnk:hover{background:rgba(111,227,211,.2)}
+.mactions .lnk.plaza-go{
+  padding:11px 22px;font-size:13.5px;font-weight:700;color:#2a1f08;
+  border-color:rgba(255,227,166,.6);
+  background:linear-gradient(100deg,#ffe6b0,#fff4d9 55%,#ffd9a0);
+  box-shadow:0 6px 20px rgba(255,211,150,.22);
+}
+.mactions .lnk.plaza-go:hover{background:linear-gradient(100deg,#ffd98f,#ffeecb 55%,#ffcc8a)}
+@media(max-width:680px){.mactions .lnk.plaza-go{padding:11px 18px;font-size:13px}}
 h4.msec{margin:22px 0 10px;font-size:10.5px;letter-spacing:.18em;color:#f2d3a0;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
@@ -1196,6 +1204,7 @@ function openChannel(c){
 function openShortsIsle(){
   const head = '<div class="mhead"><div><p class="kicker">SHORTS STAR · 쇼츠 별</p><h3 id="modalLabel">쇼츠 별</h3>' +
       '<p class="mmeta">일곱 채널 — 심리·게임, 먹거리, 조선 숏드라마, 세계 한 컷, 오늘의 이슈, 연예 한 줄, 이번 주 볼 거리</p></div>' + closeBtn() + '</div>' +
+    '<div class="mactions"><a class="lnk plaza-go" href="../shorts-plaza/">쇼츠 섬 광장 들어가기 →</a></div>' +
     signHTML({key:'shortsIsle'});
   let body = '';
   SHORTS_CHANNELS.forEach(c => {
