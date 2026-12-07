@@ -69,9 +69,11 @@ nav ul a:hover{color:var(--ink)}
 /* entrance */
 .enter{padding:6px 0 10px}
 .enter .wrap{display:grid;gap:14px}
+/* 별자리·아일랜드 두 입구를 좌우 반반으로 (형님 12/8) */
+.enter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 .enter-isle{
-  display:block;position:relative;overflow:hidden;border-radius:26px;
-  padding:34px 30px;border:1px solid rgba(240,181,122,.42);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:26px;
+  padding:30px 26px;border:1px solid rgba(240,181,122,.42);
   background:
     radial-gradient(120% 160% at 12% 0%,rgba(240,181,122,.34),transparent 62%),
     radial-gradient(110% 150% at 92% 20%,rgba(120,150,220,.28),transparent 60%),
@@ -80,9 +82,9 @@ nav ul a:hover{color:var(--ink)}
 }
 .enter-isle:hover,.enter-isle:focus-visible{transform:translateY(-2px);box-shadow:0 16px 40px rgba(240,181,122,.16);border-color:rgba(240,181,122,.8);outline:none}
 .enter-isle .k{font-size:11.5px;letter-spacing:.26em;color:var(--amber)}
-.enter-isle h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,40px);margin:8px 0 6px;letter-spacing:-.01em}
-.enter-isle p{margin:0;color:var(--muted);font-size:14px}
-.enter-isle .go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:14px;font-weight:600;color:#ffe3bd}
+.enter-isle h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:400;font-size:clamp(23px,3vw,32px);margin:8px 0 6px;letter-spacing:-.01em;word-break:keep-all}
+.enter-isle p{margin:0;color:var(--muted);font-size:14px;word-break:keep-all}
+.enter-isle .go{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;margin-top:auto;padding-top:18px;font-size:14px;font-weight:600;color:#ffe3bd}
 /* 넓은 화면에서는 별자리(/space/)로 — 형님 12/5 21:05 */
 .enter-isle[data-mode="space"]{
   border-color:rgba(120,170,235,.42);
@@ -94,7 +96,7 @@ nav ul a:hover{color:var(--ink)}
 .enter-isle[data-mode="space"]:hover,.enter-isle[data-mode="space"]:focus-visible{box-shadow:0 16px 40px rgba(120,170,235,.18);border-color:rgba(140,185,245,.8)}
 .enter-isle[data-mode="space"] .k{color:#9ec8ff}
 .enter-isle[data-mode="space"] .go{color:#d3e4ff}
-.enter-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enter-row{display:grid;grid-template-columns:1fr;gap:14px}
 .enter-card{
   display:flex;flex-direction:column;justify-content:space-between;gap:10px;
   padding:22px;border-radius:20px;border:1px solid var(--line);
@@ -104,9 +106,15 @@ nav ul a:hover{color:var(--ink)}
 .enter-card .k{font-size:11px;letter-spacing:.22em;color:var(--muted)}
 .enter-card h3{margin:4px 0 0;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .enter-card span.go{font-size:13px;color:var(--amber)}
-@media(max-width:560px){
+/* 방 카드가 빠져 유튜브 한 장만 남았다 — 폭을 다 쓰는 가로 띠로 */
+.enter-card.row{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+.enter-card.row .go{margin-left:auto;white-space:nowrap}
+@media(max-width:700px){
+  /* 좁은 화면에서는 두 입구를 위아래로 쌓는다 */
+  .enter-grid{grid-template-columns:1fr}
   .enter-isle{padding:26px 20px;border-radius:22px}
-  .enter-row{grid-template-columns:1fr}
+  .enter-isle h2{font-size:26px}
+  .enter-isle .go{padding-top:14px}
 }
 
 /* hero */
@@ -286,21 +294,22 @@ footer .mail{color:var(--ink)}
 
 <section class="enter" aria-label="미라러쉬 입장">
   <div class="wrap">
-    <a class="enter-isle" href="../universe/">
-      <div class="k">MIRA LUSH ISLAND</div>
-      <h2>미라러쉬 섬 입장</h2>
-      <p>채널과 방이 모여 있는 섬으로 들어갑니다.</p>
-      <span class="go">섬으로 들어가기 →</span>
-    </a>
-    <div class="enter-row">
-      <a class="enter-card" href="../island-rooms/">
-        <div>
-          <div class="k">ROOM</div>
-          <h3>미라러쉬 방 입장</h3>
-        </div>
-        <span class="go">고양이 · 강아지 방 →</span>
+    <div class="enter-grid">
+      <a class="enter-isle" data-mode="space" href="../space/">
+        <div class="k">MIRA LUSH CONSTELLATION</div>
+        <h2>미라러쉬 별자리 입장</h2>
+        <p>채널과 방이 별자리로 모여 있는 우주로 들어갑니다.</p>
+        <span class="go">별자리로 들어가기 →</span>
       </a>
-      <a class="enter-card" href="https://www.youtube.com/@MiraLush/videos" target="_blank" rel="noopener">
+      <a class="enter-isle" href="../universe/">
+        <div class="k">MIRA LUSH ISLAND</div>
+        <h2>미라러쉬 아일랜드 입장</h2>
+        <p>채널과 방이 모여 있는 섬으로 들어갑니다.</p>
+        <span class="go">아일랜드로 들어가기 →</span>
+      </a>
+    </div>
+    <div class="enter-row">
+      <a class="enter-card row" href="https://www.youtube.com/@MiraLush/videos" target="_blank" rel="noopener">
         <div>
           <div class="k">YOUTUBE</div>
           <h3>최신 영상 재생</h3>
@@ -666,39 +675,6 @@ footer .mail{color:var(--ink)}
   } else {
     load();
   }
-})();
-</script>
-
-<script>
-/* 입구 카드: PC(넓은 화면)=별자리 /space/, 폰(가로 600px 이하)=섬 /universe/  (형님 12/5 21:05) */
-(function () {
-  var card = document.querySelector('.enter-isle');
-  if (!card) return;
-  var mq = window.matchMedia('(max-width: 600px)');
-  var k = card.querySelector('.k'),
-      h2 = card.querySelector('h2'),
-      p = card.querySelector('p'),
-      go = card.querySelector('.go');
-  function apply() {
-    if (mq.matches) {
-      card.href = '../universe/';
-      card.removeAttribute('data-mode');
-      if (k) k.textContent = 'MIRA LUSH ISLAND';
-      if (h2) h2.textContent = '미라러쉬 섬 입장';
-      if (p) p.textContent = '채널과 방이 모여 있는 섬으로 들어갑니다.';
-      if (go) go.textContent = '섬으로 들어가기 →';
-    } else {
-      card.href = '../space/';
-      card.setAttribute('data-mode', 'space');
-      if (k) k.textContent = 'MIRA LUSH CONSTELLATION';
-      if (h2) h2.textContent = '미라러쉬 별자리 입장';
-      if (p) p.textContent = '채널과 방이 별자리로 모여 있는 우주로 들어갑니다.';
-      if (go) go.textContent = '별자리로 들어가기 →';
-    }
-  }
-  apply();
-  if (mq.addEventListener) mq.addEventListener('change', apply);
-  else if (mq.addListener) mq.addListener(apply);
 })();
 </script>
 
