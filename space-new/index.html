@@ -434,7 +434,7 @@ function renderSky(){
     b.style.setProperty('--d', '26px');
     b.style.setProperty('--c', '#ffc46b');
     b.style.setProperty('--soft', 'rgba(255,196,107,.5)');
-    b.setAttribute('aria-label', 'Mira Lush · 감성 재즈 로파이 — 열기');
+    b.setAttribute('aria-label', 'Mira Lush · 감성 재즈 로파이 — 바로 들어가기');
     b.innerHTML = '<span class="halo"></span><span class="ring"></span><span class="dot"></span>' +
       '<span class="lbl"><b>Mira Lush</b><small>감성 재즈 · 로파이</small></span>';
     host.appendChild(b);
@@ -586,6 +586,7 @@ document.addEventListener('click', e => {
   const st = e.target.closest('.star');
   if(st && st.dataset.key){
     const k = st.dataset.key;
+    if(k === 'MiraLush'){ location.href = '../island-rooms/'; return; }
     if(k === 'shortsIsle'){ openShorts(); return; }
     if(k === 'saju'){ location.href = '../saju/'; return; }
     openChannel(byKey(k));
