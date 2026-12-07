@@ -691,9 +691,9 @@ async function start(THREE) {
       Math.max(0, 1 - Math.abs(t.h - 5.6) / 2.2));
     if (ocean) {
       const u = ocean.material.uniforms;
-      u.uDeep.value.setHex(0x07567d).lerp(_c4.setHex(t.fog), 0.05).lerp(_c4.setHex(0x081726), dark * 0.82);
-      u.uMid.value.setHex(0x0f78ab).lerp(_c4.setHex(t.fog), 0.05).lerp(_c4.setHex(0x0f2740), dark * 0.84);
-      u.uShallow.value.setHex(0x35c2b8).lerp(_c4.set(t.sky[3]), 0.06).lerp(_c4.setHex(0x1d4c5c), dark * 0.86);
+      u.uDeep.value.setHex(0x07567d).lerp(_c4.setHex(t.fog), 0.05).lerp(_c4.setHex(0x071a2c), dark * 0.9);
+      u.uMid.value.setHex(0x0f78ab).lerp(_c4.setHex(t.fog), 0.05).lerp(_c4.setHex(0x0b2136), dark * 0.92);
+      u.uShallow.value.setHex(0x35c2b8).lerp(_c4.set(t.sky[3]), 0.06).lerp(_c4.setHex(0x143440), dark * 0.96);
       u.uSkyTint.value.set(t.sky[2]).lerp(_c4.set(t.sky[3]), 0.4);
       u.uHorizon.value.set(t.sky[3]).lerp(_c4.set(t.sky[2]), 0.82);
       u.uSunC.value.setHex(t.sunC);
