@@ -337,6 +337,43 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .cgame{margin-top:9px;padding-top:9px;border-top:1px solid rgba(13,51,80,.1);font-size:11.5px;color:#3f6a82;line-height:1.5}
 .cgame a{color:#1a6f9c;font-weight:700;text-decoration:none;white-space:nowrap}
 
+/* ── 도감 일곱 권: 갈래 탭 · 전체 진행 · 해금 배지 · 시간 한정 표시 ── */
+.ctabs{display:flex;flex-wrap:wrap;gap:5px;padding:1px 1px 8px;margin:0 -2px}
+.ctabs button{
+  flex:0 0 auto;border:1px solid rgba(160,200,225,.6);background:#f2f7fa;color:#3f6076;
+  border-radius:999px;padding:7px 11px;font-family:inherit;font-size:11.5px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s;
+}
+.ctabs button i{font-style:normal;font-size:12.5px;line-height:1}
+.ctabs button small{font-size:9.5px;font-weight:800;color:#8aa0ac;letter-spacing:.02em}
+.ctabs button[aria-selected="true"]{background:#0d3350;border-color:#0d3350;color:#fff}
+.ctabs button[aria-selected="true"] small{color:#b9dcf2}
+.ctabs button.full{background:#e9f7ef;border-color:rgba(29,107,69,.35);color:#1d6b45}
+.ctabs button.full small{color:#3f8a62}
+.ctabs button.full[aria-selected="true"]{background:#1d6b45;border-color:#1d6b45;color:#fff}
+.ctabs button.full[aria-selected="true"] small{color:#c8ecd8}
+.cbar{display:flex;align-items:center;gap:9px;margin:0 2px 8px}
+.cbar .bar2{flex:1;height:7px;border-radius:999px;background:#e8eef2;overflow:hidden}
+.cbar .bar2 i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#7cc8ea,#1e8dc4);transition:width .4s}
+.cbar b{font-size:11px;color:#1e8dc4;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.cbadges{display:flex;flex-wrap:wrap;gap:5px;margin:0 2px 7px}
+.cbadges span{font-size:10px;font-weight:800;color:#8a6a3c;background:#fdf3e0;border:1px solid rgba(196,150,96,.35);border-radius:8px;padding:3px 7px;line-height:1.2}
+.cbadges span.off{color:#aebac0;background:#f5f8fa;border-color:#e4eaf0}
+.citem{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s}
+.citem.armed{border:1px solid #1e8dc4;box-shadow:0 0 0 2px rgba(30,141,196,.2)}
+.citem .tag{grid-column:2;justify-self:start;margin-top:3px;font-size:9.5px;font-weight:800;color:#9a6a30;background:#fdf1dc;border:1px solid rgba(196,150,96,.35);border-radius:999px;padding:1px 6px;letter-spacing:.02em;line-height:1.35}
+.citem .tag.live{color:#8a4a12;background:#ffe8bd;border-color:#e0a94a}
+.citem .tag.star{color:#7d5314;background:#fff3c9;border-color:#e8c46a}
+.citem .where{grid-column:2;font-size:9.5px;color:#a3b2ba;font-weight:700}
+.dock button.dex{background:#eef3ff;color:#2b3f7a;border-color:rgba(70,90,160,.25)}
+.dock button.dex:hover{background:#e4ebff}
+@media (max-width:520px){
+  .ctabs button{font-size:10.5px;padding:6px 9px;gap:3px}
+  .ctabs button small{font-size:9px}
+  .cbadges span{font-size:9.5px;padding:2px 6px}
+  .citem .tag{font-size:9px;padding:1px 5px}
+}
+
 /* ── 음표 정원 입구 안내 ── */
 .gamesheet .card{
   width:min(420px,92vw);background:var(--panel);border:1px solid rgba(160,200,225,.55);
@@ -469,6 +506,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
       <button type="button" data-go="zen"><i aria-hidden="true">🕯️</i>명상 방</button>
       <button type="button" data-go="park"><i aria-hidden="true">🌳</i>산책로</button>
       <button type="button" class="alt" data-go="shorts"><i aria-hidden="true">🎬</i>야외극장</button>
+      <button type="button" class="dex" id="btnDex"><i aria-hidden="true">📖</i>도감</button>
       <button type="button" class="game" id="btnGame" data-game="1"><i aria-hidden="true">🎮</i>게임(곧 열려요)</button>
     </div>
   </div>
@@ -491,6 +529,9 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
         <div><h2 id="codexTitle">고양이 도감</h2><small id="codexSub">우리 집 고양이들</small></div>
         <button class="cx" id="codexClose" type="button" aria-label="도감 닫기">✕</button>
       </div>
+      <nav class="ctabs" id="codexTabs" role="tablist" aria-label="도감 갈래"></nav>
+      <div class="cbar"><div class="bar2"><i id="codexBar"></i></div><b id="codexAll">0 / 127</b></div>
+      <div class="cbadges" id="codexBadges"></div>
       <ul class="cgrid" id="codexGrid"></ul>
       <div class="cfoot">
         <span id="codexProg">0 / 4</span>
@@ -7328,57 +7369,240 @@ async function start(THREE) {
   const CODEX_KEY = 'miralush.island.codex.v1';
   const GAME_KEY = 'miralush.island.garden.v1';
 
+  /* ── 섬 도감: 일곱 권 ────────────────────────────────────────────
+     · 방 셋(고양이·강아지·명상) + 바깥 네 곳(마당 공원·산책로·바닷가·야외극장)
+     · 방 안 자리는 그 방 좌표(at), 바깥 자리는 sp 로 좌표계를 적는다
+         sp 없음  → 섬 좌표(마당·바닷가처럼 x,z 그대로)
+         'park'   → 바다 건너 산책로 섬 좌표   (공원 P 그룹 안)
+         'polar'  → [각도, 반지름, 높이] 바닷가 둘레
+         'cine'   → 야외극장 섬(islet) 좌표
+     · tag: 방 안팎의 시간·계절 한정 자리. 그 시간대에 담으면 '특별 발견' 별이 붙는다
+         night(밤 20~5시) · dawn(새벽 5~7시30분) · day(낮) · dusk(노을 17~20시) · winter(12~2월)
+     · 모은 자리는 localStorage 에 남고, 한 권을 다 채우면 해금 보상이 열린다  */
+  const CODEX_KEYS = ['cat', 'dog', 'zen', 'park', 'stroll', 'dock', 'theater'];
+  const CODEX_ROOMS = ['cat', 'dog', 'zen'];
+  const CODEX_TAG_NAME = { night: '밤 한정', dusk: '노을 한정', dawn: '새벽 한정', day: '낮 한정', winter: '12월 한정' };
+
   const CODEX = {
     cat: {
-      title: '고양이 도감', sub: '우리 집 고양이들 · 네 자리', icon: '🐈',
+      title: '고양이 도감', short: '고양이 방', sub: '고양이 방 · 스물한 자리', icon: '🐈',
       items: [
-        { id: 'cat-window', name: '창가의 솜털', glyph: '🐱', desc: '눈 내리는 창가 방석에 앉은 흰 아기고양이', at: [-0.9, 0.8, -3.28], r: 0.42, sy: 0.42 },
-        { id: 'cat-black', name: '방석의 먹구름', glyph: '🐈‍⬛', desc: '오른쪽 방석에서 꼬리를 감은 검은 고양이', at: [1.9, 0.46, 0.6], r: 0.45, sy: 0.4 },
-        { id: 'cat-sleep', name: '캣타워의 잠꾸러기', glyph: '😽', desc: '캣타워 꼭대기에서 하루 종일 자는 고양이', at: [2.72, 1.98, -2.85], r: 0.5, sy: 0.38 },
-        { id: 'cat-yarn', name: '실타래 바구니', glyph: '🧶', desc: '탁자 곁 바구니에 담긴 붉은 털실 두 덩이', at: [-1.32, 0.34, 0.52], r: 0.42, sy: 0.35 }
+        { id: 'cat-window', name: '창가의 솜털', glyph: '🐱', desc: '눈 내리는 창가 방석에 앉은 흰 아기고양이', at: [-0.9, 0.8, -3.28], r: 0.42, sy: 0.42, where: '뒤쪽 창가 좌석' },
+        { id: 'cat-black', name: '방석의 먹구름', glyph: '🐈‍⬛', desc: '오른쪽 방석에서 꼬리를 감은 검은 고양이', at: [1.9, 0.46, 0.6], r: 0.45, sy: 0.4, where: '오른쪽 방석' },
+        { id: 'cat-sleep', name: '캣타워의 잠꾸러기', glyph: '😽', desc: '캣타워 꼭대기에서 하루 종일 자는 고양이', at: [2.72, 1.98, -2.85], r: 0.5, sy: 0.38, where: '오른쪽 뒤 캣타워' },
+        { id: 'cat-yarn', name: '실타래 바구니', glyph: '🧶', desc: '탁자 곁 바구니에 담긴 붉은 털실 두 덩이', at: [-1.32, 0.34, 0.52], r: 0.42, sy: 0.35, where: '왼쪽 바구니' },
+        { id: 'cat-cup', name: '창가의 찻잔', glyph: '☕', desc: '창가 좌석에 두고 온 작은 찻잔 — 아직 미지근해요', at: [-1.78, 0.64, -3.42], r: 0.26, sy: 0.24, where: '뒤쪽 창가 좌석' },
+        { id: 'cat-seat', name: '창가 쿠션', glyph: '🛋️', desc: '눈을 보며 기대 앉는 폭신한 창가 쿠션', at: [0.55, 0.66, -3.38], r: 0.44, sy: 0.3, where: '뒤쪽 창가 좌석' },
+        { id: 'cat-bell', name: '캣타워 방울', glyph: '🔔', desc: '캣타워 아래에 매달린 작은 방울 — 톡 치면 딸랑', at: [2.34, 1.42, -2.92], r: 0.36, sy: 0.28, where: '캣타워 기둥' },
+        { id: 'cat-milk', name: '우유 그릇', glyph: '🥛', desc: '식탁 곁에 놓아 둔 우유 그릇 — 핥아 둔 자국이 남아 있어요', at: [1.05, 0.22, 1.62], r: 0.34, sy: 0.24, where: '오른쪽 방석 곁' },
+        { id: 'cat-lamp', name: '별빛 램프', glyph: '🪔', desc: '왼쪽 뒤 바닥 스탠드 — 밤이면 별처럼 은은히 빛나요', at: [-3.5, 1.44, -1.75], r: 0.4, sy: 0.3, tag: 'night', where: '왼쪽 뒤 스탠드' },
+        { id: 'cat-sofa', name: '소파의 쿠션', glyph: '🧸', desc: '고양이가 파 놓은 소파 쿠션 자리', at: [-2.62, 0.66, -0.3], r: 0.44, sy: 0.3, where: '왼쪽 소파' },
+        { id: 'cat-book', name: '책장의 그림책', glyph: '📚', desc: '고양이 그림이 그려진 헌 그림책 한 권', at: [3.64, 1.32, -1.15], r: 0.4, sy: 0.3, where: '오른쪽 책장' },
+        { id: 'cat-sill', name: '창턱 화분', glyph: '🪴', desc: '창턱에 놓인 작은 화분 — 잎 끝이 살짝 물려 있어요', at: [-1.42, 0.74, -3.56], r: 0.34, sy: 0.26, where: '뒤쪽 창턱' },
+        { id: 'cat-grass', name: '고양이 풀 화분', glyph: '🌿', desc: '고양이가 뜯어 먹는 캣그라스 화분', at: [3.3, 0.55, 1.6], r: 0.38, sy: 0.3, where: '오른쪽 창가' },
+        { id: 'cat-slipper', name: '창가 슬리퍼', glyph: '🩴', desc: '창가 앞에 나란히 벗어 둔 슬리퍼 한 켤레', at: [-1.28, 0.16, -2.55], r: 0.32, sy: 0.22, where: '창가 앞 바닥' },
+        { id: 'cat-mouse', name: '장난감 쥐', glyph: '🐭', desc: '러그 위에 데굴데굴 굴러다니는 헝겊 쥐', at: [1.15, 0.24, 1.35], r: 0.32, sy: 0.24, where: '가운데 러그' },
+        { id: 'cat-candle', name: '선반의 늘어진 화분', glyph: '🌱', desc: '창 옆 나무 선반에서 아래로 늘어지는 화분 — 밤에는 잎이 더 초록해 보여요', at: [3.72, 2.34, -3.62], r: 0.3, sy: 0.24, tag: 'night', where: '뒤쪽 창가 선반' },
+        { id: 'cat-frame', name: '액자 속 눈 풍경', glyph: '🖼️', desc: '뒤 벽에 걸린 눈 내리는 마을 그림', at: [-2.62, 2.16, -3.72], r: 0.42, sy: 0.26, where: '뒤쪽 벽 액자' },
+        { id: 'cat-snowwin', name: '눈 내리는 창', glyph: '❄️', desc: '창밖에는 눈이 소복이 쌓여 있어요 — 겨울에만 이 모습', at: [0, 1.92, -3.6], r: 0.5, sy: 0.2, tag: 'winter', where: '뒤쪽 큰 창' },
+        { id: 'cat-clock', name: '벽시계', glyph: '⏰', desc: '짹짹 울지 않는 나무 벽시계 — 고양이들이 제일 좋아하는 시간은 낮잠 시간', at: [2.62, 2.5, -3.72], r: 0.36, sy: 0.2, where: '뒤쪽 벽 시계' },
+        { id: 'cat-bigpot', name: '큰 화분', glyph: '🌳', desc: '왼쪽 앞의 커다란 화분 — 고양이가 숨기 좋은 그늘', at: [-3.5, 0.95, 2.4], r: 0.44, sy: 0.3, where: '왼쪽 앞 화분' },
+        { id: 'cat-books', name: '탁자 곁 책 더미', glyph: '📖', desc: '탁자 옆에 가지런히 쌓아 둔 책 세 권', at: [0.88, 0.3, 0.9], r: 0.34, sy: 0.24, where: '탁자 오른쪽 바닥' }
       ]
     },
     dog: {
-      title: '강아지 도감', sub: '우리 집 강아지들 · 네 자리', icon: '🐕',
+      title: '강아지 도감', short: '강아지 방', sub: '강아지 방 · 스물한 자리', icon: '🐕',
       items: [
-        { id: 'dog-corgi', name: '눈웃음 코기', glyph: '🐶', desc: '방석에서 방 안을 살피는 눈웃음 코기', at: [2.0, 0.62, -0.15], r: 0.46, sy: 0.4 },
-        { id: 'dog-golden', name: '창가의 골든', glyph: '🦮', desc: '바다가 보이는 창가 방석에 앉은 골든리트리버', at: [-0.95, 0.88, -3.28], r: 0.46, sy: 0.4 },
-        { id: 'dog-puppy', name: '러그의 아기 강아지', glyph: '🐕‍🦺', desc: '러그 가운데서 기다리는 치비 아기 강아지', at: [-0.62, 0.4, -2.3], r: 0.44, sy: 0.4 },
-        { id: 'dog-toys', name: '장난감 바구니', glyph: '🧸', desc: '공과 밧줄, 뼈다귀가 담긴 장난감 바구니', at: [-2.95, 0.34, 2.25], r: 0.48, sy: 0.35 }
+        { id: 'dog-corgi', name: '눈웃음 코기', glyph: '🐶', desc: '방석에서 방 안을 살피는 눈웃음 코기', at: [2.0, 0.62, -0.15], r: 0.46, sy: 0.4, where: '오른쪽 방석' },
+        { id: 'dog-golden', name: '창가의 골든', glyph: '🦮', desc: '바다가 보이는 창가 방석에 앉은 골든리트리버', at: [-0.95, 0.88, -3.28], r: 0.46, sy: 0.4, where: '뒤쪽 창가 좌석' },
+        { id: 'dog-puppy', name: '러그의 아기 강아지', glyph: '🐕‍🦺', desc: '러그 가운데서 기다리는 치비 아기 강아지', at: [-0.62, 0.4, -2.3], r: 0.44, sy: 0.4, where: '가운데 러그 앞' },
+        { id: 'dog-toys', name: '장난감 바구니', glyph: '🧸', desc: '공과 밧줄, 뼈다귀가 담긴 장난감 바구니', at: [-2.95, 0.34, 2.25], r: 0.48, sy: 0.35, where: '왼쪽 앞 바구니' },
+        { id: 'dog-bone', name: '뼈다귀 장난감', glyph: '🦴', desc: '러그 위에 떨어져 있는 뼈다귀 — 아직 침이 마르지 않았어요', at: [-1.0, 0.22, 0.05], r: 0.34, sy: 0.24, where: '가운데 러그' },
+        { id: 'dog-ball', name: '노란 공', glyph: '🎾', desc: '굴러가다 멈춘 노란 공 한 개', at: [1.55, 0.3, 1.55], r: 0.34, sy: 0.24, where: '러그 오른쪽' },
+        { id: 'dog-leash', name: '산책 목줄', glyph: '🔗', desc: '오른쪽 벽 고리에 걸린 빨간 목줄 — 오늘 산책은 아직', at: [4.18, 1.55, 2.4], r: 0.4, sy: 0.26, where: '오른쪽 벽 목줄 걸이' },
+        { id: 'dog-bolster', name: '볼스터 방석', glyph: '🛏️', desc: '가장자리를 두른 포근한 볼스터 방석', at: [-2.3, 0.5, 1.52], r: 0.46, sy: 0.3, where: '왼쪽 방석' },
+        { id: 'dog-plate', name: '문 위 문패', glyph: '🪧', desc: '문 위에 걸린 나무 문패 — 「강아지 방」', at: [0, 2.5, 3.9], r: 0.44, sy: 0.2, where: '문 위' },
+        { id: 'dog-snack', name: '간식 단지', glyph: '🥫', desc: '뚜껑이 살짝 열린 간식 단지 — 냄새를 맡고 다들 모여요', at: [3.32, 0.62, 1.85], r: 0.34, sy: 0.26, where: '오른쪽 밥자리' },
+        { id: 'dog-water', name: '물그릇', glyph: '💧', desc: '산책 뒤에 제일 먼저 달려가는 물그릇', at: [2.88, 0.2, 1.85], r: 0.32, sy: 0.22, where: '오른쪽 밥자리' },
+        { id: 'dog-kennel', name: '실내 개집', glyph: '🏠', desc: '오른쪽 뒤에 있는 아담한 실내 개집 — 문이 반쯤 열려 있어요', at: [2.72, 0.75, -2.8], r: 0.5, sy: 0.32, where: '오른쪽 뒤 개집' },
+        { id: 'dog-knit', name: '접은 담요', glyph: '🧣', desc: '방석 곁에 네모나게 접어 둔 니트 담요', at: [-2.05, 0.44, 1.78], r: 0.34, sy: 0.24, where: '왼쪽 방석 곁' },
+        { id: 'dog-plush', name: '곰 솜인형', glyph: '🐻', desc: '강아지가 안고 자는 곰 솜인형', at: [-2.3, 0.58, 1.4], r: 0.34, sy: 0.24, where: '왼쪽 방석 위' },
+        { id: 'dog-slipper', name: '창가 슬리퍼', glyph: '🩴', desc: '창가 앞에 벗어 둔 슬리퍼 — 강아지가 물고 갈 뻔했어요', at: [-0.9, 0.16, -2.5], r: 0.32, sy: 0.22, where: '창가 앞 바닥' },
+        { id: 'dog-shelf', name: '책장의 그림책', glyph: '📚', desc: '강아지 그림이 가득한 그림책 한 권', at: [3.64, 1.32, -1.15], r: 0.4, sy: 0.3, where: '오른쪽 책장' },
+        { id: 'dog-sill', name: '창턱 화분', glyph: '🪴', desc: '창턱에 놓인 화분 — 잎에 강아지 코 자국이 있어요', at: [-1.42, 0.74, -3.56], r: 0.34, sy: 0.26, where: '뒤쪽 창턱' },
+        { id: 'dog-lamp', name: '바닥 스탠드', glyph: '🪔', desc: '왼쪽 뒤 스탠드 — 밤마다 강아지들의 그림자가 길어져요', at: [-3.5, 1.44, -1.8], r: 0.4, sy: 0.3, tag: 'night', where: '왼쪽 뒤 스탠드' },
+        { id: 'dog-seawin', name: '바다가 보이는 창', glyph: '🌊', desc: '창 너머로 바다가 반짝이는 오후 — 낮에만 이 빛', at: [0, 1.92, -3.6], r: 0.5, sy: 0.2, tag: 'day', where: '뒤쪽 큰 창' },
+        { id: 'dog-candle', name: '선반의 늘어진 화분', glyph: '🌱', desc: '창 옆 선반에서 아래로 늘어지는 화분 — 밤에는 잎이 더 초록해 보여요', at: [3.72, 2.34, -3.62], r: 0.3, sy: 0.24, tag: 'night', where: '뒤쪽 창가 선반' },
+        { id: 'dog-clock', name: '벽시계', glyph: '⏰', desc: '산책 시간을 알려 주는 나무 벽시계', at: [2.62, 2.5, -3.72], r: 0.36, sy: 0.2, where: '뒤쪽 벽 시계' }
       ]
     },
     zen: {
-      title: '쉼의 도감', sub: '다실의 쉼 포인트 · 네 자리', icon: '🕯️',
+      title: '쉼의 도감', short: '명상 방', sub: '다실의 쉼 포인트 · 스물한 자리', icon: '🕯️',
       items: [
-        { id: 'zen-pot', name: '도자기 다관', glyph: '🫖', desc: '다탁 가운데에서 김이 오르는 도자기 주전자', at: [0.32, 0.58, 0.58], r: 0.3, sy: 0.3 },
-        { id: 'zen-incense', name: '향로', glyph: '🪔', desc: '가느다란 향 연기가 오르는 청동 향로', at: [-0.44, 0.56, 0.3], r: 0.3, sy: 0.3 },
-        { id: 'zen-bonsai', name: '창가의 분재', glyph: '🌿', desc: '오른쪽 벽 곁에 놓인 작은 소나무 분재', at: [3.45, 1.05, 0.5], r: 0.45, sy: 0.35 },
-        { id: 'zen-bowl', name: '명상 종', glyph: '🔔', desc: '방석 곁 청동 그릇과 채 — 소리를 내면 마음이 고요해져요', at: [-2.62, 0.28, -2.2], r: 0.45, sy: 0.35 }
+        { id: 'zen-pot', name: '도자기 다관', glyph: '🫖', desc: '다탁 가운데에서 김이 오르는 도자기 주전자', at: [0.32, 0.58, 0.58], r: 0.3, sy: 0.3, where: '다탁 가운데' },
+        { id: 'zen-incense', name: '향로', glyph: '🌫️', desc: '가느다란 향 연기가 오르는 청동 향로', at: [-0.44, 0.56, 0.3], r: 0.3, sy: 0.3, where: '다탁 왼쪽' },
+        { id: 'zen-bonsai', name: '창가의 분재', glyph: '🌿', desc: '오른쪽 벽 곁에 놓인 작은 소나무 분재', at: [3.45, 1.05, 0.5], r: 0.45, sy: 0.35, where: '오른쪽 벽 분재' },
+        { id: 'zen-bowl', name: '명상 종', glyph: '🔔', desc: '방석 곁 청동 그릇과 채 — 소리를 내면 마음이 고요해져요', at: [-2.62, 0.28, -2.2], r: 0.45, sy: 0.35, where: '창가 명상 자리' },
+        { id: 'zen-cup', name: '찻잔 셋', glyph: '🍵', desc: '쟁반 위에 나란히 놓인 찻잔 — 손님 자리까지 세 개', at: [0.6, 0.5, 0.7], r: 0.3, sy: 0.24, where: '다탁 위 쟁반' },
+        { id: 'zen-candle', name: '다탁의 촛불', glyph: '🕯️', desc: '차 향 곁에서 조용히 흔들리는 촛불', at: [0.74, 0.55, 0.66], r: 0.3, sy: 0.24, tag: 'night', where: '다탁 오른쪽' },
+        { id: 'zen-record', name: '레코드판', glyph: '💿', desc: '왼쪽 낮은 상 위 축음기의 레코드 — 바늘이 놓이면 다실이 음악으로 채워져요', at: [-3.6, 0.62, -1.6], r: 0.42, sy: 0.28, where: '왼쪽 축음기' },
+        { id: 'zen-cabinet', name: '찻장', glyph: '🗄️', desc: '찻잎과 다기를 차곡차곡 넣어 둔 찻장', at: [-3.72, 1.1, 0.95], r: 0.44, sy: 0.3, where: '왼쪽 벽 찻장' },
+        { id: 'zen-leafjar', name: '찻잎 단지', glyph: '🍃', desc: '다탁 아래 숨겨 둔 찻잎 단지 — 뚜껑을 열면 향이 훅', at: [-0.5, 0.22, 0.3], r: 0.32, sy: 0.24, where: '다탁 아래' },
+        { id: 'zen-book', name: '다도 책', glyph: '📖', desc: '다탁 아래에 엎어 둔 다도 책 한 권', at: [0.42, 0.26, -0.42], r: 0.32, sy: 0.24, where: '다탁 아래' },
+        { id: 'zen-zafu', name: '좌복', glyph: '🧘', desc: '창가 명상 자리에 놓인 둥근 좌복', at: [-1.72, 0.22, -2.45], r: 0.4, sy: 0.26, where: '창가 명상 자리' },
+        { id: 'zen-mat', name: '다다미 방석', glyph: '🪷', desc: '다탁 둘레에 놓인 다다미 방석 — 앉으면 마음이 가라앉아요', at: [0.1, 0.2, 1.42], r: 0.38, sy: 0.24, where: '다탁 앞 방석' },
+        { id: 'zen-bamboo', name: '대나무 화분', glyph: '🎍', desc: '왼쪽 뒤 구석의 대나무 화분 — 바람이 없어도 사각거려요', at: [-3.35, 0.9, -3.05], r: 0.42, sy: 0.3, where: '왼쪽 뒤 구석' },
+        { id: 'zen-bamboowind', name: '대나무 풍경', glyph: '🎐', desc: '창가에 매단 대나무 풍경 — 바람이 지나면 딸랑', at: [3.95, 2.0, 1.75], r: 0.36, sy: 0.24, where: '오른쪽 창가' },
+        { id: 'zen-sand', name: '모래 정원', glyph: '🏖️', desc: '작은 쟁반 위에 고운 모래를 고르고 돌을 놓은 미니 정원', at: [2.6, 0.2, 2.9], r: 0.4, sy: 0.24, where: '오른쪽 앞 바닥' },
+        { id: 'zen-lamp', name: '바닥 등불', glyph: '🏮', desc: '오른쪽 뒤 한지 등불 — 밤에만 은은히 번져요', at: [3.28, 1.1, -3.05], r: 0.4, sy: 0.28, tag: 'night', where: '오른쪽 뒤 등불' },
+        { id: 'zen-pendant', name: '한지 천장 등', glyph: '💡', desc: '천장 가운데 매달린 한지 등 — 다실의 온기를 만드는 빛', at: [0.1, 2.1, -0.6], r: 0.42, sy: 0.26, where: '천장 가운데' },
+        { id: 'zen-scroll', name: '족자', glyph: '🖼️', desc: '뒤 벽에 걸린 먹글씨 족자', at: [-2.78, 2.06, -3.8], r: 0.42, sy: 0.22, where: '뒤쪽 벽' },
+        { id: 'zen-slipper', name: '다실 슬리퍼', glyph: '🩴', desc: '문가에 가지런히 놓인 다실 슬리퍼', at: [1.05, 0.15, 3.0], r: 0.32, sy: 0.22, where: '문가 바닥' },
+        { id: 'zen-cloth', name: '다구 닦는 천', glyph: '🧣', desc: '찻장 위에 개켜 둔 무명 천 — 다기를 닦는 손때가 배어 있어요', at: [-3.2, 0.75, 0.4], r: 0.32, sy: 0.22, where: '찻장 위' },
+        { id: 'zen-window', name: '바다 창', glyph: '🌊', desc: '다실 창으로 보이는 바다 — 노을 때면 방 안이 붉게 물들어요', at: [0, 1.9, -3.6], r: 0.5, sy: 0.2, tag: 'dusk', where: '뒤쪽 큰 창' }
+      ]
+    },
+    park: {
+      title: '마당 공원 도감', short: '마당', sub: '혼자만의 공원 · 열여섯 자리', icon: '🌳',
+      items: [
+        { id: 'park-duck', name: '연못 오리', glyph: '🦆', desc: '연못을 천천히 도는 오리 두 마리', at: [-3.05, 1.21, 12.6], r: 0.44, sy: 0.34, where: '마당 연못' },
+        { id: 'park-pond', name: '연못의 물빛', glyph: '💧', desc: '바람이 지나면 잔물결이 번지는 연못', at: [-3.55, 1.19, 12.95], r: 0.4, sy: 0.24, where: '마당 연못' },
+        { id: 'park-carrot', name: '텃밭 당근', glyph: '🥕', desc: '동쪽 텃밭에서 잎만 쏙 내민 당근', at: [4.25, 1.35, 8.45], r: 0.4, sy: 0.26, where: '동쪽 텃밭' },
+        { id: 'park-basket', name: '피크닉 바구니', glyph: '🧺', desc: '큰 나무 그늘 돗자리 위의 피크닉 바구니', at: [3.95, 1.55, 12.8], r: 0.4, sy: 0.26, where: '동쪽 피크닉 돗자리' },
+        { id: 'park-fire', name: '모닥불 장작', glyph: '🔥', desc: '남쪽 빈터의 모닥불 — 밤이면 불꽃이 크게 살아나요', at: [-0.5, 1.5, 17.25], r: 0.46, sy: 0.3, tag: 'night', where: '남쪽 모닥불' },
+        { id: 'park-laundry', name: '빨랫줄', glyph: '👕', desc: '두 기둥 사이에 널린 빨래 — 바람에 살랑살랑', at: [-2.8, 2.6, 15.2], r: 0.46, sy: 0.3, where: '남쪽 빨랫줄' },
+        { id: 'park-bike', name: '자전거', glyph: '🚲', desc: '마당 동쪽 가장자리에 세워 둔 자전거', at: [6.05, 1.75, 9.55], r: 0.46, sy: 0.3, where: '동쪽 가장자리' },
+        { id: 'park-butterfly', name: '나비', glyph: '🦋', desc: '꽃밭을 맴도는 나비 — 낮에만 날개를 펴요', at: [2.15, 1.99, 9.35], r: 0.4, sy: 0.24, tag: 'day', where: '가운데 꽃밭' },
+        { id: 'park-snow', name: '눈송이', glyph: '❄️', desc: '마당 위로 흩날리는 눈송이 — 12월에만 내려와요', at: [1.0, 3.2, 10.5], r: 0.5, sy: 0.2, tag: 'winter', where: '마당 하늘' },
+        { id: 'park-swing', name: '나무 그네', glyph: '🎠', desc: '동쪽 빈터의 나무 그네 — 바람이 없어도 살짝 흔들려요', at: [7.3, 2.4, 11.9], r: 0.5, sy: 0.3, where: '동쪽 그네' },
+        { id: 'park-hammock', name: '해먹', glyph: '🛌', desc: '서쪽 가장자리 두 기둥 사이 해먹 — 한 번 누우면 일어나기 힘들어요', at: [-7.05, 2.05, 11.4], r: 0.5, sy: 0.3, where: '서쪽 가장자리' },
+        { id: 'park-bench', name: '연못 벤치', glyph: '🪑', desc: '연못을 바라보는 나무 벤치', at: [-4.85, 1.85, 11.35], r: 0.44, sy: 0.28, where: '연못 곁 벤치' },
+        { id: 'park-wheel', name: '물레방아', glyph: '🎡', desc: '연못 동쪽 물길의 작은 물레방아 — 하루 종일 도르르', at: [-1.62, 1.7, 13.35], r: 0.46, sy: 0.3, where: '연못 동쪽 물길' },
+        { id: 'park-flower', name: '꽃밭의 패랭이꽃', glyph: '🌸', desc: '서쪽 꽃밭에 피어난 분홍 패랭이꽃', at: [-5.05, 1.5, 12.6], r: 0.4, sy: 0.26, where: '서쪽 꽃밭' },
+        { id: 'park-cat', name: '마당 고양이', glyph: '🐈', desc: '벤치 곁에 앉아 꼬리를 살랑이는 마당 고양이', at: [2.75, 1.6, 14.15], r: 0.44, sy: 0.3, where: '남쪽 벤치 곁' },
+        { id: 'park-xmas', name: '크리스마스 트리', glyph: '🎄', desc: '12월에만 서는 작은 크리스마스 트리 — 밤이면 전구가 켜져요', at: [5.85, 2.7, 7.15], r: 0.5, sy: 0.3, tag: 'winter', where: '동쪽 트리' }
+      ]
+    },
+    stroll: {
+      title: '산책로 도감', short: '산책로', sub: '물소리 따라 한 바퀴 · 열여섯 자리', icon: '🌉',
+      items: [
+        { id: 'stroll-stone', name: '디딤돌', glyph: '🪨', desc: '연못을 한 바퀴 도는 발자국 같은 디딤돌', sp: 'park', at: [2.2, 0.12, 3.2], r: 0.4, sy: 0.22, where: '산책로 디딤돌' },
+        { id: 'stroll-lamp', name: '산책로 가로등', glyph: '🏮', desc: '해가 지면 먼저 켜지는 산책로 가로등', sp: 'park', at: [-4.9, 2.6, 6.1], r: 0.4, sy: 0.26, tag: 'night', where: '서쪽 가로등' },
+        { id: 'stroll-flower', name: '바닷바람 풀꽃', glyph: '🌼', desc: '바닷바람에 눕는 작은 풀꽃', sp: 'park', at: [1.7, 0.3, 4.5], r: 0.4, sy: 0.24, where: '산책로 꽃밭' },
+        { id: 'stroll-bridge', name: '물 위의 디딤돌 다리', glyph: '🌉', desc: '마당에서 산책로까지 물 위로 놓인 디딤돌 다리', sp: 'bridge', at: [25.0, 1.2], r: 0.5, sy: 0.3, where: '바다 건너 다리' },
+        { id: 'stroll-fish', name: '연못 속 작은 물고기', glyph: '🐟', desc: '연못 물 밑에서 그림자처럼 지나가는 작은 물고기', sp: 'park', at: [-1.9, 0.14, -0.5], r: 0.4, sy: 0.22, where: '산책로 연못' },
+        { id: 'stroll-fountain', name: '분수 물줄기', glyph: '⛲', desc: '연못 가운데 작은 분수 — 물줄기가 해마다 다르게 춤춰요', sp: 'park', at: [-1.7, 1.1, -0.3], r: 0.44, sy: 0.26, tag: 'day', where: '연못 가운데' },
+        { id: 'stroll-dusk', name: '노을 빛', glyph: '🌇', desc: '산책로에서 바라보는 노을 — 저녁에만 하늘이 붉게 물들어요', sp: 'park', at: [0, 3.2, -3.4], r: 0.55, sy: 0.2, tag: 'dusk', where: '산책로 남쪽 하늘' },
+        { id: 'stroll-bench', name: '그늘 벤치', glyph: '🪑', desc: '큰 나무 그늘 아래 연못을 보는 벤치', sp: 'park', at: [4.3, 0.7, 3.1], r: 0.44, sy: 0.28, where: '동쪽 나무 그늘' },
+        { id: 'stroll-cart', name: 'Mira Lush 카페 수레', glyph: '☕', desc: '산책로 서쪽에 서 있는 작은 카페 수레 — 차와 따뜻한 캔들', sp: 'park', at: [-5.3, 1.1, 4.4], r: 0.5, sy: 0.3, where: '서쪽 카페 수레' },
+        { id: 'stroll-sign', name: '방향 표지판', glyph: '🪧', desc: '「야외극장」·「미라러쉬 마당」을 가리키는 나무 표지판', sp: 'park', at: [-1.0, 1.3, 6.7], r: 0.42, sy: 0.26, where: '산책로 입구' },
+        { id: 'stroll-stage', name: '작은 버스킹 무대', glyph: '🎤', desc: '산책로 남쪽의 조그만 버스킹 무대 — 마이크가 서 있어요', sp: 'park', at: [1.0, 0.6, -5.0], r: 0.5, sy: 0.3, where: '남쪽 무대' },
+        { id: 'stroll-cat', name: '길고양이', glyph: '🐈', desc: '연못 둘레를 한 바퀴씩 도는 길고양이', sp: 'park', at: [0.1, 0.5, 1.7], r: 0.44, sy: 0.3, where: '연못 둘레' },
+        { id: 'stroll-firefly', name: '반딧불', glyph: '✨', desc: '밤 산책로를 떠도는 반딧불 — 밤에만 보여요', sp: 'park', at: [-2.9, 1.2, -2.8], r: 0.45, sy: 0.24, tag: 'night', where: '연못 서쪽' },
+        { id: 'stroll-mailbox', name: '산책로 우체통', glyph: '📮', desc: '산책로 입구의 하얀 우체통 — 새 소식이 쌓여 있어요', sp: 'park', at: [2.3, 0.9, 6.5], r: 0.42, sy: 0.26, where: '산책로 입구' },
+        { id: 'stroll-tree', name: '그늘 나무', glyph: '🌳', desc: '벤치에 그늘을 만들어 주는 큰 나무', sp: 'park', at: [4.5, 1.2, 1.5], r: 0.5, sy: 0.3, where: '동쪽 큰 나무' },
+        { id: 'stroll-cloud', name: '바다 구름', glyph: '☁️', desc: '산책로 위로 지나가는 뭉게구름 — 낮에만 하얗게 뜨죠', sp: 'park', at: [-2.2, 3.4, -4.0], r: 0.55, sy: 0.2, tag: 'day', where: '산책로 위 하늘' }
+      ]
+    },
+    dock: {
+      title: '바닷가·선착장 도감', short: '바닷가', sub: '조개와 등대, 작은 배 · 열여섯 자리', icon: '⛵',
+      items: [
+        { id: 'dock-shell', name: '조개껍데기', glyph: '🐚', desc: '모래 위에서 반짝이는 분홍 조개껍데기', sp: 'polar', at: [5.5, 24.6, 0.3], r: 0.4, sy: 0.24, where: '동쪽 모래톱' },
+        { id: 'dock-star', name: '불가사리', glyph: '⭐', desc: '얕은 물가에 붙어 있는 불가사리', sp: 'polar', at: [5.35, 26.2, 0.2], r: 0.4, sy: 0.24, where: '동쪽 모래톱' },
+        { id: 'dock-sail', name: '돛단배', glyph: '⛵', desc: '선착장에 매어 둔 작은 돛단배 — 노 두 개가 가지런해요', sp: 'polar', at: [5.95, 33.4, 0.45], r: 0.55, sy: 0.3, where: '선착장 끝 배' },
+        { id: 'dock-lighthouse', name: '등대 불빛', glyph: '🗼', desc: '바다 쪽 바위섬의 등대 — 밤마다 불빛이 한 바퀴 돌아요', sp: 'polar', at: [1.35, 34.0, 3.35], r: 0.6, sy: 0.2, tag: 'night', where: '바다 쪽 등대' },
+        { id: 'dock-rope', name: '밧줄 매듭', glyph: '🪢', desc: '부두 기둥에 감아 둔 밧줄 매듭 — 손때가 묻어 있어요', sp: 'polar', at: [5.95, 30.6, 0.5], r: 0.42, sy: 0.26, where: '선착장 기둥' },
+        { id: 'dock-shooting', name: '별똥별', glyph: '🌠', desc: '밤바다로 떨어지는 별똥별 — 밤에만 볼 수 있어요', sp: 'polar', at: [5.2, 20.0, 7.0], r: 0.6, sy: 0.2, tag: 'night', where: '바닷가 밤하늘' },
+        { id: 'dock-print', name: '모래 위 발자국', glyph: '👣', desc: '부두에서 마당 쪽으로 이어지는 발자국 한 줄기', sp: 'polar', at: [5.7, 27.4, 0.3], r: 0.42, sy: 0.22, where: '선착장 앞 모래' },
+        { id: 'dock-drift', name: '표류한 나무', glyph: '🪵', desc: '파도가 밀어 올린 나무 조각 — 앉아 보면 따뜻해요', sp: 'polar', at: [5.1, 23.2, 0.3], r: 0.42, sy: 0.26, where: '동쪽 모래톱' },
+        { id: 'dock-gull', name: '갈매기', glyph: '🐦', desc: '바닷바람을 타고 도는 갈매기', sp: 'polar', at: [4.6, 22.5, 3.2], r: 0.5, sy: 0.2, where: '바닷가 위' },
+        { id: 'dock-crab', name: '꽃게', glyph: '🦀', desc: '모래 구멍에서 게눈을 내민 꽃게', sp: 'polar', at: [6.4, 25.5, 0.3], r: 0.38, sy: 0.22, where: '동쪽 모래톱' },
+        { id: 'dock-sunset', name: '수평선 노을', glyph: '🌅', desc: '바닷가에서 보는 수평선 노을 — 저녁에만 이 색', sp: 'polar', at: [4.2, 26.0, 2.6], r: 0.55, sy: 0.2, tag: 'dusk', where: '바닷가 수평선' },
+        { id: 'dock-wave', name: '파도 소리', glyph: '🌊', desc: '모래톱에 부서지는 파도 — 낮에만 물빛이 파래요', sp: 'polar', at: [3.6, 27.6, 0.2], r: 0.45, sy: 0.22, tag: 'day', where: '북쪽 모래톱' },
+        { id: 'dock-pier', name: '선착장 나무 부두', glyph: '🛶', desc: '물 위로 뻗은 작은 나무 부두 — 끝에 앉으면 발이 물에 닿아요', sp: 'polar', at: [5.95, 31.6, 0.6], r: 0.5, sy: 0.3, where: '선착장' },
+        { id: 'dock-rock', name: '물가의 바위', glyph: '🪨', desc: '모래톱 끝에 놓인 둥글넓적한 바위 — 앉아서 바다를 봐요', sp: 'polar', at: [3.2, 28.5, 0.9], r: 0.5, sy: 0.26, where: '북쪽 물가' },
+        { id: 'dock-bucket', name: '조개 양동이', glyph: '🪣', desc: '조개를 주워 담아 둔 작은 양동이', sp: 'polar', at: [6.2, 24.0, 0.3], r: 0.38, sy: 0.24, where: '동쪽 모래톱' },
+        { id: 'dock-lantern', name: '부두 등불', glyph: '🏮', desc: '선착장 끝에 매달린 등불 — 밤에 배를 기다리는 빛', sp: 'polar', at: [5.95, 30.0, 2.2], r: 0.42, sy: 0.24, tag: 'night', where: '선착장 끝' }
+      ]
+    },
+    theater: {
+      title: '야외극장 도감', short: '야외극장', sub: '스크린과 팝콘, 밤하늘 · 열여섯 자리', icon: '🎬',
+      items: [
+        { id: 'th-screen', name: '영화 스크린', glyph: '🎬', desc: '반원으로 세운 세 개의 세로 스크린 — 가운데는 지금 쇼츠가 흐르고 있어요', sp: 'cine', at: [0, 3.55, 0.1], r: 0.55, sy: 0.24, where: '가운데 스크린' },
+        { id: 'th-popcorn', name: '팝콘 통', glyph: '🍿', desc: '팝콘 수레 위에 가득 담긴 팝콘 통', sp: 'cine', at: [3.5, 2.2, 6.7], r: 0.44, sy: 0.28, where: '팝콘 수레' },
+        { id: 'th-ticket', name: '영화표', glyph: '🎟️', desc: '수레 옆에 끼워 둔 영화표 한 장 — 곧 개봉', sp: 'cine', at: [2.4, 2.1, 6.2], r: 0.38, sy: 0.24, where: '팝콘 수레 곁' },
+        { id: 'th-film', name: '영사기 필름', glyph: '🎞️', desc: '관객 자리 뒤쪽 영사기의 필름 릴', sp: 'cine', at: [0.6, 2.6, 3.4], r: 0.42, sy: 0.26, where: '관객 자리 뒤' },
+        { id: 'th-stars', name: '밤하늘 별자리', glyph: '✨', desc: '스크린 위로 쏟아지는 별자리 — 밤에만 또렷해요', sp: 'cine', at: [0, 5.6, 2.0], r: 0.6, sy: 0.2, tag: 'night', where: '극장 위 하늘' },
+        { id: 'th-spot', name: '무대 조명', glyph: '💡', desc: '스크린을 비추는 따뜻한 무대 조명 — 밤에 켜져요', sp: 'cine', at: [0, 4.4, 4.2], r: 0.5, sy: 0.2, tag: 'night', where: '극장 가운데' },
+        { id: 'th-seat', name: '관객 의자', glyph: '💺', desc: '스크린을 마주 보는 세 줄의 나무 의자', sp: 'cine', at: [0, 1.62, 3.0], r: 0.45, sy: 0.26, where: '관객 자리' },
+        { id: 'th-flag', name: '채널 깃발', glyph: '🚩', desc: '극장 둘레에 세운 채널 이름 깃발 일곱 개', sp: 'cine', at: [0, 2.8, 7.35], r: 0.5, sy: 0.24, where: '극장 둘레 깃발' },
+        { id: 'th-plaza', name: '쇼츠 섬 표지판', glyph: '🎪', desc: '「쇼츠 섬 가기」를 가리키는 극장 옆 표지판', sp: 'cine', at: [-3.2, 2.9, 7.2], r: 0.45, sy: 0.26, where: '서쪽 표지판' },
+        { id: 'th-poster', name: '포스터 게시판', glyph: '📰', desc: '숏드라마·숏영화 포스터가 걸린 게시판 — 아직 「곧 개봉」', sp: 'cine', at: [-4.6, 2.5, 6.3], r: 0.45, sy: 0.26, where: '서쪽 게시판' },
+        { id: 'th-bulb', name: '줄 전구', glyph: '🔌', desc: '기둥 네 개 사이로 처진 전구 줄 — 밤이면 하나씩 켜져요', sp: 'cine', at: [-5.1, 4.9, 2.1], r: 0.45, sy: 0.24, tag: 'night', where: '서쪽 전구 기둥' },
+        { id: 'th-grass', name: '극장 잔디', glyph: '🌱', desc: '맨발로 앉아도 좋은 극장 잔디', sp: 'cine', at: [2.5, 1.4, 4.4], r: 0.42, sy: 0.22, where: '극장 잔디' },
+        { id: 'th-moon', name: '달빛', glyph: '🌙', desc: '스크린 뒤로 떠오르는 달 — 밤에만 이 자리에', sp: 'cine', at: [1.5, 5.2, 4.0], r: 0.6, sy: 0.2, tag: 'night', where: '극장 위 하늘' },
+        { id: 'th-breeze', name: '밤 바닷바람', glyph: '🍃', desc: '영화 보는 동안 목덜미를 스치는 밤 바닷바람', sp: 'cine', at: [-3.0, 2.5, 4.5], r: 0.5, sy: 0.22, tag: 'night', where: '극장 왼쪽' },
+        { id: 'th-mat', name: '관객 돗자리', glyph: '🧺', desc: '의자 앞에 펴 둔 돗자리 — 팝콘 부스러기가 떨어져 있어요', sp: 'cine', at: [-1.5, 1.4, 4.6], r: 0.42, sy: 0.24, where: '관객 자리 앞' },
+        { id: 'th-speaker', name: '스피커', glyph: '🔊', desc: '스크린 옆에 세워 둔 스피커 — 밤공기 속에서 소리가 또렷해요', sp: 'cine', at: [-3.9, 2.1, 0.4], r: 0.42, sy: 0.24, where: '스크린 왼쪽' }
       ]
     }
   };
 
-  const codexFound = { cat: [], dog: [], zen: [] };
-  const codexHinted = { cat: false, dog: false, zen: false };
+  const codexFound = {};
+  const codexHinted = { cat: false, dog: false, zen: false, park: false, stroll: false, dock: false, theater: false };
+  CODEX_KEYS.forEach((k) => { codexFound[k] = []; });
   let codexKey = null;
+
+  const CODEX_UNLOCK_KEY = 'miralush.island.codex.unlock.v1';
+  const CODEX_STAR_KEY = 'miralush.island.codex.star.v1';
+  const codexUnlocked = {};      /* 한 권을 다 채워 문·연출이 열린 갈래 */
+  const codexStars = [];         /* 특별 발견으로 담은 자리 ('key/id') */
 
   function loadCodex() {
     try {
       const raw = localStorage.getItem(CODEX_KEY);
-      if (!raw) return;
-      const d = JSON.parse(raw);
-      ['cat', 'dog', 'zen'].forEach((k) => {
-        if (d && Array.isArray(d[k])) {
-          codexFound[k] = d[k].filter((id) => CODEX[k].items.some((it) => it.id === id));
-        }
-      });
+      const d = raw ? JSON.parse(raw) : null;
+      if (d) {
+        CODEX_KEYS.forEach((k) => {
+          if (Array.isArray(d[k])) codexFound[k] = d[k].filter((id) => CODEX[k].items.some((it) => it.id === id));
+        });
+      }
+      const uraw = localStorage.getItem(CODEX_UNLOCK_KEY);
+      const u = uraw ? JSON.parse(uraw) : null;
+      if (Array.isArray(u)) u.forEach((k) => { if (CODEX[k]) codexUnlocked[k] = true; });
+      const sraw = localStorage.getItem(CODEX_STAR_KEY);
+      const s = sraw ? JSON.parse(sraw) : null;
+      if (Array.isArray(s)) s.forEach((v) => { if (typeof v === 'string' && v.indexOf('/') > 0) codexStars.push(v); });
+      /* 예전에 다 모아 둔 갈래는 그대로 열어 둔다 */
+      CODEX_KEYS.forEach((k) => { if (codexDone(k)) codexUnlocked[k] = true; });
     } catch (err) { /* 저장값이 깨져도 처음부터 채우면 된다 */ }
   }
   function saveCodex() {
     try { localStorage.setItem(CODEX_KEY, JSON.stringify(codexFound)); } catch (err) { /* 무시 */ }
+    try { localStorage.setItem(CODEX_UNLOCK_KEY, JSON.stringify(CODEX_KEYS.filter((k) => codexUnlocked[k]))); } catch (err) { /* 무시 */ }
+    try { localStorage.setItem(CODEX_STAR_KEY, JSON.stringify(codexStars)); } catch (err) { /* 무시 */ }
   }
-  const codexDone = (k) => codexFound[k].length >= CODEX[k].items.length;
-  const codexItem = (k, id) => CODEX[k].items.find((it) => it.id === id) || null;
+  const codexIsRoom = (k) => CODEX_ROOMS.indexOf(k) >= 0;
+  const codexDone = (k) => !!CODEX[k] && codexFound[k].length >= CODEX[k].items.length;
+  const codexItem = (k, id) => (CODEX[k] ? CODEX[k].items.find((it) => it.id === id) || null : null);
+  const codexDoneCount = () => CODEX_KEYS.filter((k) => codexDone(k)).length;
+  const codexTotalAll = () => CODEX_KEYS.reduce((n, k) => n + CODEX[k].items.length, 0);
+  const codexFoundAll = () => CODEX_KEYS.reduce((n, k) => n + codexFound[k].length, 0);
+  const codexStarOf = (k, id) => codexStars.indexOf(k + '/' + id) >= 0;
+  const codexStarCount = (k) => CODEX[k].items.filter((it) => it.tag && codexStarOf(k, it.id)).length;
+
+  /* 지금 시간대에 반짝이는 태그 (밤·새벽·낮·노을 · 12월 겨울) */
+  function codexNowTags() {
+    const t = todNow || todAt(currentHour());
+    const phase = (t && t.phase) || 'day';
+    const tags = { [phase]: true };
+    if (phase === 'morning') tags.day = true;
+    if (phase === 'dusk') tags.dusk = true;
+    const m = new Date().getMonth();
+    if (m === 11 || m === 0 || m === 1) tags.winter = true;
+    return tags;
+  }
+  const codexTagLive = (tag) => !!tag && !!codexNowTags()[tag];
 
   /* ── 문 너머로 비치는 따뜻한 빛 그림 ── */
   var portalTex = null;   /* 방을 지을 때 먼저 불릴 수 있어 var 로 둔다 */
@@ -7941,7 +8165,7 @@ async function start(THREE) {
 
   /* ── 도감 자리 만들기: 눌러서 모으는 자리 · 스탠드 · 숨은 방 문 ── */
   function initCodexScene() {
-    ['cat', 'dog', 'zen'].forEach((key) => {
+    CODEX_ROOMS.forEach((key) => {
       const o = roomObjs[key];
       if (!o) return;
       CODEX[key].items.forEach((it) => {
@@ -7976,7 +8200,7 @@ async function start(THREE) {
         const st = {
           leaf: sd.userData.leaf, portal: sd.userData.portal,
           light: sd.userData.light, glow: sd.userData.glow,
-          open: codexDone(key), t: codexDone(key) ? 1 : 0
+          open: codexDone(key) || !!codexUnlocked[key], t: (codexDone(key) || codexUnlocked[key]) ? 1 : 0
         };
         o.secret = st;
         applySecretVisual(key, st.t);
@@ -7987,6 +8211,264 @@ async function start(THREE) {
         clickables.push({ mesh: dh, action: 'secret:' + key });
       }
     });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     바깥 네 권(마당 공원 · 산책로 · 바닷가·선착장 · 야외극장)
+     · 자리마다 은은한 반짝임을 세우고, 누르면 걸어가서 도감에 담는다
+     · 한 권을 다 채우면 그 자리에 해금 연출(등불·무지개·등대 불빛·무대 조명)이 켜진다
+     ══════════════════════════════════════════════════════════════ */
+  const dexWorld = new THREE.Group();     /* 바깥 자리의 누르는 곳과 반짝임 */
+  scene.add(dexWorld);
+  const dexRewardFx = {};                 /* 갈래별 해금 연출 묶음 */
+
+  function polarToWorld(a, r, y) {
+    return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+  }
+  function parkLocalToWorld(lx, ly, lz) {
+    const yaw = Math.atan2(-PARK_C.x, -PARK_C.y);
+    const cs = Math.cos(yaw), sn = Math.sin(yaw);
+    return new THREE.Vector3(PARK_C.x + lx * cs + lz * sn, 1.14 + ly, PARK_C.y - lx * sn + lz * cs);
+  }
+  function isletLocalToWorld(lx, ly, lz) {
+    islet.updateMatrixWorld(true);
+    return new THREE.Vector3(lx, ly, lz).applyMatrix4(islet.matrixWorld);
+  }
+  /* 갈래·자리 → 섬 좌표 */
+  function codexSpot(key, it) {
+    if (!it) return null;
+    if (it._w) return it._w;
+    let v;
+    if (codexIsRoom(key)) {
+      const o = roomObjs[key];
+      v = new THREE.Vector3(it.at[0], it.at[1], it.at[2]);
+      if (o) v.applyMatrix4(o.group.matrixWorld);
+    } else if (it.sp === 'park') {
+      v = parkLocalToWorld(it.at[0], it.at[1], it.at[2]);
+    } else if (it.sp === 'polar') {
+      v = polarToWorld(it.at[0], it.at[1], it.at[2]);
+    } else if (it.sp === 'cine') {
+      v = isletLocalToWorld(it.at[0], it.at[1], it.at[2]);
+    } else if (it.sp === 'bridge') {
+      v = new THREE.Vector3(PARK_DIR.x * it.at[0], it.at[1], PARK_DIR.y * it.at[0]);
+    } else {
+      v = new THREE.Vector3(it.at[0], it.at[1], it.at[2]);
+    }
+    if (!codexIsRoom(key)) it._w = v;
+    return v;
+  }
+
+  function initOutdoorCodex() {
+    ['park', 'stroll', 'dock', 'theater'].forEach((key) => {
+      CODEX[key].items.forEach((it) => {
+        const w = codexSpot(key, it);
+        const hit = new THREE.Mesh(new THREE.SphereGeometry(it.r, 12, 10), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.copy(w);
+        hit.userData.codex = key;
+        hit.userData.item = it.id;
+        dexWorld.add(hit);
+        clickables.push({ mesh: hit, action: 'codex:' + it.id });
+        /* 아직 만나지 못한 자리 위에 은은한 반짝임 (가까이 가면 보인다) */
+        const sp = glowSprite(dexWorld, w.x, w.y + it.sy, w.z, 0.62, it.tag ? 0xffe7bc : 0xffdc9e, 0);
+        sp.material.opacity = 0;
+        it._spark = sp;
+        anims.push({ kind: 'spark', sprite: sp, key, id: it.id, ph: Math.random() * 6.28, y: w.y + it.sy });
+      });
+    });
+    buildDexProps();
+    buildDexRewardFx();
+  }
+
+  /* ── 도감 자리에 어울리는 작은 소품 몇 가지 (그림 파일 없이 도형만) ── */
+  function buildDexProps() {
+    /* 1) 마당 공원의 「섬 도감」 스탠드 — 누르면 일곱 권 도감이 열린다 */
+    {
+      const g = new THREE.Group();
+      g.position.set(-3.95, GROUND, 7.9);
+      g.rotation.y = 0.62;
+      island.add(g);
+      add(g, GEO.cylLow, 0xc7c2b4, [0, 0.04, 0], [0.5, 0.08, 0.5]);        /* 밑돌 */
+      add(g, GEO.cylLow, 0x9a6f47, [0, 0.52, 0], [0.1, 1.0, 0.1]);          /* 기둥 */
+      add(g, GEO.box, 0x8d6b52, [0, 1.06, 0], [0.86, 0.07, 0.62]);          /* 받침 */
+      /* 펼친 책 두 쪽 */
+      [-1, 1].forEach((sgn) => {
+        const leaf = add(g, GEO.box, 0xfdf7e6, [sgn * 0.19, 1.13, 0], [0.34, 0.05, 0.5]);
+        leaf.rotation.z = sgn * 0.1;
+        const ink = add(g, GEO.box, 0x6f8fa8, [sgn * 0.19, 1.16, 0], [0.26, 0.012, 0.36]);
+        ink.rotation.z = sgn * 0.1;
+      });
+      add(g, GEO.sphLow, 0xd9b985, [0, 1.12, 0.24], [0.09, 0.06, 0.09]);
+      const label = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: labelTexture('섬 도감', { sub: '일곱 권 · 127자리' }), transparent: true, depthWrite: false
+      }));
+      label.scale.set(1.5, 0.47, 1);
+      label.position.set(0, 1.72, 0.02);
+      g.add(label);
+      const shine = glowSprite(g, 0, 1.24, 0, 0.9, 0xffe0a0, 0.14);
+      shine.userData.base = 0.14;
+      softShadow(island, -3.95, GROUND + 0.01, 7.9, 1.3, 1.2, 0.16);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.12, 0.72), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.set(0, 0.72, 0);
+      hit.userData.action = 'dex';
+      g.add(hit);
+      clickables.push({ mesh: hit, action: 'dex' });
+    }
+    /* 2) 고양이 방 — 우유 그릇 (오른쪽 방석 곁) */
+    {
+      const o = roomObjs.cat;
+      if (o) {
+        const g = new THREE.Group();
+        g.position.set(1.05, 0, 1.62);
+        o.group.add(g);
+        add(g, GEO.cylLow, 0xe8f1f8, [0, 0.06, 0], [0.17, 0.12, 0.17]);
+        add(g, GEO.cylLow, 0xfdfaf0, [0, 0.115, 0], [0.13, 0.02, 0.13]);
+        add(g, GEO.cylLow, 0xd9d3c3, [0, 0.01, 0], [0.2, 0.02, 0.2]);
+      }
+    }
+    /* 3) 명상 방 — 대나무 풍경(창가)과 모래 정원(오른쪽 앞) */
+    {
+      const o = roomObjs.zen;
+      if (o) {
+        const g = new THREE.Group();
+        g.position.set(3.95, 0, 1.75);
+        o.group.add(g);
+        add(g, GEO.cylLow, 0xe8ddc6, [0, 2.22, 0], [0.012, 0.5, 0.012]);     /* 매단 줄 */
+        const chime = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.3, 10, 1, true),
+          new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: 0.9, side: THREE.DoubleSide }));
+        chime.position.set(0, 1.85, 0);
+        g.add(chime);
+        add(g, GEO.box, 0xfdf7e6, [0.11, 2.05, 0], [0.02, 0.1, 0.14]);       /* 종이 쪽지 */
+        add(g, GEO.sphLow, 0xb6a482, [0, 1.68, 0], [0.035, 0.035, 0.035]);   /* 추 */
+        /* 모래 정원 — 작은 쟁반 위 고운 모래와 조약돌 */
+        const s = new THREE.Group();
+        s.position.set(2.6, 0, 2.9);
+        s.rotation.y = -0.4;
+        o.group.add(s);
+        add(s, GEO.box, 0x8a6a46, [0, 0.05, 0], [0.78, 0.08, 0.56]);
+        add(s, GEO.box, 0xf3ead8, [0, 0.1, 0], [0.72, 0.03, 0.5]);
+        [[-0.18, 0.08], [0.16, -0.1], [0.05, 0.14]].forEach(([px, pz], k) => {
+          add(s, GEO.sphLow, k ? 0x8d8778 : 0x6f6a5e, [px, 0.14, pz], [0.07 - k * 0.012, 0.06, 0.06]);
+        });
+        add(s, GEO.box, 0xd9cdb4, [0.24, 0.12, 0.06], [0.22, 0.012, 0.03]);   /* 긁은 줄 */
+        add(s, GEO.box, 0xd9cdb4, [0.24, 0.12, -0.04], [0.22, 0.012, 0.03]);
+      }
+    }
+    /* 4) 선착장 — 물 위로 뻗은 작은 나무 부두 (배 곁) */
+    {
+      const A = 5.95, R0 = 28.2, R1 = 33.1;
+      const g = new THREE.Group();
+      g.position.set(0, 0, 0);
+      island.add(g);
+      const dirx = Math.cos(A), dirz = Math.sin(A);
+      const sidex = Math.cos(A + Math.PI / 2), sidez = Math.sin(A + Math.PI / 2);
+      const len = R1 - R0, midR = (R0 + R1) / 2;
+      const deck = new THREE.Group();
+      deck.position.set(dirx * midR, 0.62, dirz * midR);
+      deck.rotation.y = -A;
+      g.add(deck);
+      /* 널판 13장 */
+      for (let i = 0; i < 13; i++) {
+        add(deck, GEO.box, i % 2 ? 0xdcbd93 : 0xd2b083, [0, 0, -len / 2 + (i + 0.5) * (len / 13)], [1.95, 0.09, len / 13 - 0.05]);
+      }
+      add(deck, GEO.box, 0x8d6b52, [-0.9, 0.06, 0], [0.12, 0.12, len]);      /* 옆 빔 */
+      add(deck, GEO.box, 0x8d6b52, [0.9, 0.06, 0], [0.12, 0.12, len]);
+      /* 기둥 — 물속으로 */
+      [-1, 1].forEach((sx) => {
+        [-len / 2 + 0.3, 0, len / 2 - 0.3].forEach((pz) => {
+          add(deck, GEO.cylLow, 0x8a6a49, [sx * 0.92, -0.42, pz], [0.09, 1.1, 0.09]);
+        });
+      });
+      /* 끝 기둥과 등불 */
+      add(deck, GEO.cylLow, 0x9a6f47, [0.92, 0.52, -len / 2 + 0.1], [0.08, 1.0, 0.08]);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff0c4 }));
+      lamp.position.set(0.92, 1.12, -len / 2 + 0.1);
+      deck.add(lamp);
+      const halo = glowSprite(deck, 0.92, 1.12, -len / 2 + 0.1, 1.1, 0xffd79a, 0.16);
+      halo.userData.base = 0.16;
+      /* 밧줄 말뚝 */
+      [[-0.92, len / 2 - 0.5], [0.92, len / 2 - 0.5]].forEach(([px, pz]) => {
+        add(deck, GEO.cylLow, 0x8a6a49, [px, 0.22, pz], [0.08, 0.44, 0.08]);
+        add(deck, GEO.sphLow, 0xc9a97e, [px, 0.45, pz], [0.1, 0.08, 0.1]);
+      });
+    }
+  }
+
+  /* ── 갈래별 해금 연출 — 다 모으면 이 자리에 빛이 켜진다 ── */
+  function buildDexRewardFx() {
+    /* 마당: 이름판 위 따뜻한 등불 빛 */
+    {
+      const g = new THREE.Group();
+      g.position.set(-2.55, GROUND, 6.6);
+      g.visible = false;
+      island.add(g);
+      const halo = glowSprite(g, 0, 1.5, 0, 2.6, 0xffd9a0, 0.3);
+      halo.userData.base = 0.3;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.035, 8, 40),
+        new THREE.MeshBasicMaterial({ color: 0xffe3b0, transparent: true, opacity: 0.5 }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.06;
+      g.add(ring);
+      dexRewardFx.park = g;
+    }
+    /* 산책로: 연못 분수 위 작은 무지개 */
+    {
+      const w = parkLocalToWorld(-1.7, 0.2, -0.3);
+      const g = new THREE.Group();
+      g.position.copy(w);
+      g.visible = false;
+      scene.add(g);
+      [[1.25, 0xff9a8a], [1.08, 0xffd88a], [0.92, 0x9ad8c8], [0.76, 0x9ab6ea]].forEach(([r, c]) => {
+        const arc = new THREE.Mesh(new THREE.TorusGeometry(r, 0.045, 6, 26, Math.PI),
+          new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55 }));
+        arc.position.y = 0.3;
+        g.add(arc);
+      });
+      dexRewardFx.stroll = g;
+    }
+    /* 바닷가: 등대에서 뻗는 불빛 기둥과 바다 위 반짝임 */
+    {
+      const w = polarToWorld(1.35, 34.0, 3.3);
+      const g = new THREE.Group();
+      g.position.copy(w);
+      g.visible = false;
+      scene.add(g);
+      const halo = glowSprite(g, 0, 1.0, 0, 5.4, 0xffe6ae, 0.22);
+      halo.userData.base = 0.22;
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 2.3, 7.6, 14, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
+      beam.rotation.z = Math.PI / 2;
+      beam.position.set(3.6, 0.9, 0);
+      g.add(beam);
+      const beam2 = beam.clone();
+      beam2.rotation.z = Math.PI / 2;
+      beam2.position.set(-3.6, 0.9, 0);
+      beam2.rotation.x = Math.PI;
+      g.add(beam2);
+      dexRewardFx.dock = g;
+    }
+    /* 야외극장: 스크린 위 무대 조명 */
+    {
+      const w = isletLocalToWorld(0, 4.6, 1.6);
+      const g = new THREE.Group();
+      g.position.copy(w);
+      g.visible = false;
+      scene.add(g);
+      const halo = glowSprite(g, 0, 0.6, 0, 6.0, 0xffe2b4, 0.24);
+      halo.userData.base = 0.24;
+      [-1.9, 0, 1.9].forEach((px) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.4, 12, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0xfff0cc, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
+        cone.position.set(px, -0.9, 0);
+        cone.rotation.x = Math.PI;
+        g.add(cone);
+      });
+      dexRewardFx.theater = g;
+    }
+  }
+  function showRewardFx(key) {
+    if (!dexRewardFx[key]) return;
+    /* 한 번 켜 두면 계속 켜져 있다 — 도감을 다 모은 표시 */
+    if (codexUnlocked[key] || codexDone(key)) dexRewardFx[key].visible = true;
   }
 
   /* ── 섬 안 게임 안내판: 강아지 방 뒤쪽 바닷가 길가에 안내판 하나만 ──
@@ -8102,7 +8584,7 @@ async function start(THREE) {
     const it = CODEX[key].items.find((x) => x.id === id);
     if (it && it._spark) it._spark.material.opacity = 0;
   }
-  function collectCodex(key, id) {
+  function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
     if (codexFound[key].includes(id)) {
@@ -8110,12 +8592,34 @@ async function start(THREE) {
       return false;
     }
     codexFound[key].push(id);
+    /* 시간·계절 한정 자리를 그 시간대에 담으면 '특별 발견' 별이 붙는다 */
+    const star = !!(it.tag && codexTagLive(it.tag));
+    if (star && !codexStarOf(key, id)) codexStars.push(key + '/' + id);
     saveCodex();
     hideCodexSpark(key, id);
     const n = codexFound[key].length, total = CODEX[key].items.length;
-    showToast('『' + CODEX[key].title + '』에 「' + it.name + '」 담았어요 · ' + n + '/' + total);
-    if (n >= total) unlockSecret(key);
+    showToast((star ? '✨ 특별 발견! ' : '') + '『' + CODEX[key].title + '』에 「' + it.name + '」 담았어요 · ' + n + '/' + total + (fromDex ? ' (도감)' : ''));
+    if (n >= total) grantReward(key);
     return true;
+  }
+  /* ── 한 권을 다 채웠을 때: 방은 숨은 방 문, 바깥 네 곳은 특별 연출 ── */
+  function grantReward(key) {
+    if (codexUnlocked[key]) { showRewardFx(key); return; }
+    codexUnlocked[key] = true;
+    saveCodex();
+    if (codexIsRoom(key)) {
+      unlockSecret(key);
+    } else {
+      showRewardFx(key);
+      const msg = {
+        park: '🌳 마당 공원 도감을 다 채웠어요 — 혼자만의 공원 이름판에 따뜻한 등불이 켜졌습니다',
+        stroll: '🌉 산책로 도감을 다 채웠어요 — 연못 분수 위로 작은 무지개가 떠올랐습니다',
+        dock: '⛵ 바닷가·선착장 도감을 다 채웠어요 — 등대 불빛이 바다로 길게 뻗습니다',
+        theater: '🎬 야외극장 도감을 다 채웠어요 — 스크린 위에 무대 조명이 켜졌습니다'
+      }[key] || '도감을 다 채웠어요';
+      setTimeout(() => { showToast(msg); }, 1100);
+      setTimeout(() => { if (codexKey === key) renderCodex(key); }, 1500);
+    }
   }
   function unlockSecret(key) {
     const s = roomObjs[key] && roomObjs[key].secret;
@@ -8123,7 +8627,7 @@ async function start(THREE) {
     s.open = true;
     s.t = 0;
     setTimeout(() => {
-      showToast('도감을 모두 채웠어요 — ' + SECRET_INFO[key].name + '의 문이 열립니다');
+      showToast('『' + CODEX[key].title + '』을 다 채웠어요 — ' + SECRET_INFO[key].name + '의 문이 열립니다');
     }, 900);
     setTimeout(() => { if (player && player.room === key) openCodex(key); }, 2400);
   }
@@ -8139,7 +8643,7 @@ async function start(THREE) {
     return [sx + lx, sz + lz];
   }
   function enterSecret(key) {
-    if (!codexDone(key)) {
+    if (!codexDone(key) && !codexUnlocked[key]) {
       showToast('이 방의 도감을 모두 채우면 문이 열려요 (' + codexFound[key].length + '/' + CODEX[key].items.length + ')');
       return;
     }
@@ -8181,47 +8685,151 @@ async function start(THREE) {
   }
   function playClipSafe() { /* 방 안 음악은 그대로 둔다 — 숨은 방에서도 이어져요 */ }
 
-  /* ── 도감 펼침 창 ── */
+  /* ── 도감 펼침 창 (일곱 권 · 갈래 탭) ── */
   const codexEl = $('#codex');
   function renderGameLine(el) {
     if (!el) return;
     el.innerHTML = '🎵 내 섬을 꾸미는 게임 · <b>곧 열려요</b> — 음악을 들으며 나만의 섬을 꾸미는 게임을 준비 중이에요.';
   }
+  /* 갈래 탭 — 일곱 권을 오가며 본다 */
+  function renderCodexTabs() {
+    const nav = $('#codexTabs');
+    if (!nav) return;
+    nav.innerHTML = '';
+    CODEX_KEYS.forEach((k) => {
+      const c = CODEX[k];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', k === codexKey ? 'true' : 'false');
+      const full = codexDone(k);
+      btn.className = full ? 'full' : '';
+      const i = document.createElement('i');
+      i.setAttribute('aria-hidden', 'true');
+      i.textContent = c.icon;
+      const t = document.createElement('span');
+      t.textContent = c.short;
+      const n = document.createElement('small');
+      n.textContent = codexFound[k].length + '/' + c.items.length;
+      btn.appendChild(i); btn.appendChild(t); btn.appendChild(n);
+      btn.addEventListener('click', () => { if (codexKey !== k) renderCodex(k); });
+      nav.appendChild(btn);
+    });
+    /* 지금 보는 권이 보이게 옆으로 밀어 둔다 */
+    const sel = nav.querySelector('[aria-selected="true"]');
+    if (sel && sel.scrollIntoView) {
+      try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (err) { /* 무시 */ }
+    }
+  }
+  /* 전체 진행 막대와 해금 배지 */
+  function renderCodexBars() {
+    const bar = $('#codexBar'), all = $('#codexAll'), badges = $('#codexBadges');
+    const total = codexTotalAll(), got = codexFoundAll();
+    if (bar) bar.style.width = Math.round((got / Math.max(1, total)) * 100) + '%';
+    if (all) all.textContent = got + ' / ' + total;
+    if (badges) {
+      badges.innerHTML = '';
+      const unlockedKeys = CODEX_KEYS.filter((k) => codexUnlocked[k] || codexDone(k));
+      const c1 = document.createElement('span');
+      c1.className = unlockedKeys.length ? '' : 'off';
+      c1.textContent = '🎖 해금 ' + unlockedKeys.length + '/7';
+      badges.appendChild(c1);
+      unlockedKeys.forEach((k) => {
+        const c = document.createElement('span');
+        c.textContent = '🎖 ' + CODEX[k].short;
+        badges.appendChild(c);
+      });
+      const starAll = CODEX_KEYS.reduce((n, k) => n + codexStarCount(k), 0);
+      const c2 = document.createElement('span');
+      c2.className = starAll ? '' : 'off';
+      c2.textContent = '✨ 특별 발견 ' + starAll;
+      badges.appendChild(c2);
+    }
+  }
   function renderCodex(key) {
+    if (!CODEX[key]) return;
+    codexKey = key;
     const c = CODEX[key], found = codexFound[key];
     $('#codexTitle').textContent = c.title;
     $('#codexSub').textContent = c.sub;
     $('#codexIcon').textContent = c.icon;
+    renderCodexTabs();
+    renderCodexBars();
+    const live = codexNowTags();
     const grid = $('#codexGrid');
     grid.innerHTML = '';
     c.items.forEach((it) => {
       const got = found.includes(it.id);
+      const star = it.tag && codexStarOf(key, it.id);
+      const liveTag = it.tag && live[it.tag];
       const li = document.createElement('li');
       li.className = 'citem' + (got ? ' got' : '');
+      li.tabIndex = 0;
+      li.setAttribute('role', 'button');
+      li.setAttribute('aria-label', (got ? it.name : (it.where || '아직 만나지 못한 자리')) + ' — ' + (got ? '담긴 자리' : '눌러서 담기'));
       const gspan = document.createElement('span');
       gspan.className = 'cg';
       gspan.textContent = got ? it.glyph : '?';
       const b = document.createElement('b');
       b.textContent = got ? it.name : '아직 만나지 못한 친구';
       const small = document.createElement('small');
-      small.textContent = got ? it.desc : '방 안을 둘러보며 찾아보세요';
+      if (got) {
+        small.textContent = it.desc;
+      } else {
+        small.textContent = '찾는 곳 · ' + (it.where || (codexIsRoom(key) ? '방 안' : '섬 안'));
+      }
       li.appendChild(gspan); li.appendChild(b); li.appendChild(small);
+      if (it.tag) {
+        const t = document.createElement('span');
+        t.className = 'tag' + (star ? ' star' : '') + (liveTag && !star ? ' live' : '');
+        t.textContent = star ? ('✨ ' + CODEX_TAG_NAME[it.tag] + ' 특별 발견') : (CODEX_TAG_NAME[it.tag] + (liveTag ? ' · 지금!' : ''));
+        li.appendChild(t);
+      }
+      const act = () => tapDexCell(key, it.id, li);
+      li.addEventListener('click', act);
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       grid.appendChild(li);
     });
     const done = found.length >= c.items.length;
-    $('#codexProg').textContent = found.length + ' / ' + c.items.length;
+    $('#codexProg').textContent = found.length + ' / ' + c.items.length + (done ? ' · 완성' : '');
+    const starN = codexStarCount(key);
     $('#codexNote').textContent = done
-      ? '도감이 가득 찼어요. 이 방의 숨은 방 문이 열렸습니다.'
-      : '방 안의 동물과 소품을 눌러 도감을 채워 보세요. 네 자리를 모두 채우면 숨은 방이 열려요.';
+      ? (codexIsRoom(key)
+        ? '도감이 가득 찼어요. 이 방의 숨은 방 문이 열렸습니다.'
+        : '도감이 가득 찼어요. 이 자리의 특별한 빛이 켜졌습니다.')
+      : (codexIsRoom(key)
+        ? '방 안의 소품을 누르거나, 아래 칸을 눌러 담아 보세요. 스물한 자리를 다 채우면 숨은 방이 열려요.'
+        : '마당·산책로·바닷가·극장의 반짝이는 자리를 누르거나, 아래 칸을 눌러 담아 보세요. 다 채우면 특별한 연출이 열려요.')
+        + ' 칸은 한 번 누르면 힌트, 한 번 더 누르면 담겨요.'
+        + (starN ? ' ✨ 특별 발견 ' + starN + '곳.' : '');
     const sb = $('#codexSecret');
-    sb.hidden = !done;
+    sb.hidden = !done || !codexIsRoom(key);
     sb.onclick = () => { closeCodex(); enterSecret(key); };
     renderGameLine($('#codexGame'));
   }
-  function openCodex(key) {
-    if (!CODEX[key]) return;
-    codexKey = key;
+  /* 도감 칸을 누르면: 처음엔 힌트, 한 번 더 누르면 담는다 */
+  function tapDexCell(key, id, li) {
+    const it = codexItem(key, id);
+    if (!it) return;
+    if (codexFound[key].includes(id)) {
+      showToast('「' + it.name + '」 — ' + it.desc + (it.tag ? ' (' + CODEX_TAG_NAME[it.tag] + ')' : ''));
+      return;
+    }
+    if (!li || li.dataset.armed !== '1') {
+      if (li) { li.dataset.armed = '1'; li.classList.add('armed'); }
+      showToast('🔎 찾는 곳 · ' + (it.where || (codexIsRoom(key) ? '방 안' : '섬 안')) + ' — 한 번 더 누르면 「' + it.name + '」을 담아요');
+      return;
+    }
+    if (li) { delete li.dataset.armed; li.classList.remove('armed'); }
+    if (it.tag && !codexTagLive(it.tag)) {
+      showToast('「' + it.name + '」은 ' + CODEX_TAG_NAME[it.tag] + ' 자리예요 — 지금 담아도 되지만, 그 시간에 찾으면 ✨특별 발견이 돼요');
+    }
+    collectCodex(key, id, true);
     renderCodex(key);
+  }
+  function openCodex(key) {
+    const k = CODEX[key] ? key : (codexKey && CODEX[codexKey] ? codexKey : 'cat');
+    renderCodex(k);
     codexEl.classList.add('on');
     $('#codexClose').focus?.();
   }
@@ -8250,10 +8858,9 @@ async function start(THREE) {
   function tapCodexItem(key, id) {
     const it = codexItem(key, id);
     if (!it) return;
-    if (player.room !== key) { walkToRoom(key); return; }
+    if (codexIsRoom(key) && player.room !== key) { walkToRoom(key); return; }
     if (codexFound[key].includes(id)) { showToast('이미 도감에 담긴 「' + it.name + '」이에요'); return; }
-    const o = roomObjs[key];
-    const wp = new THREE.Vector3(it.at[0], 0, it.at[2]).applyMatrix4(o.group.matrixWorld);
+    const wp = codexSpot(key, it);
     const dist = Math.hypot(wp.x - player.pos.x, wp.z - player.pos.z);
     if (dist > 2.7) {   /* 조금 멀면 그 앞까지 걸어가서 담는다 */
       const k2 = Math.max(0, (dist - 1.5) / dist);
@@ -8267,7 +8874,7 @@ async function start(THREE) {
   }
   function tapSecretDoor(key) {
     if (player.room !== key && secret !== key) { walkToRoom(key); return; }
-    if (!codexDone(key)) {
+    if (!codexDone(key) && !codexUnlocked[key]) {
       showToast('이 방의 도감을 모두 채우면 문이 열려요 (' + codexFound[key].length + '/' + CODEX[key].items.length + ')');
       return;
     }
@@ -8544,6 +9151,7 @@ async function start(THREE) {
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
     if (h.userData.action === 'dogbook') { tapCodexBook('dog'); return; }
     if (h.userData.action === 'zenbook') { tapCodexBook('zen'); return; }
+    if (h.userData.action === 'dex') { openCodex(codexKey || 'cat'); hideHint(); return; }
   }
 
   /* 방을 클릭하면 문 앞까지 걸어간 뒤 들어간다 */
@@ -9407,6 +10015,16 @@ async function start(THREE) {
         } else if (a.id === '__book') {
           const here = player.room === a.key;
           target = (here && !codexDone(a.key)) ? 0.26 + 0.1 * Math.sin(performance.now() / 680 + a.ph) : 0;
+        } else if (!codexIsRoom(a.key)) {
+          /* 바깥 네 권: 가까이 가면 반짝임이 보인다 (멀면 흐려진다) */
+          const w = a.sprite.position;
+          const d = Math.hypot(w.x - player.pos.x, w.z - player.pos.z);
+          const near = d < 30 ? Math.max(0.2, 1 - d / 34) : 0;
+          const it2 = codexItem(a.key, a.id);
+          const liveTag = it2 && it2.tag && codexTagLive(it2.tag);
+          target = (codexFound[a.key] && !codexFound[a.key].includes(a.id))
+            ? (0.4 + 0.18 * Math.sin(performance.now() / (liveTag ? 380 : 560) + a.ph)) * near * (liveTag ? 1.45 : 1)
+            : 0;
         } else {
           const here = player.room === a.key;
           target = (here && !codexFound[a.key].includes(a.id)) ? 0.34 + 0.14 * Math.sin(performance.now() / 560 + a.ph) : 0;
@@ -11527,6 +12145,11 @@ async function start(THREE) {
   buildSoloPark();
   buildOpenAirTheater();
   buildCinemaDom();
+  /* ── 바깥 네 권(마당·산책로·바닷가·야외극장)의 자리와 해금 연출 ── */
+  initOutdoorCodex();
+  ['park', 'stroll', 'dock', 'theater'].forEach((k) => {
+    if (codexUnlocked[k] || codexDone(k)) { codexUnlocked[k] = true; showRewardFx(k); }
+  });
   {
     /* 새 산책로 단추 — 기존 방 고르기 단추와 같은 동작(걸어가기)을 붙인다 */
     const parkBtn = document.querySelector('[data-go="park"]');
@@ -11534,6 +12157,9 @@ async function start(THREE) {
     /* 게임 단추 — 표지판·문과 똑같이 '곧 열려요' 안내만 (게임으로 넘어가지 않는다) */
     const gameBtn = document.querySelector('[data-game]');
     if (gameBtn) gameBtn.addEventListener('click', () => { openGame(); hideHint(); });
+    /* 도감 단추 — 마지막에 보던 갈래로 일곱 권 도감을 연다 */
+    const dexBtn = document.querySelector('#btnDex');
+    if (dexBtn) dexBtn.addEventListener('click', () => { openCodex(codexKey || 'cat'); hideHint(); });
   }
   openCinema.ready = true;
   /* 지금 시각의 밤·낮을 한 번 반영 (applyTod 는 내 코드보다 먼저 돌았다) */
@@ -11617,26 +12243,95 @@ async function start(THREE) {
     codexDone: (k) => codexDone(k),
     codexItems: (k) => CODEX[k].items.map((it) => ({ id: it.id, name: it.name, at: it.at, found: codexFound[k].includes(it.id) })),
     collect: (k, id) => collectCodex(k, id),
-    floorCodex() {
-      ['cat', 'dog', 'zen'].forEach((k) => {
-        const was = codexDone(k);
+    floorCodex(kind) {
+      const keys = kind && CODEX[kind] ? [kind] : CODEX_KEYS;
+      keys.forEach((k) => {
         CODEX[k].items.forEach((it) => { if (!codexFound[k].includes(it.id)) codexFound[k].push(it.id); });
-        saveCodex();
-        if (!was) {
+        CODEX[k].items.forEach((it) => { if (it.tag && !codexStarOf(k, it.id)) codexStars.push(k + '/' + it.id); });
+        grantReward(k);
+        if (codexIsRoom(k)) {
           const s = roomObjs[k].secret;
           if (s) { s.open = true; s.t = 1; applySecretVisual(k, 1); }
         }
       });
+      saveCodex();
+      if (codexEl.classList.contains('on')) renderCodex(codexKey);
       return JSON.parse(JSON.stringify(codexFound));
     },
-    resetCodex() {
-      ['cat', 'dog', 'zen'].forEach((k) => {
+    resetCodex(kind) {
+      const keys = kind && CODEX[kind] ? [kind] : CODEX_KEYS;
+      keys.forEach((k) => {
         codexFound[k] = [];
-        const s = roomObjs[k].secret;
-        if (s) { s.open = false; s.t = 0; applySecretVisual(k, 0); }
+        codexUnlocked[k] = false;
+        for (let i = codexStars.length - 1; i >= 0; i--) if (codexStars[i].indexOf(k + '/') === 0) codexStars.splice(i, 1);
+        if (codexIsRoom(k)) {
+          const s = roomObjs[k].secret;
+          if (s) { s.open = false; s.t = 0; applySecretVisual(k, 0); }
+        } else if (dexRewardFx[k]) {
+          dexRewardFx[k].visible = false;
+        }
       });
-      try { localStorage.removeItem(CODEX_KEY); } catch (err) { /* 무시 */ }
+      saveCodex();
+      if (codexEl.classList.contains('on')) renderCodex(codexKey);
       return true;
+    },
+    dexSummary() {
+      const out = { total: codexTotalAll(), found: codexFoundAll(), done: codexDoneCount(), cats: {}, stars: codexStars.slice() };
+      CODEX_KEYS.forEach((k) => {
+        out.cats[k] = {
+          title: CODEX[k].title, count: CODEX[k].items.length, found: codexFound[k].length,
+          done: codexDone(k), unlocked: !!codexUnlocked[k],
+          tagged: CODEX[k].items.filter((it) => it.tag).length,
+          stars: codexStarCount(k)
+        };
+      });
+      return out;
+    },
+    dexHit(key, id) {
+      const it = codexItem(key, id); if (!it) return null;
+      const w = codexSpot(key, it);
+      const dir = new THREE.Vector3().subVectors(w, camera.position).normalize();
+      const rr = new THREE.Raycaster(camera.position.clone(), dir);
+      const targets = clickables.map((c) => c.mesh);
+      const hits = rr.intersectObjects(targets, false);
+      return {
+        w: w.toArray().map((v) => +v.toFixed(2)), cam: camera.position.toArray().map((v) => +v.toFixed(2)),
+        targets: targets.length, hits: hits.length,
+        first: hits.length ? { a: hits[0].object.userData.action || null, c: hits[0].object.userData.codex || null, d: +hits[0].distance.toFixed(2) } : null
+      };
+    },
+    dexSpots(key) {
+      return CODEX[key].items.map((it) => {
+        const w = codexSpot(key, it);
+        return { id: it.id, w: w.toArray().map((v) => +v.toFixed(2)), d: +camera.position.distanceTo(w).toFixed(1), found: codexFound[key].includes(it.id) };
+      });
+    },
+    dexCell(key, idx) {
+      const li = document.querySelectorAll('#codexGrid .citem')[idx];
+      if (!li) return null;
+      const r = li.getBoundingClientRect();
+      return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), text: li.textContent.slice(0, 80) };
+    },
+    dexTab(label) {
+      const btns = Array.prototype.slice.call(document.querySelectorAll('#codexTabs button'));
+      const btn = btns.find((b) => b.textContent.indexOf(label) >= 0);
+      return btn ? btn.textContent : null;
+    },
+    clickDexTab(label) {
+      const btns = Array.prototype.slice.call(document.querySelectorAll('#codexTabs button'));
+      const btn = btns.find((b) => b.textContent.indexOf(label) >= 0);
+      if (!btn) return false;
+      btn.click();
+      return true;
+    },
+    codexTagLive: () => codexNowTags(),
+    dexNow() {
+      return {
+        open: codexEl.classList.contains('on'), key: codexKey,
+        tabs: Array.prototype.map.call(document.querySelectorAll('#codexTabs button'), (b) => b.textContent),
+        cells: document.querySelectorAll('#codexGrid .citem').length,
+        prog: ($('#codexProg') || {}).textContent, all: ($('#codexAll') || {}).textContent
+      };
     },
     openCodex: (k) => openCodex(k),
     closeCodex: () => closeCodex(),
@@ -11649,9 +12344,8 @@ async function start(THREE) {
       return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, z: v.z, open: !!(o.secret && o.secret.open) };
     },
     codexScreen(key, id) {
-      const o = roomObjs[key]; if (!o) return null;
       const it = codexItem(key, id); if (!it) return null;
-      const v = new THREE.Vector3(it.at[0], it.at[1], it.at[2]).applyMatrix4(o.group.matrixWorld);
+      const v = codexSpot(key, it).clone();
       v.project(camera);
       return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, z: v.z };
     },
