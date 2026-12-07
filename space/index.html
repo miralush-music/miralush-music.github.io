@@ -378,6 +378,13 @@ body.zooming main{transition:opacity .9s ease;opacity:.15}
   transition:color .2s;
 }
 .star .lbl b{font-weight:700}
+/* 숲속 우체국 별 옆의 작은 빨간 우체통 (이미지 파일 없이 도형만) */
+.star .pbox{position:absolute;left:50%;top:calc(50% - var(--d) / 2 - 17px);transform:translateX(-50%);
+  width:12px;height:13px;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,#e86963,#c33c37);
+  box-shadow:0 0 7px rgba(255,140,130,.5);pointer-events:none}
+.star .pbox::before{content:"";position:absolute;left:2.5px;right:2.5px;top:4.5px;height:2.2px;border-radius:1px;background:#521715}
+.star .pbox::after{content:"";position:absolute;left:50%;bottom:-2px;width:6px;height:2px;transform:translateX(-50%);
+  border-left:1.2px solid #b8ab93;border-right:1.2px solid #b8ab93}
 .star .lbl small{font-size:8.5px;color:#d8d1e6;font-weight:400;letter-spacing:.06em;margin-top:1px;text-shadow:0 1px 4px rgba(0,0,0,.96),0 0 8px rgba(2,4,10,.9)}
 .star.up .lbl{top:auto;bottom:calc(50% + var(--d) / 2 + 7px)}
 .star:hover .dot,.star:focus-visible .dot{box-shadow:0 0 14px 4px var(--soft),0 0 40px 12px var(--soft)}
@@ -734,6 +741,13 @@ const KHAN = {"key":"Khhan","name":"K-hhan","handle":"@K-hhan","url":"https://ww
 const SHOW_KHAN = false;
 if (SHOW_KHAN) CHANNELS.push(KHAN);
 
+/* 📮 숲속 우체국 — 12/15 공개 예정이라 지금은 숨긴다.
+   · 공개: SHOW_FOREST_POST = true 로 바꾸고 FOREST_POST_URL 에 유튜브 주소를 넣는다.
+   · 미리 보기: 주소 뒤에 ?preview_forest=1 (일반 방문자 주소에서는 나오지 않는다) */
+const SHOW_FOREST_POST = false;
+const FOREST_POST_URL = '';   /* 12/15 실장이 주는 채널 주소를 여기에 */
+const FOREST_ON = SHOW_FOREST_POST || new URLSearchParams(location.search).get('preview_forest') === '1';
+
 /* ── 밤하늘 배치 ──
    미라러쉬(북극성)를 한가운데 고정하고, 별자리 묶음이 그 둘레에 선다.
    x/y 는 넓은 화면(1000px 이상), mx/my 는 좁은 화면 좌표(%).
@@ -801,6 +815,17 @@ const SKY = [
   }
 ];
 
+/* 숲속 우체국이 꺼져 있으면 별·목록 어디에도 남기지 않는다 (12/15 전 기본값) */
+if (!FOREST_ON) {
+  const postIdx = CHANNELS.findIndex(c => c.key === 'SupUcheguk');
+  if (postIdx >= 0) CHANNELS.splice(postIdx, 1);
+  const postGroup = SKY.findIndex(g => g.id === 'post');
+  if (postGroup >= 0) SKY.splice(postGroup, 1);
+} else if (FOREST_POST_URL) {
+  const forestPost = CHANNELS.find(c => c.key === 'SupUcheguk');
+  if (forestPost) forestPost.url = FOREST_POST_URL;   /* 주소가 오면 별·카드가 바로 연결된다 */
+}
+
 /* 쉼표: 미라러쉬 쇼츠 (피드가 오기 전에 쓰는 기본값) */
 const SHORTS = [{"id":"P3NOA1drJ6o","title":"고요한 아침, 마음 한 잔 데워요 #shorts","url":"https://www.youtube.com/shorts/P3NOA1drJ6o","date":"2026-12-04"},{"id":"OTvIOiKSeQQ","title":"조용히 기대어 듣는 위로의 노래 🏮 #shorts","url":"https://www.youtube.com/shorts/OTvIOiKSeQQ","date":"2026-12-03"},{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","url":"https://www.youtube.com/shorts/WWdT8PIqgQw","date":"2026-12-03"}];
 /* 쉼표 구역: 쇼츠 두 자리 (왼쪽 미라러쉬 고정 · 오른쪽 4시간마다 순환) */
@@ -824,6 +849,8 @@ const byKey = k => (k === 'saju' ? SAJU : (k === 'shortsIsle' ? SHORTS_ISLE : CH
 const hexRGB = h => { const n = parseInt(h.replace('#',''),16); return [n>>16&255, n>>8&255, n&255]; };
 const soft = (h, a) => { const [r,g,b] = hexRGB(h); return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')'; };
 const skyOf = k => SKY.find(s => s.stars.some(st => st.key === k));
+/* 숲속 우체국은 이름이 장르에 한 번 더 들어 있어 별 이름표·카드에서는 부제만 쓴다 */
+const genreOf = c => (c.key === 'SupUcheguk' && c.tagSub) ? c.tagSub : c.genre;
 /* 화면 폭에 따라 밤하늘 배치를 바꾼다 (별과 연결선이 같은 좌표를 쓴다) */
 const NARROW = matchMedia('(max-width:999px)');
 const posOf = st => NARROW.matches ? [st.mx, st.my] : [st.x, st.y];
@@ -909,9 +936,9 @@ function renderSky(){
       b.style.setProperty('--c', g.color);
       b.style.setProperty('--soft', soft(g.color, .45));
       b.style.setProperty('--tw', (-(st.x + st.y) / 12).toFixed(2) + 's');
-      b.setAttribute('aria-label', c.name + ' 별 · ' + c.genre + (c.pending ? ' · 준비 중' : '') + ' — 열기');
-      b.innerHTML = '<span class="dot"></span>' +
-        '<span class="lbl"><b>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>';
+      b.setAttribute('aria-label', c.name + ' 별 · ' + genreOf(c) + (c.pending ? ' · 준비 중' : '') + ' — 열기');
+      b.innerHTML = '<span class="dot"></span>' + (c.key === 'SupUcheguk' ? '<span class="pbox" aria-hidden="true"></span>' : '') +
+        '<span class="lbl"><b>' + esc(c.name) + '</b><small>' + esc(genreOf(c)) + '</small></span>';
       wrap.appendChild(b);
     });
     host.appendChild(wrap);
@@ -1148,7 +1175,7 @@ function openChannel(c){
   const g = skyOf(c.key);
   const vids = c.videos || [], shorts = c.shorts || [];
   const head = '<div class="mhead"><div>' +
-      '<p class="kicker">' + esc(c.genre) + (g ? ' · ' + g.name : '') + (isCore ? ' · 가장 밝은 별' : '') + '</p>' +
+      '<p class="kicker">' + esc(genreOf(c)) + (g && g.name !== c.name ? ' · ' + g.name : '') + (isCore ? ' · 가장 밝은 별' : '') + '</p>' +
       '<h3 id="modalLabel">' + esc(c.name) + '</h3>' +
       '<p class="mmeta">' + (c.followers == null ? '신규 채널' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
     '</div>' + closeBtn() + '</div>' +
@@ -1167,6 +1194,9 @@ function openChannel(c){
   if(shorts.length){
     body += '<h4 class="msec">쇼츠</h4><div class="sgrid">' +
       shorts.slice(0, 4).map(v => videoTile(v, null, true)).join('') + '</div>';
+  }
+  if(c.key === 'SupUcheguk' && !c.url){
+    body += '<p class="mnote">📮 숲속 우체국은 12월 15일 공개 예정이에요. 채널 주소가 오면 이 자리에 바로 붙습니다.</p>';
   }
   if(vids.length || shorts.length){
     body += '<p class="mnote">썸네일을 누르면 이 화면에서 바로 재생됩니다. 유튜브 앱으로 이어 보려면 위의 채널 링크를 눌러 주세요.</p>';
