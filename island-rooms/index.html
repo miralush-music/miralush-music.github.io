@@ -7989,9 +7989,11 @@ async function start(THREE) {
     });
   }
 
-  /* ── 섬 안 게임 입구: 마당 입구의 작은 문(울타리·아치) + 3D 표지판 ──
-     · 누르면 지금처럼 「곧 열려요」 안내만 뜨고 /game/ 으로 가지 않는다
-     · 마당(혼자만의 공원)에서 바라보는 눈높이·정면에 세운다 */
+  /* ── 섬 안 게임 안내판: 강아지 방 뒤쪽 바닷가 길가에 안내판 하나만 ──
+     · 마당 한가운데 오솔길 앞의 작은 문(울타리·아치)과 3D 표지판은 걷어 냈다
+       — 방 입구와 마당 오솔길을 막지 않게
+     · 안내판을 누르면 「곧 열려요」 안내만 뜨고 /game/ 으로 가지 않는다
+     · 문·건물 없이 표지판만 세운다 */
   let gameSignTex = null;
   function signTextTexture(title, sub, size = 40, subSize = 25, W = 640, H = 200) {
     const c = document.createElement('canvas');
@@ -8014,17 +8016,25 @@ async function start(THREE) {
   }
   function gameSignTexture() {
     if (gameSignTex) return gameSignTex;
-    const c = document.createElement('canvas'); c.width = 768; c.height = 256;
+    const W = 960, H = 320;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#fdf3d8'; g.fillRect(0, 0, 768, 256);
-    g.strokeStyle = '#b07a3e'; g.lineWidth = 12; g.strokeRect(8, 8, 752, 240);
+    g.fillStyle = '#fdf3d8'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#b07a3e'; g.lineWidth = 14; g.strokeRect(9, 9, W - 18, H - 18);
+    const face = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+    const title = '🎮 게임하는 섬으로 가는 길 →';
+    let size = 84;
+    g.font = '800 ' + size + 'px ' + face;
+    while (size > 40 && g.measureText(title).width > W - 64) {
+      size -= 4;
+      g.font = '800 ' + size + 'px ' + face;
+    }
     g.fillStyle = '#3a2a12';
-    g.font = '800 96px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Color Emoji","Segoe UI Emoji",sans-serif';
-    g.fillText('🎮 게임 입구', 384, 96);
+    g.fillText(title, W / 2, H * 0.38);
     g.fillStyle = '#a8452a';
-    g.font = '800 64px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
-    g.fillText('곧 열려요', 384, 198);
+    g.font = '800 58px "Noto Sans KR","Malgun Gothic",sans-serif';
+    g.fillText('곧 열려요', W / 2, H * 0.75);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 2;
@@ -8032,86 +8042,59 @@ async function start(THREE) {
     return t;
   }
   function buildGameSign() {
-    const GX = 3.45, GZ = 6.5, GR = -0.1;          /* 작은 문(아치) 자리 — 마당 잔디 위 */
-    const WA = 0xb08b60, WB = 0xcaa878, WC = 0xdcbd93;
-
-    /* ── 작은 문: 기둥 둘 · 둥근 아치 · 닫힌 나무문 · 짧은 울타리 ── */
-    const gate = new THREE.Group();
-    gate.position.set(GX, GROUND, GZ);
-    gate.rotation.y = GR;
-    island.add(gate);
-    [-1.15, 1.15].forEach((px) => {
-      add(gate, GEO.cylLow, 0x8d7c66, [px, 0.06, 0], [0.26, 0.12, 0.26]);
-      add(gate, GEO.box, WA, [px, 0.86, 0], [0.22, 1.72, 0.22]);
-    });
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.12, 8, 26, Math.PI), mat(WB));
-    arch.position.set(0, 1.72, 0);
-    arch.scale.set(1, 0.5, 1);
-    gate.add(arch);
-    /* 닫힌 나무문 (빈틈없이 닫아 둔다) */
-    for (let k = 0; k < 7; k++) add(gate, GEO.box, k % 2 ? WB : WC, [-0.9 + k * 0.3, 0.8, 0.02], [0.28, 1.6, 0.09]);
-    add(gate, GEO.box, WA, [0, 1.34, 0.08], [2.1, 0.14, 0.06]);
-    add(gate, GEO.box, WA, [0, 0.34, 0.08], [2.1, 0.14, 0.06]);
-    add(gate, GEO.sphLow, 0x6f6152, [0.05, 0.86, 0.14], [0.08, 0.08, 0.06]);     /* 손잡이 */
-    add(gate, GEO.box, 0x8d6b52, [-0.08, 0.86, 0.12], [0.26, 0.07, 0.05]);      /* 빗장 */
-    /* 아치 아래 매단 둥근 나무판 (🎮) */
-    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 20),
-      new THREE.MeshStandardMaterial({ color: 0xfbeecb, roughness: 0.9 }));
-    plate.rotation.x = Math.PI / 2;
-    plate.position.set(0, 1.86, 0.06);
-    gate.add(plate);
-    const plateFace = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.44),
-      new THREE.MeshBasicMaterial({ map: signTextTexture('🎮', '', 110, 0, 256, 256), transparent: true }));
-    plateFace.position.set(0, 1.86, 0.1);
-    gate.add(plateFace);
-    /* 문 좌우 짧은 울타리 — 기둥 옆에 붙은 짧은 팩킷 */
-    [-1, 1].forEach((side) => {
-      const x = side * 1.36;
-      add(gate, GEO.box, WB, [x, 0.42, 0], [0.1, 0.66, 0.07]);
-      add(gate, GEO.cone, 0x9a6f47, [x, 0.8, 0], [0.08, 0.13, 0.08]);
-      add(gate, GEO.box, WA, [x, 0.6, 0], [0.22, 0.07, 0.07]);
-    });
-    /* 기둥 등불 */
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe7b0 }));
-    bulb.position.set(1.15, 1.8, 0.22);
-    gate.add(bulb);
-    const gl = glowSprite(gate, 1.15, 1.8, 0.22, 1.1, 0xffd79a, 0.28);
-    gl.userData.base = 0.28;
-    const pl = new THREE.PointLight(0xffc98a, 0.4, 6, 1.7);
-    pl.position.set(1.15, 1.8, 0.26);
-    gate.add(pl);
-    /* 문 누르는 자리 */
-    const ghit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
-    ghit.position.set(0, 1.2, 0.06);
-    ghit.userData.action = 'game';
-    gate.add(ghit);
-    clickables.push({ mesh: ghit, action: 'game' });
-
-    /* ── 3D 표지판: 마당 쪽에 정면으로 세운 나무 게시판 ── */
+    /* ── 안내판 하나만: 강아지 방 뒤쪽 바닷가 길가 ── */
     const grp = new THREE.Group();
     grp.position.set(GAME_SIGN_AT[0], GROUND, GAME_SIGN_AT[1]);
-    grp.rotation.y = 0.08;
+    grp.rotation.y = GAME_SIGN_ROT;
     island.add(grp);
-    add(grp, GEO.cylLow, 0x8d7c66, [0, 0.06, 0], [0.3, 0.12, 0.28]);
-    add(grp, GEO.cylLow, 0x9a6f47, [0, 0.75, 0], [0.13, 1.5, 0.13]);
-    add(grp, GEO.box, 0x8d6b52, [0, 1.9, 0], [2.06, 0.94, 0.12]);
-    add(grp, GEO.box, 0xfbf0d4, [0, 1.9, 0.045], [1.94, 0.82, 0.06]);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.78),
-      new THREE.MeshBasicMaterial({ map: gameSignTexture(), transparent: true }));
-    face.position.set(0, 1.9, 0.085);
+
+    /* 받침돌 · 기둥 두 개 */
+    add(grp, GEO.cylLow, 0xd7d1c0, [0, 0.05, 0], [0.92, 0.1, 0.5]);
+    add(grp, GEO.cylLow, 0x9a6f47, [-0.86, 0.92, 0], [0.1, 1.84, 0.1]);
+    add(grp, GEO.cylLow, 0x9a6f47, [0.86, 0.92, 0], [0.1, 1.84, 0.1]);
+    add(grp, GEO.sphLow, 0xd9b985, [-0.86, 1.86, 0], [0.12, 0.08, 0.12]);
+    add(grp, GEO.sphLow, 0xd9b985, [0.86, 1.86, 0], [0.12, 0.08, 0.12]);
+    /* 게시판 */
+    add(grp, GEO.box, 0x8d6b52, [0, 1.62, 0], [2.42, 1.0, 0.12]);
+    add(grp, GEO.box, 0xfbf0d4, [0, 1.62, 0.05], [2.28, 0.86, 0.06]);
+    const faceTex = gameSignTexture();
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.78),
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true }));
+    face.position.set(0, 1.62, 0.095);
     grp.add(face);
-    const eave = add(grp, GEO.box, 0xb5643f, [0, 2.42, 0.04], [2.22, 0.09, 0.44]);
-    eave.rotation.x = -0.14;
+    /* 뒷면에도 같은 안내 — 길 양쪽에서 읽힌다 (뒤에서 볼 때 글자가 뒤집히지 않게 좌우를 뒤집는다) */
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.78),
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true }));
+    back.position.set(0, 1.62, -0.095);
+    back.rotation.y = Math.PI;
+    back.scale.x = -1;
+    grp.add(back);
+    /* 작은 지붕 — 비를 막는 처마 */
+    const eave = add(grp, GEO.box, 0xb5643f, [0, 2.19, 0.03], [2.62, 0.1, 0.5]);
+    eave.rotation.x = -0.16;
+    add(grp, GEO.box, 0x9c5a3a, [0, 2.12, 0.02], [2.5, 0.08, 0.16]);
+    /* 기둥 사이 작은 꽃 화분 */
+    add(grp, GEO.cylLow, 0xb4715a, [0, 0.16, 0.16], [0.14, 0.24, 0.14]);
+    add(grp, GEO.sphLow, 0x7cb861, [0, 0.34, 0.16], [0.17, 0.14, 0.17]);
+    add(grp, GEO.sphLow, 0xf2a7a0, [0.06, 0.41, 0.2], [0.05, 0.05, 0.05]);
+    add(grp, GEO.sphLow, 0xf6d98a, [-0.07, 0.4, 0.13], [0.045, 0.045, 0.045]);
     /* 표지판 위 반짝임 */
-    const shine = glowSprite(grp, 0, 2.62, 0.1, 0.95, 0xffe0a0, 0.16);
+    softShadow(island, GAME_SIGN_AT[0], GROUND + 0.02, GAME_SIGN_AT[1], 2.6, 1.4, 0.16);
+    const shine = glowSprite(grp, 0, 2.42, 0.1, 0.9, 0xffe0a0, 0.16);
     shine.userData.base = 0.16;
-    anims.push({ kind: 'spark', sprite: shine, key: 'game', id: '__sign', ph: 0.6, y: 2.62 });
-    /* 표지판 누르는 자리 */
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.2, 0.5), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.position.set(0, 1.9, 0.06);
+    anims.push({ kind: 'spark', sprite: shine, key: 'game', id: '__sign', ph: 0.6, y: 2.42 });
+    /* 표지판 누르는 자리 — 누르면 「곧 열려요」 안내만 (게임으로 넘어가지 않는다) */
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.5, 0.6), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.set(0, 1.6, 0.06);
     hit.userData.action = 'game';
     grp.add(hit);
     clickables.push({ mesh: hit, action: 'game' });
+  }
+
+  /* 우체통을 누르면 편지·구독 안내만 조용히 알린다 */
+  function tapMailbox() {
+    showToast('📮 우체통 — 새 소식 편지가 쌓여 있어요. 야외극장의 「구독」과 섬 지도에서 새 소식을 받아 보세요.');
+    hideHint();
   }
 
   /* ── 도감 채우기 ── */
@@ -8290,8 +8273,9 @@ async function start(THREE) {
     }
     enterSecret(key);
   }
-  /* 음표 정원 표지판 앞으로 걸어간 뒤 안내 창을 연다 */
-  const GAME_SIGN_AT = [1.32, 6.95];   /* 표지판이 선 자리 (3.65, 6.5 의 문 왼쪽) */
+  /* 게임 안내판 표지판 앞으로 걸어간 뒤 안내 창을 연다 */
+  const GAME_SIGN_AT = [15.9, -7.6];        /* 강아지 방 뒤쪽 바닷가 길가 */
+  const GAME_SIGN_ROT = 1.15;               /* 강아지 방 뒤쪽 길(바닷가 쪽)을 향해 세운다 */
   function tapGameSign() {
     const d = Math.hypot(GAME_SIGN_AT[0] - player.pos.x, GAME_SIGN_AT[1] - player.pos.z);
     if (d > 4.6) {
@@ -8556,6 +8540,7 @@ async function start(THREE) {
     if (h.userData.secretExit) { if (secret) exitSecret(); return; }
     if (h.userData.action === 'music') toggleMusic();
     if (h.userData.action === 'game') { tapGameSign(); return; }
+    if (h.userData.action === 'mail') { tapMailbox(); return; }
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
     if (h.userData.action === 'dogbook') { tapCodexBook('dog'); return; }
     if (h.userData.action === 'zenbook') { tapCodexBook('zen'); return; }
@@ -9445,6 +9430,7 @@ async function start(THREE) {
     }
 
     outdoorAnim(dt);   /* ⑤ 덧붙임: 혼자만의 공원 분수·물결·반딧불 */
+    yardExtraAnim(dt, performance.now() / 1000);   /* ⑤-3e: 그네·빨래·나비·오리·모닥불·고양이·눈 */
 
     /* 레코드 판 돌리기 */
     const zenObj = roomObjs.zen;
@@ -9535,6 +9521,8 @@ async function start(THREE) {
     }
     /* 공원 반딧불: 밤에만 */
     if (parkFireflyMat) parkFireflyMat.opacity = Math.max(0, dark - 0.42) * 0.95;
+    /* ⑤-3f: 마당·섬 새 소품의 불빛 (전구 줄·트리·등대·모닥불·개집 등불) */
+    yardExtraNight(dark);
   }
 
   /* ── ⑤-2. 매 프레임 반응 (tick 안의 훅 한 줄이 부른다) ── */
@@ -9831,6 +9819,926 @@ async function start(THREE) {
     ng.add(nface);
     softShadow(G, -2.55, 0.055, 6.6, 1.5, 0.9, 0.16);
     G.add(ng);
+  }
+
+
+  /* ══════════════════════════════════════════════════════════════
+     ⑤-3c. 2026-12-07 덧붙임 — 마당(혼자만의 공원)과 섬을 한 겹 더
+     · 마당: 작은 텃밭 · 빨랫줄 · 그네 · 해먹 · 피크닉 돗자리 · 물레방아
+             나비·잠자리 · 연못 위 오리 두 마리 · 자전거 · 장작불 · 개집
+             마당 가장자리 낮은 나무 울타리와 쪽문
+     · 섬  : 부두의 작은 배 · 등대 불빛 · 바닷가 조개와 발자국
+             마당 공원 고양이 · 크리스마스 트리와 전구 줄 · 은은한 눈 입자
+             우체통 안내(누르면 편지·구독 안내)
+     · 걸어 다니는 길(오솔길·마당 안쪽)은 비워 둔다 — 소품은 가장자리로
+     · 새 그림 파일 없음 — 기본 도형과 캔버스 질감만 쓴다
+     ══════════════════════════════════════════════════════════════ */
+  var yardFx = {
+    swing: null, hammock: null, clothes: [], ducks: [], flyers: [], smoke: [],
+    fire: null, fireLight: null, wheel: null, cat: null, catTail: null,
+    snow: null, snowMat: null, bulbMats: [], xmasGlow: null, warm: [], boat: null
+  };
+
+  /* 마당 잔디 위 좌표 (yardEdge·yardLawnShape 와 같은 타원) */
+
+  function buildYardExtra() {
+    const G = new THREE.Group();
+    G.position.y = GROUND;
+    island.add(G);
+
+    /* ── 1. 작은 텃밭: 채소 세 줄 (동쪽 가장자리) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(4.25, 0, 8.45);
+      g.rotation.y = -0.22;
+      G.add(g);
+      /* 나무 테두리 네 변 */
+      add(g, GEO.box, 0xb08b60, [0, 0.09, -0.66], [2.3, 0.18, 0.1]);
+      add(g, GEO.box, 0xb08b60, [0, 0.09, 0.66], [2.3, 0.18, 0.1]);
+      add(g, GEO.box, 0xb08b60, [-1.1, 0.09, 0], [0.1, 0.18, 1.42]);
+      add(g, GEO.box, 0xb08b60, [1.1, 0.09, 0], [0.1, 0.18, 1.42]);
+      /* 흙 두둑 세 줄 */
+      [-0.38, 0, 0.38].forEach((z) => {
+        add(g, GEO.box, 0x8a6a4b, [0, 0.05, z], [2.0, 0.12, 0.28]);
+      });
+      const leaves = [], fruits = [], stems = [];
+      for (let row = 0; row < 3; row++) {
+        const z = -0.38 + row * 0.38;
+        for (let i = 0; i < 5; i++) {
+          const x = -0.8 + i * 0.4;
+          if (row === 0) {
+            /* 배추 — 잎이 겹친 둥근 머리 */
+            leaves.push({ p: [x, 0.18, z], s: [0.16, 0.13, 0.16], c: 0x8ecb6d });
+            leaves.push({ p: [x + 0.03, 0.25, z - 0.02], s: [0.1, 0.09, 0.1], c: 0xafdc8c });
+          } else if (row === 1) {
+            /* 당근 — 잎만 위로, 주황 뿌리는 흙에 */
+            leaves.push({ p: [x, 0.19, z], s: [0.05, 0.15, 0.05], c: 0x5f9c50 });
+            leaves.push({ p: [x + 0.04, 0.22, z + 0.03], s: [0.04, 0.11, 0.04], c: 0x6fae5c });
+            fruits.push({ p: [x, 0.13, z], s: [0.045, 0.06, 0.045], c: 0xe08a3c });
+          } else {
+            /* 토마토 — 지지대와 빨간 열매 */
+            stems.push({ p: [x - 0.09, 0.4, z], s: [0.018, 0.66, 0.018], c: 0xa9784f });
+            leaves.push({ p: [x, 0.32, z], s: [0.12, 0.11, 0.12], c: 0x6fae5c });
+            leaves.push({ p: [x + 0.05, 0.46, z + 0.04], s: [0.08, 0.07, 0.08], c: 0x7cbe6a });
+            fruits.push({ p: [x + 0.07, 0.38, z + 0.05], s: [0.05, 0.05, 0.05], c: 0xd9584a });
+            fruits.push({ p: [x - 0.06, 0.29, z - 0.05], s: [0.045, 0.045, 0.045], c: 0xe4695a });
+          }
+        }
+      }
+      instMesh(g, GEO.sphLow, leaves);
+      instMesh(g, GEO.sphLow, fruits);
+      instMesh(g, GEO.cylLow, stems);
+      /* 물조리개 */
+      add(g, GEO.cylLow, 0x8fb3c4, [1.35, 0.14, 0.78], [0.13, 0.22, 0.13]);
+      add(g, GEO.cylLow, 0x8fb3c4, [1.45, 0.24, 0.86], [0.03, 0.2, 0.03]);
+      add(g, GEO.sphLow, 0x7aa2b6, [1.53, 0.3, 0.9], [0.05, 0.04, 0.05]);
+      softShadow(G, 4.25, 0.055, 8.45, 2.9, 2.0, 0.16);
+    }
+
+    /* ── 2. 빨랫줄: 기둥 둘과 처지는 줄, 널린 빨래 ── */
+    {
+      const g = new THREE.Group();
+      G.add(g);
+      const A = new THREE.Vector3(-2.15, 0, 15.5);
+      const B = new THREE.Vector3(1.05, 0, 15.15);
+      [A, B].forEach((p) => {
+        add(g, GEO.cylLow, 0xb08b60, [p.x, 0.94, p.z], [0.07, 1.88, 0.07]);
+        add(g, GEO.sphLow, 0xd9b985, [p.x, 1.92, p.z], [0.08, 0.07, 0.08]);
+      });
+      /* 줄 — 가운데가 살짝 처지는 곡선을 가는 관으로 */
+      const pts = [];
+      for (let i = 0; i <= 8; i++) {
+        const f = i / 8;
+        pts.push(new THREE.Vector3(
+          A.x + (B.x - A.x) * f,
+          1.8 - Math.sin(f * Math.PI) * 0.26,
+          A.z + (B.z - A.z) * f));
+      }
+      const rope = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.014, 4, false),
+        new THREE.MeshLambertMaterial({ color: 0xe8e2d2 }));
+      g.add(rope);
+      /* 널린 빨래 네 벌 — 바람에 살랑이게 따로 담아 둔다 */
+      [[0.19, 0xf2e6c8, 0.52, 0.62], [0.4, 0xcfe0ee, 0.44, 0.5],
+       [0.63, 0xf7d9d4, 0.5, 0.58], [0.84, 0xdfe9cf, 0.38, 0.44]].forEach(([f, col, w, h], i) => {
+        const cx = A.x + (B.x - A.x) * f, cz = A.z + (B.z - A.z) * f;
+        const cy = 1.8 - Math.sin(f * Math.PI) * 0.26;
+        const cl = new THREE.Group();
+        cl.position.set(cx, cy, cz);
+        cl.rotation.y = -0.12;
+        const cloth = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+          new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide }));
+        cloth.position.y = -h / 2 - 0.02;
+        cl.add(cloth);
+        add(cl, GEO.box, 0xd9b985, [-w * 0.32, 0.01, 0], [0.05, 0.07, 0.02]);   /* 집게 */
+        add(cl, GEO.box, 0xd9b985, [w * 0.32, 0.01, 0], [0.05, 0.07, 0.02]);
+        g.add(cl);
+        yardFx.clothes.push({ g: cl, ph: i * 1.7 });
+      });
+    }
+
+    /* ── 3. 그네: 마당 동쪽 빈터 ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(7.3, 0, 11.9);
+      g.rotation.y = -0.55;
+      G.add(g);
+      const topY = 2.05;
+      /* A자 기둥 두 벌 — 위에서 오므라지고 아래로 벌어진다 */
+      [-0.8, 0.8].forEach((z) => {
+        [-1, 1].forEach((sgn) => {
+          const leg = add(g, GEO.cylLow, 0xb08b60, [sgn * 0.45, 1.05, z], [0.07, 2.2, 0.07]);
+          leg.rotation.z = -sgn * 0.2;
+        });
+        add(g, GEO.box, 0xa9784f, [0, 0.72, z], [1.0, 0.07, 0.07]);     /* 가로 버팀대 */
+      });
+      const bar = add(g, GEO.cylLow, 0xcaa878, [0, topY, 0], [0.065, 1.86, 0.065]);
+      bar.rotation.x = Math.PI / 2;
+      /* 흔들리는 부분: 윗막대를 축으로 */
+      const pivot = new THREE.Group();
+      pivot.position.set(0, topY, 0);
+      g.add(pivot);
+      [-0.36, 0.36].forEach((z) => {
+        const rope = add(pivot, GEO.cylLow, 0xe8e2d4, [0, -0.72, z], [0.018, 1.44, 0.018]);
+        rope.castShadow = false;
+      });
+      add(pivot, GEO.box, 0xd9b98c, [0, -1.47, 0], [0.5, 0.07, 0.9]);       /* 앉는 판 */
+      add(pivot, GEO.box, 0xc9a87c, [0, -1.36, -0.44], [0.5, 0.18, 0.06]); /* 등판 */
+      add(pivot, GEO.box, 0xc9a87c, [0, -1.29, 0.42], [0.5, 0.05, 0.1]);   /* 손잡이 */
+      softShadow(G, 7.3, 0.055, 11.9, 2.4, 2.3, 0.16);
+      yardFx.swing = { pivot, ph: 0.4 };
+    }
+
+    /* ── 4. 해먹: 서쪽 가장자리, 두 기둥 사이 ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(-7.05, 0, 11.4);
+      G.add(g);
+      [-1.15, 1.15].forEach((z) => {
+        add(g, GEO.cylLow, 0xa9784f, [0, 0.85, z], [0.08, 1.7, 0.08]);
+        add(g, GEO.sphLow, 0xd9b985, [0, 1.72, z], [0.09, 0.07, 0.09]);
+      });
+      const ham = new THREE.Group();
+      g.add(ham);
+      /* 천: 처지는 곡선을 따라 짧은 판 다섯 장 */
+      for (let i = 0; i < 5; i++) {
+        const f = (i / 4);
+        const z = -1.05 + f * 2.1;
+        const sag = Math.sin(f * Math.PI);
+        const y = 1.02 - sag * 0.34;
+        const p = add(ham, GEO.box, i % 2 ? 0xf0e2c4 : 0xe6d5b3, [0, y, z], [0.86, 0.05, 0.52]);
+        p.rotation.x = -Math.cos(f * Math.PI) * 0.34;
+      }
+      softShadow(G, -7.05, 0.055, 11.4, 1.6, 3.0, 0.14);
+      yardFx.hammock = { g: ham, ph: 1.1 };
+    }
+
+    /* ── 5. 피크닉 돗자리 + 바구니 (큰 나무 그늘) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(3.95, 0, 12.8);
+      g.rotation.y = 0.18;
+      G.add(g);
+      /* 체크무늬 돗자리 — 캔버스로 그린 가벼운 질감 */
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const cg = c.getContext('2d');
+      for (let ix = 0; ix < 8; ix++) {
+        for (let iy = 0; iy < 8; iy++) {
+          cg.fillStyle = (ix + iy) % 2 ? '#f3dfd6' : '#f7eee1';
+          cg.fillRect(ix * 16, iy * 16, 16, 16);
+        }
+      }
+      cg.strokeStyle = 'rgba(214,166,150,.55)';
+      cg.lineWidth = 3;
+      cg.strokeRect(2, 2, 124, 124);
+      const matTex = new THREE.CanvasTexture(c);
+      matTex.colorSpace = THREE.SRGBColorSpace;
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.5),
+        new THREE.MeshLambertMaterial({ map: matTex }));
+      rug.rotation.x = -Math.PI / 2;
+      rug.position.y = 0.03;
+      g.add(rug);
+      /* 바구니 · 덮개 · 접시 · 주전자 · 컵 */
+      add(g, GEO.box, 0xc79a63, [-0.5, 0.14, -0.34], [0.44, 0.24, 0.32]);
+      add(g, GEO.box, 0xdcbd93, [-0.5, 0.27, -0.34], [0.46, 0.05, 0.34]);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 6, 14, Math.PI),
+        new THREE.MeshLambertMaterial({ color: 0xa9784f }));
+      handle.position.set(-0.5, 0.29, -0.34);
+      g.add(handle);
+      /* 바구니 안 빵 (둥근 두 덩이) */
+      add(g, GEO.sphLow, 0xe8c48f, [-0.56, 0.33, -0.34], [0.11, 0.07, 0.1]);
+      add(g, GEO.sphLow, 0xddb47c, [-0.41, 0.33, -0.3], [0.09, 0.06, 0.09]);
+      /* 돗자리 위 접시와 과일 */
+      add(g, GEO.cylLow, 0xfbf7ee, [0.34, 0.05, 0.06], [0.24, 0.03, 0.24]);
+      add(g, GEO.sphLow, 0xe07a5f, [0.3, 0.1, 0.02], [0.06, 0.06, 0.06]);
+      add(g, GEO.sphLow, 0xe0b04f, [0.4, 0.1, 0.1], [0.055, 0.055, 0.055]);
+      add(g, GEO.sphLow, 0x9fbf6a, [0.36, 0.1, -0.06], [0.05, 0.05, 0.05]);
+      /* 주전자와 잔 */
+      add(g, GEO.cylLow, 0xe7e0d0, [-0.14, 0.13, 0.36], [0.1, 0.2, 0.1]);
+      add(g, GEO.cylLow, 0xe7e0d0, [-0.02, 0.1, 0.44], [0.05, 0.1, 0.05]);
+      softShadow(G, 3.95, 0.045, 12.8, 2.1, 1.8, 0.13);
+    }
+
+    /* ── 6. 작은 물레방아 (연못 동쪽 물길) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(-1.62, 0, 13.35);
+      g.rotation.y = 0.12;
+      G.add(g);
+      /* 물길: 연못에서 물레 위로 흐르는 나무 홈통 */
+      const trough = add(g, GEO.box, 0xa9825c, [-0.66, 0.72, 0], [1.05, 0.1, 0.24]);
+      trough.rotation.z = 0.14;
+      const troughW = add(g, GEO.box, 0x9fd3de, [-0.66, 0.765, 0], [1.0, 0.02, 0.18]);
+      troughW.rotation.z = 0.14;
+      /* 물레 틀: 양옆 기둥과 위 가로대 */
+      [-0.66, 0.66].forEach((x) => {
+        add(g, GEO.cylLow, 0x9a6f47, [x, 0.36, 0], [0.06, 0.72, 0.06]);
+        add(g, GEO.sphLow, 0xd9b985, [x, 0.73, 0], [0.07, 0.06, 0.07]);
+      });
+      const topBar = add(g, GEO.cylLow, 0x8d6b52, [0, 0.72, 0], [0.045, 1.32, 0.045]);
+      topBar.rotation.z = Math.PI / 2;
+      /* 바퀴: 테 + 살 + 물받이 판 (축은 z 방향) */
+      const wheel = new THREE.Group();
+      wheel.position.set(0, 0.55, 0);
+      g.add(wheel);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.045, 8, 22), new THREE.MeshLambertMaterial({ color: 0xb08b60 }));
+      wheel.add(rim);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const spoke = add(wheel, GEO.box, 0xa9784f, [Math.cos(a) * 0.26, Math.sin(a) * 0.26, 0], [0.045, 0.52, 0.045]);
+        spoke.rotation.z = a - Math.PI / 2;
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const paddle = add(wheel, GEO.box, 0xcaa878, [Math.cos(a) * 0.47, Math.sin(a) * 0.47, 0], [0.14, 0.18, 0.05]);
+        paddle.rotation.z = a;
+      }
+      add(wheel, GEO.cylLow, 0x8d6b52, [0, 0, 0], [0.09, 0.1, 0.09]).rotation.x = Math.PI / 2;
+      /* 바퀴 아래 돌 수반과 떨어지는 물 */
+      add(g, GEO.cylLow, 0xc7c2b4, [0, 0.09, 0], [0.52, 0.18, 0.52]);
+      add(g, GEO.cylLow, 0x7fb9c4, [0, 0.19, 0], [0.44, 0.03, 0.44]);
+      const fall = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.4),
+        new THREE.MeshBasicMaterial({ color: 0xbfe6f2, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }));
+      fall.position.set(0.16, 0.4, 0.02);
+      g.add(fall);
+      softShadow(G, -1.62, 0.055, 13.35, 1.5, 1.2, 0.14);
+      yardFx.wheel = { w: wheel, fall };
+    }
+
+    /* ── 7. 나비 셋 · 잠자리 둘 ── */
+    {
+      function flyer(kind, cx, cz, rad, y, colA, colB, ph) {
+        const g = new THREE.Group();
+        g.position.set(cx, y, cz);
+        G.add(g);
+        const bodyMat = new THREE.MeshLambertMaterial({ color: kind === 'butterfly' ? 0x4a3f35 : 0x4f6f7a });
+        const body = new THREE.Mesh(GEO.sphLow, bodyMat);
+        body.scale.set(0.03, 0.03, kind === 'butterfly' ? 0.09 : 0.14);
+        g.add(body);
+        const wings = [];
+        [-1, 1].forEach((s) => {
+          const w = new THREE.Mesh(new THREE.PlaneGeometry(kind === 'butterfly' ? 0.13 : 0.16, kind === 'butterfly' ? 0.11 : 0.05),
+            new THREE.MeshLambertMaterial({ color: s > 0 ? colA : colB, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }));
+          w.position.set(s * 0.06, 0.01, 0);
+          w.rotation.y = s * 0.5;
+          g.add(w);
+          wings.push({ w, s });
+        });
+        if (kind !== 'butterfly') {
+          [-1, 1].forEach((s) => {
+            const w = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.045),
+              new THREE.MeshLambertMaterial({ color: colA, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }));
+            w.position.set(s * 0.06, -0.015, -0.03);
+            w.rotation.y = s * 0.5;
+            g.add(w);
+            wings.push({ w, s });
+          });
+        }
+        yardFx.flyers.push({ g, wings, cx, cz, rad, y, ph, sp: kind === 'butterfly' ? 0.5 : 0.9 });
+      }
+      flyer('butterfly', 2.2, 9.4, 0.85, 0.85, 0xf6c96a, 0xf2a7a0, 0.0);
+      flyer('butterfly', -1.3, 14.3, 0.8, 0.95, 0xe7d5f2, 0xc9b6e8, 2.1);
+      flyer('butterfly', -5.0, 12.6, 0.75, 0.8, 0xf6d98a, 0xf7e9b0, 4.0);
+      flyer('dragonfly', -3.1, 12.6, 1.05, 1.35, 0xbfe0e8, 0xa9d2dd, 1.2);
+      flyer('dragonfly', -2.6, 13.4, 0.9, 1.5, 0xc9e6ea, 0xb3dbe2, 3.3);
+    }
+
+    /* ── 8. 연못 위 오리 두 마리 ── */
+    {
+      function duck(px, pz, ph, col) {
+        const g = new THREE.Group();
+        g.position.set(px, 0.07, pz);
+        G.add(g);
+        add(g, GEO.sphLow, col, [0, 0.1, 0], [0.17, 0.12, 0.22]);          /* 몸 */
+        add(g, GEO.sphLow, col, [0, 0.16, -0.13], [0.09, 0.09, 0.09]);     /* 꼬리 */
+        add(g, GEO.cylLow, col, [0, 0.19, 0.11], [0.05, 0.14, 0.05]);      /* 목 */
+        const head = new THREE.Group();
+        head.position.set(0, 0.29, 0.13);
+        g.add(head);
+        add(head, GEO.sphLow, col, [0, 0, 0], [0.075, 0.075, 0.08]);
+        add(head, GEO.cone, 0xe8a24a, [0, -0.005, 0.09], [0.035, 0.07, 0.03]).rotation.x = Math.PI / 2;
+        add(head, GEO.sphLow, 0x2f2a26, [-0.035, 0.025, 0.055], [0.014, 0.016, 0.012]);
+        add(head, GEO.sphLow, 0x2f2a26, [0.035, 0.025, 0.055], [0.014, 0.016, 0.012]);
+        /* 물 위 잔물결 */
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.21, 18),
+          new THREE.MeshBasicMaterial({ color: 0xeaf7fb, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide }));
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = -0.03;
+        g.add(ring);
+        yardFx.ducks.push({ g, head, ring, ph, cx: px, cz: pz });
+      }
+      duck(-3.15, 12.85, 0.0, 0xf6f1e4);
+      duck(-2.75, 13.2, 2.4, 0xe8dcc2);
+    }
+
+    /* ── 9. 자전거 한 대 (마당 동쪽 가장자리에 세워 둠) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(6.05, 0, 9.55);
+      g.rotation.y = -0.9;
+      g.rotation.z = 0.13;
+      G.add(g);
+      const frameCol = 0x6f8fa8;
+      function wheel(z) {
+        const w = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 8, 20),
+          new THREE.MeshLambertMaterial({ color: 0x3c3a38 }));
+        w.position.set(0, 0.34, z);
+        g.add(w);
+        const hub = add(g, GEO.cylLow, 0xc9c4bb, [0, 0.34, z], [0.04, 0.06, 0.04]);
+        hub.rotation.x = Math.PI / 2;
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const sp = add(g, GEO.box, 0xb8b2a8, [0, 0.34 + Math.sin(a) * 0.17, z + Math.cos(a) * 0.17], [0.012, 0.34, 0.012]);
+          sp.rotation.x = a;
+        }
+      }
+      wheel(-0.52);
+      wheel(0.52);
+      /* 프레임 */
+      const tube = (a, b, col) => {
+        const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+        const len = A.distanceTo(B);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, len, 6), new THREE.MeshLambertMaterial({ color: col }));
+        m.position.copy(A.clone().add(B).multiplyScalar(0.5));
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+        g.add(m);
+      };
+      tube([0, 0.34, -0.52], [0, 0.66, 0.06], frameCol);
+      tube([0, 0.34, 0.52], [0, 0.66, 0.06], frameCol);
+      tube([0, 0.34, 0.52], [0, 0.44, 0.24], frameCol);
+      tube([0, 0.66, 0.06], [0, 0.44, 0.24], frameCol);
+      tube([0, 0.66, 0.06], [0, 0.78, -0.18], 0xb8b2a8);      /* 핸들 기둥 */
+      tube([0, 0.44, 0.24], [0, 0.78, 0.2], 0xb8b2a8);        /* 안장 기둥 */
+      /* 핸들 · 안장 · 바구니 */
+      const hb = add(g, GEO.cylLow, 0x3c3a38, [0, 0.79, -0.2], [0.03, 0.36, 0.03]);
+      hb.rotation.z = Math.PI / 2;
+      add(g, GEO.box, 0x4a423a, [0, 0.82, 0.2], [0.1, 0.05, 0.22]);
+      add(g, GEO.box, 0xc79a63, [0, 0.86, -0.3], [0.24, 0.18, 0.2]);
+      add(g, GEO.sphLow, 0x8ecb6d, [0, 0.93, -0.3], [0.1, 0.05, 0.09]);
+      softShadow(G, 6.05, 0.055, 9.55, 1.4, 1.3, 0.14);
+    }
+
+    /* ── 10. 장작 쌓기 + 모닥불 (마당 남쪽 빈터) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(-0.5, 0, 17.25);
+      G.add(g);
+      /* 돌 테두리 */
+      const stones = [];
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2;
+        stones.push({
+          p: [Math.cos(a) * 0.62, 0.06, Math.sin(a) * 0.62],
+          s: [0.16 + (i % 3) * 0.02, 0.1, 0.14], ry: a, c: [0xb8b2a4, 0xc7c2b4, 0xa9a49a][i % 3]
+        });
+      }
+      instMesh(g, GEO.sphLow, stones);
+      /* 타는 장작 */
+      const logs = [];
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        logs.push({
+          p: [Math.cos(a) * 0.16, 0.12, Math.sin(a) * 0.16], s: [0.075, 0.5, 0.075],
+          rx: Math.PI / 2 - 0.4, ry: a, rz: 0.2, c: i % 2 ? 0x8f6340 : 0x7a5236
+        });
+      }
+      instMesh(g, GEO.cylLow, logs);
+      /* 불꽃 — 주황·노랑 원뿔 셋 (밝기만 살랑인다) */
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0xffb14a, transparent: true, opacity: 0.92 });
+      const flameMat2 = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.9 });
+      const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.62, 8), flameMat);
+      f1.position.y = 0.42;
+      g.add(f1);
+      const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.42, 8), flameMat2);
+      f2.position.set(0.05, 0.34, 0.02);
+      g.add(f2);
+      const f3 = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.3, 8), flameMat2);
+      f3.position.set(-0.08, 0.3, -0.03);
+      g.add(f3);
+      const glow = glowSprite(g, 0, 0.5, 0, 2.2, 0xffb46a, 0.3);
+      glow.userData.base = 0.3;
+      yardFx.xmasGlow = yardFx.xmasGlow || [];
+      const fireLight = new THREE.PointLight(0xffa552, 0.6, 9, 1.7);
+      fireLight.position.set(0, 0.5, 0);
+      g.add(fireLight);
+      /* 연기 세 덩이 */
+      const smokeTex2 = smokeTexture();
+      for (let i = 0; i < 3; i++) {
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: smokeTex2, color: 0xdfe3e6, transparent: true, opacity: 0.0, depthWrite: false
+        }));
+        s.scale.setScalar(0.5);
+        g.add(s);
+        yardFx.smoke.push({ s, off: i / 3 });
+      }
+      /* 장작더미 — 옆에 가지런히 */
+      const pile = [];
+      for (let r2 = 0; r2 < 3; r2++) {
+        for (let i = 0; i < 4 - r2; i++) {
+          pile.push({
+            p: [-0.95 + i * 0.17 + r2 * 0.085, 0.12 + r2 * 0.15, 0.55],
+            s: [0.08, 0.62, 0.08], rx: Math.PI / 2, rz: 0.02, c: r2 % 2 ? 0x8f6340 : 0x9c6f49
+          });
+        }
+      }
+      instMesh(g, GEO.cylLow, pile);
+      /* 통나무 의자 둘 */
+      add(g, GEO.cylLow, 0x9c6f49, [-1.05, 0.16, -0.55], [0.2, 0.32, 0.2]).rotation.z = Math.PI / 2;
+      add(g, GEO.cylLow, 0x9c6f49, [1.0, 0.16, -0.45], [0.2, 0.32, 0.2]).rotation.z = Math.PI / 2;
+      softShadow(G, -0.5, 0.055, 17.25, 2.2, 1.9, 0.16);
+      yardFx.fire = { f1, f2, f3, glow, light: fireLight };
+    }
+
+    /* ── 11. 작은 개집 (마당 서쪽) ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(-1.75, 0, 8.85);
+      g.rotation.y = 0.5;
+      G.add(g);
+      add(g, GEO.box, 0xc79a63, [0, 0.3, 0], [0.9, 0.6, 0.78]);
+      add(g, GEO.box, 0xb08b60, [0, 0.04, 0], [1.0, 0.08, 0.88]);
+      /* 지붕 — 네모뿔 */
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.78, 0.44, 4),
+        new THREE.MeshLambertMaterial({ color: 0xe08a6a }));
+      roof.position.y = 0.82;
+      roof.rotation.y = Math.PI / 4;
+      g.add(roof);
+      /* 아치 입구 */
+      add(g, GEO.box, 0x4a3a2c, [0, 0.26, 0.4], [0.38, 0.42, 0.05]);
+      const arc = new THREE.Mesh(new THREE.CircleGeometry(0.19, 14, 0, Math.PI),
+        new THREE.MeshLambertMaterial({ color: 0x4a3a2c }));
+      arc.position.set(0, 0.47, 0.405);
+      g.add(arc);
+      /* 이름패 · 밥그릇 · 뼈다귀 */
+      const plateT = signTextTexture('멍', '', 90, 0, 256, 128);
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.17),
+        new THREE.MeshBasicMaterial({ map: plateT, transparent: true }));
+      plate.position.set(0, 0.66, 0.41);
+      g.add(plate);
+      add(g, GEO.cylLow, 0xa9c4d6, [0.62, 0.05, 0.42], [0.13, 0.06, 0.13]);
+      add(g, GEO.sphLow, 0xe6dcc0, [0.62, 0.08, 0.42], [0.09, 0.03, 0.09]);
+      add(g, GEO.box, 0xf2ece0, [-0.62, 0.05, 0.44], [0.24, 0.05, 0.06]);
+      add(g, GEO.sphLow, 0xf2ece0, [-0.74, 0.06, 0.44], [0.05, 0.05, 0.05]);
+      add(g, GEO.sphLow, 0xf2ece0, [-0.5, 0.06, 0.44], [0.05, 0.05, 0.05]);
+      softShadow(G, -1.75, 0.055, 8.85, 1.5, 1.4, 0.16);
+      /* 밤에 은은히 켜지는 문가 등불 */
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8),
+        new THREE.MeshBasicMaterial({ color: 0xf6e6c4 }));
+      bulb.position.set(0.36, 0.55, 0.34);
+      g.add(bulb);
+      const halo = glowSprite(g, 0.36, 0.55, 0.34, 0.8, 0xffd79a, 0.05);
+      halo.userData.base = 0.05;
+      yardFx.warm.push({ bulb, halo, base: 0.05 });
+    }
+
+    /* ── 12. 마당 가장자리 낮은 나무 울타리 + 쪽문 ── */
+    {
+      const g = new THREE.Group();
+      G.add(g);
+      const pickets = [], caps = [];
+      const N = 40;
+      const a0 = Math.PI + 0.34, a1 = Math.PI * 2 - 0.34;   /* 마당 남쪽(바깥) 가장자리 */
+      for (let i = 0; i <= N; i++) {
+        const a = a0 + (a1 - a0) * (i / N);
+        if (Math.abs(a - Math.PI * 1.5) < 0.09) continue;      /* 쪽문 자리 */
+        const p = yardEdge(a, 1.0);
+        pickets.push({ p: [p[0], 0.22, p[1]], s: [0.055, 0.44, 0.055], ry: a, c: 0xf2e7cf });
+        caps.push({ p: [p[0], 0.45, p[1]], s: [0.07, 0.05, 0.07], ry: a, c: 0xfbf3e0 });
+      }
+      instMesh(g, GEO.box, pickets);
+      instMesh(g, GEO.sphLow, caps);
+      /* 위·아래 가로대 — 테두리를 따라가는 가는 관 */
+      [0.15, 0.34].forEach((y) => {
+        const pts = [];
+        for (let i = 0; i <= 24; i++) {
+          const a = a0 + (a1 - a0) * (i / 24);
+          const p = yardEdge(a, 1.0);
+          pts.push(new THREE.Vector3(p[0], y, p[1]));
+        }
+        const rail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, 0.022, 4, false),
+          new THREE.MeshLambertMaterial({ color: 0xe6d9bd }));
+        g.add(rail);
+      });
+      /* 쪽문: 기둥 둘 + 활짝 열린 작은 문짝 */
+      const gp1 = yardEdge(Math.PI * 1.5 - 0.095, 1.0);
+      const gp2 = yardEdge(Math.PI * 1.5 + 0.095, 1.0);
+      [gp1, gp2].forEach((p) => {
+        add(g, GEO.cylLow, 0xb08b60, [p[0], 0.34, p[1]], [0.07, 0.68, 0.07]);
+        add(g, GEO.sphLow, 0xd9b985, [p[0], 0.7, p[1]], [0.08, 0.06, 0.08]);
+      });
+      /* 문짝: 한쪽 기둥에 달아 바깥으로 열어 둔다 */
+      const leaf = new THREE.Group();
+      leaf.position.set(gp2[0], 0, gp2[1]);
+      leaf.rotation.y = 1.15;
+      g.add(leaf);
+      for (let i = 0; i < 4; i++) {
+        add(leaf, GEO.box, i % 2 ? 0xf2e7cf : 0xfbf3e0, [0.09 + i * 0.11, 0.26, 0], [0.06, 0.46, 0.04]);
+      }
+      add(leaf, GEO.box, 0xb08b60, [0.24, 0.4, 0.02], [0.44, 0.05, 0.05]);
+      add(leaf, GEO.box, 0xb08b60, [0.24, 0.14, 0.02], [0.44, 0.05, 0.05]);
+      yardFx.gateLeaf = leaf;
+    }
+
+    /* ── 13. 마당 고양이 — 벤치 곁에 앉아 꼬리를 살랑 ── */
+    {
+      const cat = new THREE.Group();
+      cat.position.set(2.75, 0, 14.15);
+      cat.rotation.y = -2.45;
+      G.add(cat);
+      const fur = 0xd9a878, light = 0xf2e2cd;
+      add(cat, GEO.sphLow, fur, [0, 0.26, 0], [0.23, 0.25, 0.2]);         /* 몸통 */
+      add(cat, GEO.sphLow, light, [0, 0.24, 0.09], [0.15, 0.19, 0.12]);   /* 가슴 */
+      add(cat, GEO.cylLow, fur, [-0.11, 0.12, 0.15], [0.04, 0.26, 0.04]); /* 앞다리 */
+      add(cat, GEO.cylLow, fur, [0.11, 0.12, 0.15], [0.04, 0.26, 0.04]);
+      add(cat, GEO.sphLow, light, [-0.11, 0.03, 0.17], [0.05, 0.03, 0.06]);  /* 발 */
+      add(cat, GEO.sphLow, light, [0.11, 0.03, 0.17], [0.05, 0.03, 0.06]);
+      const head = new THREE.Group();
+      head.position.set(0, 0.55, 0.03);
+      cat.add(head);
+      add(head, GEO.sphLow, fur, [0, 0, 0], [0.16, 0.145, 0.15]);
+      add(head, GEO.cone, fur, [-0.085, 0.13, 0], [0.06, 0.1, 0.05]);     /* 귀 */
+      add(head, GEO.cone, fur, [0.085, 0.13, 0], [0.06, 0.1, 0.05]);
+      add(head, GEO.sphLow, 0xf6d7c4, [-0.085, 0.12, 0.02], [0.03, 0.05, 0.02]);
+      add(head, GEO.sphLow, 0xf6d7c4, [0.085, 0.12, 0.02], [0.03, 0.05, 0.02]);
+      add(head, GEO.sphLow, 0x2f2a26, [-0.055, 0.02, 0.13], [0.018, 0.022, 0.012]);
+      add(head, GEO.sphLow, 0x2f2a26, [0.055, 0.02, 0.13], [0.018, 0.022, 0.012]);
+      add(head, GEO.sphLow, 0xe8a49a, [0, -0.02, 0.145], [0.02, 0.014, 0.012]);
+      /* 수염 */
+      [-1, 1].forEach((s) => {
+        const wm = add(head, GEO.box, 0xfdf6ec, [s * 0.08, -0.02, 0.12], [0.12, 0.006, 0.006]);
+        wm.rotation.z = s * 0.25;
+        wm.rotation.y = s * 0.5;
+      });
+      /* 꼬리: 마디 셋을 이어 살랑이게 */
+      const tail = new THREE.Group();
+      tail.position.set(0.17, 0.16, -0.12);
+      cat.add(tail);
+      const t1 = add(tail, GEO.cylLow, fur, [0.06, 0.1, -0.03], [0.035, 0.26, 0.035]);
+      t1.rotation.z = -0.5;
+      const t2 = new THREE.Group();
+      t2.position.set(0.14, 0.2, -0.06);
+      tail.add(t2);
+      const t2m = add(t2, GEO.cylLow, fur, [0.05, 0.08, 0], [0.03, 0.22, 0.03]);
+      t2m.rotation.z = -0.9;
+      add(t2, GEO.sphLow, light, [0.11, 0.16, 0], [0.045, 0.045, 0.045]);
+      softShadow(G, 2.75, 0.055, 14.15, 0.9, 0.8, 0.16);
+      yardFx.cat = { cat, head, tail, t2 };
+    }
+
+    /* ── 14. 12월 소품: 크리스마스 트리 한 그루 ── */
+    {
+      const g = new THREE.Group();
+      g.position.set(5.85, 0, 7.15);
+      g.rotation.y = -0.3;
+      G.add(g);
+      add(g, GEO.cylLow, 0x8d6b52, [0, 0.28, 0], [0.09, 0.56, 0.09]);
+      const tiers = [[0.78, 1.15, 0.95], [0.6, 0.95, 1.72], [0.4, 0.8, 2.4]];
+      tiers.forEach(([r, h, y], i) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 12),
+          new THREE.MeshLambertMaterial({ color: [0x2f6b45, 0x377a4d, 0x3f8a56][i] }));
+        cone.position.y = y;
+        g.add(cone);
+      });
+      /* 별 — 꼭대기에서 은은히 빛난다 */
+      const star = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 4),
+        new THREE.MeshBasicMaterial({ color: 0xffe7a0 }));
+      star.position.y = 2.94;
+      star.rotation.y = Math.PI / 4;
+      g.add(star);
+      const starGlow = glowSprite(g, 0, 2.94, 0, 1.1, 0xffe6a8, 0.2);
+      starGlow.userData.base = 0.2;
+      yardFx.warm.push({ bulb: star, halo: starGlow, base: 0.2 });
+      /* 장식 공 — 빨강·금색·흰색 */
+      const balls = [];
+      for (let i = 0; i < 22; i++) {
+        const a = i * 2.39;
+        const y = 0.62 + (i / 22) * 1.95;
+        const r = 0.86 * (1 - (y - 0.62) / 2.3) + 0.06;
+        balls.push({
+          p: [Math.cos(a) * r, y, Math.sin(a) * r], s: [0.055, 0.055, 0.055],
+          c: [0xd9584a, 0xe8bf6a, 0xf6f1e4, 0x9fc4d8][i % 4]
+        });
+      }
+      instMesh(g, GEO.sphLow, balls);
+      /* 전구 줄 — 나선으로 감은 작은 빛 */
+      const bulbs = [];
+      for (let i = 0; i < 30; i++) {
+        const a = i * 0.95;
+        const y = 0.55 + (i / 30) * 2.1;
+        const r = 0.9 * (1 - (y - 0.55) / 2.35) + 0.04;
+        bulbs.push({ p: [Math.cos(a) * r, y, Math.sin(a) * r], s: 0.035 });
+      }
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xf3e8c8 });
+      instMesh(g, GEO.sphLow, bulbs, { mat: bulbMat });
+      yardFx.bulbMats.push(bulbMat);
+      yardFx.xmasGlow = yardFx.xmasGlow || [];
+      yardFx.xmasGlow.push(starGlow);
+      /* 아래 선물 상자 셋 */
+      add(g, GEO.box, 0xd9584a, [0.42, 0.12, 0.36], [0.34, 0.24, 0.3]);
+      add(g, GEO.box, 0xf6f1e4, [0.42, 0.25, 0.36], [0.36, 0.04, 0.06]);
+      add(g, GEO.box, 0x3f8a56, [-0.4, 0.1, 0.42], [0.28, 0.2, 0.26]);
+      add(g, GEO.box, 0xe8bf6a, [-0.4, 0.21, 0.42], [0.06, 0.04, 0.28]);
+      add(g, GEO.box, 0x9fc4d8, [0.06, 0.08, 0.56], [0.24, 0.16, 0.22]);
+      softShadow(G, 5.85, 0.055, 7.15, 2.2, 2.2, 0.18);
+    }
+
+    /* ── 15. 마당 위 전구 줄 — 두 나무 사이로 처지는 줄 (밤에 켜진다) ── */
+    {
+      const g = new THREE.Group();
+      G.add(g);
+      const A = new THREE.Vector3(-5.55, 2.5, 8.6);
+      const B = new THREE.Vector3(-4.35, 2.4, 14.55);
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const f = i / 10;
+        pts.push(new THREE.Vector3(
+          A.x + (B.x - A.x) * f,
+          A.y + (B.y - A.y) * f - Math.sin(f * Math.PI) * 0.42,
+          A.z + (B.z - A.z) * f));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const wire = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.012, 4, false),
+        new THREE.MeshLambertMaterial({ color: 0x6b6357 }));
+      g.add(wire);
+      const bulbMat2 = new THREE.MeshBasicMaterial({ color: 0xf0e4c4 });
+      const bulbs = [];
+      for (let i = 1; i < 16; i++) {
+        const p = curve.getPoint(i / 16);
+        bulbs.push({ p: [p.x, p.y - 0.07, p.z], s: 0.045 });
+      }
+      instMesh(g, GEO.sphLow, bulbs, { mat: bulbMat2 });
+      yardFx.bulbMats.push(bulbMat2);
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ⑤-3d. 섬 전체 한 겹 더 — 부두의 작은 배 · 등대 불빛
+           바닷가 조개와 발자국 · 마당 공원 고양이 · 눈 입자
+     ══════════════════════════════════════════════════════════════ */
+  function buildIslandExtra() {
+    const T2 = Math.PI * 2;
+    const at2 = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+
+    /* ── 1. 부두에 매어 둔 작은 배 ── */
+    (function mooredBoat() {
+      const A = 5.95, R = 33.4;                 /* 부두 끝 바깥, 옆자리 */
+      const side = { x: Math.cos(A + Math.PI / 2), z: Math.sin(A + Math.PI / 2) };
+      const base = at2(A, R);
+      const g = new THREE.Group();
+      g.position.set(base[0] + side.x * 1.75, -0.34, base[1] + side.z * 1.75);
+      g.rotation.y = -A;
+      island.add(g);
+      /* 선체: 밑이 둥근 배 — 위·아래 두 덩이로 만든다 */
+      add(g, GEO.sphLow, 0xf4efe4, [0, 0.16, 0], [0.62, 0.3, 1.5]);
+      add(g, GEO.box, 0xf4efe4, [0, 0.3, 0], [1.16, 0.16, 2.9]);
+      add(g, GEO.box, 0x6f8fa8, [0, 0.38, 0], [1.2, 0.06, 2.94]);       /* 파란 띠 */
+      /* 안쪽 바닥 · 좌석 두 개 · 노 */
+      add(g, GEO.box, 0xc79a63, [0, 0.36, 0], [0.94, 0.04, 2.2]);
+      add(g, GEO.box, 0xcaa878, [0, 0.42, -0.55], [1.0, 0.06, 0.24]);
+      add(g, GEO.box, 0xcaa878, [0, 0.42, 0.5], [1.0, 0.06, 0.24]);
+      const oar = add(g, GEO.cylLow, 0xb08b60, [0.42, 0.46, 0.2], [0.035, 1.9, 0.035]);
+      oar.rotation.x = Math.PI / 2 - 0.25;
+      oar.rotation.z = 0.18;
+      /* 뱃머리 밧줄 — 부두 기둥으로 */
+      const ropeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.45, 1.3), new THREE.Vector3(-0.5, 0.7, 1.9), new THREE.Vector3(-1.1, 0.85, 2.3)
+      ]);
+      const rope = new THREE.Mesh(new THREE.TubeGeometry(ropeCurve, 8, 0.02, 4, false),
+        new THREE.MeshLambertMaterial({ color: 0xe8dcc0 }));
+      g.add(rope);
+      yardFx.boat = { g, baseY: -0.34, ph: 0.7 };
+    })();
+
+    /* ── 2. 등대 불빛 — 바다 쪽 작은 바위섬 ── */
+    (function lighthouse() {
+      const p = at2(0.62, 36.5);
+      const g = new THREE.Group();
+      g.position.set(p[0], -0.9, p[1]);
+      island.add(g);
+      add(g, GEO.sphLow, 0xb9b3a4, [0, 0.5, 0], [3.2, 1.5, 2.6]);       /* 바위 */
+      add(g, GEO.cyl, 0xdfd7c6, [0, 2.2, 0], [0.62, 3.4, 0.62]);        /* 탑 */
+      add(g, GEO.cyl, 0xc76a58, [0, 2.0, 0], [0.66, 0.4, 0.66]);        /* 붉은 띠 */
+      add(g, GEO.cyl, 0xc76a58, [0, 3.0, 0], [0.64, 0.34, 0.64]);
+      add(g, GEO.cyl, 0x8f8778, [0, 3.95, 0], [0.7, 0.16, 0.7]);        /* 난간 */
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 14, 10),
+        new THREE.MeshBasicMaterial({ color: 0xfff0c4 }));
+      lamp.position.y = 4.28;
+      g.add(lamp);
+      add(g, GEO.cone, 0xc76a58, [0, 4.62, 0], [0.44, 0.4, 0.44]);
+      const halo = glowSprite(g, 0, 4.28, 0, 2.6, 0xffe6ae, 0.06);
+      halo.userData.base = 0.06;
+      yardFx.warm.push({ bulb: lamp, halo, base: 0.06 });
+    })();
+
+    /* ── 3. 바닷가 조개 · 모래 위 발자국 ── */
+    (function beachBits() {
+      let sd = 991177;
+      const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+      const shoreEdge = a => 30.2 + 1.75 * Math.sin(3 * a + 0.5) + 0.95 * Math.sin(7 * a + 2.1) + 0.4 * Math.sin(13 * a + 1.4);
+      const beachY = (r, a) => {
+        const t = Math.min(1, Math.max(0, (r - 21.3) / Math.max(0.01, shoreEdge(a) - 21.3)));
+        return 0.775 - 1.62 * Math.pow(t, 1.25);
+      };
+      /* 조개 — 모래 위에 흩어 놓기 */
+      const shells = [];
+      for (let i = 0; i < 46; i++) {
+        const a = rnd() * Math.PI * 2;
+        const r = 23.4 + rnd() * 4.6;
+        const p = at2(a, r);
+        shells.push({
+          p: [p[0], beachY(r, a) + 0.04, p[1]],
+          s: [0.09 + rnd() * 0.05, 0.045, 0.07 + rnd() * 0.04],
+          ry: rnd() * Math.PI, rx: 0.3,
+          c: [0xf7e3d8, 0xfbf0e2, 0xefd6cd, 0xe8d9c0][i % 4]
+        });
+      }
+      instMesh(island, GEO.sphLow, shells);
+      /* 발자국 — 부두에서 마당 쪽으로 이어지는 한 줄기 */
+      const prints = [];
+      for (let i = 0; i < 26; i++) {
+        const a = 5.6 + i * 0.018;
+        const r = 27.4 - i * 0.16;
+        const p = at2(a, r);
+        const sideX = Math.cos(a + Math.PI / 2), sideZ = Math.sin(a + Math.PI / 2);
+        prints.push({
+          p: [p[0] + sideX * (i % 2 ? 0.16 : -0.16), beachY(r, a) + 0.035, p[1] + sideZ * (i % 2 ? 0.16 : -0.16)],
+          s: [0.09, 0.05, 0.05], ry: -a + (i % 2 ? 0.2 : -0.2), c: 0xd8c49a
+        });
+      }
+      instMesh(island, GEO.sphLow, prints);
+    })();
+
+    /* ── 4. 은은한 눈 입자 (12월~2월에만) ── */
+    (function winterSnow() {
+      const m = new Date().getMonth();
+      const winter = (m === 11 || m === 0 || m === 1);
+      if (!winter || reduce) return;
+      const n = isCoarse ? 120 : 260;
+      const pos = new Float32Array(n * 3);
+      let sd = 5507;
+      const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+      for (let i = 0; i < n; i++) {
+        const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 19.5;
+        pos[i * 3] = Math.cos(a) * r;
+        pos[i * 3 + 1] = 1.2 + rnd() * 7.4;
+        pos[i * 3 + 2] = 5.0 + Math.sin(a) * r * 0.42;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const snowMat = new THREE.PointsMaterial({
+        size: 0.12, map: radialTexture(), color: 0xffffff, transparent: true,
+        opacity: 0.42, depthWrite: false, sizeAttenuation: true
+      });
+      const snow = new THREE.Points(geo, snowMat);
+      snow.frustumCulled = false;
+      scene.add(snow);
+      yardFx.snow = snow;
+      yardFx.snowMat = snowMat;
+    })();
+
+    /* ── 5. 우체통 — 누르면 편지·구독 안내 (섬 둘레 산책로 옆) ── */
+    {
+      const p = at2(1.78, 20.95);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.3, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.set(p[0], 0.884 + 0.65, p[1]);
+      hit.userData.action = 'mail';
+      island.add(hit);
+      clickables.push({ mesh: hit, action: 'mail' });
+    }
+  }
+
+  /* ── ⑤-3e. 새 소품의 매 프레임 움직임 (tick 의 outdoorAnim 곁에서) ── */
+  function yardExtraAnim(dt, t) {
+    if (!yardFx) return;
+    /* 그네 */
+    if (yardFx.swing) {
+      const s = yardFx.swing;
+      s.pivot.rotation.z = Math.sin(t * 0.85 + s.ph) * 0.16;
+    }
+    /* 해먹 — 아주 느린 흔들림 */
+    if (yardFx.hammock) {
+      yardFx.hammock.g.rotation.z = Math.sin(t * 0.5 + yardFx.hammock.ph) * 0.012;
+    }
+    /* 빨래 — 바람에 살랑 */
+    for (let i = 0; i < yardFx.clothes.length; i++) {
+      const c = yardFx.clothes[i];
+      c.g.rotation.z = Math.sin(t * 1.15 + c.ph) * 0.06;
+      c.g.rotation.x = Math.sin(t * 0.8 + c.ph * 1.7) * 0.05;
+    }
+    /* 물레방아 */
+    if (yardFx.wheel) {
+      yardFx.wheel.w.rotation.z -= dt * 0.55;
+      yardFx.wheel.fall.scale.y = 0.9 + Math.sin(t * 6.2) * 0.12;
+    }
+    /* 나비·잠자리 */
+    for (let i = 0; i < yardFx.flyers.length; i++) {
+      const f = yardFx.flyers[i];
+      const a = t * f.sp + f.ph;
+      f.g.position.set(
+        f.cx + Math.cos(a) * f.rad,
+        f.y + Math.sin(a * 1.7 + f.ph) * 0.12,
+        f.cz + Math.sin(a) * f.rad * 0.8
+      );
+      f.g.rotation.y = -a + Math.PI / 2;
+      const flap = Math.sin(t * 13 + f.ph) * 0.7;
+      for (const w of f.wings) w.w.rotation.y = w.s * (0.5 + flap * 0.5);
+    }
+    /* 오리 — 연못을 천천히 돌며 살랑 */
+    for (let i = 0; i < yardFx.ducks.length; i++) {
+      const d = yardFx.ducks[i];
+      const a = t * 0.12 + d.ph;
+      d.g.position.set(d.cx + Math.cos(a) * 0.42, 0.07 + Math.sin(t * 1.6 + d.ph) * 0.012, d.cz + Math.sin(a) * 0.42);
+      d.g.rotation.y = -a;
+      d.head.rotation.y = Math.sin(t * 0.7 + d.ph) * 0.4;
+      if (d.ring) {
+        const k = (t * 0.28 + d.ph * 0.3) % 1;
+        d.ring.scale.setScalar(0.7 + k * 1.5);
+        d.ring.material.opacity = 0.26 * (1 - k);
+      }
+    }
+    /* 모닥불 — 불꽃이 살랑이고 연기가 오른다 */
+    if (yardFx.fire) {
+      const f = yardFx.fire;
+      const k = 0.86 + Math.sin(t * 7.3) * 0.08 + Math.sin(t * 11.7) * 0.05;
+      f.f1.scale.set(0.9 + k * 0.12, k, 0.9 + k * 0.12);
+      f.f2.scale.setScalar(0.86 + Math.sin(t * 9.1 + 1.2) * 0.14);
+      f.f3.scale.setScalar(0.9 + Math.sin(t * 8.3 + 2.4) * 0.12);
+      f.f1.rotation.y += dt * 0.8;
+      f.f2.rotation.y -= dt * 1.1;
+      if (f.glow) f.glow.material.opacity = f.glow.userData.base * (0.8 + Math.sin(t * 6.1) * 0.2);
+      for (let i = 0; i < yardFx.smoke.length; i++) {
+        const s = yardFx.smoke[i];
+        const k2 = (t * 0.14 + s.off) % 1;
+        s.s.position.set(Math.sin(k2 * 5 + i) * 0.16, 0.7 + k2 * 1.9, Math.cos(k2 * 3.7 + i) * 0.14);
+        s.s.scale.setScalar(0.4 + k2 * 0.9);
+        s.s.material.opacity = Math.sin(Math.min(1, k2 * 1.3) * Math.PI) * 0.22;
+      }
+    }
+    /* 마당 고양이 — 꼬리 살랑, 가끔 머리 갸웃 */
+    if (yardFx.cat) {
+      const c = yardFx.cat;
+      c.tail.rotation.z = Math.sin(t * 1.1) * 0.16;
+      c.t2.rotation.z = Math.sin(t * 1.1 + 0.7) * 0.22;
+      c.head.rotation.z = Math.sin(t * 0.35) * 0.06;
+      c.head.rotation.y = Math.sin(t * 0.23) * 0.18;
+    }
+    /* 눈 — 천천히 내려 다시 위로 */
+    if (yardFx.snow) {
+      const pos = yardFx.snow.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let y = pos.array[i * 3 + 1] - dt * (0.22 + (i % 5) * 0.04);
+        if (y < 1.05) y = 8.6;
+        pos.array[i * 3 + 1] = y;
+        pos.array[i * 3] += Math.sin(t * 0.5 + i) * dt * 0.06;
+      }
+      pos.needsUpdate = true;
+    }
+    /* 작은 배 — 물결에 살랑 */
+    if (yardFx.boat) {
+      const b = yardFx.boat;
+      b.g.position.y = b.baseY + Math.sin(t * 0.9 + b.ph) * 0.06;
+      b.g.rotation.z = Math.sin(t * 0.75 + b.ph) * 0.035;
+    }
+  }
+
+  /* ── ⑤-3f. 새 소품의 밤 불빛 (outdoorNight 곁에서) ── */
+  function yardExtraNight(dark) {
+    if (!yardFx) return;      /* applyTod 가 내 코드보다 먼저 돌 수 있다 */
+    /* 크리스마스 전구 줄 · 트리 전구 · 별 */
+    for (let i = 0; i < yardFx.bulbMats.length; i++) {
+      const m = yardFx.bulbMats[i];
+      m.color.setHex(dark > 0.3 ? (i % 2 ? 0xfff3c4 : 0xffe2a8) : 0xf0e4c4);
+    }
+    for (let i = 0; i < yardFx.warm.length; i++) {
+      const w = yardFx.warm[i];
+      w.bulb.material.color.setHex(dark > 0.3 ? 0xffe6a8 : 0xf6ecd4);
+      w.halo.material.opacity = w.base * (0.35 + dark * 2.2);
+      w.halo.scale.setScalar((i === 2 ? 2.6 : 1.1) * (0.9 + dark * 0.5));
+    }
+    /* 모닥불 — 밤에 더 환하게 */
+    if (yardFx.fire) {
+      yardFx.fire.light.intensity = 0.35 + dark * 2.6;
+      yardFx.fire.light.distance = 7 + dark * 5;
+    }
   }
 
   /* ── ⑤-4. 바다 건너 산책로 (작은 섬) ──
@@ -10614,6 +11522,8 @@ async function start(THREE) {
   /* ── ⑤-7. 덧붙임 조립 ── */
   buildZenSoftness();
   buildYardPark();
+  buildYardExtra();        /* ⑤-3c: 마당 텃밭·빨랫줄·그네·오리·모닥불 등 */
+  buildIslandExtra();      /* ⑤-3d: 부두의 배·등대·조개·눈 */
   buildSoloPark();
   buildOpenAirTheater();
   buildCinemaDom();
