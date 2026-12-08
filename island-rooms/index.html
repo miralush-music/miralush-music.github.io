@@ -172,6 +172,17 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   padding:10px 14px;border-radius:12px;transition:opacity .3s,transform .3s;z-index:5;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 채널 바로가기 주소로 들어왔을 때의 안내 (채널 섬이 아직 없을 때) */
+.entrynote{
+  position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);
+  z-index:38;max-width:min(560px,92vw);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  background:rgba(255,252,244,.97);color:#2c4a5c;border:1px solid rgba(196,150,96,.5);border-radius:14px;
+  padding:10px 12px;box-shadow:0 12px 30px rgba(3,30,48,.22);font-size:12px;line-height:1.45;
+}
+.entrynote b{font-size:12.5px;color:#0d3350}
+.entrynote span{flex:1 1 220px;color:#5f8094}
+.entrynote a{color:#1a6f9c;font-weight:800;text-decoration:none;white-space:nowrap}
+.entrynote button{border:0;background:#eef4f8;color:#31596f;width:26px;height:26px;border-radius:9px;font-weight:700;cursor:pointer;font-family:inherit}
 
 
 /* ── 아래 조작 ── */
@@ -344,6 +355,21 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .cnote{margin:8px 2px 0;font-size:11.5px;color:#6d8593;line-height:1.45}
 .cgame{margin-top:9px;padding-top:9px;border-top:1px solid rgba(13,51,80,.1);font-size:11.5px;color:#3f6a82;line-height:1.5}
 .cgame a{color:#1a6f9c;font-weight:700;text-decoration:none;white-space:nowrap}
+/* ── 노래 도감 · 채널 설정 (도감 모달의 여덟째 갈래) ── */
+.cgrid.music{grid-template-columns:1fr;gap:7px}
+.mrow{display:grid;grid-template-columns:34px 1fr auto;gap:2px 9px;align-items:center;
+  background:#fbf7ee;border:1px solid rgba(196,170,130,.4);border-radius:14px;padding:9px 10px}
+.mrow.off{background:#f2efe9;border-style:dashed}
+.mrow .cg{grid-row:1/3;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:#efe6d4}
+.mrow b{font-size:12.5px;color:#2c4a5c;line-height:1.25}
+.mrow .sub{font-size:10.5px;color:#87999f;line-height:1.32;grid-column:2}
+.mrow .act{grid-row:1/3;grid-column:3;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.mrow button{border:0;border-radius:10px;font-family:inherit;font-size:11px;font-weight:800;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.mrow button.off{background:#fdeaea;color:#a8452a}
+.mrow button.on{background:#e9f7ef;color:#1d6b45}
+.mrow button:disabled{background:#eceff1;color:#9aa8ad;cursor:default}
+.mrow .prog{grid-column:1/4;font-size:10.5px;color:#a8452a;line-height:1.4;margin-top:3px}
+.mrow .prog.ok{color:#1d6b45;font-weight:800}
 
 /* ── 도감 일곱 권: 갈래 탭 · 전체 진행 · 해금 배지 · 시간 한정 표시 ── */
 .ctabs{display:flex;flex-wrap:wrap;gap:5px;padding:1px 1px 8px;margin:0 -2px}
@@ -735,6 +761,8 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     </div>
   </div>
 </div>
+
+<script src="../assets/channels-map.js"></script>
 
 <script type="importmap">
 { "imports": {
@@ -8845,7 +8873,7 @@ async function start(THREE) {
     if (!el) return;
     el.innerHTML = '🎵 내 섬을 꾸미는 게임 · <b>곧 열려요</b> — 음악을 들으며 나만의 섬을 꾸미는 게임을 준비 중이에요.';
   }
-  /* 갈래 탭 — 일곱 권을 오가며 본다 */
+  /* 갈래 탭 — 일곱 권 + 노래(채널 설정) 를 오가며 본다 */
   function renderCodexTabs() {
     const nav = $('#codexTabs');
     if (!nav) return;
@@ -8869,6 +8897,22 @@ async function start(THREE) {
       btn.addEventListener('click', () => { if (codexKey !== k) renderCodex(k); });
       nav.appendChild(btn);
     });
+    /* 노래 탭 — 들은 곡이 채널별로 쌓이고, 그 자리에서 채널을 끄고 켠다 */
+    const mb = document.createElement('button');
+    mb.type = 'button';
+    mb.setAttribute('role', 'tab');
+    mb.setAttribute('aria-selected', codexKey === 'music' ? 'true' : 'false');
+    mb.id = 'tabMusic';
+    const mi = document.createElement('i');
+    mi.setAttribute('aria-hidden', 'true');
+    mi.textContent = '🎵';
+    const mt = document.createElement('span');
+    mt.textContent = '노래';
+    const mn = document.createElement('small');
+    mn.textContent = musicTotalCount() + '곡';
+    mb.appendChild(mi); mb.appendChild(mt); mb.appendChild(mn);
+    mb.addEventListener('click', () => { if (codexKey !== 'music') renderCodex('music'); });
+    nav.appendChild(mb);
     /* 지금 보는 권이 보이게 옆으로 밀어 둔다 */
     const sel = nav.querySelector('[aria-selected="true"]');
     if (sel && sel.scrollIntoView) {
@@ -8901,6 +8945,7 @@ async function start(THREE) {
     }
   }
   function renderCodex(key) {
+    if (key === 'music') { renderMusicCodex(); return; }
     if (!CODEX[key]) return;
     codexKey = key;
     const c = CODEX[key], found = codexFound[key];
@@ -8911,7 +8956,12 @@ async function start(THREE) {
     renderCodexBars();
     const live = codexNowTags();
     const grid = $('#codexGrid');
+    grid.className = 'cgrid';
     grid.innerHTML = '';
+    const cbar = document.querySelector('.cbar'), badges = $('#codexBadges'), cx = $('#cxPanel');
+    if (cbar) cbar.style.display = '';
+    if (badges) badges.style.display = '';
+    if (cx) cx.style.display = '';
     c.items.forEach((it) => {
       const got = found.includes(it.id);
       const star = it.tag && codexStarOf(key, it.id);
@@ -8983,12 +9033,158 @@ async function start(THREE) {
     renderCodex(key);
   }
   function openCodex(key) {
-    const k = CODEX[key] ? key : (codexKey && CODEX[codexKey] ? codexKey : 'cat');
+    const k = (key === 'music' || CODEX[key]) ? key : (codexKey && (codexKey === 'music' || CODEX[codexKey]) ? codexKey : 'cat');
     renderCodex(k);
     codexEl.classList.add('on');
     $('#codexClose').focus?.();
   }
   function closeCodex() { codexEl.classList.remove('on'); }
+
+  /* ══════════════════════════════════════════════════════════════
+     노래 도감 · 채널 설정 (도감 모달의 여덟째 갈래)
+     · 들은 곡이 채널별로 쌓인다 (다른 채널 노래를 들어도 그 채널 칸이 찬다)
+     · 그 채널 곡을 다 모으면(설정값 10, 공개 곡이 적은 채널은 가진 곡 전부) 채널 끄기가 열린다
+     · 끈 채널은 랜덤 몫에서 빠지고, 그 채널 섬에서 15곡을 더 모으면 다시 넣을 수 있다
+     ══════════════════════════════════════════════════════════════ */
+  function musicTotalCount() {
+    let n = 0;
+    Object.keys(songsByChannel).forEach((k) => { n += songsByChannel[k].length; });
+    return n;
+  }
+  /* 도감에 올릴 채널: 미라러쉬(이 섬) + 공개 곡이 있는 채널. 곡이 없는 채널은 새 곡이 오면 나타난다 */
+  function musicChannelList() {
+    return CH_MAP.filter((c) => c.slug === 'miralush' || (c.songs && c.songs.length));
+  }
+  function musicRow(c) {
+    const slug = c.slug;
+    const off = isExcluded(slug);
+    const li = document.createElement('li');
+    li.className = 'mrow' + (off ? ' off' : '');
+    li.setAttribute('data-ch', slug);
+
+    const ico = document.createElement('span');
+    ico.className = 'cg'; ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = slug === 'miralush' ? '🏝️' : '🎵';
+    const nm = document.createElement('b');
+    nm.textContent = c.name + (off ? ' — 꺼 둠' : '');
+    const sub = document.createElement('span');
+    sub.className = 'sub';
+    const total = c.songs ? c.songs.length : 0;
+    sub.textContent = c.island + ' · 도감 ' + songsCount(slug) + '/' + Math.max(total, slug === 'miralush' ? ZEN_MAIN_SONGS.length : total) + '곡';
+    li.appendChild(ico); li.appendChild(nm); li.appendChild(sub);
+
+    const act = document.createElement('div');
+    act.className = 'act';
+    if (slug !== 'miralush') {
+      if (!off) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'off';
+        const need = excludeNeed(slug);
+        const can = canExclude(slug);
+        b.textContent = can ? '채널 끄기' : '🔒 끄기 잠금';
+        b.disabled = !can;
+        b.setAttribute('aria-label', c.name + ' 채널 끄기' + (can ? '' : ' — 도감 ' + need + '곡을 모으면 열립니다'));
+        b.addEventListener('click', () => excludeChannel(slug));
+        act.appendChild(b);
+      } else {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'on';
+        const can = canReinclude(slug);
+        b.textContent = can ? '다시 넣기' : '🔒 다시 넣기 잠금';
+        b.disabled = !can;
+        b.setAttribute('aria-label', c.name + ' 채널 다시 넣기' + (can ? '' : ' — ' + chIsland(slug) + '에서 ' + REINCLUDE_UNLOCK_SONGS + '곡을 모으면 열립니다'));
+        b.addEventListener('click', () => reincludeChannel(slug));
+        act.appendChild(b);
+      }
+    }
+    li.appendChild(act);
+
+    /* 남은 개수 안내 (잠금일 때) */
+    if (slug === 'miralush') {
+      const p = document.createElement('span');
+      p.className = 'prog ok';
+      p.textContent = '이 섬 자기 노래 — 늘 나와요 · 끌 수 없어요';
+      li.appendChild(p);
+    } else if (!off) {
+      const need = excludeNeed(slug);
+      if (!canExclude(slug)) {
+        const p = document.createElement('span');
+        p.className = 'prog';
+        p.textContent = (total >= EXCLUDE_UNLOCK_SONGS)
+          ? '끄려면 이 채널 도감 ' + need + '곡 모으기 (지금 ' + songsCount(slug) + '/' + need + ')'
+          : '끄려면 이 채널 곡을 다 모으기 (지금 ' + songsCount(slug) + '/' + need + ') — 공개 곡이 ' + EXCLUDE_UNLOCK_SONGS + '곡보다 적어 가진 곡 전부';
+        li.appendChild(p);
+      }
+    } else {
+      const n = reincludeProgress[slug] || 0;
+      const p = document.createElement('span');
+      p.className = 'prog' + (n >= REINCLUDE_UNLOCK_SONGS ? ' ok' : '');
+      p.textContent = n >= REINCLUDE_UNLOCK_SONGS
+        ? '다시 넣을 수 있어요 — ' + chIsland(slug) + '에서 ' + REINCLUDE_UNLOCK_SONGS + '곡을 모았습니다'
+        : '다시 넣으려면 ' + chIsland(slug) + '에서 ' + REINCLUDE_UNLOCK_SONGS + '곡 모으기(지금 ' + n + '/' + REINCLUDE_UNLOCK_SONGS + ')';
+      li.appendChild(p);
+    }
+    return li;
+  }
+  function renderMusicCodex() {
+    codexKey = 'music';
+    $('#codexTitle').textContent = '노래 도감 · 채널 설정';
+    $('#codexSub').textContent = '들은 곡이 채널별로 쌓여요';
+    $('#codexIcon').textContent = '🎵';
+    renderCodexTabs();
+    renderCodexBars();
+    const grid = $('#codexGrid');
+    grid.className = 'cgrid music';
+    grid.innerHTML = '';
+    musicChannelList().forEach((c) => grid.appendChild(musicRow(c)));
+    const r = musicRatio();
+    const mine = Math.round(r.main * 100), others = 100 - mine;
+    const off = excludedChannels.length;
+    $('#codexProg').textContent = '노래 ' + musicTotalCount() + '곡 · 채널 ' + musicChannelList().length + '개' + (off ? ' · 꺼 둔 채널 ' + off : '');
+    $('#codexNote').textContent = '이 섬 노래는 ' + (ISLAND_ID === 'miralush' ? '미라러쉬' : chName(ISLAND_ID)) + ' ' + mine + '% + 다른 채널 랜덤 ' + others + '% 로 돌아가요. '
+      + '듣기 싫은 채널은 그 채널 도감을 모으면 끌 수 있고, 끈 채널은 그 채널 섬에 가서 ' + REINCLUDE_UNLOCK_SONGS + '곡을 더 모으면 다시 넣을 수 있어요. '
+      + '끈 채널은 다른 채널 랜덤에서만 빠지고, 그 섬 자기 노래는 그대로 나와요.';
+    $('#codexSecret').hidden = true;
+    /* 노래 탭에서는 동물 도감 진행줄·배지·섬 넓히기 판이 의미가 없어 잠시 숨긴다 */
+    const cbar = document.querySelector('.cbar'), badges = $('#codexBadges'), cx = $('#cxPanel');
+    if (cbar) cbar.style.display = 'none';
+    if (badges) badges.style.display = 'none';
+    if (cx) cx.style.display = 'none';
+    renderGameLine($('#codexGame'));
+    if (typeof renderExpansion === 'function') renderExpansion();
+  }
+  /* 채널 끄기 — 그 채널 곡을 다 모았을 때만. 끈 채널은 새 묶음부터 랜덤에서 빠진다 */
+  function excludeChannel(slug) {
+    if (!slug || slug === 'miralush') return false;
+    if (isExcluded(slug)) return false;
+    const need = excludeNeed(slug);
+    if (songsCount(slug) < need) {
+      showToast('이 채널을 끄려면 도감에 ' + need + '곡을 모아야 해요 (지금 ' + songsCount(slug) + '/' + need + ')');
+      return false;
+    }
+    excludedChannels.push(slug);
+    reincludeProgress[slug] = 0;
+    musicCycle = []; musicCycleAt = 0;      /* 다음 곡부터 바로 빠진다 */
+    writeSave();
+    showToast(chName(slug) + ' 채널을 껐어요 — 다른 채널 랜덤에서 빠집니다');
+    if (codexEl.classList.contains('on') && codexKey === 'music') renderMusicCodex();
+    return true;
+  }
+  /* 다시 넣기 — 뺀 채널 섬에서 15곡을 더 모았을 때만 (공짜로 껐다 켜지 않는다) */
+  function reincludeChannel(slug) {
+    if (!slug || !isExcluded(slug)) return false;
+    if ((reincludeProgress[slug] || 0) < REINCLUDE_UNLOCK_SONGS) {
+      showToast('다시 넣으려면 ' + chIsland(slug) + '에서 ' + REINCLUDE_UNLOCK_SONGS + '곡을 더 모아야 해요 (지금 ' + (reincludeProgress[slug] || 0) + '/' + REINCLUDE_UNLOCK_SONGS + ')');
+      return false;
+    }
+    excludedChannels = excludedChannels.filter((s) => s !== slug);
+    delete reincludeProgress[slug];
+    musicCycle = []; musicCycleAt = 0;
+    writeSave();
+    showToast(chName(slug) + ' 채널을 다시 넣었어요 — 다른 채널 랜덤에 돌아왔습니다');
+    if (codexEl.classList.contains('on') && codexKey === 'music') renderMusicCodex();
+    return true;
+  }
   $('#codexClose').addEventListener('click', closeCodex);
   codexEl.addEventListener('click', (e) => { if (e.target === codexEl) closeCodex(); });
   $('#sbExit').addEventListener('click', exitSecret);
@@ -9554,6 +9750,22 @@ async function start(THREE) {
     { title: '작은 새벽',   src: 'audio/zen-5-jageun-saebyeok.mp3' }
   ];
   const ZEN_YT_API = 'https://www.youtube.com/iframe_api';
+
+  /* ══════════════════════════════════════════════════════════════
+     섬 노래 비율 · 채널 도감 설정값 (형님 2026-12-08 14:54~14:58 확정)
+     · 미라러쉬 큰 섬(메인) = 미라러쉬 노래 60% + 다른 채널 랜덤 40%
+     · 채널 섬 = 그 섬 채널 노래 80% + 다른 채널 랜덤 20% (섬이 생기면 아래 비율만 바꾼다)
+     · 채널 끄기 = 그 채널 도감 10곡을 모으면 열림 / 다시 넣기 = 그 채널 섬에서 15곡을 더 모으면 열림
+     · 숫자는 여기 두 개만 바꾸면 된다. 화면 문구도 이 값을 읽어 쓴다.
+     ══════════════════════════════════════════════════════════════ */
+  const ISLAND_MUSIC_RATIO = { main: 0.6, other: 0.4 };          /* 미라러쉬 큰 섬 */
+  const ISLAND_MUSIC_RATIO_CHANNEL = { main: 0.8, other: 0.2 };  /* 채널 섬 (섬 생기면 쓴다) */
+  const EXCLUDE_UNLOCK_SONGS = 10;     /* 그 채널 도감 10곡 → 채널 끄기 열림 */
+  const REINCLUDE_UNLOCK_SONGS = 15;   /* 뺀 채널 섬에서 15곡 더 → 다시 넣기 열림 */
+  const MUSIC_CYCLE_LEN = 10;          /* 한 묶음 10곡 안에서 6:4 가 지켜진다 */
+  let ISLAND_ID = 'miralush';          /* 지금 보고 있는 섬 (?island= 값) */
+  const musicRatio = () => (ISLAND_ID === 'miralush' ? ISLAND_MUSIC_RATIO : ISLAND_MUSIC_RATIO_CHANNEL);
+
   let zenAudio = null;              /* mp3 플레이어 (대신 틀 때) */
   let zenPlayer = null;             /* 유튜브 플레이어 (화면 밖 1x1) */
   let zenYt = null;                 /* YT 네임스페이스 */
@@ -9562,10 +9774,78 @@ async function start(THREE) {
   let zenMode = 'yt';               /* 'yt' 유튜브 발표곡 | 'mp3' 예전 음원 */
   let zenErrStreak = 0;             /* 연달아 재생에 실패한 곡 수 */
   let zenWatchdog = null;           /* 눌렀는데 소리가 안 나면 mp3 로 넘어가는 타이머 */
-  let musicOn = false, trackIdx = 0;
+  let musicOn = false, trackIdx = 0; /* trackIdx = mp3 예전 음원 번호 */
 
-  const zenList = () => (zenMode === 'mp3' ? ZEN_FALLBACK : ZEN_TRACKS);
-  const zenCur = () => zenList()[trackIdx % zenList().length];
+  /* ── 노래 도감: 채널별로 모은 곡 · 끈 채널 · 다시 넣기 진행 ─────────────
+     · songsByChannel[slug] = [유튜브 영상 id, ...]  (그 채널 도감에 쌓인 곡)
+     · excludedChannels = [slug, ...]               (도감에서 꺼 둔 채널 — 랜덤 40%에서 빠진다)
+     · reincludeProgress[slug] = n                  (그 채널 섬에서 뺀 뒤 더 모은 곡 수)
+     저장은 miralush.island.save.v2 의 같은 이름 칸에 들어간다. */
+  const songsByChannel = {};
+  /* 2단계 대비: 어느 섬에서 얻은 곡인지 함께 쌓아 둔다 → songsByIsland[섬][채널] = [곡 id]
+     1단계(지금)는 songsByChannel 공통 합산으로만 쓰고, 나중에 섬별 도감으로 나눌 때 이 값을 쓴다.
+     (형님 12/8 15:46·15:50 — 도감은 공통, 얻은 섬은 미리 기록) */
+  const songsByIsland = {};
+  let excludedChannels = [];
+  const reincludeProgress = {};
+
+  const CH_MAP = window.MIRALUSH_CHANNELS || [];
+  const CH_BY_SLUG = window.MIRALUSH_CHANNEL_BY_SLUG || {};
+  const chName = (slug) => (CH_BY_SLUG[slug] && CH_BY_SLUG[slug].name) || slug;
+  const chIsland = (slug) => (CH_BY_SLUG[slug] && CH_BY_SLUG[slug].island) || (chName(slug) + ' 섬');
+  const isExcluded = (slug) => excludedChannels.indexOf(slug) >= 0;
+  const songsOf = (slug) => songsByChannel[slug] || (songsByChannel[slug] = []);
+  const songsCount = (slug) => (songsByChannel[slug] || []).length;
+  /* 섬별 기록 칸 (2단계 대비) */
+  const islandSongsBox = (islandId) => songsByIsland[islandId] || (songsByIsland[islandId] = {});
+  function recordSongIsland(islandId, slug, songId) {
+    const box = islandSongsBox(islandId || 'miralush');
+    const arr = box[slug] || (box[slug] = []);
+    if (arr.indexOf(songId) < 0) arr.push(songId);
+  }
+  /* 그 채널이 가진 공개 곡 수 — 도감을 다 채웠는지 보려고 */
+  function channelSongsTotal(slug) {
+    const c = CH_BY_SLUG[slug];
+    if (!c) return 0;
+    let n = (c.songs || []).length;
+    if (slug === 'miralush') n = Math.max(n, ZEN_MAIN_SONGS.length);
+    return n;
+  }
+  /* 채널 끄기 열림에 필요한 곡 수. 형님 설정값 10이 기본이고,
+     공개 곡이 10곡보다 적은 채널은 그 채널 곡을 다 모으면 열린다(지금은 대부분 3~6곡). */
+  function excludeNeed(slug) {
+    const total = channelSongsTotal(slug);
+    return Math.max(1, Math.min(EXCLUDE_UNLOCK_SONGS, total || EXCLUDE_UNLOCK_SONGS));
+  }
+  const canExclude = (slug) => songsCount(slug) >= excludeNeed(slug);
+  const canReinclude = (slug) => (reincludeProgress[slug] || 0) >= REINCLUDE_UNLOCK_SONGS;
+
+  /* 미라러쉬(이 섬) 노래 — 명상 방 발표곡 + 채널 지도의 공개 곡 (중복 id 는 하나만) */
+  const ZEN_MAIN_SONGS = (function () {
+    const out = [], seen = {};
+    ZEN_TRACKS.forEach((t) => { if (!seen[t.youtubeId]) { seen[t.youtubeId] = 1; out.push({ id: t.youtubeId, title: t.title, channel: 'miralush' }); } });
+    const c = CH_BY_SLUG.miralush;
+    if (c) (c.songs || []).forEach((s) => { if (!seen[s[0]]) { seen[s[0]] = 1; out.push({ id: s[0], title: s[1], channel: 'miralush' }); } });
+    return out;
+  })();
+  /* 다른 채널 노래 — 공개된 유튜브 영상만. 끈 채널은 여기서 빠진다 */
+  function otherChannelSongs() {
+    const out = [];
+    CH_MAP.forEach((c) => {
+      if (!c.songs || !c.songs.length) return;
+      if (c.slug === 'miralush') return;          /* 이 섬 자기 노래는 main 몫 */
+      if (isExcluded(c.slug)) return;             /* 끈 채널은 랜덤에서 나오지 않는다 */
+      c.songs.forEach((s) => out.push({ id: s[0], title: s[1], channel: c.slug }));
+    });
+    return out;
+  }
+
+  const zenList = () => (zenMode === 'mp3' ? ZEN_FALLBACK : ZEN_MAIN_SONGS);
+  const zenCur = () => (zenMode === 'mp3' ? ZEN_FALLBACK[trackIdx % ZEN_FALLBACK.length] : (musicTrack || ZEN_MAIN_SONGS[0] || { title: '', id: '' }));
+  let musicTrack = null;            /* 지금 트는 곡 { id, title, channel } */
+  let musicCycle = [];              /* 10곡 묶음 — 6:4 비율이 지켜진 순서 */
+  let musicCycleAt = 0;
+
 
   /* ── 유튜브 IFrame 플레이어 ── */
   function zenHostEl() {
@@ -9608,7 +9888,7 @@ async function start(THREE) {
       const timer = setTimeout(() => reject(new Error('player timeout')), 10000);
       zenPlayer = new YT.Player(mount.id, {
         width: 200, height: 120,
-        videoId: ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId,
+        videoId: (musicTrack || ZEN_MAIN_SONGS[0] || ZEN_TRACKS[0]).id || ZEN_TRACKS[0].youtubeId,
         playerVars: {
           autoplay: 0, controls: 0, playsinline: 1, rel: 0,
           modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin
@@ -9638,17 +9918,15 @@ async function start(THREE) {
       }
     } else if (e.data === S.ENDED) {
       if (!musicOn || zenMode === 'mp3') return;
-      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;   /* 끝나면 다음 발표곡으로 */
-      playTrack();
+      nextTrack();                                     /* 끝나면 다음 곡 (60:40 순서) */
     }
   }
   function onZenError() {
     if (zenMode === 'mp3') return;
     zenErrStreak += 1;
     console.info('[zen] 유튜브 재생 실패(' + zenErrStreak + ') — 다음 곡을 시도합니다.');
-    if (zenErrStreak < ZEN_TRACKS.length && musicOn) {
-      trackIdx = (trackIdx + 1) % ZEN_TRACKS.length;
-      playTrack();
+    if (zenErrStreak < 4 && musicOn) {
+      nextTrack();
       return;
     }
     console.info('[zen] 유튜브를 쓸 수 없어 예전 음원으로 재생합니다.');
@@ -9697,14 +9975,111 @@ async function start(THREE) {
     if (next) next.hidden = !(player.room === 'zen');
     if (lbl) {
       lbl.hidden = !musicOn;
-      lbl.textContent = musicOn ? ('♪ ' + zenCur().title) : '';
+      const t = zenCur();
+      const who = (t && t.channel && t.channel !== 'miralush') ? (' · ' + chName(t.channel)) : '';
+      lbl.textContent = musicOn ? ('♪ ' + t.title + who) : '';
     }
   }
-  function playTrack() {
+
+  /* ── 10곡 묶음 짓기 ──────────────────────────────────────────────
+     설정된 비율(미라러쉬 큰 섬 6:4 / 채널 섬 8:2)대로 한 묶음 안에서 곡 수를 맞추고,
+     그 안에서 순서만 섞는다. 채널이 골고루 섞이게 채널마다 줄을 세워 돌아가며 뽑는다.
+     끈 채널은 묶음을 지을 때 아예 빠진다(이미 지은 묶음의 곡도 틀 때 걸러진다). */
+  function shuffled(a) {
+    const r = a.slice();
+    for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+    return r;
+  }
+  function buildMusicCycle() {
+    const ratio = musicRatio();
+    const main = ZEN_MAIN_SONGS.slice();
+    const other = otherChannelSongs();
+    const len = MUSIC_CYCLE_LEN;
+    let m = Math.round(len * ratio.main);
+    let o = len - m;
+    if (!main.length) { m = 0; o = len; }
+    if (!other.length) { m = len; o = 0; }
+
+    const picks = [];
+    const sm = shuffled(main);
+    for (let i = 0; i < m && sm.length; i++) picks.push(sm[i % sm.length]);
+
+    if (o > 0) {
+      const byCh = {};
+      other.forEach((s) => { (byCh[s.channel] = byCh[s.channel] || []).push(s); });
+      const queues = shuffled(Object.keys(byCh)).map((ch) => shuffled(byCh[ch]));
+      let left = o, q = 0, guard = 0;
+      while (left > 0 && guard < 300) {
+        guard++;
+        const queue = queues[q % queues.length];
+        const s = queue && queue.shift();
+        if (s) { picks.push(s); left--; }
+        q++;
+        if (queues.every((x) => !x.length)) break;
+      }
+      /* 곡이 모자라면 있는 곡을 다시 돌려 채운다 */
+      let back = 0;
+      while (left > 0 && other.length) { picks.push(other[(back++) % other.length]); left--; }
+    }
+
+    /* 순서 섞기 — 같은 곡이 바로 이어지지 않게 */
+    const out = shuffled(picks);
+    for (let i = 1; i < out.length; i++) {
+      if (out[i].id === out[i - 1].id) {
+        for (let j = i + 1; j < out.length; j++) { if (out[j].id !== out[i - 1].id) { const t = out[i]; out[i] = out[j]; out[j] = t; break; } }
+      }
+    }
+    return out;
+  }
+  function nextMusicTrack() {
+    let guard = 0;
+    while (guard++ < 60) {
+      if (!musicCycle.length || musicCycleAt >= musicCycle.length) { musicCycle = buildMusicCycle(); musicCycleAt = 0; }
+      if (!musicCycle.length) return null;
+      const t = musicCycle[musicCycleAt++];
+      if (t.channel !== 'miralush' && isExcluded(t.channel)) continue;   /* 끈 채널 곡은 건너뛴다 */
+      return t;
+    }
+    return null;
+  }
+
+  /* ── 노래 도감에 담기: 어느 채널 곡이든 들으면 그 채널 칸이 채워진다 ──
+     다른 채널 노래를 들으면 그 채널 도감이 쌓여, 그 채널을 끄는 문(10곡)이 열린다.
+     뺀 채널은 그 채널 섬(?island=그 채널)에서 들을 때만 '다시 넣기' 15곡이 쌓인다. */
+  function collectSong(track) {
+    if (!track || !track.id) return;
+    const slug = track.channel || 'miralush';
+    const arr = songsOf(slug);
+    const fresh = arr.indexOf(track.id) < 0;
+    if (fresh) arr.push(track.id);
+    recordSongIsland(ISLAND_ID, slug, track.id);   /* 얻은 섬도 함께 기록 (2단계 대비) */
+    if (isExcluded(slug) && ISLAND_ID === slug) {
+      reincludeProgress[slug] = Math.min(REINCLUDE_UNLOCK_SONGS, (reincludeProgress[slug] || 0) + 1);
+    }
+    try { writeSave(); } catch (err) { /* 저장 실패해도 소리는 그대로 */ }
+    if (codexEl.classList.contains('on') && codexKey === 'music') renderMusicCodex();
+    /* 도감에 처음 담긴 곡만 짧게 알린다 (같은 곡은 조용히) */
+    if (fresh && slug !== 'miralush' && !isExcluded(slug)) {
+      const need = excludeNeed(slug);
+      if (songsCount(slug) >= need) showToast('🎵 ' + chName(slug) + ' 노래 ' + songsCount(slug) + '곡을 모았어요 — 도감에서 이 채널을 끌 수 있어요');
+      else showToast('🎵 ' + chName(slug) + ' 노래를 도감에 담았어요 (' + songsCount(slug) + '/' + need + ')');
+    }  }
+
+  function playTrack(track) {
+    if (zenMode === 'mp3') {
+      musicOn = true; paintMusic(); playZenMp3(); return;
+    }
+    if (track) musicTrack = track;
+    if (!musicTrack) musicTrack = nextMusicTrack();
+    if (!musicTrack) {                       /* 공개 곡이 하나도 없을 때 */
+      showToast('아직 틀 수 있는 노래가 없어요. 새 곡이 올라오면 바로 만날 수 있어요.');
+      return;
+    }
+    zenErrStreak = 0;
     musicOn = true;
+    collectSong(musicTrack);
     paintMusic();
-    if (zenMode === 'mp3') { playZenMp3(); return; }
-    const id = ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId;
+    const id = musicTrack.id;
     /* 이미 만들어 둔 플레이어면 클릭 안에서 곧바로 재생을 부른다 (모바일 자동재생 정책) */
     if (zenPlayer && zenReady) {
       try {
@@ -9716,7 +10091,7 @@ async function start(THREE) {
     }
     ensureZenPlayer().then((p) => {
       if (!musicOn) return;
-      p.loadVideoById(ZEN_TRACKS[trackIdx % ZEN_TRACKS.length].youtubeId);
+      p.loadVideoById(id);
       p.playVideo();
       armZenWatchdog();
       paintMusic();
@@ -9746,9 +10121,15 @@ async function start(THREE) {
     playTrack();
   }
   function nextTrack() {
+    if (zenMode === 'mp3') {
+      if (!musicOn) { playTrack(); return; }
+      trackIdx = (trackIdx + 1) % ZEN_FALLBACK.length;
+      playZenMp3(); paintMusic();
+      return;
+    }
     if (!musicOn) { playTrack(); return; }
-    trackIdx = (trackIdx + 1) % zenList().length;
-    playTrack();
+    musicTrack = nextMusicTrack();
+    playTrack(musicTrack);
   }
   function stopMusic() {
     musicOn = false;
@@ -9766,6 +10147,64 @@ async function start(THREE) {
   }
   $('#rbMusic').addEventListener('click', toggleMusic);
   $('#rbNext').addEventListener('click', nextTrack);
+
+  /* ══════════════════════════════════════════════════════════════════
+     채널 바로가기 주소 (?island=<slug>&from=<slug>) — 2026-12-08
+     · island=<slug> : 그 채널 섬에서 들어온 사람. 채널 섬은 아직 없어서
+                      지금은 "○○ 섬은 곧 열려요" 안내를 띄우고 미라러쉬 섬을 보여 준다
+     · from=<slug>   : 어느 채널에서 들어왔는지 — 나가는 문(12/11~12)이 이 값으로 돌려보낸다
+     · GA4(G-WK8BQMPWL4) channel_entry 이벤트로 채널별 유입을 센다
+     · slug 목록은 ../assets/channels-map.js 한 곳에서 온다 */
+  (function entryParams() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (err) { return; }
+    var island = (q.get('island') || '').trim();
+    var from = (q.get('from') || '').trim();
+    var star = (q.get('star') || '').trim();
+    if (!island && !from && !star) return;
+    var c = island ? CH_BY_SLUG[island] : null;
+    var known = !!c;
+    ISLAND_ID = (known && island) ? island : 'miralush';
+    try {
+      if (typeof gtag === 'function') gtag('event', 'channel_entry', {
+        from_channel: from || island || star,
+        to_island: island || '',
+        surface: 'island-rooms',
+        found: known ? 'yes' : 'no'
+      });
+    } catch (err) { /* 통계를 못 보내도 화면은 그대로 */ }
+    try {
+      sessionStorage.setItem('miralush.entry', JSON.stringify({ from: from, island: island, star: star, surface: 'island-rooms', at: Date.now() }));
+    } catch (err) { /* 무시 */ }
+    if (!island || island === 'miralush') return;
+    var title = known ? (c.name + ' 섬') : (island + ' 섬');
+    var line = known
+      ? (island === 'siwol'
+        ? '시월의 가을 책방은 곧 문을 열어요. 지금은 미라러쉬 섬에서 기다릴 수 있어요.'
+        : '아직 준비 중이에요 — 지금은 미라러쉬 섬에서 ' + c.name + ' 노래를 만날 수 있어요.')
+      : '아직 없는 섬 주소예요. 미라러쉬 섬으로 안내했어요.';
+    var box = document.createElement('div');
+    box.className = 'entrynote';
+    box.setAttribute('role', 'status');
+    var b = document.createElement('b');
+    b.textContent = title;
+    var p = document.createElement('span');
+    p.textContent = line;
+    box.appendChild(b); box.appendChild(p);
+    if (known && c.youtube) {
+      var a = document.createElement('a');
+      a.href = '../space/?star=' + encodeURIComponent(c.slug) + '&from=' + encodeURIComponent(c.slug);
+      a.textContent = '별자리에서 보기 →';
+      box.appendChild(a);
+    }
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.setAttribute('aria-label', '안내 닫기');
+    x.textContent = '✕';
+    x.addEventListener('click', () => box.remove());
+    box.appendChild(x);
+    document.body.appendChild(box);
+  })();
 
   /* ══════════════════════════════════════════════════════════════
      쇼츠 창
@@ -12395,7 +12834,7 @@ async function start(THREE) {
   function normalizeExpression(e) { return EXPRESSIONS.indexOf(e) >= 0 ? e : 'normal'; }
   const DEFAULT_AVATAR = { type: 'kid_basic', nickname: '여행자', age14: false, ageCheckedAt: null, expression: 'normal' };
   let avatarState = Object.assign({}, DEFAULT_AVATAR);
-  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, villas: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {} };
+  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, villas: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {}, songsByChannel: {}, songsByIsland: {}, excludedChannels: [], reincludeProgress: {} };
   let decorState = {};
   /* 채널 섬별 별장 꾸미기 묶음. 지금은 미라러쉬 섬 하나이고, 섬이 늘면 키를 더한다.
      villas.miralush.decor 는 아래 decorState 와 같은 것을 가리킨다(옛 decor 저장과 양쪽으로 호환). */
@@ -12415,6 +12854,23 @@ async function start(THREE) {
     CODEX_KEYS.forEach((k) => { o[k] = codexFound[k].slice(); });
     return o;
   }
+  /* 노래 도감: 채널별로 모은 곡 · 끈 채널 · 다시 넣기 진행을 그대로 저장한다 */
+  function snapshotMusic() {
+    const o = {};
+    Object.keys(songsByChannel).forEach((k) => { o[k] = songsByChannel[k].slice(); });
+    return o;
+  }
+  /* 섬별 기록 칸 (2단계 대비) — 지금은 miralush 한 칸 */
+  function snapshotSongsByIsland() {
+    const o = {};
+    Object.keys(songsByIsland).forEach((isl) => {
+      const box = songsByIsland[isl] || {};
+      const one = {};
+      Object.keys(box).forEach((slug) => { one[slug] = (box[slug] || []).slice(); });
+      o[isl] = one;
+    });
+    return o;
+  }
   function readSaveRaw() {
     try { const raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (err) { return null; }
   }
@@ -12427,6 +12883,10 @@ async function start(THREE) {
       saveData.decor = JSON.parse(JSON.stringify(decorState));
       saveData.villas = villaSnapshot();
       saveData.avatar = Object.assign({}, avatarState);
+      saveData.songsByChannel = snapshotMusic();
+      saveData.songsByIsland = snapshotSongsByIsland();
+      saveData.excludedChannels = excludedChannels.slice();
+      saveData.reincludeProgress = Object.assign({}, reincludeProgress);
       localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
     } catch (err) { /* 저장 공간이 없어도 화면은 그대로 */ }
   }
@@ -12471,11 +12931,43 @@ async function start(THREE) {
       });
     }
     saveData.settings = (d.settings && typeof d.settings === 'object') ? d.settings : {};
+    /* 노래 도감 — 예전 저장에는 없으니 있을 때만 읽는다 */
+    if (d.songsByChannel && typeof d.songsByChannel === 'object') {
+      Object.keys(d.songsByChannel).forEach((k) => {
+        if (!Array.isArray(d.songsByChannel[k])) return;
+        songsByChannel[k] = d.songsByChannel[k].filter((id) => typeof id === 'string').slice(0, 400);
+      });
+    }
+    /* 섬별 기록 칸 (2단계 대비) — 있으면 읽고, 없으면(예전 저장) 지금 공통 도감을 미라러쉬 섬 것으로 한 번 옮긴다 */
+    if (d.songsByIsland && typeof d.songsByIsland === 'object') {
+      Object.keys(d.songsByIsland).forEach((isl) => {
+        const box = d.songsByIsland[isl];
+        if (!box || typeof box !== 'object') return;
+        const out = islandSongsBox(isl);
+        Object.keys(box).forEach((slug) => {
+          if (!Array.isArray(box[slug])) return;
+          out[slug] = box[slug].filter((id) => typeof id === 'string').slice(0, 400);
+        });
+      });
+    } else if (Object.keys(songsByChannel).length) {
+      Object.keys(songsByChannel).forEach((slug) => {
+        songsByChannel[slug].forEach((id) => recordSongIsland('miralush', slug, id));
+      });
+    }
+    if (Array.isArray(d.excludedChannels)) {
+      excludedChannels = d.excludedChannels.filter((s) => typeof s === 'string' && s !== 'miralush' && !!CH_BY_SLUG[s]);
+    }
+    if (d.reincludeProgress && typeof d.reincludeProgress === 'object') {
+      Object.keys(d.reincludeProgress).forEach((k) => {
+        const n = Number(d.reincludeProgress[k]);
+        if (isFinite(n) && n >= 0) reincludeProgress[k] = Math.max(0, Math.min(REINCLUDE_UNLOCK_SONGS, Math.floor(n)));
+      });
+    }
   })();
 
   window.miralushSaveHelper = {
     schemaVersion: SAVE_VERSION,
-    get() { return JSON.parse(JSON.stringify(Object.assign({}, saveData, { dex: snapshotDex(), unlockedZones: ZONES.filter((z) => z.open).map((z) => z.key), decor: decorState, villas: villaSnapshot(), avatar: avatarState }))); },
+    get() { return JSON.parse(JSON.stringify(Object.assign({}, saveData, { dex: snapshotDex(), unlockedZones: ZONES.filter((z) => z.open).map((z) => z.key), decor: decorState, villas: villaSnapshot(), avatar: avatarState, songsByChannel: snapshotMusic(), songsByIsland: snapshotSongsByIsland(), excludedChannels: excludedChannels.slice(), reincludeProgress: Object.assign({}, reincludeProgress) }))); },
     exportJSON() { return JSON.stringify(this.get(), null, 2); },
     importJSON(text) {
       let d;
@@ -12505,6 +12997,31 @@ async function start(THREE) {
       }
       if (d.villas && typeof d.villas === 'object' && d.villas.miralush && d.villas.miralush.decor && typeof d.villas.miralush.decor === 'object') {
         Object.keys(d.villas.miralush.decor).forEach((p) => { if (!decorState[p] && d.villas.miralush.decor[p] && typeof d.villas.miralush.decor[p] === 'object') decorState[p] = Object.assign({}, d.villas.miralush.decor[p]); });
+      }
+      /* 노래 도감도 같이 가져온다 (공통 합산 + 섬별 기록) */
+      if (d.songsByChannel && typeof d.songsByChannel === 'object') {
+        Object.keys(d.songsByChannel).forEach((slug) => {
+          if (!Array.isArray(d.songsByChannel[slug])) return;
+          d.songsByChannel[slug].forEach((id) => {
+            if (typeof id !== 'string') return;
+            const arr = songsOf(slug);
+            if (arr.indexOf(id) < 0) arr.push(id);
+            recordSongIsland('miralush', slug, id);
+          });
+        });
+      }
+      if (d.songsByIsland && typeof d.songsByIsland === 'object') {
+        Object.keys(d.songsByIsland).forEach((isl) => {
+          const box = d.songsByIsland[isl];
+          if (!box || typeof box !== 'object') return;
+          Object.keys(box).forEach((slug) => {
+            if (!Array.isArray(box[slug])) return;
+            box[slug].forEach((id) => { if (typeof id === 'string') recordSongIsland(isl, slug, id); });
+          });
+        });
+      }
+      if (Array.isArray(d.excludedChannels)) {
+        d.excludedChannels.forEach((s) => { if (typeof s === 'string' && s !== 'miralush' && CH_BY_SLUG[s] && excludedChannels.indexOf(s) < 0) excludedChannels.push(s); });
       }
       saveCodex();
       applyAvatar();
@@ -13769,6 +14286,7 @@ async function start(THREE) {
   window.__islandRooms = {
     get state() { return { x: player.pos.x, z: player.pos.z, room: player.room, secret, firstPerson: player.firstPerson, fps: Math.round(fps) }; },
     goRoom, exitRoom, openShorts, closeShorts,
+    enterRoom: (k) => { enterRoom(k); return player.room; },   /* 시험용: 걷지 않고 바로 방 안으로 */
     /* ⑤ 도감·숨은 방·게임 입구 시험용 */
     codex: () => JSON.parse(JSON.stringify(codexFound)),
     codexDone: (k) => codexDone(k),
@@ -14085,6 +14603,24 @@ async function start(THREE) {
     },
     musicNext: () => nextTrack(),
     musicToggle: () => toggleMusic(),
+    /* 노래 도감 시험용 — 채널별 곡·끈 채널·다시 넣기 진행·한 바퀴 비율 */
+    musicDex: () => ({
+      island: ISLAND_ID, ratio: musicRatio(), cycleLen: MUSIC_CYCLE_LEN,
+      excludeUnlock: EXCLUDE_UNLOCK_SONGS, reincludeUnlock: REINCLUDE_UNLOCK_SONGS,
+      mainPool: ZEN_MAIN_SONGS.length, otherPool: otherChannelSongs().length,
+      songs: JSON.parse(JSON.stringify(songsByChannel)),
+      songsByIsland: JSON.parse(JSON.stringify(songsByIsland)),
+      excluded: excludedChannels.slice(),
+      reinclude: JSON.parse(JSON.stringify(reincludeProgress)),
+      cycle: musicCycle.map((t) => ({ id: t.id, channel: t.channel })),
+      at: musicCycleAt, cur: musicTrack ? { id: musicTrack.id, channel: musicTrack.channel, title: musicTrack.title } : null
+    }),
+    musicNeed: (slug) => ({ need: excludeNeed(slug), total: channelSongsTotal(slug), have: songsCount(slug), canExclude: canExclude(slug), canReinclude: canReinclude(slug) }),
+    fillChannel: (slug) => { const c = CH_BY_SLUG[slug]; if (!c) return 0; (c.songs || []).forEach((s) => collectSong({ id: s[0], title: s[1], channel: slug })); return songsCount(slug); },
+    setReinclude: (slug, n) => { reincludeProgress[slug] = Math.max(0, Math.min(REINCLUDE_UNLOCK_SONGS, n | 0)); writeSave(); if (codexEl.classList.contains('on') && codexKey === 'music') renderMusicCodex(); return reincludeProgress[slug]; },
+    excludeChannel: (slug) => excludeChannel(slug),
+    reincludeChannel: (slug) => reincludeChannel(slug),
+    openMusicCodex: () => { openCodex('music'); return true; },
     musicSeek(t) { if (zenAudio && isFinite(zenAudio.duration)) zenAudio.currentTime = t; },
     cat3d() { return animalState(catSlots[0]); },
     cats3d() { return catSlots.map(animalState); },
