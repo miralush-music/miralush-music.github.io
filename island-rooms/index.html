@@ -545,6 +545,25 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .eexpr{padding:8px 9px 9px}
   .eexpr button{font-size:11.5px;padding:7px 3px}
 }
+/* 높이가 낮은 노트북·작은 폰 — 카드 안에서 스크롤하지 않아도 입장 단추까지 보이게 간격을 좁힌다 */
+@media (max-height:830px){
+  .entry .ecard{padding:16px 18px 14px;border-radius:18px}
+  .entry h2{font-size:20px;margin:2px 0 4px}
+  .entry .lead{margin:0 0 9px;font-size:12px;line-height:1.45}
+  .eavatars{gap:6px;margin:0 0 10px}
+  .eavatars button{padding:6px 4px 5px;border-radius:13px;gap:3px}
+  .eavatars button img{max-width:84px}
+  .eavatars button .em{font-size:28px;height:52px}
+  .eexpr{margin:0 0 10px;padding:7px 9px 8px}
+  .eexpr .xlbl{margin-bottom:5px;font-size:11px}
+  .eexpr button{padding:7px 4px}
+  .ename input{margin-top:5px;padding:9px 12px}
+  .ehint{margin:5px 0 8px}
+  .eage{padding:9px 12px}
+  .eerr{margin:6px 0 2px;min-height:15px}
+  .erow{margin-top:4px}
+  .erow button{padding:11px 18px}
+}
 </style>
 </head>
 <body>
