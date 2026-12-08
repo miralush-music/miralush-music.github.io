@@ -648,7 +648,7 @@ body.saju-mode #secretbar{display:none!important}
 
 .sajubar{
   position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);
-  display:flex;align-items:center;gap:9px;z-index:24;pointer-events:none;white-space:nowrap;
+  display:none;align-items:center;gap:9px;z-index:24;pointer-events:none;white-space:nowrap;
   background:linear-gradient(180deg,rgba(44,31,22,.94),rgba(27,19,14,.94));
   color:#f6e7c8;border:1px solid rgba(214,178,110,.5);border-radius:16px;
   padding:8px 14px;box-shadow:0 10px 26px rgba(10,8,6,.34);
@@ -705,6 +705,7 @@ body.saju-mode #secretbar{display:none!important}
   position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
   display:none;gap:8px;z-index:24;pointer-events:auto;max-width:calc(100vw - 20px);
 }
+body.saju-mode .sajubar{display:flex}
 body.saju-mode .sajudock{display:flex}
 .sajudock button,.sajudock a{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
@@ -9698,14 +9699,40 @@ async function start(THREE) {
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
 
+  const activePts = new Map();
+  let pinchDist = 0, didPinch = false;
+  function getPinchDist() {
+    const pts = [...activePts.values()];
+    if (pts.length < 2) return 0;
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
   canvas.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0) return;
+    activePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePts.size >= 2) {
+      dragging = false; pointerId = null; didPinch = true;
+      pinchDist = getPinchDist();
+      return;
+    }
+    didPinch = false;
     dragging = true; pointerId = e.pointerId; lastX = e.clientX; lastY = e.clientY; pointerMoved = 0;
     try { canvas.setPointerCapture?.(e.pointerId); } catch (err) { /* 무시 */ }
     canvas.focus?.();
     hideHint();
   });
   canvas.addEventListener('pointermove', (e) => {
+    if (activePts.has(e.pointerId)) {
+      activePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (activePts.size >= 2) {
+      const d = getPinchDist();
+      if (pinchDist > 0 && d > 0) {
+        userZoom = true;
+        camDist = Math.max(8, Math.min(30, camDist - (d - pinchDist) * 0.04));
+      }
+      pinchDist = d;
+      return;
+    }
     if (!dragging || e.pointerId !== pointerId) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
@@ -9714,11 +9741,17 @@ async function start(THREE) {
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
   canvas.addEventListener('pointerup', (e) => {
+    activePts.delete(e.pointerId);
+    if (activePts.size < 2) pinchDist = 0;
     if (e.pointerId !== pointerId) return;
     dragging = false; pointerId = null;
-    if (pointerMoved < 8) pick(e.clientX, e.clientY);
+    if (!didPinch && pointerMoved < 8) pick(e.clientX, e.clientY);
   });
-  canvas.addEventListener('pointercancel', () => { dragging = false; pointerId = null; });
+  canvas.addEventListener('pointercancel', (e) => {
+    activePts.delete(e.pointerId);
+    if (activePts.size < 2) pinchDist = 0;
+    dragging = false; pointerId = null;
+  });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     userZoom = true;
@@ -10147,7 +10180,7 @@ async function start(THREE) {
     const tv = $('#zenTv');
     if (!tv) return;
     const useYt = (zenMode !== 'mp3');
-    const show = useYt && (musicOn || (player.room === 'zen' && !secret));
+    const show = useYt && musicOn;
     tv.hidden = !show;
     const ti = $('#zenTvTitle');
     if (ti) {
