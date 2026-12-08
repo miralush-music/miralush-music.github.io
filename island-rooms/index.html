@@ -172,6 +172,28 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   padding:10px 14px;border-radius:12px;transition:opacity .3s,transform .3s;z-index:5;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.guide-banner{
+  position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 56px);
+  transform:translateX(-50%);z-index:24;pointer-events:auto;
+  display:flex;align-items:center;gap:8px;max-width:min(540px,90vw);
+  padding:8px 12px 8px 14px;border-radius:999px;
+  background:rgba(255,253,247,.94);color:#0f3956;
+  border:1px solid rgba(30,141,196,.28);box-shadow:0 10px 28px rgba(7,40,64,.16);
+  backdrop-filter:blur(8px);font-size:12.5px;line-height:1.35;font-weight:700;
+}
+.guide-banner[hidden],body.saju-mode .guide-banner{display:none}
+.guide-banner .gb-txt{flex:1 1 auto;min-width:0}
+.guide-banner .gb-act{
+  flex:0 0 auto;border:0;border-radius:999px;padding:4px 10px;
+  background:#1e8dc4;color:#fff;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;
+}
+.guide-banner .gb-x{
+  flex:0 0 auto;border:0;background:transparent;color:#5a7d95;
+  font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;font-family:inherit;
+}
+@media (max-width:640px){
+  .guide-banner{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 116px);font-size:11.8px;padding:7px 10px 7px 12px}
+}
 /* 채널 바로가기 주소로 들어왔을 때의 안내 (채널 섬이 아직 없을 때) */
 .entrynote{
   position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);
@@ -809,6 +831,11 @@ body.saju-mode .sajudock{display:flex}
       <button class="exit" id="rdExit" type="button">← 방 나가기</button>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="guide-banner" id="guideBanner" role="status" aria-live="polite">
+      <span class="gb-txt" id="guideText">🐾 고양이 방·강아지 방·명상 방 중 한 곳을 눌러 들어가 보세요</span>
+      <button class="gb-act" id="guideDexBtn" type="button" hidden>도감 열기</button>
+      <button class="gb-x" id="guideCloseBtn" type="button" aria-label="안내 닫기">✕</button>
+    </div>
 
     <!-- ── 사주 섬 (2026-12-08 3단계): 안내판 · 문 두드리기 · 띠 한마디 · 소품 · 단추 ── -->
     <div class="sajubar" id="sajuBar" role="status" aria-live="polite" hidden>
@@ -6161,6 +6188,7 @@ async function start(THREE) {
   function revealCredit(key) {
     if (key === 'cat' || key === 'dog') creditShown[key] = true;
     paintCredit();
+  updateGuideBanner();
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -9027,6 +9055,7 @@ async function start(THREE) {
   function tapMailbox() {
     showToast('📮 우체통 — 새 소식 편지가 쌓여 있어요. 야외극장의 「구독」과 섬 지도에서 새 소식을 받아 보세요.');
     hideHint();
+    updateGuideBanner();
   }
 
   /* ── 도감 채우기 ── */
@@ -9048,6 +9077,7 @@ async function start(THREE) {
     saveCodex();
     if (typeof checkUnlocks === 'function') { try { checkUnlocks(false); } catch (err) { /* 무시 */ } }
     hideCodexSpark(key, id);
+    updateGuideBanner();
     const n = codexFound[key].length, total = CODEX[key].items.length;
     showToast((star ? '✨ 특별 발견! ' : '') + '『' + CODEX[key].title + '』에 「' + it.name + '」 담았어요 · ' + n + '/' + total + (fromDex ? ' (도감)' : ''));
     if (n >= total) grantReward(key);
@@ -9863,6 +9893,38 @@ async function start(THREE) {
     if (rdN) rdN.addEventListener('click', (e) => { e.stopPropagation(); nextTrack(); });
     if (rdE) rdE.addEventListener('click', (e) => { e.stopPropagation(); exitRoom(); });
   }
+  let guideClosed = false;
+  function updateGuideBanner() {
+    const box = $('#guideBanner');
+    const txt = $('#guideText');
+    const dexBtn = $('#guideDexBtn');
+    if (!box || !txt) return;
+    if (guideClosed || document.body.classList.contains('saju-mode')) { box.hidden = true; return; }
+    box.hidden = false;
+    let totalFound = 0;
+    try {
+      Object.keys(codexFound || {}).forEach((k) => {
+        if (Array.isArray(codexFound[k])) totalFound += codexFound[k].length;
+      });
+    } catch (e) {}
+    if (dexBtn) dexBtn.hidden = totalFound === 0;
+    if (totalFound === 0) {
+      txt.textContent = player.room
+        ? '✨ 방 안 물건을 누르면 도감에 모이고, 설명도 볼 수 있어요'
+        : '🐾 고양이 방·강아지 방·명상 방 중 한 곳을 눌러 들어가 보세요';
+    } else if (totalFound < 3) {
+      txt.textContent = '📖 도감에 소품을 모았어요! 다른 방도 구경하며 소품을 더 찾아보세요';
+    } else if (!musicOn) {
+      txt.textContent = '🎵 명상 방 레코드판을 눌러 음악을 들으며 섬을 둘러보세요';
+    } else {
+      txt.textContent = '🌿 기본 체험 완료! 지도에서 쇼츠 섬·사주 섬도 구경해 보세요';
+    }
+  }
+  const _gClose = $('#guideCloseBtn');
+  if (_gClose) _gClose.addEventListener('click', () => { guideClosed = true; updateGuideBanner(); });
+  const _gDex = $('#guideDexBtn');
+  if (_gDex) _gDex.addEventListener('click', () => { const b = $('#btnCodex') || $('.dock button'); if (b) b.click(); });
+
   let toastTimer = null;
   function showToast(text) {
     const el = $('#toast');
@@ -10312,6 +10374,7 @@ async function start(THREE) {
   }
 
   function paintMusic() {
+    setTimeout(updateGuideBanner, 0);
     const btn = $('#rbMusic'), next = $('#rbNext'), lbl = $('#rbTrack');    if (btn) { btn.dataset.on = musicOn ? '1' : '0'; btn.textContent = musicOn ? '음악 끄기' : '레코드 틀기'; }
     const rd = $('#rdMusic');
     if (rd) { rd.dataset.on = musicOn ? '1' : '0'; rd.textContent = musicOn ? '음악 끄기' : '♪ 레코드 틀기'; }
