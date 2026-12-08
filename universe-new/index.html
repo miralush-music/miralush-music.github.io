@@ -742,7 +742,7 @@ if (!FOREST_ON) {
 
 const byKey = k => CHANNELS.find(c => c.key === k);
 /* 사주 섬이 열리는 곳 — 사주 섬 입장(2·3단계)이 열리면 이 한 줄만 바꾼다 */
-const SAJU_ISLE_URL = '../saju/';
+const SAJU_ISLE_URL = '../island-rooms/?island=saju';
 /* 부스 바로가기 매핑 (?island=<slug>) — ../assets/channels-map.js 의 slug → 쇼츠 섬 부스 key
    지금은 쇼츠 채널 7곳만 둔다. 주소로 들어오면 쇼츠 섬 카드를 열고 그 부스로 안내한다. */
 const SHORTS_SLUG = {
@@ -932,8 +932,8 @@ function openIsland(key, el){
   } else if(key === 'saju'){
     html = '<button class="x" type="button" data-close aria-label="닫기">✕</button>' +
       '<p class="kick">SAJU</p><h3 id="popTitle">사주 섬</h3>' +
-      '<p class="m">생년월일시로 보는 사주팔자</p>' +
-      '<div class="row"><a class="go" href="../saju/">사주 보러 가기 →</a></div>';
+      '<p class="m">점집이 있는 사주 섬에 걸어 들어가요</p>' +
+      '<div class="row"><a class="go" href="../island-rooms/?island=saju">사주 섬 들어가기 →</a></div>';
   } else {
     const c = byKey(key);
     if(!c) return;

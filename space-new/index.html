@@ -316,10 +316,10 @@ const FOREST_ON = SHOW_FOREST_POST || new URLSearchParams(location.search).get('
 
 const SPECIAL = {
   shortsIsle: {key:'shortsIsle', name:'쇼츠 별', genre:'작은 채널 7곳', accent:'#ffe3a6'},
-  saju:       {key:'saju',       name:'사주',     genre:'사주팔자 보기',  accent:'#c9b3ff'}
+  saju:       {key:'saju',       name:'사주',     genre:'사주 섬에 걸어 들어가 보기',  accent:'#c9b3ff'}
 };
 /* 사주 별이 열리는 곳 — 사주 섬 입장(2·3단계)이 열리면 이 한 줄만 바꾼다 */
-const SAJU_ISLE_URL = '../saju/';
+const SAJU_ISLE_URL = '../island-rooms/?island=saju';
 const byKey = k => SPECIAL[k] || CHANNELS.find(c => c.key === k);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

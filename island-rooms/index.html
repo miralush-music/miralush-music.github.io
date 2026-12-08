@@ -636,6 +636,143 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .erow{margin-top:4px}
   .erow button{padding:11px 18px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   사주 섬 (2026-12-08 3단계) — 한옥 점집 · 십이지 석상 · 사주 소품
+   미라러쉬 섬 화면은 그대로 두고, ?island=saju 일 때만 아래가 켜진다.
+   ══════════════════════════════════════════════════════════════════ */
+body.saju-mode .dock,
+body.saju-mode #roombar,
+body.saju-mode #roomdock,
+body.saju-mode #secretbar{display:none!important}
+
+.sajubar{
+  position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;z-index:24;pointer-events:none;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(44,31,22,.94),rgba(27,19,14,.94));
+  color:#f6e7c8;border:1px solid rgba(214,178,110,.5);border-radius:16px;
+  padding:8px 14px;box-shadow:0 10px 26px rgba(10,8,6,.34);
+  font-size:12px;font-weight:700;letter-spacing:.02em;
+}
+.sajubar i{font-style:normal;font-size:15px;line-height:1}
+.sajubar b{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.1em;color:#ffe6b4}
+.sajubar span{color:#e6d3ab}
+.sajubar span + span{color:#b79f78}
+
+/* 문 앞에 서면 나타나는 단추 */
+.sajudoor{
+  position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);
+  transform:translateX(-50%) translateY(10px);opacity:0;visibility:hidden;
+  transition:opacity .22s,transform .22s,visibility .22s;z-index:25;pointer-events:auto;
+  border:0;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,#f8dda4,#e2ad57);color:#3a2414;font-size:13.5px;font-weight:800;
+  box-shadow:0 12px 28px rgba(45,26,10,.32);
+}
+.sajudoor.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+/* 띠 한마디 · 소품 카드 */
+.sajucard{
+  position:absolute;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);
+  transform:translateX(-50%) translateY(16px) scale(.98);
+  width:min(430px,calc(100vw - 26px));opacity:0;visibility:hidden;transition:opacity .26s,transform .26s,visibility .26s;
+  z-index:26;pointer-events:auto;border-radius:18px;padding:15px 17px 13px;
+  background:linear-gradient(180deg,rgba(40,29,22,.97),rgba(24,18,14,.97));
+  border:1px solid rgba(216,180,112,.5);color:#f7ecd6;
+  box-shadow:0 18px 44px rgba(8,6,4,.44);
+}
+.sajucard.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0) scale(1)}
+.sajucard .shead{display:flex;align-items:center;gap:11px;padding-right:30px}
+.sajucard .sico{font-size:27px;line-height:1}
+.sajucard .sname{font-family:var(--serif);font-size:16.5px;font-weight:600;color:#ffe6b4;letter-spacing:.05em}
+.sajucard .sline{margin:10px 0 5px;font-size:14px;line-height:1.62;font-weight:600;color:#fff6e4}
+.sajucard .smeta{margin:0;font-size:11px;color:#c8b48d;line-height:1.5}
+.sajucard .sx{
+  position:absolute;right:11px;top:11px;width:27px;height:27px;border:0;border-radius:9px;
+  background:rgba(255,255,255,.1);color:#f0e2c6;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;
+}
+.sajucard .sx:hover{background:rgba(255,255,255,.18)}
+
+/* 사주 소품 목록 */
+.sajuitems ul{list-style:none;margin:12px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.sajuitems li{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.sajuitems li.got{background:rgba(232,196,122,.13);border:1px solid rgba(224,186,110,.3)}
+.sajuitems li i{font-style:normal;font-size:19px;line-height:1.2;min-width:24px;text-align:center;color:#c8b48d}
+.sajuitems li b{display:block;font-size:12.5px;color:#ffe6b4;margin-bottom:2px}
+.sajuitems li small{display:block;font-size:11px;color:#cbb996;line-height:1.45}
+
+/* 사주 섬 단추 (아래) */
+.sajudock{
+  position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:none;gap:8px;z-index:24;pointer-events:auto;max-width:calc(100vw - 20px);
+}
+body.saju-mode .sajudock{display:flex}
+.sajudock button,.sajudock a{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  border:1px solid rgba(214,178,110,.42);border-radius:999px;padding:10px 15px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(46,33,24,.94),rgba(30,21,15,.94));
+  color:#f6e7c8;font-family:inherit;font-size:12.5px;font-weight:700;
+  box-shadow:0 8px 20px rgba(10,8,6,.3);
+}
+.sajudock button:hover,.sajudock a:hover{background:linear-gradient(180deg,rgba(58,42,30,.96),rgba(38,27,19,.96))}
+.sajudock i{font-style:normal;font-size:14px;line-height:1}
+
+/* 점집 창 — /saju/ 를 그대로 품는다 */
+.sajusheet{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,6,10,.74);opacity:0;transition:opacity .22s;
+}
+.sajusheet[hidden]{display:none!important}
+.sajusheet.on{opacity:1}
+.sajusheet .scard{
+  width:min(1060px,94vw);height:min(880px,90vh);display:flex;flex-direction:column;overflow:hidden;
+  background:#05070e;border:1px solid rgba(214,178,110,.34);border-radius:16px;
+  box-shadow:0 26px 70px rgba(0,0,0,.6);
+}
+.sajusheet .shead2{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:10px 13px;
+  background:linear-gradient(180deg,#1b1712,#12100c);color:#f4e6c6;
+  border-bottom:1px solid rgba(214,178,110,.22);font-size:13px;font-weight:700;
+}
+.sajusheet .shead2 b{font-family:var(--serif);letter-spacing:.04em;font-weight:600;font-size:14px}
+.sajusheet .shead2 a{margin-left:auto;color:#f0d49a;text-decoration:none;font-size:11.5px;font-weight:700;white-space:nowrap}
+.sajusheet .shead2 button{
+  border:0;background:rgba(255,255,255,.1);color:#f4e6c6;width:30px;height:30px;border-radius:9px;
+  font-size:13px;cursor:pointer;font-family:inherit;font-weight:700;
+}
+.sajusheet .sbody{flex:1 1 auto;min-height:0;background:#04060f}
+.sajusheet iframe{width:100%;height:100%;border:0;display:block}
+
+/* 볼거리 막대 — 숫자 대신 */
+.sajugauge{
+  display:inline-block;width:72px;height:6px;border-radius:4px;overflow:hidden;vertical-align:middle;
+  background:rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.25);
+}
+.sajugauge i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#e0b46a,#ffdfa4);transition:width .35s}
+.sajudock button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(86,58,32,.96),rgba(56,38,22,.96));border-color:rgba(232,196,122,.7)}
+
+/* 처음 안내는 조금 뒤에 옅어진다 */
+.entrynote.saju-note{transition:opacity .8s}
+.entrynote.saju-note.fade{opacity:.25}
+
+@media(max-width:640px){
+  .sajubar{
+    top:calc(max(10px,env(safe-area-inset-top)) + 54px);gap:7px;padding:6px 11px;font-size:11px;
+    max-width:calc(100vw - 20px);overflow:hidden;
+  }
+  .sajubar b{font-size:13px}
+  .sajudock{
+    left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 2px);
+    transform:none;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 136px);
+  }
+  .sajudock button,.sajudock a{padding:9px 11px;font-size:11.5px;min-height:42px}
+  .sajucard{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px);padding:13px 14px 11px;max-height:46vh;overflow-y:auto}
+  .sajudoor{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px);padding:11px 17px;font-size:12.5px}
+  .sajusheet .scard{width:100vw;height:100dvh;border-radius:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .sajucard,.sajudoor,.sajusheet{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -672,6 +809,39 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <!-- ── 사주 섬 (2026-12-08 3단계): 안내판 · 문 두드리기 · 띠 한마디 · 소품 · 단추 ── -->
+    <div class="sajubar" id="sajuBar" role="status" aria-live="polite" hidden>
+      <i aria-hidden="true">🏮</i><b>사주 섬</b>
+      <span class="sajugauge" aria-hidden="true"><i id="sajuGaugeFill"></i></span>
+      <span id="sajuCount">볼거리</span>
+      <span aria-hidden="true">·</span>
+      <span id="sajuItemCount">사주 소품</span>
+    </div>
+
+    <button class="sajudoor" id="sajuDoorBtn" type="button">🏮 문을 두드려 사주 보기</button>
+
+    <div class="sajucard" id="sajuCard" role="status" aria-live="polite">
+      <button class="sx" id="sajuCardClose" type="button" aria-label="닫기">✕</button>
+      <div class="shead"><span class="sico" id="scIcon">🐭</span><span class="sname" id="scName">쥐띠 · 子</span></div>
+      <p class="sline" id="scLine">오늘의 한마디가 여기에 떠요.</p>
+      <p class="smeta" id="scMeta">재미로 보는 오늘의 한마디예요 · 날마다 바뀌어요</p>
+      <p class="smeta" id="scStatue"></p>
+    </div>
+
+    <div class="sajucard sajuitems" id="sajuItems" role="dialog" aria-label="사주 소품">
+      <button class="sx" id="sajuItemsClose" type="button" aria-label="닫기">✕</button>
+      <div class="shead"><span class="sico">📿</span><span class="sname">사주 소품</span></div>
+      <ul id="sajuItemList"></ul>
+      <p class="smeta" id="sajuItemNote"></p>
+    </div>
+
+    <div class="sajudock" id="sajuDock" role="group" aria-label="사주 섬">
+      <button type="button" id="sajuDockJip"><i aria-hidden="true">🏮</i>점집</button>
+      <button type="button" id="sajuDockItems"><i aria-hidden="true">📿</i>사주 소품</button>
+      <button type="button" id="sajuDockMusic" aria-pressed="false"><i aria-hidden="true">♪</i>노래</button>
+      <a href="../island-rooms/" id="sajuDockHome"><i aria-hidden="true">🏝️</i>미라러쉬 섬</a>
+    </div>
+
     <div class="stick" id="stick" aria-hidden="true"><span class="knob" id="knob"></span><span class="lbl">이동</span></div>
 
     <p class="hint" id="hint">끌어서 둘러보기 · WASD·방향키로 걷기 · 바닥을 누르면 그리로 걸어가요</p>
@@ -690,6 +860,19 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
       <button type="button" class="dex" id="btnDex"><i aria-hidden="true">📖</i>도감</button>
       <button type="button" class="expand" id="btnExpand"><i aria-hidden="true">🏝️</i>섬 넓히기</button>
       <button type="button" class="game" id="btnGame" data-game="1"><i aria-hidden="true">🎮</i>게임(곧 열려요)</button>
+    </div>
+  </div>
+
+
+  <!-- 점집 창: 한옥 점집 문을 두드리면 /saju/ 가 이 창 안에서 열린다 -->
+  <div class="sajusheet" id="sajuSheet" role="dialog" aria-modal="true" aria-labelledby="sajuSheetTitle" hidden>
+    <div class="scard">
+      <div class="shead2">
+        <span aria-hidden="true">🏮</span><b id="sajuSheetTitle">미라러쉬 점집 · 사주팔자</b>
+        <a href="../saju/" target="_blank" rel="noopener">새 창에서 보기 ↗</a>
+        <button id="sajuSheetClose" type="button" aria-label="점집 창 닫기">✕</button>
+      </div>
+      <div class="sbody" id="sajuFrameHost"></div>
     </div>
   </div>
 
@@ -940,6 +1123,33 @@ async function start(THREE) {
   })(window.innerWidth, window.innerHeight);
   camera.updateProjectionMatrix();
   const GROUND = 1.14;   // 홀 마루 윗면 높이
+  /* ══════════════════════════════════════════════════════════════════
+     사주 섬 상태 (?island=saju) — 2026-12-08 3단계
+       · 이 섬은 미라러쉬 섬에서 아주 먼 바다(cz 620)에 따로 서 있다.
+         기존 섬·방·새 땅은 한 줄도 건드리지 않고, 이 값이 켜졌을 때만
+         collide·걷기·화면이 사주 섬 쪽으로 바뀐다.
+       · 사주 소품·볼거리 기록은 miralush.island.save.v2 의 saju 칸에 남는다
+         (25섬 순례조건 — 사주 섬: 사주 소품 1개 이상).
+     ══════════════════════════════════════════════════════════════════ */
+  const SAJU = {
+    on: (function () {
+      try { return (new URLSearchParams(location.search).get('island') || '') === 'saju'; }
+      catch (err) { return false; }
+    })(),
+    cx: 0, cz: 620,          /* 사주 섬 중심 (안개 260 밖 — 미라러쉬 섬과 서로 안 보인다) */
+    walkR: 22.6,             /* 걸을 수 있는 반지름 */
+    ringR: 15.6,             /* 십이지 석상이 서는 돌길 반지름 (12개 → 8.17m ≈ 13걸음 간격) */
+    doorZ: -4.6,             /* 점집 문 앞 z (섬 안쪽 좌표) */
+    t: 0, group: null,
+    sights: [],              /* 볼거리 { id, name, x, z, r, line } */
+    nodes: {},               /* 애니메이션용 3D */
+    itemMeshes: {},          /* 진열대 위 소품 */
+    itemSpots: {},           /* 섬 안에 놓인 소품 */
+    statues: [],             /* 석상 자리 { x, z } */
+    seenStatue: {},          /* 띠 카드를 언제 보여 줬는지 */
+    cardTimer: null, steps: 0,
+    state: { visitedAt: null, visits: 0, sights: [], items: [], statues: {} }
+  };
 
   /* ── 빛 (그림자 없이 가볍게) ── */
   const hemi = new THREE.HemisphereLight(0xdff3ff, 0xe6dcc2, 1.15);
@@ -9535,6 +9745,10 @@ async function start(THREE) {
       room: h.userData.room || null, secret: h.userData.secret || null,
       d: +hits[0].distance.toFixed(2), x: Math.round(cx), y: Math.round(cy)
     };
+    /* 사주 섬 — 석상·점집 문·사주 소품 (2026-12-08 3단계) */
+    if (h.userData.sajuStatue !== undefined) { sajuTapStatue(h.userData.sajuStatue); return; }
+    if (h.userData.sajuDoor) { sajuWalkToDoor(); return; }
+    if (h.userData.sajuItem) { sajuTapItem(h.userData.sajuItem); return; }
     if (h.userData.cinema !== undefined) { openCinema(h.userData.cinema); return; }   /* ⑤ 옆 화면 = 영화관 모드 */
     if (h.userData.plaza) { location.href = '../shorts-plaza/'; return; }             /* 극장 옆 표지판 = 쇼츠 섬 광장 */
     if (h.userData.shorts) {
@@ -9591,6 +9805,15 @@ async function start(THREE) {
       if (!ray.ray.intersectPlane(gp, groundHit)) return;
       const p = clampSecret(groundHit.x, groundHit.z);
       auto = { pts: [[p[0], p[1]]], i: 0, arrive: null };
+      hideHint();
+      return;
+    }
+    /* 사주 섬은 땅 높이가 GROUND 라 그 높이에서 만나는 자리로 걷는다 */
+    if (SAJU.on) {
+      const gpS = new THREE.Plane(new THREE.Vector3(0, 1, 0), -GROUND);
+      if (!ray.ray.intersectPlane(gpS, groundHit)) return;
+      const pS = collide(groundHit.x, groundHit.z);
+      auto = { pts: [[pS[0], pS[1]]], i: 0, arrive: null };
       hideHint();
       return;
     }
@@ -10251,7 +10474,9 @@ async function start(THREE) {
     var star = (q.get('star') || '').trim();
     if (!island && !from && !star) return;
     var c = island ? CH_BY_SLUG[island] : null;
-    var known = !!c;
+    /* 사주 섬(?island=saju)은 채널 섬이 아니라 '걸어 들어가는 섬'이다 — 3단계 */
+    var sajuEntry = island === 'saju';
+    var known = !!c || sajuEntry;
     ISLAND_ID = (known && island) ? island : 'miralush';
     try {
       /* gtag.js 는 gtag('event') 로 넣은 것만 GA4 로 보낸다(dataLayer 직접 push 는 무시됨 — 12/8 실측).
@@ -10266,7 +10491,7 @@ async function start(THREE) {
     try {
       sessionStorage.setItem('miralush.entry', JSON.stringify({ from: from, island: island, star: star, surface: 'island-rooms', at: Date.now() }));
     } catch (err) { /* 무시 */ }
-    if (!island || island === 'miralush') return;
+    if (!island || island === 'miralush' || sajuEntry) return;   /* 사주 섬 안내는 sajuEnterUi 가 맡는다 */
     var title = known ? (c.name + ' 섬') : (island + ' 섬');
     var line = known
       ? (island === 'siwol'
@@ -10342,7 +10567,15 @@ async function start(THREE) {
   function collide(px, pz) {
     /* 홀·섬·다리 밖으로는 나가지 않게 */
     const d = Math.hypot(px, pz);
-    if (d > HALL_R && !onIsletOrBridge(px, pz) && !onParkIslet(px, pz) && !(zoneWalkable && zoneWalkable(px, pz))) {   /* ⑤ 공원 섬·다리, 2026-12-08 새 땅·다리도 걸을 수 있게 */
+    /* 사주 섬(?island=saju): 먼 바다의 둥근 섬 안쪽으로만 — 2026-12-08 3단계 */
+    if (SAJU.on) {
+      const sx = px - SAJU.cx, sz = pz - SAJU.cz;
+      const sd = Math.hypot(sx, sz);
+      if (sd > SAJU.walkR) {
+        const k = SAJU.walkR / (sd || 1);
+        px = SAJU.cx + sx * k; pz = SAJU.cz + sz * k;
+      }
+    } else if (d > HALL_R && !onIsletOrBridge(px, pz) && !onParkIslet(px, pz) && !(zoneWalkable && zoneWalkable(px, pz))) {   /* ⑤ 공원 섬·다리, 2026-12-08 새 땅·다리도 걸을 수 있게 */
       /* 홀 원·섬 원·다리 선분 중 가장 가까운 곳으로 밀어 넣는다 */
       let bestX = (px / (d || 1)) * HALL_R, bestZ = (pz / (d || 1)) * HALL_R;
       let bestD = Math.hypot(px - bestX, pz - bestZ);
@@ -10508,6 +10741,9 @@ async function start(THREE) {
         isletArmed = true;
       }
     }
+
+    /* 사주 섬: 불빛·연기·물결과 볼거리 만남 (2026-12-08 3단계) */
+    if (SAJU.on) sajuTick(dt);
 
     /* 캐릭터·카메라 */
     /* 새 땅·구름다리에서는 바닥 높이가 달라진다 */
@@ -12901,7 +13137,7 @@ async function start(THREE) {
   addEventListener('orientationchange', () => setTimeout(onResize, 120));
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stopMusic(); }
+    if (document.hidden) { stopMusic(); if (typeof sajuStopMusic === 'function') sajuStopMusic(); }
   });
 
   onResize();
@@ -12934,7 +13170,7 @@ async function start(THREE) {
   function normalizeExpression(e) { return EXPRESSIONS.indexOf(e) >= 0 ? e : 'normal'; }
   const DEFAULT_AVATAR = { type: 'kid_basic', nickname: '여행자', age14: false, ageCheckedAt: null, expression: 'normal' };
   let avatarState = Object.assign({}, DEFAULT_AVATAR);
-  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, villas: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {}, songsByChannel: {}, songsByIsland: {}, excludedChannels: [], reincludeProgress: {} };
+  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, villas: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {}, songsByChannel: {}, songsByIsland: {}, excludedChannels: [], reincludeProgress: {}, saju: { visitedAt: null, visits: 0, sights: [], items: [], statues: {} } };
   let decorState = {};
   /* 채널 섬별 별장 꾸미기 묶음. 지금은 미라러쉬 섬 하나이고, 섬이 늘면 키를 더한다.
      villas.miralush.decor 는 아래 decorState 와 같은 것을 가리킨다(옛 decor 저장과 양쪽으로 호환). */
@@ -12987,6 +13223,12 @@ async function start(THREE) {
       saveData.songsByIsland = snapshotSongsByIsland();
       saveData.excludedChannels = excludedChannels.slice();
       saveData.reincludeProgress = Object.assign({}, reincludeProgress);
+      /* 사주 섬: 방문·볼거리·사주 소품 — 25섬 순례의 '사주 소품 1개 이상' 조건 */
+      saveData.saju = {
+        visitedAt: SAJU.state.visitedAt, visits: SAJU.state.visits,
+        sights: SAJU.state.sights.slice(), items: SAJU.state.items.slice(),
+        statues: Object.assign({}, SAJU.state.statues)
+      };
       localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
     } catch (err) { /* 저장 공간이 없어도 화면은 그대로 */ }
   }
@@ -13003,6 +13245,15 @@ async function start(THREE) {
       avatarState.expression = normalizeExpression(a.expression);
       avatarState.age14 = !!a.age14;
       avatarState.ageCheckedAt = a.ageCheckedAt || null;
+    }
+    /* 사주 섬 기록 (없던 저장에도 안전하게) */
+    if (d.saju && typeof d.saju === 'object') {
+      const sj = d.saju;
+      SAJU.state.visits = Math.max(0, sj.visits | 0);
+      if (typeof sj.visitedAt === 'string') SAJU.state.visitedAt = sj.visitedAt;
+      if (Array.isArray(sj.sights)) SAJU.state.sights = sj.sights.filter((x) => typeof x === 'string').slice(0, 40);
+      if (Array.isArray(sj.items)) SAJU.state.items = sj.items.filter((x) => x === 'bujeok' || x === 'bokjumeoni' || x === 'cheongsachorong');
+      if (sj.statues && typeof sj.statues === 'object') SAJU.state.statues = Object.assign({}, sj.statues);
     }
     if (Array.isArray(d.unlockedZones)) d.unlockedZones.forEach((k) => { savedOpenZones[k] = true; });
     if (d.decor && typeof d.decor === 'object') {
@@ -14308,11 +14559,1516 @@ async function start(THREE) {
     }
   };
 
+  /* ══════════════════════════════════════════════════════════════════
+     사주 섬 — 2026-12-08 3단계
+       · 형님 17:30~17:32 확정: 사주를 누르면 사주 화면이 아니라 '사주 섬'에
+         입장해 미라러쉬 섬처럼 내 아바타로 걸어 다닌다.
+       · 망고 17:55 순례 조건: 사주 섬 = 사주 소품(십이지 석상·부적·복주머니) 1개 이상.
+       · 섬 안: 한옥 점집(문을 두드리면 /saju/ 가 열린다) · 십이지 석상 12개
+         · 청사초롱 · 연못에 비친 달 · 향로 연기 · 팔괘 돌 · 부적 걸린 고목 · 복주머니
+       · 10~15걸음마다 볼거리: 돌길을 따라 8.2m(≈13걸음)마다 석상이 서 있고,
+         그 사이 안쪽에 연못·향로·팔괘 돌·부적 나무·소품 진열대가 놓여 있다.
+       · 사주 소품은 miralush.island.save.v2 의 saju 칸에 남는다 (순례 조건).
+       · 미라러쉬 섬과 서로 보이지 않는 먼 바다(SAJU.cx·cz)에 따로 세운다 —
+         기존 섬·방·새 땅 코드는 한 줄도 건드리지 않는다.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 사주 소품 세 가지 — 주우면 save v2 의 saju.items 에 남는다 */
+  const SAJU_ITEMS = [
+    { id: 'bujeok', name: '부적', icon: '🧧', desc: '고목에 걸린 부적 한 장 — 나쁜 기운을 막아 준다고 해요.' },
+    { id: 'bokjumeoni', name: '복주머니', icon: '👛', desc: '복을 담아 두는 작은 주머니 — 넉넉한 마음을 담아요.' },
+    { id: 'cheongsachorong', name: '청사초롱', icon: '🏮', desc: '푸른 사(紗)에 붉은 초 — 밤길을 밝히는 등불이에요.' }
+  ];
+
+  /* 십이지 — 띠마다 오늘의 한마디 세 줄 (날짜로 돌려 쓴다: 가볍고 따뜻하게) */
+  const ZODIAC = [
+    { name: '쥐', han: '子', icon: '🐭', lines: [
+      '작은 것부터 차곡차곡 — 오늘은 눈치 빠른 하루예요.',
+      '먼저 살피고 한 걸음. 그 신중함이 복을 불러요.',
+      '좁은 틈도 지나가는 재주, 오늘은 그 재주를 믿어 보세요.' ] },
+    { name: '소', han: '丑', icon: '🐂', lines: [
+      '느려도 끝까지 — 오늘은 그 성실함이 빛나요.',
+      '묵묵히 쌓아 온 것들이 오늘 조용히 도와줄 거예요.',
+      '한 번 정한 길은 흔들리지 마세요. 오늘은 그게 답이에요.' ] },
+    { name: '호랑이', han: '寅', icon: '🐯', lines: [
+      '오늘은 씩씩하게 나서 보세요. 그 기세가 길을 열어요.',
+      '큰 소리보다 큰 걸음 — 담대함이 오늘의 무기예요.',
+      '혼자서도 잘하지만, 오늘은 곁의 사람을 챙기면 더 좋아요.' ] },
+    { name: '토끼', han: '卯', icon: '🐰', lines: [
+      '부드러운 말 한마디가 오늘 하루를 바꿔요.',
+      '귀 기울이면 좋은 소식이 들려요. 조금만 더 기다려 봐요.',
+      '뛰기보다 산책 — 천천히 걷는 오늘이 참 좋아요.' ] },
+    { name: '용', han: '辰', icon: '🐲', lines: [
+      '구름을 타는 날 — 오늘은 크게 꿈꿔도 좋아요.',
+      '기회는 물결처럼 와요. 오늘은 그 위에 올라타 보세요.',
+      '넓게 보는 눈이 오늘의 복이에요.' ] },
+    { name: '뱀', han: '巳', icon: '🐍', lines: [
+      '조용히 흐르는 물처럼 — 오늘은 유연함이 답이에요.',
+      '오래 품은 생각이 오늘 좋은 모양으로 피어나요.',
+      '서두르지 마세요. 때가 되면 자연히 풀려요.' ] },
+    { name: '말', han: '午', icon: '🐴', lines: [
+      '멀리 보는 발걸음 — 오늘은 시원하게 달려 보세요.',
+      '가고 싶은 곳이 있다면, 오늘이 그 첫걸음이에요.',
+      '빠르게보다 바르게. 오늘은 그게 더 멀리 가요.' ] },
+    { name: '양', han: '未', icon: '🐑', lines: [
+      '다정한 마음이 오늘 당신을 지켜 줘요.',
+      '모두를 챙기느라 지쳤다면, 오늘은 나부터 챙겨요.',
+      '따뜻한 곳을 찾아가면 좋은 일이 있어요.' ] },
+    { name: '원숭이', han: '申', icon: '🐵', lines: [
+      '재치는 이미 충분해요. 오늘은 한 번 더 웃어 보세요.',
+      '새로운 걸 배우기 좋은 날 — 궁금한 걸 하나 골라 봐요.',
+      '가벼운 마음이 오늘의 행운을 불러요.' ] },
+    { name: '닭', han: '酉', icon: '🐓', lines: [
+      '일찍 눈뜬 사람의 하루 — 오늘은 부지런함이 복이에요.',
+      '반듯하게 정리하면 마음도 가벼워져요.',
+      '오늘은 솔직한 한마디가 제일 좋은 선물이에요.' ] },
+    { name: '개', han: '戌', icon: '🐕', lines: [
+      '믿음직한 하루 — 곁에 있는 사람에게 고마움을 전해 보세요.',
+      '지키고 싶은 게 있다면 오늘은 그걸 먼저 챙겨요.',
+      '충직한 마음이 오늘 좋은 인연을 불러요.' ] },
+    { name: '돼지', han: '亥', icon: '🐷', lines: [
+      '넉넉한 마음이 복을 담아요. 오늘은 푹 쉬어도 좋아요.',
+      '먹고 싶은 것, 보고 싶은 것 — 오늘은 하나쯤은 즐겨요.',
+      '있는 그대로의 당신이 오늘 제일 빛나요.' ] }
+  ];
+
+  /* 오늘의 한마디: 날짜(일)로 세 줄을 돌려 쓴다 — 같은 날은 같은 말 */
+  function zodiacLine(i) {
+    const d = new Date();
+    const seed = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    const L = ZODIAC[i].lines;
+    return L[(seed + i) % L.length];
+  }
+
+  /* ── 섬 자리·걸을 수 있는 범위 (값은 위 SAJU 정의에서 온다) ── */
+  function sajuSight(id, name, x, z, r, line) {
+    SAJU.sights.push({ id: id, name: name, x: x, z: z, r: r, line: line || '' });
+  }
+
+  /* ── 사주 섬 전용 질감 ── */
+  let sajuTileTex = null;
+  function sajuTileTexture() {
+    /* 한옥 기와: 먹빛이 도는 짙은 회청색 비늘 */
+    if (sajuTileTex) return sajuTileTex;
+    sajuTileTex = canvasTex(256, (g, S) => {
+      g.fillStyle = '#3e4a55'; g.fillRect(0, 0, S, S);
+      const rowH = 30, w = 34;
+      for (let row = 0, y = -rowH; y < S + rowH; row++, y += rowH) {
+        const off = (row % 2) ? -w / 2 : 0;
+        for (let x = off; x < S + w; x += w) {
+          const dark = (row + Math.round(x / w)) % 3 === 0;
+          g.fillStyle = dark ? '#33404b' : (row % 2 ? '#4a5763' : '#44515c');
+          g.beginPath();
+          g.moveTo(x, y + rowH);
+          g.lineTo(x, y + rowH * 0.42);
+          g.quadraticCurveTo(x + w / 2, y - rowH * 0.18, x + w, y + rowH * 0.42);
+          g.lineTo(x + w, y + rowH);
+          g.closePath(); g.fill();
+          g.strokeStyle = 'rgba(18,26,34,.42)'; g.lineWidth = 1.6;
+          g.beginPath();
+          g.moveTo(x, y + rowH * 0.42);
+          g.quadraticCurveTo(x + w / 2, y - rowH * 0.18, x + w, y + rowH * 0.42);
+          g.stroke();
+          g.strokeStyle = 'rgba(196,214,226,.16)'; g.lineWidth = 1.2;
+          g.beginPath();
+          g.moveTo(x + 2, y + rowH * 0.55);
+          g.quadraticCurveTo(x + w / 2, y, x + w - 2, y + rowH * 0.55);
+          g.stroke();
+        }
+      }
+    }, 4, 2);
+    return sajuTileTex;
+  }
+
+  let sajuHanjiTex = null;
+  function sajuHanjiTexture() {
+    /* 한지 벽: 따뜻한 미색에 섬유 결 */
+    if (sajuHanjiTex) return sajuHanjiTex;
+    sajuHanjiTex = canvasTex(256, (g, S) => {
+      g.fillStyle = '#efe2c9'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 220; i++) {
+        g.strokeStyle = 'rgba(180,158,120,' + (0.05 + Math.random() * 0.12).toFixed(3) + ')';
+        g.lineWidth = 1;
+        const x = Math.random() * S, y = Math.random() * S;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 + Math.random() * 16, y + (Math.random() - 0.5) * 5); g.stroke();
+      }
+      g.fillStyle = 'rgba(120,96,64,.05)';
+      for (let i = 0; i < 40; i++) g.fillRect(Math.random() * S, Math.random() * S, 2, 2);
+    }, 2, 2);
+    return sajuHanjiTex;
+  }
+
+  /* 팔괘·음양 문양 돌 그림 */
+  let sajuTaegeukTex = null;
+  function sajuTaegeukTexture() {
+    if (sajuTaegeukTex) return sajuTaegeukTex;
+    sajuTaegeukTex = canvasTex(512, (g, S) => {
+      const c = S / 2;
+      g.clearRect(0, 0, S, S);
+      /* 돌 바탕 */
+      g.fillStyle = '#4a473f';
+      g.beginPath(); g.arc(c, c, S * 0.49, 0, 6.283); g.fill();
+      g.fillStyle = '#57544a';
+      g.beginPath(); g.arc(c, c, S * 0.45, 0, 6.283); g.fill();
+      /* 팔괘: 둘레 여덟 자리에 막대 세 개 (가운데가 갈라진 것이 음) */
+      const bw = S * 0.085, bh = S * 0.016, gap = S * 0.026;
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2 - Math.PI / 2;
+        const R = S * 0.375;
+        for (let line = 0; line < 3; line++) {
+          const rr = R - line * (bh + gap);
+          const broken = ((k >> line) & 1) === 0;
+          g.fillStyle = '#d8c9a4';
+          g.save();
+          g.translate(c + Math.cos(a) * rr, c + Math.sin(a) * rr);
+          g.rotate(a + Math.PI / 2);
+          if (broken) {
+            g.fillRect(-bw / 2, -bh / 2, bw * 0.38, bh);
+            g.fillRect(bw * 0.12, -bh / 2, bw * 0.38, bh);
+          } else {
+            g.fillRect(-bw / 2, -bh / 2, bw, bh);
+          }
+          g.restore();
+        }
+      }
+      /* 가운데 태극 */
+      const R2 = S * 0.235;
+      g.save(); g.translate(c, c);
+      g.fillStyle = '#c2453a';
+      g.beginPath(); g.arc(0, 0, R2, 0, 6.283); g.fill();
+      g.fillStyle = '#2c4a78';
+      g.beginPath();
+      g.arc(0, 0, R2, -Math.PI / 2, Math.PI / 2, false);
+      g.arc(0, R2 / 2, R2 / 2, Math.PI / 2, -Math.PI / 2, true);
+      g.arc(0, -R2 / 2, R2 / 2, Math.PI / 2, -Math.PI / 2, false);
+      g.closePath(); g.fill();
+      g.fillStyle = '#2c4a78';
+      g.beginPath(); g.arc(0, -R2 / 2, R2 * 0.16, 0, 6.283); g.fill();
+      g.fillStyle = '#c2453a';
+      g.beginPath(); g.arc(0, R2 / 2, R2 * 0.16, 0, 6.283); g.fill();
+      g.restore();
+    }, 1, 1);
+    return sajuTaegeukTex;
+  }
+
+  /* 부적 그림 */
+  let sajuBujeokTex = null;
+  function sajuBujeokTexture() {
+    if (sajuBujeokTex) return sajuBujeokTex;
+    sajuBujeokTex = canvasTex(128, (g, S) => {
+      g.fillStyle = '#f0d98a'; g.fillRect(0, 0, S, S);
+      g.fillStyle = 'rgba(224,196,116,.55)';
+      for (let i = 0; i < 60; i++) g.fillRect(Math.random() * S, Math.random() * S, 2, 1);
+      g.strokeStyle = '#b3352c'; g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(S * 0.5, S * 0.12); g.lineTo(S * 0.5, S * 0.86);
+      g.moveTo(S * 0.24, S * 0.3); g.lineTo(S * 0.5, S * 0.46); g.lineTo(S * 0.76, S * 0.3);
+      g.moveTo(S * 0.26, S * 0.62); g.quadraticCurveTo(S * 0.5, S * 0.52, S * 0.74, S * 0.62);
+      g.moveTo(S * 0.3, S * 0.78); g.quadraticCurveTo(S * 0.5, S * 0.9, S * 0.7, S * 0.78);
+      g.stroke();
+      g.strokeStyle = 'rgba(179,53,44,.5)'; g.lineWidth = 3;
+      g.strokeRect(6, 6, S - 12, S - 12);
+    }, 1, 1);
+    return sajuBujeokTex;
+  }
+
+  /* 점집 현판 */
+  let sajuSignTex = null;
+  function sajuSignTexture() {
+    if (sajuSignTex) return sajuSignTex;
+    const c = document.createElement('canvas');
+    c.width = 640; c.height = 220;
+    const g = c.getContext('2d');
+    g.fillStyle = '#3a2a1e'; g.fillRect(0, 0, 640, 220);
+    g.strokeStyle = '#c8a469'; g.lineWidth = 10; g.strokeRect(14, 14, 612, 192);
+    g.fillStyle = '#f3e2bd';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '800 92px "Nanum Myeongjo","Noto Sans KR",serif';
+    g.fillText('미라러쉬 점집', 320, 92);
+    g.font = '500 40px "Nanum Myeongjo","Noto Sans KR",serif';
+    g.fillStyle = '#e0c489';
+    g.fillText('四柱八字 · 문을 두드려요', 320, 166);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 2;
+    sajuSignTex = t;
+    return sajuSignTex;
+  }
+
+  /* 석상 앞 이름판 (돌판 + 띠 이름) */
+  const sajuPlateCache = {};
+  function sajuPlateTexture(name, han) {
+    const key = name + han;
+    if (sajuPlateCache[key]) return sajuPlateCache[key];
+    const c = document.createElement('canvas');
+    c.width = 320; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#59564c'; g.fillRect(0, 0, 320, 128);
+    g.fillStyle = '#6a675c'; g.fillRect(5, 5, 310, 118);
+    g.strokeStyle = 'rgba(214,198,160,.55)'; g.lineWidth = 3; g.strokeRect(12, 12, 296, 104);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#f2e6c8';
+    g.font = '800 58px "Noto Sans KR","Malgun Gothic",sans-serif';
+    g.fillText(name, 160, 52);
+    g.fillStyle = '#cbb88e';
+    g.font = '500 30px "Nanum Myeongjo",serif';
+    g.fillText(han, 160, 100);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 2;
+    sajuPlateCache[key] = t;
+    return t;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     십이지 석상 — 기본 도형만으로 만든 돌 조각 (그림 파일 0장)
+     ══════════════════════════════════════════════════════════════════ */
+  function sajuStatueBody(idx, g) {
+    const S = 0xb3b0a5, D = 0x9b988d, L = 0xc1beb2;   /* 돌 세 가지 빛 */
+    const p = (geo, pos, sc, c, ry) => {
+      const m = new THREE.Mesh(geo, mat(c === undefined ? S : c));
+      m.position.set(pos[0], pos[1], pos[2]);
+      if (sc) m.scale.set(sc[0], sc[1], sc[2]);
+      if (ry) m.rotation.y = ry;
+      g.add(m);
+      return m;
+    };
+    switch (idx) {
+      case 0:   /* 쥐 — 몸을 낮추고 수염 같은 꼬리 */
+        p(GEO.sphLow, [0, 0.5, 0], [0.34, 0.3, 0.42]);
+        p(GEO.sphLow, [0, 0.72, 0.36], [0.22, 0.2, 0.22]);
+        p(GEO.sphLow, [-0.15, 0.9, 0.33], [0.12, 0.12, 0.06], D);
+        p(GEO.sphLow, [0.15, 0.9, 0.33], [0.12, 0.12, 0.06], D);
+        p(GEO.cone, [0, 0.69, 0.56], [0.07, 0.14, 0.07], L, Math.PI / 2);
+        p(GEO.cylLow, [0, 0.34, -0.42], [0.035, 0.5, 0.035], D, 0.5).rotation.z = 0.9;
+        break;
+      case 1:   /* 소 — 넓은 몸과 뿔 */
+        p(GEO.box, [0, 0.66, 0], [0.66, 0.5, 0.95]);
+        p(GEO.box, [0, 0.86, 0.62], [0.42, 0.4, 0.36], L);
+        p(GEO.cone, [-0.22, 1.12, 0.6], [0.06, 0.26, 0.06], D).rotation.z = -0.5;
+        p(GEO.cone, [0.22, 1.12, 0.6], [0.06, 0.26, 0.06], D).rotation.z = 0.5;
+        p(GEO.box, [0, 0.74, 0.82], [0.26, 0.16, 0.1], D);
+        [[-0.24, 0.42], [0.24, 0.42], [-0.24, -0.36], [0.24, -0.36]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.24, c[1]], [0.075, 0.48, 0.075], D);
+        });
+        p(GEO.cylLow, [0, 0.5, -0.5], [0.035, 0.5, 0.035], D).rotation.x = 0.4;
+        break;
+      case 2:   /* 호랑이 — 각진 머리와 꼬리 */
+        p(GEO.sphLow, [0, 0.62, 0], [0.36, 0.32, 0.55]);
+        p(GEO.sphLow, [0, 0.82, 0.5], [0.3, 0.28, 0.28], L);
+        p(GEO.cone, [-0.2, 1.02, 0.48], [0.08, 0.14, 0.08], D);
+        p(GEO.cone, [0.2, 1.02, 0.48], [0.08, 0.14, 0.08], D);
+        p(GEO.box, [0, 0.76, 0.74], [0.2, 0.12, 0.08], D);
+        [[-0.24, 0.4], [0.24, 0.4], [-0.24, -0.38], [0.24, -0.38]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.28, c[1]], [0.08, 0.56, 0.08], D);
+        });
+        for (let k = 0; k < 3; k++) {
+          p(GEO.sphLow, [0.06 * (k % 2 ? 1 : -1), 0.6 - k * 0.14, -0.5 - k * 0.02], [0.07, 0.09, 0.07], D);
+        }
+        p(GEO.cylLow, [0, 0.52, -0.55], [0.05, 0.5, 0.05], D).rotation.x = -0.9;
+        break;
+      case 3:   /* 토끼 — 긴 두 귀 */
+        p(GEO.sphLow, [0, 0.48, 0], [0.3, 0.3, 0.36]);
+        p(GEO.sphLow, [0, 0.72, 0.26], [0.24, 0.22, 0.22], L);
+        p(GEO.sphLow, [-0.12, 1.02, 0.24], [0.08, 0.24, 0.06], D);
+        p(GEO.sphLow, [0.12, 1.02, 0.24], [0.08, 0.24, 0.06], D);
+        p(GEO.sphLow, [0, 0.6, -0.32], [0.12, 0.12, 0.12], L);
+        p(GEO.cylLow, [-0.18, 0.18, 0.2], [0.06, 0.36, 0.06], D);
+        p(GEO.cylLow, [0.18, 0.18, 0.2], [0.06, 0.36, 0.06], D);
+        break;
+      case 4:   /* 용 — 구불구불 솟은 몸 */
+        for (let k = 0; k < 6; k++) {
+          const a = k * 0.7;
+          p(GEO.sphLow, [Math.sin(a) * 0.26, 0.3 + k * 0.16, -0.24 + Math.cos(a) * 0.26], [0.19, 0.17, 0.19], k % 2 ? S : D);
+        }
+        p(GEO.box, [0, 1.22, 0.2], [0.34, 0.26, 0.34], L);
+        p(GEO.cone, [-0.12, 1.42, 0.14], [0.05, 0.18, 0.05], D).rotation.z = -0.4;
+        p(GEO.cone, [0.12, 1.42, 0.14], [0.05, 0.18, 0.05], D).rotation.z = 0.4;
+        p(GEO.box, [0, 1.2, 0.42], [0.2, 0.1, 0.16], D);
+        p(GEO.cylLow, [-0.14, 0.44, 0.24], [0.05, 0.3, 0.05], D);
+        p(GEO.cylLow, [0.14, 0.44, 0.24], [0.05, 0.3, 0.05], D);
+        break;
+      case 5:   /* 뱀 — 둥글게 감고 고개를 든 모양 */
+        p(new THREE.TorusGeometry(0.34, 0.09, 8, 24), [0, 0.16, 0], [1, 1, 1], D).rotation.x = Math.PI / 2;
+        p(new THREE.TorusGeometry(0.24, 0.08, 8, 22), [0, 0.34, 0], [1, 1, 1], S).rotation.x = Math.PI / 2;
+        p(GEO.cylLow, [0.02, 0.7, 0.02], [0.09, 0.62, 0.09], S);
+        p(GEO.sphLow, [0.02, 1.04, 0.02], [0.15, 0.12, 0.2], L);
+        p(GEO.box, [-0.14, 1.06, 0.06], [0.16, 0.03, 0.08], D, 0.4);
+        p(GEO.box, [0.14, 1.06, 0.06], [0.16, 0.03, 0.08], D, -0.4);
+        break;
+      case 6:   /* 말 — 긴 목과 갈기 */
+        p(GEO.box, [0, 0.66, 0], [0.5, 0.44, 0.92]);
+        p(GEO.box, [0, 1.02, 0.42], [0.3, 0.62, 0.26], L).rotation.x = -0.32;
+        p(GEO.box, [0, 1.28, 0.62], [0.24, 0.24, 0.42], L).rotation.x = -0.1;
+        p(GEO.box, [0, 1.4, 0.3], [0.1, 0.34, 0.26], D).rotation.x = -0.3;
+        [[-0.2, 0.4], [0.2, 0.4], [-0.2, -0.36], [0.2, -0.36]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.26, c[1]], [0.065, 0.52, 0.065], D);
+        });
+        p(GEO.cylLow, [0, 0.6, -0.52], [0.05, 0.44, 0.05], D).rotation.x = -0.7;
+        break;
+      case 7:   /* 양 — 뭉게뭉게한 몸과 말린 뿔 */
+        [[0, 0.62, 0, 0.36], [0.2, 0.7, 0.1, 0.24], [-0.2, 0.68, -0.12, 0.24], [0.05, 0.86, -0.06, 0.24]].forEach((c) => {
+          p(GEO.sphLow, [c[0], c[1], c[2]], [c[3], c[3] * 0.86, c[3]], L);
+        });
+        p(GEO.sphLow, [0, 0.78, 0.42], [0.2, 0.2, 0.24], D);
+        p(new THREE.TorusGeometry(0.13, 0.045, 6, 16), [-0.19, 0.9, 0.42], [1, 1, 1], S).rotation.y = 1.1;
+        p(new THREE.TorusGeometry(0.13, 0.045, 6, 16), [0.19, 0.9, 0.42], [1, 1, 1], S).rotation.y = -1.1;
+        [[-0.16, 0.24], [0.16, 0.24], [-0.16, -0.24], [0.16, -0.24]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.18, c[1]], [0.06, 0.36, 0.06], D);
+        });
+        break;
+      case 8:   /* 원숭이 — 긴 팔과 말린 꼬리 */
+        p(GEO.sphLow, [0, 0.56, 0], [0.26, 0.28, 0.26]);
+        p(GEO.sphLow, [0, 0.84, 0.16], [0.22, 0.21, 0.22], L);
+        p(GEO.sphLow, [-0.2, 0.86, 0.14], [0.09, 0.09, 0.06], D);
+        p(GEO.sphLow, [0.2, 0.86, 0.14], [0.09, 0.09, 0.06], D);
+        p(GEO.box, [-0.26, 0.6, 0.14], [0.09, 0.44, 0.09], D).rotation.z = 0.2;
+        p(GEO.box, [0.26, 0.6, 0.14], [0.09, 0.44, 0.09], D).rotation.z = -0.2;
+        p(GEO.cylLow, [-0.14, 0.2, 0.1], [0.06, 0.34, 0.06], D);
+        p(GEO.cylLow, [0.14, 0.2, 0.1], [0.06, 0.34, 0.06], D);
+        p(new THREE.TorusGeometry(0.18, 0.035, 6, 18, 4.2), [0.02, 0.62, -0.3], [1, 1, 1], S).rotation.y = 1.4;
+        break;
+      case 9:   /* 닭 — 벼슬과 부채꼴 꼬리 */
+        p(GEO.sphLow, [0, 0.58, 0], [0.24, 0.26, 0.3]);
+        p(GEO.sphLow, [0, 0.86, 0.24], [0.15, 0.16, 0.15], L);
+        p(GEO.cone, [0, 0.85, 0.42], [0.05, 0.14, 0.05], D, Math.PI / 2);
+        p(GEO.sphLow, [0, 0.99, 0.24], [0.07, 0.08, 0.09], D);
+        p(GEO.sphLow, [0, 0.84, 0.18], [0.05, 0.05, 0.05], D);
+        for (let k = 0; k < 3; k++) {
+          p(GEO.box, [0, 0.66 + k * 0.1, -0.34], [0.05, 0.34, 0.12], k % 2 ? D : S).rotation.x = 0.5 - k * 0.13;
+        }
+        p(GEO.cylLow, [-0.1, 0.2, 0.05], [0.04, 0.32, 0.04], D);
+        p(GEO.cylLow, [0.1, 0.2, 0.05], [0.04, 0.32, 0.04], D);
+        break;
+      case 10:  /* 개 — 늘어진 귀 */
+        p(GEO.sphLow, [0, 0.58, 0], [0.28, 0.28, 0.44]);
+        p(GEO.sphLow, [0, 0.82, 0.4], [0.24, 0.22, 0.22], L);
+        p(GEO.sphLow, [-0.2, 0.78, 0.36], [0.09, 0.16, 0.06], D);
+        p(GEO.sphLow, [0.2, 0.78, 0.36], [0.09, 0.16, 0.06], D);
+        p(GEO.box, [0, 0.76, 0.6], [0.16, 0.12, 0.1], D);
+        [[-0.18, 0.24], [0.18, 0.24], [-0.18, -0.26], [0.18, -0.26]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.2, c[1]], [0.06, 0.4, 0.06], D);
+        });
+        p(GEO.cylLow, [0, 0.82, -0.42], [0.05, 0.34, 0.05], S).rotation.x = -0.7;
+        break;
+      default:  /* 돼지 — 둥근 몸과 뭉툭한 코 */
+        p(GEO.sphLow, [0, 0.52, 0], [0.36, 0.32, 0.44]);
+        p(GEO.sphLow, [0, 0.66, 0.4], [0.22, 0.2, 0.2], L);
+        p(GEO.cylLow, [0, 0.64, 0.56], [0.1, 0.08, 0.1], D).rotation.x = Math.PI / 2;
+        p(GEO.cone, [-0.14, 0.82, 0.36], [0.07, 0.12, 0.05], D).rotation.z = 1.2;
+        p(GEO.cone, [0.14, 0.82, 0.36], [0.07, 0.12, 0.05], D).rotation.z = -1.2;
+        [[-0.2, 0.22], [0.2, 0.22], [-0.2, -0.26], [0.2, -0.26]].forEach((c) => {
+          p(GEO.cylLow, [c[0], 0.18, c[1]], [0.07, 0.36, 0.07], D);
+        });
+        p(new THREE.TorusGeometry(0.09, 0.03, 6, 14, 4.4), [0.02, 0.6, -0.42], [1, 1, 1], S).rotation.y = 1.5;
+        break;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     사주 섬 짓기
+     ══════════════════════════════════════════════════════════════════ */
+  function buildSajuIsland() {
+    const G = new THREE.Group();
+    G.position.set(SAJU.cx, 0, SAJU.cz);
+    scene.add(G);
+    SAJU.group = G;
+    SAJU.on = true;
+
+    const SURF = GROUND;              /* 사주 섬 땅 윗면 = 홀 마루 높이와 같게 */
+    const STONE = mat(0x8f8c82), STONED = mat(0x7d7a71);
+    const WOOD = mat(0x6d4a33), WOODD = mat(0x553a29);
+    const HANJI = new THREE.MeshLambertMaterial({ map: sajuHanjiTexture() });
+    const TILE = new THREE.MeshLambertMaterial({ map: sajuTileTexture() });
+
+    /* ── 바다와 섬 ── */
+    const sea = new THREE.Mesh(new THREE.CircleGeometry(300, 64), new THREE.MeshLambertMaterial({ color: 0x1f5f83 }));
+    sea.rotation.x = -Math.PI / 2; sea.position.y = 0.42;
+    G.add(sea);
+    const seaDeep = new THREE.Mesh(new THREE.CircleGeometry(300, 48), new THREE.MeshLambertMaterial({ color: 0x17495f }));
+    seaDeep.rotation.x = -Math.PI / 2; seaDeep.position.y = 0.3;
+    G.add(seaDeep);
+    /* 섬 몸통: 모래 둑 → 풀·이끼 땅 */
+    add(G, GEO.cyl, 0xdcc9a4, [0, SURF - 1.5, 0], [25.8, 3.0, 25.8]);
+    add(G, GEO.cyl, 0xe8d8b6, [0, SURF - 0.28, 0], [25.2, 0.56, 25.2]);
+    const lawn = new THREE.Mesh(new THREE.CircleGeometry(24.3, 56), mat(0x8f9c6d));
+    lawn.rotation.x = -Math.PI / 2; lawn.position.y = SURF + 0.004;
+    G.add(lawn);
+    /* 물가의 잔물결 띠 */
+    const foam = new THREE.Mesh(new THREE.RingGeometry(25.6, 27.4, 64),
+      new THREE.MeshBasicMaterial({ color: 0xe9f6fb, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
+    foam.rotation.x = -Math.PI / 2; foam.position.y = 0.5;
+    G.add(foam);
+    SAJU.nodes.foam = foam;
+
+    /* ── 돌길: 바깥 둘레길 + 가운데 마당 + 남쪽 진입로 ── */
+    const ring = new THREE.Mesh(new THREE.RingGeometry(SAJU.ringR - 1.25, SAJU.ringR + 1.25, 72), mat(0xa9a294));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = SURF + 0.012;
+    G.add(ring);
+    const yard = new THREE.Mesh(new THREE.CircleGeometry(7.2, 44), mat(0xb0a99a));
+    yard.rotation.x = -Math.PI / 2; yard.position.y = SURF + 0.014;
+    G.add(yard);
+    /* 길: 남쪽 입구 → 마당 */
+    add(G, GEO.box, 0xa9a294, [0, SURF + 0.01, 18.6], [3.2, 0.03, 8.2]);
+    /* 길의 디딤돌 */
+    const steps = [];
+    for (let z = 13.4; z < 22.4; z += 1.05) steps.push({ p: [0, SURF + 0.05, z], s: [1.5 + (Math.round(z) % 2) * 0.1, 0.06, 0.6], c: 0xc6bda9 });
+    instMesh(G, GEO.cylLow, steps);
+
+    /* ── 점집 (한옥) ── */
+    const JIP = { x: 0, z: -8.4, W: 10.0, D: 7.6, H: 3.15 };
+    SAJU.doorZ = JIP.z + JIP.D / 2;      /* 문 앞 z (섬 안쪽 좌표) */
+    const jip = new THREE.Group();
+    jip.position.set(JIP.x, SURF, JIP.z);
+    G.add(jip);
+    SAJU.nodes.jip = jip;
+
+    /* 기단: 두 단 돌계단 위에 세운다 */
+    add(jip, GEO.box, 0x9d9a90, [0, 0.22, 0], [JIP.W + 0.9, 0.44, JIP.D + 0.9]);
+    add(jip, GEO.box, 0x8b887e, [0, 0.08, 1.1], [JIP.W + 1.5, 0.16, JIP.D + 2.2]);
+    /* 마루 */
+    add(jip, GEO.box, 0x8a6a4b, [0, 0.48, 0], [JIP.W - 0.1, 0.12, JIP.D - 0.1]);
+    /* 벽: 한지 벽 + 나무 기둥 */
+    const wallT = 0.26, wallH = JIP.H;
+    const wallBox = (w, h, d, x, y, z) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), HANJI);
+      m.position.set(x, y, z); jip.add(m); return m;
+    };
+    wallBox(JIP.W, wallH, wallT, 0, 0.5 + wallH / 2, -JIP.D / 2);          /* 뒤벽 */
+    wallBox(wallT, wallH, JIP.D, -JIP.W / 2, 0.5 + wallH / 2, 0);           /* 왼벽 */
+    wallBox(wallT, wallH, JIP.D, JIP.W / 2, 0.5 + wallH / 2, 0);            /* 오른벽 */
+    const doorW = 2.6;
+    wallBox((JIP.W - doorW) / 2, wallH, wallT, -(doorW / 2 + (JIP.W - doorW) / 4), 0.5 + wallH / 2, JIP.D / 2);
+    wallBox((JIP.W - doorW) / 2, wallH, wallT, (doorW / 2 + (JIP.W - doorW) / 4), 0.5 + wallH / 2, JIP.D / 2);
+    wallBox(doorW + 0.3, 0.75, wallT + 0.06, 0, 0.5 + wallH - 0.38, JIP.D / 2);   /* 문 위 인방 */
+    /* 기둥 네 귀퉁이 + 문설주 */
+    [[-JIP.W / 2, -JIP.D / 2], [JIP.W / 2, -JIP.D / 2], [-JIP.W / 2, JIP.D / 2], [JIP.W / 2, JIP.D / 2],
+     [-doorW / 2 - 0.16, JIP.D / 2], [doorW / 2 + 0.16, JIP.D / 2]].forEach((c) => {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, wallH + 0.5, 10), WOOD);
+      col.position.set(c[0], 0.5 + (wallH + 0.5) / 2, c[1]);
+      jip.add(col);
+    });
+    /* 창호지 격자 창 두 개 (문 양옆) */
+    const lattice = (x) => {
+      const wg = new THREE.Group();
+      wg.position.set(x, 1.95, JIP.D / 2 + 0.15);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.34, 1.74, 0.07), WOODD);
+      frame.position.set(0, 0, -0.02); wg.add(frame);
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.5, 0.05), mat(0xf3e4bf));
+      wg.add(pane);
+      for (let i = 0; i < 4; i++) {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.035, 0.06), WOODD);
+        h.position.set(0, -0.56 + i * 0.37, 0.02); wg.add(h);
+      }
+      for (let i = 0; i < 5; i++) {
+        const v = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1.5, 0.06), WOODD);
+        v.position.set(-0.84 + i * 0.42, 0, 0.02); wg.add(v);
+      }
+      /* 밤에 은은히 밝아지는 창 (앞에서 비친다) */
+      const glow = glowSprite(wg, 0, 0, 0.1, 2.2, 0xffcf87, 0.0);
+      SAJU.nodes[('win' + x)] = glow;
+      jip.add(wg);
+    };
+    lattice(-JIP.W / 2 + 1.9);
+    lattice(JIP.W / 2 - 1.9);
+
+    /* 문: 한지 격자 미닫이 두 짝 (살짝 열어 두어 안이 보이게) */
+    const door = new THREE.Group();
+    door.position.set(0, 0.5, JIP.D / 2 - 0.02);
+    jip.add(door);
+    [-1, 1].forEach((s) => {
+      const leaf = new THREE.Group();
+      leaf.position.set(s * doorW / 4, 1.1, 0);
+      leaf.rotation.y = s * -0.24;
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(doorW / 2 - 0.02, 2.2, 0.06), mat(0xf7eed4));
+      leaf.add(pane);
+      for (let i = 0; i < 5; i++) {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(doorW / 2 - 0.02, 0.03, 0.07), WOODD);
+        h.position.set(0, -0.86 + i * 0.43, 0.01); leaf.add(h);
+      }
+      for (let i = 0; i < 3; i++) {
+        const v = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.2, 0.07), WOODD);
+        v.position.set(-doorW / 5 + i * doorW / 5, 0, 0.01); leaf.add(v);
+      }
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), mat(0xc9a765));
+      knob.position.set(-s * (doorW / 4 - 0.18), 0, 0.07);
+      leaf.add(knob);
+      door.add(leaf);
+    });
+    /* 문 안쪽: 어두운 방 + 촛불 하나 (모달이 열릴 자리) */
+    add(jip, GEO.box, 0x2a2119, [0, 1.35, -0.6], [doorW + 0.6, 1.9, 1.6]);
+    const candle = glowSprite(jip, 0, 1.1, 0.2, 2.4, 0xffb45a, 0.5);
+    SAJU.nodes.candle = candle;
+
+    /* 현판 — 문 위 벽에 걸어 둔다 */
+    const signY = 0.5 + wallH - 0.52;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 1.34),
+      new THREE.MeshBasicMaterial({ map: sajuSignTexture() }));
+    sign.position.set(0, signY, JIP.D / 2 + 0.32);
+    jip.add(sign);
+    const signBack = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.52, 0.12), WOODD);
+    signBack.position.set(0, signY, JIP.D / 2 + 0.24);
+    jip.add(signBack);
+
+    /* ── 처마와 기와지붕 ──
+       용마루는 앞면과 나란히(X), 처마는 사방으로 1.5~1.8m 내민다.
+       비늘무늬 기와(먹빛 회청) + 서까래 + 처마 끝 마감 + 살짝 들린 귀. */
+    const eaveY = 0.5 + wallH + 0.12;
+    const roofW = JIP.W + 3.0;
+    const roofD = JIP.D + 3.6;
+    const ang = 0.33;                       /* 물매 */
+    const run = roofD / 2;
+    const rise = run * Math.tan(ang);
+    const ridgeY = eaveY + rise + 0.1;
+    /* 도리: 기둥 머리를 잇는 가로재 */
+    add(jip, GEO.box, WOODD, [0, eaveY, 0], [JIP.W + 1.6, 0.2, JIP.D + 1.6]);
+    /* 서까래: 앞뒤 처마 밑으로만 (옆으로 튀어나오지 않게) */
+    const raf = [];
+    for (let i = 0; i < 15; i++) {
+      const x = -roofW / 2 + 0.7 + i * ((roofW - 1.4) / 14);
+      raf.push({ p: [x, eaveY - 0.1, JIP.D / 2 + 0.9], s: [0.085, 0.085, 1.8], c: 0x6b4c35 });
+      raf.push({ p: [x, eaveY - 0.1, -JIP.D / 2 - 0.9], s: [0.085, 0.085, 1.8], c: 0x6b4c35 });
+    }
+    instMesh(jip, GEO.box, raf);
+    /* 두 물매 (앞·뒤) */
+    [-1, 1].forEach((dir) => {
+      const slopeLen = run / Math.cos(ang) + 0.12;
+      const g2 = new THREE.Group();
+      g2.position.set(0, ridgeY, 0);
+      g2.rotation.x = dir * ang;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(roofW, 0.26, slopeLen), TILE);
+      m.position.set(0, 0, dir * (run / 2));
+      g2.add(m);
+      /* 처마 끝 마감선 */
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(roofW, 0.14, 0.2), mat(0x39434c));
+      edge.position.set(0, -0.12, dir * (run / 2 + slopeLen / 2 - 0.12));
+      g2.add(edge);
+      jip.add(g2);
+      /* 처마 끝 살짝 들린 귀 — 네 귀퉁이 */
+      [-1, 1].forEach((sx) => {
+        const ear = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.36), mat(0x3a444d));
+        ear.position.set(sx * (roofW / 2 - 0.55), eaveY + 0.16, dir * (run - 0.5));
+        ear.rotation.z = sx * 0.24;
+        ear.rotation.x = -dir * 0.1;
+        jip.add(ear);
+      });
+    });
+    /* 용마루 + 마루 끝 장식 */
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(roofW + 0.3, 0.3, 0.5), mat(0x3a444d));
+    ridge.position.set(0, ridgeY + 0.02, 0);
+    jip.add(ridge);
+    [-1, 1].forEach((sx) => {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 0.62), mat(0x33404a));
+      cap.position.set(sx * (roofW / 2 + 0.12), ridgeY + 0.12, 0);
+      jip.add(cap);
+    });
+    /* 박공: 옆에서 지붕 속이 비지 않게 삼각 벽 */
+    [-1, 1].forEach((sx) => {
+      const zR = run - 0.15;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -zR, 0, 0, zR, 0, rise + 0.08, 0], 3));
+      geo.computeVertexNormals();
+      const tri = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0x8a6c4d, side: THREE.DoubleSide }));
+      tri.position.set(sx * (JIP.W / 2 - 0.05), eaveY, 0);
+      jip.add(tri);
+    });
+
+    /* 문 앞 계단 */
+    for (let i = 0; i < 3; i++) {
+      add(jip, GEO.box, 0xb3b0a4, [0, 0.06 + i * 0.14, JIP.D / 2 + 0.75 + i * 0.42], [3.0 - i * 0.24, 0.14, 0.5]);
+    }
+    /* 문 좌우 청사초롱 두 개 */
+    const chorongJip = [];
+    [-1, 1].forEach((s) => {
+      const cg = sajuCheongsachorong(s * (doorW / 2 + 0.75), 0, JIP.D / 2 + 0.35, 1.0);
+      cg.position.y = 0.5 + wallH - 0.55;
+      jip.add(cg);
+      chorongJip.push(cg);
+    });
+    /* 문에 붙은 부적 */
+    const bujeok = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.9),
+      new THREE.MeshBasicMaterial({ map: sajuBujeokTexture(), transparent: true }));
+    bujeok.position.set(-doorW / 2 - 0.32, 1.75, JIP.D / 2 + 0.14);
+    jip.add(bujeok);
+
+    /* 문을 두드리는 자리 (누르면 걸어가 사주가 열린다) */
+    const doorHit = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.6, 1.2), new THREE.MeshBasicMaterial({ visible: false }));
+    doorHit.position.set(0, 1.4, JIP.D / 2 + 0.4);
+    doorHit.userData.sajuDoor = true;
+    jip.add(doorHit);
+    clickables.push({ mesh: doorHit, action: 'sajuDoor' });
+
+    /* 점집 벽 충돌 */
+    const jw = (lx, lz) => [SAJU.cx + JIP.x + lx, SAJU.cz + JIP.z + lz];
+    const jseg = (ax, az, bx, bz) => { const a = jw(ax, az), b = jw(bx, bz); walls.push([a[0], a[1], b[0], b[1]]); };
+    const hw = JIP.W / 2, hd = JIP.D / 2;
+    jseg(-hw, -hd, hw, -hd); jseg(-hw, -hd, -hw, hd); jseg(hw, -hd, hw, hd);
+    jseg(-hw, hd, -doorW / 2, hd); jseg(doorW / 2, hd, hw, hd);
+
+    sajuSight('jip', '한옥 점집', JIP.x, JIP.z + JIP.D / 2 + 1.6, 3.4,
+      '문을 두드리면 사주를 볼 수 있어요.');
+
+    /* ── 십이지 석상 12개 — 둘레길에 8.2m(≈13걸음)마다 ── */
+    const statueHits = [];
+    for (let i = 0; i < 12; i++) {
+      const ang = (15 + i * 30) * Math.PI / 180;
+      const sx = Math.sin(ang) * SAJU.ringR;
+      const sz = Math.cos(ang) * SAJU.ringR;
+      SAJU.statues.push({ x: sx, z: sz });
+      const sg = new THREE.Group();
+      sg.position.set(SAJU.cx + sx, SURF, SAJU.cz + sz);
+      sg.rotation.y = Math.atan2(-sx, -sz);      /* 안쪽(섬 가운데)을 바라본다 */
+      scene.add(sg);
+      /* 받침돌 */
+      const ped = roundedBox(1.72, 0.78, 1.72, 0.09, 0x8a887e);
+      ped.position.y = 0.36; ped.castShadow = false; ped.receiveShadow = false;
+      sg.add(ped);
+      const ped2 = roundedBox(1.5, 0.12, 1.5, 0.04, 0x9a988d);
+      ped2.position.y = 0.82; sg.add(ped2);
+      /* 동물 */
+      const body = new THREE.Group();
+      body.position.y = 0.86;
+      body.scale.setScalar(1.26);
+      sajuStatueBody(i, body);
+      sg.add(body);
+      /* 이름판 (안쪽을 향해) */
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.42),
+        new THREE.MeshBasicMaterial({ map: sajuPlateTexture(ZODIAC[i].name, ZODIAC[i].han) }));
+      plate.position.set(0, 0.52, 0.88);
+      sg.add(plate);
+      softShadow(sg, 0, 0.02, 0, 2.4, 2.4, 0.24);
+
+      /* 누르는 자리 */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.0, 1.9), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.y = 1.5;
+      hit.userData.sajuStatue = i;
+      sg.add(hit);
+      clickables.push({ mesh: hit, action: 'sajuStatue' + i });
+      statueHits.push(hit);
+
+      /* 받침돌 충돌 */
+      const seg = (ax, az, bx, bz) => walls.push([SAJU.cx + sx + ax, SAJU.cz + sz + az, SAJU.cx + sx + bx, SAJU.cz + sz + bz]);
+      const s2 = 0.78;
+      seg(-s2, -s2, s2, -s2); seg(-s2, -s2, -s2, s2); seg(s2, -s2, s2, s2); seg(-s2, s2, s2, s2);
+
+      sajuSight('statue' + i, ZODIAC[i].name + ' 석상', sx, sz, 2.9,
+        ZODIAC[i].icon + ' ' + ZODIAC[i].name + '띠 — 눌러서 오늘의 한마디를 들어 보세요.');
+    }
+    SAJU.nodes.statues = statueHits;
+
+    /* ── 연못에 비친 달 ── */
+    (function pond() {
+      const px = -10.2, pz = 3.6, R = 3.3;
+      const g = new THREE.Group();
+      g.position.set(px, SURF, pz);
+      G.add(g);
+      const water = new THREE.Mesh(new THREE.CircleGeometry(R, 40),
+        new THREE.MeshLambertMaterial({ color: 0x274a63 }));
+      water.rotation.x = -Math.PI / 2; water.position.y = 0.03;
+      g.add(water);
+      /* 돌 테두리 */
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * 6.283;
+        const rk = new THREE.Mesh(new THREE.SphereGeometry(0.26 + (i % 3) * 0.05, 10, 7), STONE);
+        rk.scale.set(1.2, 0.55, 1.0);
+        rk.position.set(Math.cos(a) * (R + 0.12), 0.07, Math.sin(a) * (R + 0.12));
+        g.add(rk);
+      }
+      /* 물에 비친 달 — 물 위에 떠 있는 둥근 빛 */
+      const refl = glowSprite(g, 0.4, 0.06, -0.3, 3.4, 0xfff0c4, 0.55);
+      refl.material.blending = THREE.AdditiveBlending;
+      SAJU.nodes.pondMoon = refl;
+      /* 잔물결 고리 두 겹 */
+      const ripple1 = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.82, 32),
+        new THREE.MeshBasicMaterial({ color: 0xdfeffa, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+      ripple1.rotation.x = -Math.PI / 2; ripple1.position.set(0.4, 0.05, -0.3);
+      g.add(ripple1);
+      const ripple2 = ripple1.clone(); ripple2.scale.setScalar(1.6); ripple2.position.set(-0.6, 0.05, 0.4);
+      g.add(ripple2);
+      SAJU.nodes.ripples = [ripple1, ripple2];
+      /* 수련잎 */
+      for (let i = 0; i < 5; i++) {
+        const a = i * 1.44 + 0.4;
+        const pad = new THREE.Mesh(new THREE.CircleGeometry(0.3 + (i % 2) * 0.08, 16), mat(0x6f8f5e));
+        pad.rotation.x = -Math.PI / 2;
+        pad.position.set(Math.cos(a) * R * 0.55, 0.045, Math.sin(a) * R * 0.55);
+        g.add(pad);
+      }
+      const lotus = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(0xe6b3ad));
+      lotus.scale.set(1, 0.7, 1); lotus.position.set(R * 0.32, 0.09, R * 0.3);
+      g.add(lotus);
+      softShadow(g, 0, 0.015, 0, R * 2.6, R * 2.6, 0.2);
+      /* 못에 빠지지 않게 */
+      const seg = (ax, az, bx, bz) => walls.push([SAJU.cx + px + ax, SAJU.cz + pz + az, SAJU.cx + px + bx, SAJU.cz + pz + bz]);
+      for (let i = 0; i < 8; i++) {
+        const a1 = (i / 8) * 6.283, a2 = ((i + 1) / 8) * 6.283;
+        seg(Math.cos(a1) * R, Math.sin(a1) * R, Math.cos(a2) * R, Math.sin(a2) * R);
+      }
+      SAJU.nodes.pond = g;
+      sajuSight('pond', '연못에 비친 달', px, pz, R + 1.4,
+        '🌙 물 위에 달이 하나 더 떠 있어요.');
+    })();
+
+    /* ── 팔괘·음양 문양 돌 (마당 가운데) ── */
+    (function taegeuk() {
+      const g = new THREE.Group();
+      g.position.set(0, SURF, 3.2);
+      G.add(g);
+      add(g, GEO.cylLow, 0x7e7b72, [0, 0.12, 0], [2.5, 0.24, 2.5]);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(2.2, 48),
+        new THREE.MeshBasicMaterial({ map: sajuTaegeukTexture() }));
+      face.rotation.x = -Math.PI / 2; face.position.y = 0.25;
+      g.add(face);
+      /* 돌 하나는 살짝 기울여 세워 둔다 (가까이서 보는 맛) */
+      const lean = new THREE.Mesh(new THREE.CircleGeometry(1.0, 40),
+        new THREE.MeshBasicMaterial({ map: sajuTaegeukTexture() }));
+      lean.position.set(2.9, 1.0, -0.4);
+      lean.rotation.y = -0.5; lean.rotation.x = -0.12;
+      g.add(lean);
+      add(g, GEO.cylLow, 0x8b887e, [2.9, 0.5, -0.55], [1.15, 1.0, 0.3]);
+      sajuSight('taegeuk', '팔괘·음양 돌', 0, 3.2, 3.0,
+        '☯ 팔괘와 태극이 새겨진 돌 — 조용히 서서 한 번 돌아보세요.');
+    })();
+
+    /* ── 향로와 피어오르는 향 연기 ── */
+    (function incense() {
+      const g = new THREE.Group();
+      g.position.set(6.4, SURF, 2.0);
+      G.add(g);
+      /* 세 발 향로 */
+      const bronze = mat(0x6d5a3e);
+      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.34, 0.42, 18), bronze);
+      bowl.position.y = 0.72; g.add(bowl);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.05, 8, 20), bronze);
+      rim.rotation.x = Math.PI / 2; rim.position.y = 0.93; g.add(rim);
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * 6.283 + 0.4;
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.72, 8), bronze);
+        leg.position.set(Math.cos(a) * 0.34, 0.36, Math.sin(a) * 0.34);
+        g.add(leg);
+      }
+      /* 향 세 개 */
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * 6.283;
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 6), mat(0x8a6a52));
+        stick.position.set(Math.cos(a) * 0.16, 1.12, Math.sin(a) * 0.16);
+        stick.rotation.z = Math.cos(a) * 0.14; stick.rotation.x = -Math.sin(a) * 0.14;
+        g.add(stick);
+        const tip = glowSprite(g, Math.cos(a) * 0.18, 1.33, Math.sin(a) * 0.18, 0.3, 0xff9a55, 0.7);
+        tip.userData.base = 0.7;
+      }
+      /* 연기: 가느다란 세 줄기 */
+      const puffs = [];
+      for (let i = 0; i < 7; i++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: smokeTexture(), color: 0xdfe6ea, transparent: true, opacity: 0.18, depthWrite: false
+        }));
+        sp.position.set(6.4, 1.4, 2.0);
+        G.add(sp);
+        puffs.push({ s: sp, off: i / 7, sx: (i % 3 - 1) * 0.05 });
+      }
+      SAJU.nodes.incenseSmoke = { puffs: puffs, base: [6.4, 1.4, 2.0] };
+      sajuSight('incense', '향로', 6.4, 2.0, 1.8,
+        '🕯️ 향 연기가 하늘로 가늘게 올라가요.');
+    })();
+
+    /* ── 부적이 걸린 고목나무 ── */
+    (function deadTree() {
+      const g = new THREE.Group();
+      const tx = -13.6, tz = -5.8;
+      g.position.set(tx, SURF, tz);
+      G.add(g);
+      const bark = mat(0x5b4a3c);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.42, 3.4, 10), bark);
+      trunk.position.y = 1.7; g.add(trunk);
+      const branch = (x, y, z, rx, rz, len, r) => {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.25, len, 8), bark);
+        b.position.set(x, y, z); b.rotation.set(rx, 0, rz); g.add(b);
+      };
+      branch(0.55, 2.9, 0.1, 0, -0.9, 1.7, 0.12);
+      branch(-0.5, 3.2, -0.1, 0.2, 0.85, 1.6, 0.11);
+      branch(0.15, 3.4, 0.5, -0.7, 0.1, 1.3, 0.09);
+      branch(-0.2, 2.6, -0.5, 0.8, 0.2, 1.2, 0.08);
+      /* 걸린 부적들 */
+      SAJU.nodes.talismans = [];
+      const spots = [[-1.05, 3.5, -0.2, 0.3], [-0.9, 3.05, 0.35, -0.2], [1.15, 3.35, 0.15, 0.25], [0.55, 3.9, -0.35, -0.15]];
+      spots.forEach((s, i) => {
+        const tg = new THREE.Group();
+        tg.position.set(s[0], s[1], s[2]);
+        const th = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.62),
+          new THREE.MeshBasicMaterial({ map: sajuBujeokTexture(), transparent: true, side: THREE.DoubleSide }));
+        th.position.y = -0.32; tg.add(th);
+        const str = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.2, 4), mat(0x6b5a48));
+        str.position.y = -0.06; tg.add(str);
+        g.add(tg);
+        SAJU.nodes.talismans.push(tg);
+      });
+      softShadow(g, 0, 0.02, 0, 3.0, 3.0, 0.22);
+      sajuSight('tree', '부적이 걸린 고목', tx, tz, 2.4,
+        '🧧 바람에 부적이 사락사락 — 오늘의 액운은 여기 두고 가요.');
+    })();
+
+    /* ── 청사초롱 네 개: 둘레길 안쪽에 하나씩 ── */
+    function sajuCheongsachorong(x, y, z, s) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.scale.setScalar(s);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.55, 8), mat(0x5a4433));
+      pole.position.y = 0.78; g.add(pole);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.06), mat(0x5a4433));
+      arm.position.set(0.2, 1.55, 0); g.add(arm);
+      const lan = new THREE.Group();
+      lan.position.set(0.42, 1.2, 0);
+      /* 푸른 사(紗) 몸통 + 붉은 위아래 */
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.4, 14), mat(0x2f6fab));
+      lan.add(body);
+      const capT = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.12, 14), mat(0xb5432f));
+      capT.position.y = 0.26; lan.add(capT);
+      const capB = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.12, 14), mat(0xb5432f));
+      capB.position.y = -0.26; capB.rotation.x = Math.PI; lan.add(capB);
+      const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 6), mat(0xd0693f));
+      tassel.position.y = -0.44; lan.add(tassel);
+      const glow = glowSprite(lan, 0, 0, 0, 1.5, 0xffd48a, 0.0);
+      lan.userData.glow = glow;
+      g.add(lan);
+      SAJU.nodes.chorongs = SAJU.nodes.chorongs || [];
+      SAJU.nodes.chorongs.push(lan);
+      return g;
+    }
+    [[3.6, 9.2], [-4.4, 9.6], [10.4, -6.2], [-10.6, -6.4]].forEach((c) => {
+      const cg = sajuCheongsachorong(c[0], SURF, c[1], 1.15);
+      G.add(cg);
+      add(G, GEO.cylLow, 0x7e7b72, [c[0], SURF + 0.06, c[1]], [0.5, 0.12, 0.5]);
+    });
+
+    /* ── 석등 두 개: 남쪽 길 양옆 ── */
+    const stoneLamps = [];
+    [[-3.6, 12.6], [3.6, 12.6]].forEach((c) => {
+      const g = new THREE.Group();
+      g.position.set(c[0], SURF, c[1]);
+      G.add(g);
+      add(g, GEO.cylLow, 0x8f8c82, [0, 0.1, 0], [0.56, 0.2, 0.56]);
+      add(g, GEO.cylLow, 0x9b988d, [0, 0.5, 0], [0.16, 0.7, 0.16]);
+      add(g, GEO.box, 0x9b988d, [0, 0.92, 0], [0.62, 0.12, 0.62]);
+      /* 불 밝히는 방: 네 기둥 + 한지 창 */
+      [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]].forEach((q) => {
+        add(g, GEO.box, 0x8f8c82, [q[0], 1.16, q[1]], [0.06, 0.4, 0.06]);
+      });
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.42), mat(0xf3e2b6));
+      pane.position.y = 1.16; g.add(pane);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.34, 4), mat(0x6d7a72));
+      cap.position.y = 1.5; cap.rotation.y = Math.PI / 4; g.add(cap);
+      add(g, GEO.sphLow, 0x8f8c82, [0, 1.72, 0], [0.09, 0.09, 0.09]);
+      const gl = glowSprite(g, 0, 1.16, 0, 1.5, 0xffcf87, 0.0);
+      g.userData.glow = gl;
+      stoneLamps.push(g);
+      softShadow(g, 0, 0.02, 0, 1.5, 1.5, 0.2);
+    });
+    SAJU.nodes.stoneLamps = stoneLamps;
+
+    /* ── 사주 소품 진열대: 주운 소품이 하나씩 놓인다 ── */
+    (function shelf() {
+      const g = new THREE.Group();
+      g.position.set(6.0, SURF, 7.6);
+      g.rotation.y = -0.5;
+      G.add(g);
+      add(g, GEO.box, 0x6d4a33, [0, 0.36, 0], [3.0, 0.16, 1.0]);
+      [[-1.3, -0.42], [1.3, -0.42], [-1.3, 0.42], [1.3, 0.42]].forEach((c) => {
+        add(g, GEO.box, 0x553a29, [c[0], 0.18, c[1]], [0.1, 0.36, 0.1]);
+      });
+      add(g, GEO.box, 0x7a563c, [0, 0.1, 0], [3.0, 0.2, 1.0]);
+      /* 세 자리 — 주운 소품만 실제로 보인다 */
+      SAJU_ITEMS.forEach((it, i) => {
+        const px = -1.0 + i * 1.0;
+        const pad = new THREE.Group();
+        pad.position.set(px, 0.46, 0);
+        g.add(pad);
+        const ghost = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.1, 14),
+          new THREE.MeshBasicMaterial({ color: 0x4a473f, transparent: true, opacity: 0.5 }));
+        pad.add(ghost);
+        const obj = sajuItemMesh(it.id);
+        obj.position.y = 0.04;
+        pad.add(obj);
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.9, 0.62), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.35;
+        hit.userData.sajuItem = it.id;
+        pad.add(hit);
+        clickables.push({ mesh: hit, action: 'sajuItem:' + it.id });
+        SAJU.itemMeshes[it.id] = { pad: pad, obj: obj, ghost: ghost, hit: hit };
+      });
+      softShadow(g, 0, 0.02, 0, 3.6, 1.8, 0.24);
+      sajuSight('shelf', '사주 소품 진열대', 6.0, 7.6, 2.2,
+        '📿 부적·복주머니·청사초롱 — 주운 소품이 여기 놓여요.');
+    })();
+
+    /* ── 사주 소품 세 가지가 섬 안에 놓여 있다 (누르면 주워요) ── */
+    (function itemSpots() {
+      const spots = [
+        { id: 'bujeok', x: -12.0, z: -4.6, y: 2.55, tree: true },
+        { id: 'bokjumeoni', x: -7.4, z: 6.4, y: 0.42 },
+        { id: 'cheongsachorong', x: 2.4, z: 16.6, y: 0.44 }
+      ];
+      spots.forEach((sp) => {
+        const it = SAJU_ITEMS.find((x) => x.id === sp.id);
+        const g = new THREE.Group();
+        g.position.set(sp.x, SURF, sp.z);
+        G.add(g);
+        if (!sp.tree) {
+          add(g, GEO.cylLow, 0x8b887e, [0, 0.14, 0], [0.62, 0.28, 0.62]);
+          add(g, GEO.cylLow, 0x9a978c, [0, 0.3, 0], [0.5, 0.08, 0.5]);
+        }
+        const obj = sajuItemMesh(it.id);
+        obj.position.y = sp.tree ? (sp.y - SURF) : 0.34;
+        obj.scale.setScalar(1.3);
+        g.add(obj);
+        const halo = glowSprite(g, 0, sp.tree ? (sp.y - SURF) : 0.5, 0, 1.5, 0xffd48a, 0.0);
+        halo.material.blending = THREE.AdditiveBlending;
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(sp.tree ? 0.9 : 0.8, sp.tree ? 1.1 : 0.9, 0.8),
+          new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = sp.tree ? (sp.y - SURF) : 0.45;
+        hit.userData.sajuItem = it.id;
+        g.add(hit);
+        clickables.push({ mesh: hit, action: 'sajuItem:' + it.id });
+        SAJU.itemSpots[it.id] = { x: sp.x, z: sp.z, grp: g, halo: halo, obj: obj };
+        if (!sp.tree) softShadow(g, 0, 0.02, 0, 1.6, 1.6, 0.2);
+      });
+    })();
+
+    /* ── 섬 둘레의 소나무·바위 (볼거리 사이를 채우는 풍경) ── */
+    const pines = [], rocks = [];
+    for (let i = 0; i < 26; i++) {
+      const a = (i / 26) * 6.283 + 0.15;
+      const r = 19.6 + (i % 3) * 0.8;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (z > 15 &&Math.abs(x) < 4) continue;      /* 남쪽 진입로는 비운다 */
+      if (i % 3 === 0) {
+        rocks.push({ p: [x, SURF + 0.12, z], s: [0.7 + (i % 2) * 0.3, 0.5, 0.7], c: 0x8b887e });
+      } else {
+        pines.push({ x: x, z: z, s: 0.8 + (i % 4) * 0.12 });
+      }
+    }
+    pines.forEach((p) => {
+      const pg = new THREE.Group();
+      pg.position.set(p.x, SURF, p.z);
+      pg.scale.setScalar(p.s);
+      add(pg, GEO.cylLow, 0x6b4a36, [0, 0.9, 0], [0.17, 1.8, 0.17]);
+      add(pg, GEO.cone, 0x4f6b46, [0, 2.0, 0], [1.0, 0.9, 1.0]);
+      add(pg, GEO.cone, 0x5b7a4f, [0, 2.65, 0], [0.8, 0.8, 0.8]);
+      add(pg, GEO.cone, 0x67875a, [0, 3.2, 0], [0.55, 0.7, 0.55]);
+      softShadow(pg, 0, 0.02, 0, 2.0, 2.0, 0.18);
+      G.add(pg);
+    });
+    instMesh(G, GEO.sphLow, rocks);
+
+    /* 바위 몇 개는 물가에 */
+    const seaRocks = [];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * 6.283 + 0.5;
+      seaRocks.push({ p: [Math.cos(a) * 26.4, 0.5, Math.sin(a) * 26.4], s: [1.2 + (i % 3) * 0.4, 0.8, 1.2], c: 0x6f6c63 });
+    }
+    instMesh(G, GEO.sphLow, seaRocks);
+
+    /* ── 하늘: 보름달과 별 ── */
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(3.4, 24, 18),
+      new THREE.MeshBasicMaterial({ color: 0xfff4d2, transparent: true, opacity: 0 }));
+    moon.position.set(-26, 30, -64);
+    G.add(moon);
+    const moonHalo = glowSprite(G, -26, 30, -64, 34, 0xffe9b8, 0.35);
+    moonHalo.material.blending = THREE.AdditiveBlending;
+    SAJU.nodes.moon = moon; SAJU.nodes.moonHalo = moonHalo;
+    /* 별 240개 — 밤에만 은은히 (낮에는 보이지 않게 tick 에서 조절) */
+    const starPos = [];
+    for (let i = 0; i < 240; i++) {
+      const a = Math.random() * 6.283, e = 0.18 + Math.random() * 0.9;
+      const R = 120 + Math.random() * 60;
+      starPos.push(Math.cos(a) * Math.cos(e) * R, Math.sin(e) * R, Math.sin(a) * Math.cos(e) * R);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xf4f0dc, size: 1.4, transparent: true, opacity: 0, depthWrite: false });
+    const stars = new THREE.Points(starGeo, starMat);
+    G.add(stars);
+    SAJU.nodes.stars = stars;
+
+    /* ── 문 근처 따뜻한 등불 두 개 (점집 앞을 밝힌다) ── */
+    const doorLight = new THREE.PointLight(0xffc98a, 0.9, 16, 1.2);
+    doorLight.position.set(SAJU.cx, GROUND + 2.0, SAJU.cz + JIP.z + JIP.D / 2 + 1.2);
+    scene.add(doorLight);
+    SAJU.nodes.doorLight = doorLight;
+    const yardLight = new THREE.PointLight(0xffd7a0, 0.55, 15, 1.4);
+    yardLight.position.set(SAJU.cx, GROUND + 2.2, SAJU.cz + 3.2);
+    scene.add(yardLight);
+    SAJU.nodes.yardLight = yardLight;
+
+    /* ── 기록: 사주 섬에 왔다는 사실부터 save v2 에 남긴다 ── */
+    sajuMarkVisit();
+    sajuApplyCollected();
+    sajuPaintHud();
+
+    /* 미라러쉬 섬·방·새 땅은 안개 밖이라 보이지 않는다 — 폰 성능을 위해 아예 그리지 않는다 */
+    try {
+      if (island) island.visible = false;
+      Object.keys(roomObjs).forEach((k) => { const o = roomObjs[k]; if (o && o.group) o.group.visible = false; });
+      if (islet) islet.visible = false;
+      if (dexWorld) dexWorld.visible = false;
+      ZONES.forEach((z) => { if (z.group) z.group.visible = false; });
+    } catch (err) { /* 하나를 못 숨겨도 사주 섬은 그대로 뜬다 */ }
+
+    /* ── 입장 위치: 남쪽 길에서 점집을 바라보고 선다 ── */
+    player.pos.set(SAJU.cx, 0, SAJU.cz + 11.5);
+    player.yaw = Math.PI;
+    player.camYaw = 0;
+    player.camPitch = 0.2;
+    camera.position.set(player.pos.x, GROUND + 2.0 + 0.2 * 12, player.pos.z + 12 * 0.98);
+    camera.lookAt(player.pos.x, GROUND + 1.25, player.pos.z - 7.5);
+    sajuEnterUi();
+  }
+
+  /* 사주 소품 하나의 3D 모양 */
+  function sajuItemMesh(id) {
+    const g = new THREE.Group();
+    if (id === 'bujeok') {
+      const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.66),
+        new THREE.MeshBasicMaterial({ map: sajuBujeokTexture(), transparent: true, side: THREE.DoubleSide }));
+      paper.position.y = 0.34; g.add(paper);
+      const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6), mat(0x6b5a48));
+      stick.position.set(0.2, 0.34, 0); g.add(stick);
+    } else if (id === 'bokjumeoni') {
+      const bag = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), mat(0xc4574c));
+      bag.scale.set(1, 0.92, 0.82); bag.position.y = 0.22; g.add(bag);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 6, 14), mat(0xe0c07a));
+      band.rotation.x = Math.PI / 2; band.position.y = 0.36; g.add(band);
+      const tie = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.03, 0.2, 6), mat(0xe0c07a));
+      tie.position.y = 0.48; g.add(tie);
+    } else {
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.32, 14), mat(0x2f6fab));
+      body.position.y = 0.22; g.add(body);
+      const t = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.1, 14), mat(0xb5432f));
+      t.position.y = 0.42; g.add(t);
+      const b = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.1, 14), mat(0xb5432f));
+      b.position.y = 0.02; b.rotation.x = Math.PI; g.add(b);
+      const glow = glowSprite(g, 0, 0.24, 0, 0.9, 0xffd48a, 0.5);
+      g.userData.glow = glow;
+    }
+    return g;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     사주 섬 — 화면(안내판·띠 카드·점집 창)과 걷기·만남
+     ══════════════════════════════════════════════════════════════════ */
+  function sajuPaintHud() {
+    const st = SAJU.state;
+    const total = SAJU.sights.length;
+    const done = SAJU.sights.filter((s) => st.sights.indexOf(s.id) >= 0).length;
+    const c = document.getElementById('sajuCount');
+    if (c) c.textContent = '볼거리';
+    const fill = document.getElementById('sajuGaugeFill');
+    if (fill) fill.style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    const g = document.getElementById('sajuGauge');
+    if (g) g.setAttribute('aria-label', '볼거리 ' + done + '곳 중 ' + total + '곳');
+    const ic = document.getElementById('sajuItemCount');
+    if (ic) {
+      /* 숫자 대신 점으로 (● 주움 · ○ 아직) */
+      ic.textContent = '사주 소품 ' + '●'.repeat(st.items.length) + '○'.repeat(Math.max(0, SAJU_ITEMS.length - st.items.length));
+    }
+  }
+
+  function sajuMarkVisit() {
+    const st = SAJU.state;
+    st.visits = (st.visits | 0) + 1;
+    st.visitedAt = new Date().toISOString();
+    try { writeSave(); } catch (err) { /* 저장이 안 되어도 화면은 그대로 */ }
+    try {
+      if (typeof gtag === 'function') gtag('event', 'saju_island_enter', {
+        visits: st.visits, items: st.items.length, sights: st.sights.length, surface: 'island-rooms'
+      });
+    } catch (err) { /* 통계를 못 보내도 화면은 그대로 */ }
+  }
+
+  function sajuDiscover(s, quiet) {
+    if (!s) return;
+    const st = SAJU.state;
+    if (st.sights.indexOf(s.id) >= 0) return;
+    st.sights.push(s.id);
+    try { writeSave(); } catch (err) { /* 무시 */ }
+    sajuPaintHud();
+    if (!quiet) showToast('볼거리 · ' + s.name + (s.line ? ' — ' + s.line : ''));
+  }
+
+  function sajuApplyCollected() {
+    const st = SAJU.state;
+    SAJU_ITEMS.forEach((it) => {
+      const has = st.items.indexOf(it.id) >= 0;
+      /* 섬 안에 놓인 소품: 주우면 사라진다 */
+      const world = SAJU.itemSpots && SAJU.itemSpots[it.id];
+      if (world && world.grp) world.grp.visible = !has;
+      /* 진열대: 주운 소품만 놓인다 */
+      const m = SAJU.itemMeshes[it.id];
+      if (m) { m.obj.visible = has; m.ghost.visible = !has; }
+    });
+  }
+
+  /* 띠 카드 — 누르거나 다가가면 그 띠의 오늘 한마디 */
+  function showZodiacCard(i, quiet) {
+    const z = ZODIAC[i];
+    const card = document.getElementById('sajuCard');
+    if (!card) return;
+    const ico = document.getElementById('scIcon');
+    const nm = document.getElementById('scName');
+    const ln = document.getElementById('scLine');
+    const mt = document.getElementById('scMeta');
+    if (ico) ico.textContent = z.icon;
+    if (nm) nm.textContent = z.name + '띠 · ' + z.han;
+    if (ln) ln.textContent = zodiacLine(i);
+    if (mt) mt.textContent = '재미로 보는 오늘의 한마디예요 · 날마다 바뀌어요';
+    const stat = document.getElementById('scStatue');
+    if (stat) stat.textContent = '';
+    card.dataset.statue = String(i);
+    card.classList.add('on');
+    SAJU.seenStatue[i] = SAJU.t;
+    clearTimeout(SAJU.cardTimer);
+    SAJU.cardTimer = setTimeout(hideZodiacCard, 13000);
+    sajuDiscover(SAJU.sights.find((s) => s.id === 'statue' + i), true);
+    if (!quiet) {
+      try { if (typeof gtag === 'function') gtag('event', 'saju_statue_tap', { zodiac: z.name, surface: 'saju-island' }); } catch (err) { /* 무시 */ }
+    }
+  }
+  function hideZodiacCard() {
+    const card = document.getElementById('sajuCard');
+    if (card) card.classList.remove('on');
+    clearTimeout(SAJU.cardTimer);
+  }
+
+  /* 사주 소품 카드 */
+  function showItemCard(it, justGot) {
+    const card = document.getElementById('sajuCard');
+    if (!card) return;
+    const ico = document.getElementById('scIcon');
+    const nm = document.getElementById('scName');
+    const ln = document.getElementById('scLine');
+    const mt = document.getElementById('scMeta');
+    if (ico) ico.textContent = it.icon;
+    if (nm) nm.textContent = it.name + (justGot ? ' — 받았어요!' : '');
+    if (ln) ln.textContent = it.desc;
+    if (mt) mt.textContent = '주운 소품은 이 기기에 저장돼요 — 순례 기록에 남아요';
+    card.dataset.statue = 'item:' + it.id;
+    card.classList.add('on');
+    clearTimeout(SAJU.cardTimer);
+    SAJU.cardTimer = setTimeout(hideZodiacCard, 11000);
+  }
+
+  function sajuCollect(id) {
+    const it = SAJU_ITEMS.find((x) => x.id === id);
+    if (!it) return;
+    const st = SAJU.state;
+    if (st.items.indexOf(id) >= 0) { showItemCard(it); return; }
+    st.items.push(id);
+    try { writeSave(); } catch (err) { /* 무시 */ }
+    sajuApplyCollected();
+    sajuPaintHud();
+    showItemCard(it, true);
+    sajuDiscover(SAJU.sights.find((s) => s.id === 'shelf'), true);
+    try { if (typeof gtag === 'function') gtag('event', 'saju_item_get', { item: id, count: st.items.length, surface: 'saju-island' }); } catch (err) { /* 무시 */ }
+  }
+
+  /* 소품 목록 창 */
+  function sajuToggleItems(force) {
+    const p = document.getElementById('sajuItems');
+    if (!p) return;
+    const on = force === undefined ? !p.classList.contains('on') : !!force;
+    p.classList.toggle('on', on);
+    if (!on) return;
+    const list = document.getElementById('sajuItemList');
+    if (!list) return;
+    list.innerHTML = '';
+    SAJU_ITEMS.forEach((it) => {
+      const has = SAJU.state.items.indexOf(it.id) >= 0;
+      const li = document.createElement('li');
+      li.className = has ? 'got' : '';
+      const ic = document.createElement('i'); ic.textContent = has ? it.icon : '·';
+      const tx = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = it.name + (has ? ' ✓' : ' · 아직');
+      const s = document.createElement('small'); s.textContent = has ? it.desc : '섬 안에서 눌러 주우면 여기에 담겨요.';
+      tx.appendChild(b); tx.appendChild(s);
+      li.appendChild(ic); li.appendChild(tx);
+      list.appendChild(li);
+    });
+    const note = document.getElementById('sajuItemNote');
+    if (note) note.textContent = '하나만 주워도 25섬 순례의 사주 섬 조건이 채워져요.';
+  }
+
+  /* 점집: 문을 두드리면 /saju/ 가 창으로 열린다 */
+  function openSajuSheet() {
+    const sheet = document.getElementById('sajuSheet');
+    if (!sheet) return;
+    const host = document.getElementById('sajuFrameHost');
+    if (host && !host.firstChild) {
+      const ifr = document.createElement('iframe');
+      ifr.src = '../saju/?from=saju-island';
+      ifr.title = '사주팔자 · 만세력';
+      ifr.loading = 'lazy';
+      ifr.setAttribute('allow', 'clipboard-write');
+      host.appendChild(ifr);
+    }
+    sheet.hidden = false;
+    requestAnimationFrame(() => sheet.classList.add('on'));
+    const x = document.getElementById('sajuSheetClose');
+    if (x) x.focus?.();
+    hideZodiacCard();
+    try { if (typeof gtag === 'function') gtag('event', 'saju_reading_open', { surface: 'saju-island' }); } catch (err) { /* 무시 */ }
+  }
+  function closeSajuSheet() {
+    const sheet = document.getElementById('sajuSheet');
+    if (!sheet) return;
+    sheet.classList.remove('on');
+    setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 200);
+  }
+
+  function sajuWalkToDoor() {
+    const p = collide(SAJU.cx, SAJU.cz + SAJU.doorZ + 0.4);
+    if (Math.hypot(p[0] - player.pos.x, p[1] - player.pos.z) < 0.8) { openSajuSheet(); return; }
+    auto = { pts: [[p[0], p[1]]], i: 0, arrive: () => openSajuSheet() };
+    hideHint();
+  }
+
+  function sajuWalkToStatue(i) {
+    const s = SAJU.statues[i];
+    if (!s) return;
+    const d = Math.hypot(s.x, s.z) || 1;
+    const tx = s.x - (s.x / d) * 2.2, tz = s.z - (s.z / d) * 2.2;
+    const p = collide(SAJU.cx + tx, SAJU.cz + tz);
+    if (Math.hypot(p[0] - player.pos.x, p[1] - player.pos.z) < 0.7) { showZodiacCard(i); return; }
+    auto = { pts: [[p[0], p[1]]], i: 0, arrive: () => showZodiacCard(i) };
+    hideHint();
+  }
+
+  function sajuTapStatue(i) {
+    const s = SAJU.statues[i];
+    if (!s) return;
+    const d = Math.hypot(player.pos.x - (SAJU.cx + s.x), player.pos.z - (SAJU.cz + s.z));
+    if (d < 4.4) { showZodiacCard(i); return; }
+    sajuWalkToStatue(i);
+  }
+
+  function sajuTapItem(id) {
+    const sp = SAJU.itemSpots && SAJU.itemSpots[id];
+    if (!sp) return;
+    const d = Math.hypot(player.pos.x - (SAJU.cx + sp.x), player.pos.z - (SAJU.cz + sp.z));
+    if (d < 3.6 || SAJU.state.items.indexOf(id) >= 0) { sajuCollect(id); return; }
+    const k = 1.6 / (Math.hypot(sp.x, sp.z) || 1);
+    const p = collide(SAJU.cx + sp.x - sp.x * k, SAJU.cz + sp.z - sp.z * k);
+    auto = { pts: [[p[0], p[1]]], i: 0, arrive: () => sajuCollect(id) };
+    hideHint();
+  }
+
+  /* 사주 섬 화면 차리기 — 미라러쉬 섬의 방 단추는 감추고 사주 섬 단추를 보인다 */
+  function sajuEnterUi() {
+    document.body.classList.add('saju-mode');
+    try { document.title = '사주 섬 · 미라러쉬 | SAJU ISLAND'; } catch (err) { /* 무시 */ }
+    const chipB = document.querySelector('.chip b');
+    const chipS = document.querySelector('.chip small');
+    if (chipB) chipB.textContent = 'Saju Island';
+    if (chipS) chipS.textContent = '사주 섬 · 십이지 석상 · 한옥 점집';
+    const hint = document.getElementById('hint');
+    if (hint) hint.textContent = '석상을 누르면 그 띠의 오늘 한마디 · 점집 문을 두드리면 사주 보기 · 끌어서 둘러보기 · WASD 로 걷기';
+    const bar = document.getElementById('sajuBar');
+    if (bar) bar.hidden = false;
+    sajuPaintHud();
+
+    /* 처음 들어왔을 때의 안내 (닫을 수 있다) */
+    const box = document.createElement('div');
+    box.className = 'entrynote saju-note';
+    const b = document.createElement('b'); b.textContent = '🏮 사주 섬';
+    const sp = document.createElement('span');
+    sp.textContent = '돌길을 따라 십이지 석상 열두 개가 서 있어요. 석상을 누르면 그 띠의 오늘 한마디, 점집 문을 두드리면 사주를 볼 수 있어요.';
+    const x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', '안내 닫기'); x.textContent = '✕';
+    x.addEventListener('click', () => box.remove());
+    box.appendChild(b); box.appendChild(sp); box.appendChild(x);
+    document.body.appendChild(box);
+    /* 단추 연결 (한 번만) */
+    if (!SAJU.wired) {
+      SAJU.wired = true;
+      const on = (id, fn) => { const n = document.getElementById(id); if (n) n.addEventListener('click', fn); };
+      on('sajuDockJip', sajuWalkToDoor);
+      on('sajuDockItems', () => sajuToggleItems());
+      on('sajuDockMusic', sajuMusicToggle);
+      on('sajuCardClose', hideZodiacCard);
+      on('sajuItemsClose', () => sajuToggleItems(false));
+      on('sajuDoorBtn', openSajuSheet);
+      on('sajuSheetClose', closeSajuSheet);
+      const sh = document.getElementById('sajuSheet');
+      if (sh) sh.addEventListener('click', (e) => { if (e.target === sh) closeSajuSheet(); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSajuSheet(); hideZodiacCard(); } });
+    }
+    setTimeout(() => { if (box.parentNode) box.classList.add('fade'); }, 12000);
+    setTimeout(() => { if (box.parentNode) box.remove(); }, 15000);
+  }
+
+  /* ── 사주 섬 배경음: 미라러쉬 노래만 (다른 채널·유튜브 없음) ──
+     섬의 다섯 곡(고요한 저녁·창가의 빛·숨 고르기·밤의 물결·작은 새벽)을 이어서 튼다.
+     누를 때만 소리가 나고(모바일 자동재생 금지), 화면을 떠나면 멈춘다. */
+  let sajuAudio = null, sajuTrackIdx = 0, sajuMusicOn = false;
+  function sajuPaintMusicBtn() {
+    const b = document.getElementById('sajuDockMusic');
+    if (!b) return;
+    b.setAttribute('aria-pressed', sajuMusicOn ? 'true' : 'false');
+    b.textContent = sajuMusicOn ? '♪ 노래 끄기' : '♪ 노래';
+  }
+  function sajuPlayTrack() {
+    if (!sajuAudio) {
+      sajuAudio = new Audio();
+      sajuAudio.volume = 0.5;
+      sajuAudio.preload = 'none';
+      sajuAudio.addEventListener('ended', () => {
+        sajuTrackIdx = (sajuTrackIdx + 1) % ZEN_FALLBACK.length;
+        sajuPlayTrack();
+      });
+    }
+    const t = ZEN_FALLBACK[sajuTrackIdx % ZEN_FALLBACK.length];
+    sajuAudio.src = t.src;
+    sajuMusicOn = true;
+    const pr = sajuAudio.play();
+    if (pr && pr.catch) pr.catch(() => { sajuMusicOn = false; sajuPaintMusicBtn(); });
+    sajuPaintMusicBtn();
+  }
+  function sajuMusicToggle() {
+    if (sajuMusicOn) {
+      if (sajuAudio) sajuAudio.pause();
+      sajuMusicOn = false;
+      sajuPaintMusicBtn();
+      return;
+    }
+    sajuPlayTrack();
+    try { if (typeof gtag === 'function') gtag('event', 'saju_music_on', { surface: 'saju-island' }); } catch (err) { /* 무시 */ }
+  }
+  function sajuStopMusic() {
+    if (sajuAudio) { try { sajuAudio.pause(); } catch (err) { /* 무시 */ } }
+    sajuMusicOn = false;
+  }
+
+  /* 매 프레임: 불빛·연기·물결·볼거리 만남 */
+  function sajuTick(dt) {
+    if (!SAJU.on) return;
+    SAJU.t += dt;
+    const t = SAJU.t;
+    const glow = (todNow && typeof todNow.glow === 'number') ? todNow.glow : 1;
+    const darkK = Math.min(1, Math.max(0, (0.95 - glow) / 0.5));
+
+    /* 향 연기 */
+    const sm = SAJU.nodes.incenseSmoke;
+    if (sm && !reduce) {
+      for (const p of sm.puffs) {
+        const k = (t * 0.12 + p.off) % 1;
+        p.s.position.set(
+          sm.base[0] + Math.sin(k * 5.2 + p.off * 6.3) * 0.08 + p.sx * k,
+          sm.base[1] + k * 1.05,
+          sm.base[2] + Math.cos(k * 4.1 + p.off * 4.7) * 0.06
+        );
+        p.s.scale.setScalar(0.1 + k * 0.46);
+        p.s.material.opacity = Math.sin(Math.min(1, k * 1.2) * Math.PI) * 0.24;
+        p.s.material.rotation = k * 1.4;
+      }
+    }
+    /* 청사초롱·촛불·창호지 불빛: 어두울수록 환해진다 */
+    (SAJU.nodes.stoneLamps || []).forEach((g, i) => {
+      if (g.userData.glow) g.userData.glow.material.opacity = 0.04 + darkK * (0.5 + Math.sin(t * 2.2 + i * 2.1) * 0.05);
+    });
+    (SAJU.nodes.chorongs || []).forEach((lan, i) => {
+      const g = lan.userData.glow;
+      if (g) g.material.opacity = 0.04 + darkK * (0.5 + Math.sin(t * 2.6 + i * 1.7) * 0.05);
+    });
+    if (SAJU.nodes.candle) SAJU.nodes.candle.material.opacity = 0.2 + darkK * 0.5;
+    if (SAJU.nodes.doorLight) SAJU.nodes.doorLight.intensity = 0.3 + darkK * 2.0;
+    if (SAJU.nodes.yardLight) SAJU.nodes.yardLight.intensity = 0.2 + darkK * 1.05;
+    Object.keys(SAJU.nodes).forEach((k) => {
+      if (k.indexOf('win') !== 0) return;
+      const w = SAJU.nodes[k];
+      if (w && w.material) w.material.opacity = darkK * 0.62;
+    });
+    /* 별·달 */
+    if (SAJU.nodes.stars) SAJU.nodes.stars.material.opacity = darkK * 0.92;
+    if (SAJU.nodes.moon) SAJU.nodes.moon.material.opacity = Math.max(0, darkK * 1.1 - 0.06);
+    if (SAJU.nodes.moonHalo) SAJU.nodes.moonHalo.material.opacity = 0.12 + darkK * 0.38;
+    if (SAJU.nodes.pondMoon) {
+      SAJU.nodes.pondMoon.material.opacity = 0.16 + darkK * 0.5 + Math.sin(t * 1.3) * 0.05;
+      SAJU.nodes.pondMoon.scale.setScalar(3.2 + Math.sin(t * 1.1) * 0.25);
+    }
+    if (SAJU.nodes.ripples) {
+      SAJU.nodes.ripples.forEach((r2, i) => {
+        const k = (t * 0.16 + i * 0.5) % 1;
+        r2.scale.setScalar(0.9 + k * 1.9);
+        r2.material.opacity = (1 - k) * 0.32;
+      });
+    }
+    /* 부적이 바람에 사락사락 */
+    (SAJU.nodes.talismans || []).forEach((tg, i) => {
+      tg.rotation.z = Math.sin(t * 0.9 + i * 1.3) * 0.12;
+      tg.rotation.x = Math.sin(t * 0.6 + i) * 0.06;
+    });
+    /* 물가 잔물결 */
+    if (SAJU.nodes.foam) SAJU.nodes.foam.material.opacity = 0.26 + Math.sin(t * 0.8) * 0.07;
+    /* 섬 안에 놓인 사주 소품: 은은한 빛으로 눈에 띄게 */
+    Object.keys(SAJU.itemSpots).forEach((id, i) => {
+      const sp = SAJU.itemSpots[id];
+      if (!sp || !sp.grp || !sp.grp.visible) return;
+      if (sp.halo && sp.halo.material) sp.halo.material.opacity = 0.1 + darkK * 0.34 + Math.sin(t * 2 + i) * 0.06;
+    });
+
+    if (!SAJU.on) return;
+    const lx = player.pos.x - SAJU.cx, lz = player.pos.z - SAJU.cz;
+
+    /* 볼거리: 걸어가면 저절로 눈에 들어온다 */
+    for (const s of SAJU.sights) {
+      if (SAJU.state.sights.indexOf(s.id) >= 0) continue;
+      if (Math.hypot(lx - s.x, lz - s.z) < s.r) sajuDiscover(s);
+    }
+
+    /* 석상 곁을 지나면 그 띠가 한마디 건넨다 (같은 석상은 30초에 한 번) */
+    if (!SAJU.locked && auto === null) {
+      let near = -1, best = 3.1;
+      for (let i = 0; i < SAJU.statues.length; i++) {
+        const s = SAJU.statues[i];
+        const d = Math.hypot(lx - s.x, lz - s.z);
+        if (d < best) { best = d; near = i; }
+      }
+      const last = near >= 0 ? (SAJU.seenStatue[near] || -99) : -99;
+      if (near >= 0 && t - last > 30) showZodiacCard(near, true);
+    }
+
+    /* 문 앞에 서면 '문을 두드려요' 단추 */
+    const doorBtn = document.getElementById('sajuDoorBtn');
+    if (doorBtn) {
+      const nearDoor = Math.hypot(lx - 0, lz - (SAJU.doorZ + 0.6)) < 3.4;
+      doorBtn.classList.toggle('on', nearDoor);
+    }
+  }
+
+  /* 사주 섬 시험용 정보 */
+  function sajuInfo() {
+    const st = SAJU.state;
+    return {
+      on: SAJU.on, x: +(player.pos.x - SAJU.cx).toFixed(2), z: +(player.pos.z - SAJU.cz).toFixed(2),
+      sights: SAJU.sights.map((s) => ({ id: s.id, name: s.name, x: s.x, z: s.z, r: s.r, seen: st.sights.indexOf(s.id) >= 0 })),
+      seen: st.sights.length, total: SAJU.sights.length,
+      items: st.items.slice(), itemCount: st.items.length, visits: st.visits, visitedAt: st.visitedAt,
+      statues: SAJU.statues.map((s, i) => ({ i: i, name: ZODIAC[i].name, x: s.x, z: s.z, line: zodiacLine(i) })),
+      card: (function () { const c = document.getElementById('sajuCard'); return c && c.classList.contains('on') ? (c.dataset.statue || '') : ''; })(),
+      sheet: (function () { const s = document.getElementById('sajuSheet'); return !!s && !s.hidden; })(),
+      music: { on: sajuMusicOn, src: sajuAudio ? String(sajuAudio.currentSrc || '').split('/').pop() : '', t: sajuAudio ? +sajuAudio.currentTime.toFixed(1) : 0 },
+      stepGap: 1.9,
+      ringGap: +(2 * Math.PI * SAJU.ringR / 12).toFixed(2),
+      calls: renderer.info.render.calls, tris: renderer.info.render.triangles
+    };
+  }
+
   /* ── 13. 짓고 저장 읽기 ── */
   ZONES.forEach(buildZoneWorld);
   checkUnlocks(true);
   renderExpansion();
   applyAvatar();
+  /* 사주 섬(?island=saju) — 미라러쉬 섬과 따로 선 먼 바다의 섬을 짓는다 */
+  if (SAJU.on) buildSajuIsland();
   writeSave();
 
   /* 입장: 저장된 확인이 없으면 처음 모달 */
@@ -14682,6 +16438,22 @@ async function start(THREE) {
     },
     openDecor: (k, i) => openDecor(k, i), placeDecor: (k, i, id) => { placeDecor(zoneByKey(k), i, id); return true; },
     decorOptions: () => Object.fromEntries(Object.keys(DECOR).map(k => [k, DECOR[k].map(d => d.id)])),
+    /* 사주 섬 시험·검사용 (화면에는 보이지 않음) */
+    sajuInfo: () => sajuInfo(),
+    sajuGo: (x, z) => { player.pos.set(SAJU.cx + x, 0, SAJU.cz + z); auto = null; return sajuInfo(); },
+    sajuStatue: (i) => { showZodiacCard(i|0); return sajuInfo().card; },
+    sajuItem: (id) => { sajuCollect(String(id)); return sajuInfo(); },
+    sajuDoor: () => { openSajuSheet(); return true; },
+    sajuClose: () => { closeSajuSheet(); hideZodiacCard(); sajuToggleItems(false); return true; },
+    sajuUi: () => ({
+      bar: !document.getElementById('sajuBar').hidden,
+      dock: getComputedStyle(document.getElementById('sajuDock')).display,
+      miralushDock: getComputedStyle(document.querySelector('.dock')).display,
+      title: document.title,
+      chip: (document.querySelector('.chip b') || {}).textContent,
+      count: (document.getElementById('sajuCount') || {}).textContent,
+      items: (document.getElementById('sajuItemCount') || {}).textContent
+    }),
     stats() { return { walls: walls.length, anims: anims.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     music() {
       let ytState = null, ytId = '';

@@ -222,7 +222,7 @@ button.enter .arw{font-size:12px;opacity:.9}
 
 ol.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;list-style:none;margin:0;padding:0}
 ol.rank-grid button{
-  display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;
   background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;
   cursor:pointer;text-align:left;transition:.2s;color:inherit;
 }
@@ -422,7 +422,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   .panel ol.rank-grid{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:0;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:2px}
   .panel ol.rank-grid li:nth-child(n+9){display:none}
   .panel ol.rank-grid button{
-    grid-template-columns:23px minmax(0,1fr) auto;gap:8px;
+    grid-template-columns:minmax(0,1fr) auto;gap:8px;
     padding:5px 4px;border:0;border-radius:8px;background:none;
   }
   .panel ol.rank-grid button:hover,.panel ol.rank-grid button:focus-visible{
@@ -1257,13 +1257,13 @@ function artShortsMini(accent){
 
 /* 사주 섬이 열리는 곳 — 2단계에서 사주 섬 입장이 열리면 아래 한 줄만 바꾼다
    (예: const SAJU_ISLE_URL = '../island-rooms/?island=saju';) */
-const SAJU_ISLE_URL = '../saju/';
+const SAJU_ISLE_URL = '../island-rooms/?island=saju';
 
 /* 입구 목록: 그림·이름표·누르면 할 일 */
 const ENTRIES = [
   { key: 'shortsIsle', tag: '쇼츠 섬', sub: '작은 채널 7곳',
     aria: '쇼츠 섬 · 작은 채널 7곳 모아 보기', art: artShortsBoat() },
-  { key: 'saju', tag: '사주 섬', sub: '사주팔자 보기',
+  { key: 'saju', tag: '사주 섬', sub: '걸어 들어가 사주 보기',
     aria: '사주 섬 · 사주팔자 페이지로 이동', art: artSaju() },
   { key: 'ccm', tag: KOREAN_CCM.name, sub: '한글 찬양',
     aria: '한글 CCM · 한글 찬양 섬 열기', art: artCCM() }
@@ -1421,7 +1421,6 @@ function renderLists(){
   const list = ranked();
   $('#rankGrid').innerHTML = list.slice(0, 10).map((c, i) =>
     '<li><button type="button" data-ch="' + esc(c.key) + '">' +
-      '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span class="nm"><b><i style="background:' + c.accent + '"></i>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>' +
     '</button></li>').join('');
   $('#heardSub').textContent = '섬을 누르면 그 섬의 오늘 음악이 열려요 · 음악 섬 ' + CHANNELS.length + '곳';
@@ -1572,12 +1571,11 @@ function openCCM(){
 
 function openRanking(){
   const rows = ranked().map((c, i) =>
-    '<tr><td class="n">' + String(i + 1).padStart(2,'0') + '</td>' +
-      '<td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
+    '<tr><td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
       '<td>' + esc(c.genre) + '</td></tr>').join('');
   openModal('<div class="mhead"><div><p class="kicker">ISLAND LIST</p><h3 id="modalLabel">섬 둘러보기</h3>' +
       '<p class="mmeta">음악 섬 ' + CHANNELS.length + '곳 · 누르면 그 섬이 열려요</p></div>' + closeBtn() + '</div>' +
-    '<table class="rank-table"><thead><tr><th>#</th><th>섬</th><th>장르</th></tr></thead><tbody>' +
+    '<table class="rank-table"><thead><tr><th>섬</th><th>장르</th></tr></thead><tbody>' +
     rows + '</tbody></table>');
 }
 

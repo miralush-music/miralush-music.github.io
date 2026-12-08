@@ -869,7 +869,7 @@ const thumb = (id, vert) => 'https://i.ytimg.com/vi/' + id + '/' + (vert ? 'oar2
 const fmtN = n => n == null ? null : n.toLocaleString('ko-KR');
 const vText = n => n == null || n === 0 ? '—' : (n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/,'') + 'K' : fmtN(n));
 /* 음악 채널이 아니라 섬 안 페이지로 가는 별 */
-const SAJU = {key:'saju', name:'사주', genre:'사주팔자', desc:'섬 안의 사주 보기 — 생년월일시로 보는 팔자', url:'../saju/', local:true, views:0, followers:null, videos:[], shorts:[]};
+const SAJU = {key:'saju', name:'사주', genre:'사주팔자', desc:'사주 섬에 걸어 들어가 보는 팔자 — 생년월일시로 보기', url:'../island-rooms/?island=saju', local:true, views:0, followers:null, videos:[], shorts:[]};
 const core = CHANNELS.find(c => c.key === 'MiraLush');
 const SHORTS_ISLE = {key:'shortsIsle', name:'쇼츠 별', genre:'쇼츠 채널 일곱', desc:'일곱 채널의 쇼츠를 모아 보기', url:'../shorts-plaza/', local:false, views:0, followers:null, videos:[], shorts:[]};
 const byKey = k => (k === 'saju' ? SAJU : (k === 'shortsIsle' ? SHORTS_ISLE : CHANNELS.find(c => c.key === k)));
@@ -1091,7 +1091,6 @@ function renderRail(){
   $('#rankRail').innerHTML = list.slice(0, 10).map((c, i) => {
     const g = skyOf(c.key);
     return '<button class="chip" type="button" data-ch="' + esc(c.key) + '" title="' + esc(c.genre) + '">' +
-      '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span class="dot" style="--c:' + (g ? g.color : NORTH.color) + '"></span>' +
       '<span class="nm">' + esc(c.name) + '</span>' +
     '</button>';
@@ -1221,14 +1220,13 @@ function openShortsIsle(){
 function openRanking(){
   const rows = ranked().map((c, i) => {
     const g = skyOf(c.key);
-    return '<tr><td class="n">' + String(i + 1).padStart(2,'0') + '</td>' +
-      '<td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
+    return '<tr><td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
       '<td>' + (g ? esc(g.name) : '—') + '</td>' +
       '<td>' + esc(c.genre) + '</td></tr>';
   }).join('');
   openModal('<div class="mhead"><div><p class="kicker">STAR LIST</p><h3 id="modalLabel">별 둘러보기</h3>' +
       '<p class="mmeta">별 ' + CHANNELS.length + '개 · 별자리 ' + SKY.length + '개 — 누르면 그 별이 열려요</p></div>' + closeBtn() + '</div>' +
-    '<table class="rank-table"><thead><tr><th>#</th><th>별</th><th>별자리</th><th>장르</th></tr></thead><tbody>' +
+    '<table class="rank-table"><thead><tr><th>별</th><th>별자리</th><th>장르</th></tr></thead><tbody>' +
     rows + '</tbody></table>');
 }
 
