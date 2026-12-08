@@ -121,8 +121,8 @@ export function createAudioAdapter(options = {}) {
       mount.id = 'ml-yt-' + Math.random().toString(36).slice(2, 8);
       host.appendChild(mount);
       player = new YT.Player(mount.id, {
-        width: 118,
-        height: 66,
+        width: 384,
+        height: 216,
         playerVars: {
           autoplay: 0, controls: 0, playsinline: 1, rel: 0,
           modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin
@@ -170,15 +170,14 @@ export function createAudioAdapter(options = {}) {
 
   function clearWatchdog() { if (watchdog) { clearTimeout(watchdog); watchdog = null; } }
 
-  /* 유튜브가 넣은 width/height 속성보다 화면 크기에 맞는 크기를 우선한다 */
+  /* 유튜브가 넣은 width/height 속성보다 화면 쪽 크기를 우선한다.
+     실제 크기는 styles.css 의 .yt-host(섬 TV 창)가 정한다 — 유튜브 약관(200×200 이상)을 지키려고
+     예전처럼 96×118 같은 작은 크기로 줄이지 않는다. 여기서는 모서리와 표시 방식만 손본다. */
   function sizeIframe() {
     try {
       const frame = player && player.getIframe && player.getIframe();
       if (!frame) return;
-      const narrow = window.matchMedia('(max-width: 940px)').matches;
-      frame.style.width = narrow ? '96px' : '118px';
-      frame.style.height = narrow ? '54px' : '66px';
-      frame.style.borderRadius = '9px';
+      frame.style.borderRadius = '10px';
       frame.style.display = 'block';
     } catch (_) {}
   }

@@ -323,6 +323,17 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 .vt .pt i{width:36px;height:36px;border-radius:50%;background:rgba(8,40,60,.62);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;padding-left:2px;opacity:.92;transition:.2s}
 .vt:hover .pt i{background:#0e7fb2;border-color:transparent}
 .vt iframe{width:100%;height:100%;border:0;display:block}
+/* 재생 중인 영상은 얇은 카드가 아니라 '보이는 창'으로 —
+   유튜브 약관(PC 320×180 · 폰 200×200 이상)과 광고 건너뛰기 단추를 지킨다 */
+.vt.playing{grid-column:1/-1;width:100%;max-width:none!important;cursor:default}
+.vt.playing .im{aspect-ratio:16/9;min-height:180px}
+.vt.playing.vert{max-width:min(360px,100%)!important;justify-self:center}
+.vt.playing.vert .im,.vt.playing .im.vert{aspect-ratio:9/16}
+@media (max-width:720px){
+  .vt.playing .im,.vt.playing .im.vert{aspect-ratio:auto;height:200px;min-height:200px}
+  .vt.playing.vert{max-width:min(300px,100%)!important}
+  .vt.playing.vert .im,.vt.playing .im.vert{aspect-ratio:auto;height:min(72vh,460px)}
+}
 .vt .cap{display:block;padding:8px 10px 10px;font-size:11px;line-height:1.4;color:#1a3f57}
 .vt .cap .tt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vt .cap small{display:block;font-size:9px;color:#6b8697;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1571,7 +1582,7 @@ function playInline(btn){
     'title="미라러쉬 유튜브 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
     'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   btn.style.cursor = 'default';
-  if(vert){ btn.style.maxWidth = '250px'; }
+  btn.classList.toggle('vert', vert);   /* 세로 영상은 세로 창으로 (CSS 가 크기를 정한다) */
 }
 
 /* 클릭 위임 */
@@ -1651,7 +1662,9 @@ setLatest(snapshotLatest());
   var ch = key ? CHANNELS.find(c => c.key === key) : null;
   var shCh = key ? SHORTS_CHANNELS.find(c => c.key === key) : null;
   try {
-    if (typeof gtag === 'function') gtag('event', 'channel_entry', {
+    /* gtag() 대신 dataLayer 에 바로 넣는다 — gtag.js 가 늦게 붙어도 이벤트가 빠지지 않게(12/8 확인) */
+    (window.dataLayer = window.dataLayer || []).push({
+      event: 'channel_entry',
       from_channel: fromSlug || islandSlug,
       to_island: islandSlug || '',
       surface: 'universe',
