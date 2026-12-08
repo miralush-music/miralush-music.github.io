@@ -12872,9 +12872,17 @@ async function start(THREE) {
     z.group = g;
     g.visible = false;
     /* 바닥 */
-    add(g, GEO.cyl, 0xe9d9a8, [0, -1.3, 0], [z.r * 1.1, 3.4, z.r * 1.1]);
-    add(g, GEO.cyl, 0xf6e8bd, [0, 0.0, 0], [z.r * 1.02, 1.2, z.r * 1.02]);
-    add(g, GEO.cyl, 0x9bd98a, [0, 0.95, 0], [z.r, 0.5, z.r]);
+    if (z.key === 'sky') {
+      /* 하늘 섬: 아래로 뾰족한 바위 + 잔디 윗면 */
+      const rock = add(g, GEO.cone, 0x8a7f74, [0, -4.2, 0], [z.r * 0.95, 10.0, z.r * 0.95]);
+      rock.rotation.x = Math.PI;
+      add(g, GEO.cyl, 0xe9d9a8, [0, 0.3, 0], [z.r * 1.06, 0.7, z.r * 1.06]);
+      add(g, GEO.cyl, 0x9bd98a, [0, 1.0, 0], [z.r, 0.55, z.r]);
+    } else {
+      add(g, GEO.cyl, 0xe9d9a8, [0, -1.3, 0], [z.r * 1.1, 3.4, z.r * 1.1]);
+      add(g, GEO.cyl, 0xf6e8bd, [0, 0.0, 0], [z.r * 1.02, 1.2, z.r * 1.02]);
+      add(g, GEO.cyl, 0x9bd98a, [0, 0.95, 0], [z.r, 0.5, z.r]);
+    }
     softShadow(g, 0, 1.21, 0, z.r * 2.2, z.r * 2.2, 0.1);
     /* 둘레 표시 돌 */
     for (let i = 0; i < 26; i++) {
@@ -12998,12 +13006,21 @@ async function start(THREE) {
       add(g, GEO.sph, 0x9ad589, [0, top - 0.3, -1.8], [8.4, 1.5, 7.6]);
       add(g, GEO.sph, 0x8fd07c, [-1.2, top + 0.35, -2.4], [5.4, 1.1, 5.0]);
       add(g, GEO.sph, 0xa6dc91, [1.6, top + 0.1, 1.8], [4.4, 0.9, 4.0]);
-      for (let i = 0; i < 70; i++) {
-        const a = i * 2.399, rr2 = Math.sqrt((i + 0.5) / 70) * 7.4;
+      const tStem = [], tPetal = [];
+      for (let i = 0; i < 260; i++) {
+        const a = i * 2.399, rr2 = Math.sqrt((i + 0.5) / 260) * 8.2;
         const px = Math.cos(a) * rr2, pz = Math.sin(a) * rr2 - 0.6;
-        add(g, GEO.cylLow, 0x5f9c50, [px, top + 0.2, pz], [0.02, 0.32, 0.02]);
-        add(g, GEO.sphLow, [0xf2a7a0, 0xf6d98a, 0xe88aa4, 0xfdf0b8, 0xf6c2d4][i % 5], [px, top + 0.4, pz], [0.085, 0.06, 0.085]);
+        tStem.push({ p: [px, top + 0.22, pz], s: [0.024, 0.36, 0.024], c: 0x5f9c50 });
+        tPetal.push({ p: [px, top + 0.46, pz], s: [0.13, 0.1, 0.13], ry: a, c: [0xf2a7a0, 0xf6d98a, 0xe88aa4, 0xfdf0b8, 0xf6c2d4, 0xc9b6e8][i % 6] });
       }
+      instMesh(g, GEO.cylLow, tStem);
+      instMesh(g, GEO.sphLow, tPetal);
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + 0.3, rr2 = 5.6 + (i % 3) * 1.2;
+        add(g, GEO.sphLow, [0x88c66e, 0x76b660, 0x9ad489][i % 3], [Math.cos(a) * rr2, top + 0.4, Math.sin(a) * rr2], [0.75, 0.5, 0.7]);
+      }
+      const wm = propWindmill(g, -4.6, top, -5.4); wm.scale.setScalar(0.9);
+      propPicnic(g, 3.2, top, 5.0);
       tinyTree(g, -7.0, -2.6, 1.15);
       tinyTree(g, 7.0, 1.6, 1.0, 0x8fd07c);
       tinyTree(g, -6.2, 5.4, 0.85, 0x7cc86c);
@@ -13065,14 +13082,14 @@ async function start(THREE) {
         add(g, GEO.sphLow, 0x8d8a80, [Math.cos(a) * (z.r - 3.4), top + 0.12, Math.sin(a) * (z.r - 3.4)], [0.3, 0.18, 0.26]);
       }
     } else if (z.key === 'north') {
-      add(g, GEO.cyl, 0x9bd98a, [0, top - 0.05, 0], [z.r * 0.96, 0.2, z.r * 0.96]);
+      add(g, GEO.cyl, 0x8fd07c, [0, top - 0.05, 0], [z.r * 0.96, 0.2, z.r * 0.96]);
       /* 유리 돔 + 철제 살 */
-      const domeMat = new THREE.MeshLambertMaterial({ color: 0xcdeff2, transparent: true, opacity: 0.38, depthWrite: false });
+      const domeMat = new THREE.MeshLambertMaterial({ color: 0xbfe8e2, transparent: true, opacity: 0.3, depthWrite: false });
       const dome = new THREE.Mesh(new THREE.SphereGeometry(5.0, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), domeMat);
       dome.position.set(0, top + 0.1, -1.6); g.add(dome);
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
-        add(g, GEO.cylLow, 0xdfe8ee, [Math.cos(a) * 5.0, top + 0.55, -1.6 + Math.sin(a) * 5.0], [0.06, 1.1, 0.06]);
+        add(g, GEO.cylLow, 0x8fb9b0, [Math.cos(a) * 5.0, top + 0.55, -1.6 + Math.sin(a) * 5.0], [0.07, 1.1, 0.07]);
       }
       add(g, GEO.sphLow, 0xdff6ff, [0, top + 5.1, -1.6], [0.28, 0.28, 0.28]);
       /* 돔 안 화단 */
@@ -13090,15 +13107,13 @@ async function start(THREE) {
       flowerPatch(g, -4.8, -4.6, 18, [0xe8c48f, 0xf6d98a, 0xfdfbf4], 1.5);
     } else if (z.key === 'sky') {
       /* 떠 있는 바위섬: 잔디 윗면 + 별빛 연못 + 아래로 뻗은 바위 */
-      add(g, GEO.sph, 0x9bd98a, [0, top - 0.2, 0], [z.r * 0.92, 0.5, z.r * 0.92]);
-      const rock = add(g, GEO.cone, 0x8a7f74, [0, -2.6, 0], [z.r * 0.85, 7.6, z.r * 0.85]);
-      rock.rotation.x = Math.PI;
+      add(g, GEO.cylLow, 0xe6dcc8, [0, top + 0.02, 0], [4.9, 0.1, 3.9]);
+      add(g, GEO.cylLow, 0x6fc7d8, [0, top + 0.09, 0], [4.5, 0.06, 3.5]);
+      add(g, GEO.cylLow, 0x86d8ef, [0, top + 0.12, 0], [4.0, 0.04, 3.0]);
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2;
-        add(g, GEO.sphLow, 0x9a8f84, [Math.cos(a) * z.r * 0.45, -1.4 - (i % 3) * 0.8, Math.sin(a) * z.r * 0.45], [1.2, 0.9, 1.1]);
+        add(g, GEO.sphLow, 0x9a8f84, [Math.cos(a) * z.r * 0.5, -2.4 - (i % 3) * 0.9, Math.sin(a) * z.r * 0.5], [1.3, 1.0, 1.2]);
       }
-      add(g, GEO.cylLow, 0x6fc7d8, [0, top + 0.02, 0], [4.4, 0.06, 3.4]);
-      add(g, GEO.cylLow, 0x86d8ef, [0, top + 0.04, 0], [3.9, 0.04, 2.9]);
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * Math.PI * 2;
         add(g, GEO.sphLow, 0xfff2b8, [Math.cos(a) * 4.8, top + 0.18, Math.sin(a) * 4.8], [0.06, 0.06, 0.06]);
