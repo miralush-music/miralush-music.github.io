@@ -13180,7 +13180,8 @@ async function start(THREE) {
       z.sign.material.needsUpdate = true;
     }
     if (silent !== true) {
-      showToast('🎉 도감 ' + z.need + '칸 달성! ' + z.name + '이(가) 열렸어요');
+      /* 도감 담기 안내가 먼저 뜨고, 잠시 뒤에 해금 소식이 이어지게 */
+      setTimeout(() => showToast('🎉 도감 ' + z.need + '칸 달성! ' + z.name + '이(가) 열렸어요'), 1100);
       focusZone(z);
     }
     renderExpansion();
