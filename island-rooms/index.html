@@ -9365,8 +9365,8 @@ async function start(THREE) {
   let userZoom = false;
   function isPortrait() { return window.innerWidth / window.innerHeight < 0.85; }
   /* 세로 화면은 세 방이 한눈에 들어오도록 조금 멀리·높이서 */
-  function baseDist() { return isPortrait() ? 26 : 14; }
-  function basePitch() { return isPortrait() ? 0.58 : 0.42; }
+  function baseDist() { return isPortrait() ? 26 : 17; }
+  function basePitch() { return isPortrait() ? 0.58 : 0.48; }
   let camDist = baseDist();
   player.camPitch = basePitch();
   let auto = null;   // 자동 걷기 {x,z,cb}
@@ -12920,6 +12920,15 @@ async function start(THREE) {
     lockSign.position.set(z.cx, z.baseY + 5.2, z.cz);
     scene.add(lockSign);
     z.lockSign = lockSign;
+    /* 다리 입구(본섬 물가)의 작은 안내 표지 — 잠겨 있을 때만 */
+    if (z.bridge2) {
+      const st = labelTexture(z.icon + ' ' + z.name, { sub: '도감 ' + z.need + '칸 달성 시 열림' });
+      const ss = new THREE.Sprite(new THREE.SpriteMaterial({ map: st, transparent: true, depthWrite: false }));
+      ss.scale.set(3.4, 1.06, 1);
+      ss.position.set(z.bridge2.a[0], 2.5, z.bridge2.a[1]);
+      scene.add(ss);
+      z.startSign = ss;
+    }
     /* 다리 */
     buildZoneBridge(z);
     /* 땅별 풍경 */
@@ -13149,6 +13158,7 @@ async function start(THREE) {
     if (z.group) z.group.visible = true;
     if (z.silhouette) z.silhouette.visible = false;
     if (z.lockSign) z.lockSign.visible = false;
+    if (z.startSign) z.startSign.visible = false;
     if (z.bridge) z.bridge.visible = true;
     if (z.sign) {
       z.sign.material.map = labelTexture(z.icon + ' ' + z.name, { sub: '도감 ' + z.need + '칸 · 열림' });
