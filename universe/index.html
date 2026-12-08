@@ -1662,9 +1662,8 @@ setLatest(snapshotLatest());
   var ch = key ? CHANNELS.find(c => c.key === key) : null;
   var shCh = key ? SHORTS_CHANNELS.find(c => c.key === key) : null;
   try {
-    /* gtag() 대신 dataLayer 에 바로 넣는다 — gtag.js 가 늦게 붙어도 이벤트가 빠지지 않게(12/8 확인) */
-    (window.dataLayer = window.dataLayer || []).push({
-      event: 'channel_entry',
+    /* gtag.js 는 gtag('event') 로 넣은 것만 GA4 로 보낸다(dataLayer 직접 push 는 무시됨 — 12/8 실측) */
+    if (typeof gtag === 'function') gtag('event', 'channel_entry', {
       from_channel: fromSlug || islandSlug,
       to_island: islandSlug || '',
       surface: 'universe',
