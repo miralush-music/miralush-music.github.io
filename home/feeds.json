@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "yBNd3UaLJj0",
+      "title": "🏮 그냥 틀어놓기만 해도, 크리스마스 장터마저 반짝이는 음악 | Music That Makes Markets Sparkle | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=yBNd3UaLJj0",
+      "published": "2026-12-08T22:00:07+00:00",
+      "thumb": "https://i.ytimg.com/vi/yBNd3UaLJj0/hq720.jpg"
+    },
+    {
       "id": "-CdFhsQ33Lg",
       "title": "🧶 그냥 틀어놓기만 해도, 창가의 저녁마저 따뜻해지는 음악 | Music to Warm Evenings | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=-CdFhsQ33Lg",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=ict9OyQ1Utc",
       "published": "2026-12-06T22:00:21+00:00",
       "thumb": "https://i.ytimg.com/vi/ict9OyQ1Utc/hq720.jpg"
-    },
-    {
-      "id": "FsfCC1oqvwM",
-      "title": "☕ 그냥 틀어놓기만 해도, 기다림마저 행복해지는 음악",
-      "url": "https://www.youtube.com/watch?v=FsfCC1oqvwM",
-      "published": "2026-12-05T22:00:17+00:00",
-      "thumb": "https://i.ytimg.com/vi/FsfCC1oqvwM/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/-v1M2pZBEOc/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-08T12:49:22Z"
+  "updatedAt": "2026-12-08T22:36:45Z"
 }
