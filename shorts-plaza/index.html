@@ -648,9 +648,13 @@ footer .dot{opacity:.5}
   .lane .signpost{padding:4px 12px 5px}
   .lane .signpost b{font-size:11.5px}
   .lane .signpost i{font-size:7px}
-  .reel{height:min(58vh,520px);min-width:0;width:min(84vw,330px);min-height:200px}
-  .reel-area{gap:5px}
-  .nav{width:38px;height:38px}
+  /* 폰에서는 화살표를 영상 위에 얹어 영상 폭을 넓게 (좌우로 밀려 잘리지 않게) */
+  .reel-area{gap:0;position:relative}
+  .reel{height:min(58vh,520px);min-width:0;width:min(90vw,352px);min-height:200px}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:34px;height:34px;
+       background:rgba(8,7,14,.62);border-color:rgba(255,255,255,.26);backdrop-filter:blur(4px)}
+  .nav.up{left:2px}
+  .nav.down{right:2px}
   .cine-title{font-size:12.5px}
 }
 @media (max-width:400px){
