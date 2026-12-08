@@ -695,6 +695,7 @@ footer .dot{opacity:.5}
   </div>
 </noscript>
 
+<script src="../assets/yt-embed-guard.js"></script>
 <script>
 (function(){
   'use strict';
@@ -989,14 +990,35 @@ footer .dot{opacity:.5}
     var btn = $('#scPlay'); if(btn) btn.hidden = false;
   }
 
+  /* 넘길 때마다 붙이기 전에 퍼가기 가능 여부를 확인한다 — 막힌 영상은 조용히 다음 영상으로 */
+  var skipCount = 0;
   function playScreen(){
     var v = feed.items[feed.at]; if(!v) return;
+    var G = window.ML_YT;
+    if(!G){ mountScreen(v); return; }
+    if(skipCount > feed.items.length){ skipCount = 0; renderScreen(); return; }
+    G.canEmbed(v.id).then(function(ok){
+      if(!ok){
+        skipCount++;
+        feed.at = (feed.at + 1) % feed.items.length;
+        renderScreen();
+        playScreen();
+        return;
+      }
+      skipCount = 0;
+      mountScreen(v);
+    });
+  }
+
+  function mountScreen(v){
     var inner = $('#scInner');
     var old = inner.querySelector('iframe');
     if(old){ try{ old.src = 'about:blank'; }catch(e){} old.remove(); }
+    var apiId = 'ml' + String(v.id).replace(/[^A-Za-z0-9_-]/g, '');
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
-            '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + encodeURIComponent(v.id);
+            '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&enablejsapi=1&playerapiid=' + apiId +
+            '&playlist=' + encodeURIComponent(v.id);
     f.title = v.title || void 0;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.setAttribute('allowfullscreen','');
@@ -1004,6 +1026,13 @@ footer .dot{opacity:.5}
     inner.appendChild(f);
     inner.classList.add('playing');
     $('#scStop').hidden = false;
+    if(window.ML_YT){
+      window.ML_YT.watch(f, v.id, function(){
+        feed.at = (feed.at + 1) % feed.items.length;
+        renderScreen();
+        playScreen();
+      });
+    }
   }
 
   $('#scPlay').addEventListener('click', playScreen);
@@ -1078,15 +1107,7 @@ footer .dot{opacity:.5}
     }
 
     if(cine.playing){
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
-              '?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&mute=' + (cine.muted ? 1 : 0) +
-              '&playlist=' + encodeURIComponent(v.id);
-      f.title = v.title || void 0;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.setAttribute('allowfullscreen','');
-      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-      reel.appendChild(f);
+      cineMount(v, n);
     } else {
       reel.innerHTML =
         '<div class="slide">' +
@@ -1099,15 +1120,46 @@ footer .dot{opacity:.5}
           '</div>' +
         '</div>';
       var pb = $('#reelPlay');
-      if(pb) pb.addEventListener('click', function(){ cine.playing = true; renderCine(); });
+      if(pb) pb.addEventListener('click', function(){ cineTries = 0; cine.playing = true; renderCine(); });
     }
     $('#cineTitle').textContent = cine.playing
       ? (v.title || '')
       : (v.date ? v.date.replace(/-/g,'.') + ' · ' : '') + (b.name || '');
   }
 
+  /* 영화관 모드 재생: 퍼가기 막힌 영상은 오류 화면 대신 다음 편으로 넘긴다 */
+  var cineTries = 0;
+  function cineMount(v, n){
+    var G = window.ML_YT;
+    function mount(){
+      var apiId = 'ml' + String(v.id).replace(/[^A-Za-z0-9_-]/g, '');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
+              '?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&enablejsapi=1&playerapiid=' + apiId +
+              '&mute=' + (cine.muted ? 1 : 0) +
+              '&playlist=' + encodeURIComponent(v.id);
+      f.title = v.title || void 0;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      reel.appendChild(f);
+      if(G) G.watch(f, v.id, function(){ cineSkip(n); });
+    }
+    if(!G){ mount(); return; }
+    G.canEmbed(v.id).then(function(ok){
+      if(ok){ cineTries = 0; mount(); return; }
+      cineSkip(n);
+    });
+  }
+  function cineSkip(n){
+    cineTries++;
+    if(cineTries >= n){ cineTries = 0; cine.playing = false; renderCine(); return; }
+    cine.i = (cine.i + 1) % n;
+    renderCine();
+  }
+
   function openCinema(b){
-    cine.b = b; cine.i = 0; cine.playing = false;
+    cine.b = b; cine.i = 0; cine.playing = false; cineTries = 0;
     lastFocus = document.activeElement;
     cineBox.classList.add('on');
     cineBox.setAttribute('aria-hidden','false');
@@ -1129,6 +1181,7 @@ footer .dot{opacity:.5}
   function step(d){
     var n = (cine.b && cine.b.videos) ? cine.b.videos.length : 0;
     if(n < 2) return;
+    cineTries = 0;
     cine.i = (cine.i + d + n) % n;
     renderCine();
   }

@@ -311,9 +311,11 @@ const FOREST_POST_URL = '';   /* 12/15 실장이 주는 채널 주소를 여기�
 const FOREST_ON = SHOW_FOREST_POST || new URLSearchParams(location.search).get('preview_forest') === '1';
 
 const SPECIAL = {
-  shortsIsle: {key:'shortsIsle', name:'쇼츠 별', genre:'쇼츠 채널 일곱', accent:'#ffe3a6'},
+  shortsIsle: {key:'shortsIsle', name:'쇼츠 별', genre:'작은 채널 7곳', accent:'#ffe3a6'},
   saju:       {key:'saju',       name:'사주',     genre:'사주팔자 보기',  accent:'#c9b3ff'}
 };
+/* 사주 별이 열리는 곳 — 사주 섬 입장(2·3단계)이 열리면 이 한 줄만 바꾼다 */
+const SAJU_ISLE_URL = '../saju/';
 const byKey = k => SPECIAL[k] || CHANNELS.find(c => c.key === k);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -367,12 +369,12 @@ const GROUPS = [
     stars:[{key:'JageunSwimteo', x:7, y:45, mx:86, my:42}], links:[] },
   { id:'post', name:'숲속 우체국', en:'FOREST POST', color:'#8fe0b0', tag:null,
     stars:[{key:'SupUcheguk', x:14, y:88, mx:20, my:78}], links:[] },
-  { id:'fun', name:'쇼츠 · 사주', en:'SHORTS & SAJU', color:'#ffe3a6', tag:null,
-    stars:[
-      {key:'shortsIsle', x:84, y:71, mx:76, my:84},
-      {key:'saju',       x:76, y:78, mx:46, my:88}
-    ],
-    links:[[0,1]] }
+  { id:'fun', name:'쇼츠 별', en:'SHORTS STAR', color:'#ffe3a6', tag:null,
+    stars:[{key:'shortsIsle', x:84, y:70, mx:76, my:84}], links:[] },
+  /* 사주 별 — 따로 세운다. 오른쪽 빈 자리는 다음에 들어올 '별자리 운세 별' 자리로 비워 둔다
+     (넓은 화면 x86·y82 / 폰 x58·y93 — 지금은 어떤 별도 두지 않는다) */
+  { id:'saju', name:'사주 별', en:'SAJU STAR', color:'#c9b3ff', tag:null,
+    stars:[{key:'saju', x:74, y:78, mx:46, my:88}], links:[] }
 ];
 
 /* 숲속 우체국이 꺼져 있으면 별·목록 어디에도 남기지 않는다 (12/15 전 기본값) */
@@ -578,8 +580,7 @@ function openChannel(c){
   const sub = c.url ? c.url.replace(/\/$/, '') + '?sub_confirmation=1' : '';
   openCard(
     '<div class="top"><div><p class="kick">' + esc(genreOf(c)) + '</p><h2 id="sheetTitle">' + esc(c.name) + '</h2>' +
-      '<p class="meta">' + (c.followers == null ? '신규 채널' : '구독자 ' + fmtN(c.followers) + '명') +
-      (c.desc ? ' · ' + esc(c.desc) : '') + '</p></div>' + closeBtn() + '</div>' +
+      '<p class="meta">' + (c.desc ? esc(c.desc) : '') + '</p></div>' + closeBtn() + '</div>' +
     '<div class="acts">' +
       (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a>' : '') +
       (sub ? '<a href="' + esc(sub) + '" target="_blank" rel="noopener">구독하기</a>' : '') +
@@ -621,7 +622,7 @@ document.addEventListener('click', e => {
     const k = st.dataset.key;
     if(k === 'MiraLush'){ location.href = '../island-rooms/'; return; }
     if(k === 'shortsIsle'){ openShorts(); return; }
-    if(k === 'saju'){ location.href = '../saju/'; return; }
+    if(k === 'saju'){ location.href = SAJU_ISLE_URL; return; }
     openChannel(byKey(k));
     return;
   }

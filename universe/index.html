@@ -340,8 +340,22 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
 .sgrid .vt .im{aspect-ratio:9/16}
 .sgrid .vt .cap{font-size:10.5px}
+/* 쇼츠 섬 안 부스 7개 — 채널 하나가 부스 하나 */
+.booths{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;margin:2px 0 4px}
+.booth{display:flex;align-items:center;gap:8px;padding:7px 9px 7px 7px;border:1px solid var(--line);border-radius:11px;background:#fff;color:inherit;text-align:left;cursor:pointer;transition:.2s;position:relative}
+.booth:hover,.booth:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(5,50,80,.14);outline:none}
+.booth.focus{box-shadow:0 0 0 2px #ffc75c,0 8px 18px rgba(5,50,80,.16)}
+.booth-im{flex:0 0 34px;width:34px;height:30px;display:block}
+.booth-im svg{display:block;width:100%;height:100%}
+.booth-tx{display:flex;flex-direction:column;min-width:0}
+.booth-tx b{font-size:11.5px;font-weight:700;color:#123a52;line-height:1.25;word-break:keep-all}
+.booth-tx small{font-size:9px;color:#6b8697;line-height:1.2;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.booth .dot{position:absolute;top:5px;right:6px;font-style:normal;font-size:8.5px;font-weight:700;color:#fff;background:#1e8dc4;border-radius:9px;padding:1px 5px;line-height:1.3}
 .vt.vert{max-width:250px}
 .vt.vert .im.vert{aspect-ratio:9/16}
+/* 퍼가기 막힌 영상 자리 — 오류 화면 대신 유튜브로 가는 조용한 링크 */
+.vt.noembed .im img{opacity:.22}
+.vt .ytout{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:11px;font-weight:700;line-height:1.45;color:#0e6f9f;background:rgba(255,255,255,.9);text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
 .empty{margin:8px 0;padding:18px;border-radius:12px;border:1px dashed rgba(13,51,80,.18);color:#6b8697;font-size:11.5px;text-align:center}
 .mnote{margin-top:18px;font-size:10.5px;color:#6b8697;line-height:1.65}
 .mnote a{color:#0e6f9f;text-decoration:underline;text-underline-offset:2px}
@@ -597,7 +611,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 
       <section class="set-sail">
         <button class="enter" id="enterBtn" type="button">배 타고 들어가기 <span class="arw">▶</span></button>
-        <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 돛단배는 쇼츠 섬, 그 옆의 작은 섬들이 쇼츠 채널이에요</p>
+        <p class="hint">섬을 누르면 그 섬의 최신 음악이 열려요 · 돛단배는 쇼츠 섬(작은 채널 7곳), 그 옆은 사주 섬이에요</p>
         <div class="chips" id="chips"></div>
       </section>
 
@@ -609,7 +623,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
               <h2 id="heardTitle">많이 들은 섬</h2>
               <p id="heardSub">요즘 가장 많이 열린 섬 순서예요</p>
             </div>
-            <button class="sec-link" type="button" data-open="ranking">전체 순위 보기 →</button>
+            <button class="sec-link" type="button" data-open="ranking">전체 섬 보기 →</button>
           </div>
           <ol class="rank-grid" id="rankGrid"></ol>
         </section>
@@ -658,6 +672,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 </noscript>
 
 <script src="../assets/channels-map.js"></script>
+<script src="../assets/yt-embed-guard.js"></script>
 <script>
 /* 채널 스냅샷: 2026-12-04 유튜브 공개 피드 기준 (scripts/update_feed.py 와 별개로 정적 임베드) */
 const CHANNELS = [{"key":"MiraLush","name":"Mira Lush","handle":"@MiraLush","url":"https://www.youtube.com/@MiraLush","genre":"감성 재즈 · 로파이","desc":"그냥 틀어놓기만 해도 좋은 음악, 미라러쉬의 메인 채널","followers":16800,"views":639,"tag":"미라러쉬","tagSub":"메인 섬","accent":"#e0a13c","pending":false,"videos":[{"id":"XhArM_AqoZQ","title":"☕ 그냥 틀어놓기만 해도, 생각이 맑아지는 음악","views":76,"date":"2026-12-02"},{"id":"Xi-pZr-XZtY","title":"☕ 그냥 틀어놓기만 해도, 마음이 따뜻하게 차오르는 음악","views":275,"date":"2026-12-01"},{"id":"Mk09-NctFB8","title":"🪴 눈밭 속 작은 유리 온실, 그냥 틀어놓기만 해도 오늘이 조금 더 다정해지는 음악 | 💿 Poinsettias in the Glass Room","views":288,"date":"2026-11-30"}],"shorts":[{"id":"WWdT8PIqgQw","title":"먼 길 온 당신, 이제 쉬어요 #shorts","views":132,"date":"2026-12-03"},{"id":"9Ahl2m3P0LY","title":"서운했던 하루 끝에, 잠깐 쉬어 가세요 #shorts","views":243,"date":"2026-12-02"},{"id":"69w9Nq-TOug","title":"봄을 기다리는 당신에게 #shorts","views":261,"date":"2026-12-01"}]},{"key":"golmokhouse","name":"golmokhouse","handle":"@golmokhouse","url":"https://www.youtube.com/@golmokhouse","genre":"골목 재즈 · 포크","desc":"골목하우스의 겨울 산책 플레이리스트","followers":32,"views":122,"tag":"골목하우스","tagSub":"골목 재즈","accent":"#d08a3e","pending":false,"videos":[{"id":"xdE-qbtAgl8","title":"🪟 창밖에 눈 내리는 밤, playlist \"벽난로 앞에 앉아 있는 것처럼 포근해지는\" Snow On Your Collar ☕ 골목하우스의 겨울 산책 🎧","views":6,"date":"2026-12-02"},{"id":"mNTbcwllwNk","title":"🏡 눈 덮인 밤의 작은 집, playlist \"둘이 걷던 겨울 골목이 생각나는 밤\" Pat-a-Pan ☕ 골목하우스의 겨울 산책 🎧","views":40,"date":"2026-12-01"},{"id":"jwZfj-4kT9I","title":"❄️ 눈 내리는 불빛 거리, playlist \"퇴근길 골목에 불이 켜질 때 듣고 싶은 노래\" Our Love Is Born ☕ 골목하우스의 겨울 산책 🎧","views":76,"date":"2026-11-30"}],"shorts":[{"id":"jsn0wYfzEJQ","title":"털실 담요처럼 포근한 밤 🧶 | Wrapped in Woolen Warmth | 골목하우스 · golmokhouse ♪ The Woolen Embrace #shorts","views":23,"date":"2026-12-03"},{"id":"HAc7IlcNBME","title":"별 따라 걷는 크리스마스 밤길 ⭐ | Following the Christmas Star | 골목하우스 · golmokhouse ♪ We Three Kings #shorts","views":0,"date":"2026-12-02"},{"id":"k2FxSP-iJhg","title":"창문에 꼬마전구 켜는 저녁 💡 | Evening of Window Lights | 골목하우스 · golmokhouse ♪ String Of Lights #shorts","views":50,"date":"2026-12-02"}]},{"key":"JoseonMedley","name":"조선 메들리","handle":"@JoseonMedley","url":"https://www.youtube.com/@JoseonMedley","genre":"트로트 메들리","desc":"엄마 아빠가 춤추시던 신나는 트로트 메들리","followers":17,"views":261,"tag":"조선 메들리","tagSub":"트로트 메들리","accent":"#e07a5f","pending":false,"videos":[{"id":"GLmAb73NNVU","title":"엄마 아빠 춤추시던 그 노래 💃 신나는 트롯 메들리 11시간 | Parents’ 11-Hour Trot Dance Medley | 조선 메들리 · Joseon Medley","views":76,"date":"2026-12-02"},{"id":"4p8Y2caYvVE","title":"관광버스 타면 무조건 나오는 그 느낌 🚌 트롯 메들리 11시간 | Tour Bus Trot: 11 Hours | 조선 메들리 · Joseon Medley","views":116,"date":"2026-12-01"},{"id":"xdNL8H-2S64","title":"🚌 운전할 때 듣는 그 시절 뽕짝 트롯 메들리 논스톱 11시간","views":69,"date":"2026-11-30"}],"shorts":[{"id":"pxo37fKBkR8","title":"휴게소 들르면 꼭 흘러나오던 그 노래 | That Ever-Present Rest Stop Song | 조선 메들리 · Joseon Medley ♪ 미용실 언니 #shorts","views":373,"date":"2026-12-03"},{"id":"cMs2rziD5UQ","title":"고속도로 달릴 때 틀면 졸음 싹 🚗 | 회관 #shorts","views":1238,"date":"2026-12-01"},{"id":"DTGh2UCb1zk","title":"잔칫날 마당에 울려 퍼지던 그 가락 | 고무줄놀이 #shorts","views":280,"date":"2026-11-30"}]},{"key":"JoseonTrotGayo","name":"조선 트롯가요","handle":"@JoseonTrotGayo","url":"https://www.youtube.com/@JoseonTrotGayo","genre":"트로트 · 7080","desc":"다방에서 흐르던 옛날 트로트","followers":12,"views":124,"tag":"조선 트롯가요","tagSub":"트로트 7080","accent":"#c9584f","pending":false,"videos":[{"id":"zZZ9YgzEfqg","title":"7080 다방에서 흐르던 그 노래 ☕ 옛날 트로트 11시간 | 11-Hour ’70s–’80s Café Trot | 조선 트롯가요 · Joseon Trot Gayo","views":0,"date":"2026-12-02"},{"id":"EAZ3CVgcPVg","title":"한 소절만 들어도 마음이 울리는 그 시절 트로트 11시간 | 11 Hours of Heartfelt Trot | 조선 트롯가요 · Joseon Trot Gayo","views":40,"date":"2026-12-01"},{"id":"wuVRqzxJsTs","title":"🛼 롤러장 불빛 아래 그 시절, 신나게 흐르는 시티팝 트롯 | 트로트 플레이리스트 8시간","views":84,"date":"2026-11-30"}],"shorts":[{"id":"Y0yLgYS4jhk","title":"창밖에 비 내리던 밤, 다방에서 듣던 노래 ☔ | Rainy Night Café Songs | 조선 트롯가요 · Joseon Trot Gayo ♪ 작업복 #shorts","views":232,"date":"2026-12-03"},{"id":"6jAzuS0fHL4","title":"첫사랑에게 편지 쓰던 밤의 노래 💌 | 남대문 시장 #shorts","views":333,"date":"2026-12-01"},{"id":"iBP984ZFvLc","title":"문득 그 사람이 생각나는 밤의 노래 | 포니 드라이브 #shorts","views":399,"date":"2026-11-30"}]},{"key":"YoakeRadioFM","name":"Yoake Radio FM","handle":"@YoakeRadioFM","url":"https://www.youtube.com/@YoakeRadioFM","genre":"시티팝 · 칠팝","desc":"도쿄의 늦은 밤, 일본 칠팝과 R&B","followers":7,"views":600,"tag":"Yoake FM","tagSub":"시티팝","accent":"#3f8fd0","pending":false,"videos":[{"id":"HIcs4zTqitQ","title":"🌙 막차가 끊기면, 세탁기 유리엔 내 얼굴만 | 도쿄 일본 칠팝·R&B 제이팝","views":86,"date":"2026-12-01"},{"id":"ECjKBULDDi8","title":"한 정거장만 더 갈까요? 🌙 도쿄의 늦은 밤, 일본 칠팝·R&B 감성 제이팝","views":408,"date":"2026-11-29"},{"id":"_ye1dK5qBFM","title":"🌃 붉은 불빛이 번지는 밤, 계단 위에서 카메라를 내려다봐요 | 도쿄 밤의 일본 칠팝·R&B 제이팝","views":106,"date":"2026-11-28"}],"shorts":[{"id":"a1SZjQZXp4g","title":"비 내리는 바닷가에 잠깐 쉬어 가요 🌧️ | 雨の海辺でひと休み | Unwind by the Rainy Sea | Yoake Radio FM #shorts","views":12,"date":"2026-12-03"},{"id":"wSgkfm9D-1A","title":"오늘 밤은 이 노래로 마무리 | 今夜はこの曲で締めくくり | End Tonight With This Song | Yoake Radio FM #shorts","views":66,"date":"2026-12-02"},{"id":"kQX4u9gU3jM","title":"창밖 네온이 번지는 밤의 노래 | 歩道橋で待ち合わせ #shorts","views":404,"date":"2026-11-29"}]},{"key":"RedJazzCorner","name":"RedJazzCorner","handle":"@RedJazzCorner","url":"https://www.youtube.com/@RedJazzCorner","genre":"재즈 · 크리스마스","desc":"붉은 조명 아래, 겨울 재즈 피아노","followers":5,"views":82,"tag":"Red Jazz","tagSub":"겨울 재즈","accent":"#c9524a","pending":false,"videos":[{"id":"f-ca-e374F4","title":"❄️ 창밖엔 눈 덮인 숲, 창가엔 그랜드 피아노 — 크리스마스 재즈 | A Parlor Piano in Winter","views":2,"date":"2026-12-02"},{"id":"5p7yMFhra4I","title":"🎹 빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈 | The Grand Lobby at Snowfall","views":36,"date":"2026-12-01"},{"id":"M_KYXQbZOvQ","title":"🚲 빨간 자전거가 기댄 눈 덮인 운하 길, 아침을 여는 재즈 | Morning Along the Canal","views":44,"date":"2026-11-30"}],"shorts":[{"id":"DuidbF7dzoo","title":"Late-night booth, soft brass glow 🎺 | Soft Brass After Midnight | 레드재즈코너 · Red Jazz Corner #shorts","views":4,"date":"2026-12-03"},{"id":"xch174VCKog","title":"Red wheels rolling by the canal 🚲 | Canal-Side Swing Ride | 레드재즈코너 · Red Jazz Corner #shorts","views":50,"date":"2026-12-02"},{"id":"yLRgAA35yTo","title":"A baritone hum under brass lamps 🎷 | Baritone Under Brass Lamps | 레드재즈코너 · Red Jazz Corner #shorts","views":158,"date":"2026-12-02"}]},{"key":"soomiyaroom","name":"Soomiya Room","handle":"@soomiyaroom","url":"https://www.youtube.com/@soomiyaroom","genre":"재즈 · 보사노바","desc":"기도와 쉼을 위한 재즈·보사노바","followers":null,"views":104,"tag":"수미야룸","tagSub":"재즈 보사노바","accent":"#6fb6cf","pending":false,"videos":[{"id":"-aFlPejheGM","title":"☕ Safe Harbor | John 16:33 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":1,"date":"2026-12-02"},{"id":"kqfG-_juRNg","title":"☕ Gentle Dawn | John 14:18 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":50,"date":"2026-12-01"},{"id":"6zF3ruHuZEA","title":"☕ Calm Hope | Matthew 11:28 Jazz & Bossa Nova Worship for Morning Prayer, Work & Rest | 수미야룸","views":53,"date":"2026-11-30"}],"shorts":[{"id":"TM60OXrWjJ4","title":"A little jazz, a lot of hope ☀️ | A Little Jazz, More Hope | 수미야룸 · Soomiya Room #shorts","views":0,"date":"2026-12-03"},{"id":"NGKqYjA48RQ","title":"Lay it down, rest is calling 🛏️ | When Rest Is Calling | 수미야룸 · Soomiya Room #shorts","views":442,"date":"2026-12-02"},{"id":"qEsfXHQDxaw","title":"Every footstep leads you home 🏡 | Footsteps Coming Home | 수미야룸 · Soomiya Room #shorts","views":53,"date":"2026-12-02"}]},{"key":"AfternoonParisJazz","name":"Afternoon Paris Jazz","handle":"@AfternoonParisJazz","url":"https://www.youtube.com/@AfternoonParisJazz","genre":"파리 카페 재즈","desc":"파리 카페의 오후, 잔잔한 재즈","followers":3,"views":35,"tag":"Paris Jazz","tagSub":"파리 카페 재즈","accent":"#d9758f","pending":false,"videos":[{"id":"l8z5RWBgTj4","title":"🎄 김 오르는 잔을 들고 올려다보는 파리 카페의 밤 | 파리 카페 밤 스무스 재즈","views":25,"date":"2026-12-01"},{"id":"bbSdZSUkthI","title":"젖은 소매부터 닦아요, 햇살 드는 자리는 비워 뒀어요 | 파리 카페 모닝 재즈 ☕","views":2,"date":"2026-11-29"},{"id":"BkutmUIZT0U","title":"🥐 에펠탑이 보이는 파리의 야외 테라스에서 아침 커피를 마셔요 | 파리 카페 재즈","views":8,"date":"2026-11-28"}],"shorts":[{"id":"LO4YSuQ1nWg","title":"나만의 테이블, 파리의 오후 한 잔 ☕ | A Table for Myself in Paris | 애프터눈파리재즈 · Afternoon Paris Jazz #shorts","views":370,"date":"2026-12-02"},{"id":"H2o18md7i3A","title":"크루아상과 재즈 한 곡 | A Croissant and Some Jazz | 애프터눈파리재즈 · Afternoon Paris Jazz ♪ Keep the Stripe #shorts","views":146,"date":"2026-12-02"},{"id":"MQBRP4lcYnc","title":"센강 산책길에 듣는 재즈 | A Place for the Cane #shorts","views":72,"date":"2026-11-29"}]},{"key":"TokyoKissaLofi","name":"Tokyo Kissa Lofi","handle":"@TokyoKissaLofi","url":"https://www.youtube.com/@TokyoKissaLofi","genre":"로파이 · 시티팝","desc":"킷사텐 창가의 로파이 힙합","followers":3,"views":29,"tag":"Tokyo Kissa","tagSub":"로파이","accent":"#3fa89a","pending":false,"videos":[{"id":"4BhAI2Rzc3g","title":"🏮 등불이 젖은 골목을 비추고 난간에 기대어 캔을 든 밤 | 📖 포근한 로파이 힙합 · 공부·작업용","views":28,"date":"2026-12-01"},{"id":"0B1pINBLxHQ","title":"일요일 밤, 건너편 창에도 아직 불이 켜져 있다 | 도쿄 로파이 힙합 · 공부·작업용 🌙","views":0,"date":"2026-11-29"},{"id":"q5s3KQy6ORo","title":"🌧️ 촉촉하게 젖은 밤골목 벽에 기대어 하늘을 올려다본다 | 가을비 내리는 밤, 노트 끝 한 칸은 내일을 위해 ☔ 도쿄 로파이 힙합","views":1,"date":"2026-11-28"}],"shorts":[{"id":"OiqFnmqlkM8","title":"킷사텐 유리창에 맺힌 빗방울 | 喫茶店の窓に雨粒 | Raindrops on the Kissa Window | Tokyo Kissa Lofi #shorts","views":15,"date":"2026-12-02"},{"id":"GcGTID-cxJs","title":"커피 한 잔과 로파이 한 곡 | 活字のくぼみ #shorts","views":72,"date":"2026-12-01"},{"id":"lPyf8rhexC8","title":"비 오는 오후, 킷사텐 창가에서 | 神保町の返却口 #shorts","views":86,"date":"2026-11-29"}]},{"key":"PuddlePianoJazz","name":"Puddle Piano Jazz","handle":"@PuddlePianoJazz","url":"https://www.youtube.com/@PuddlePianoJazz","genre":"피아노 재즈","desc":"비 오는 밤 창가의 피아노 재즈","followers":null,"views":18,"tag":"Puddle","tagSub":"피아노 재즈","accent":"#4f86c0","pending":false,"videos":[{"id":"vcS-qGvekqc","title":"🕯️ 붉은 목도리를 두르고 카페 창가에서 잔을 드는 비 오는 밤 | 잔잔한 빗날 재즈","views":1,"date":"2026-12-03"},{"id":"Y9wOznGkOK4","title":"빗소리 짙어질 무렵 ☔ 이삿짐 상자 곁에 남은 노란 코트 | 창가 감성 스무스 재즈","views":4,"date":"2026-12-01"},{"id":"M8TsGxPbsnQ","title":"🎷 빗소리 젖은 창가에 커피잔을 내려놓는 밤 | 비 오는 날 스무스 재즈","views":13,"date":"2026-11-29"}],"shorts":[{"id":"COooa6XcrPU","title":"잠들기 전 듣는 빗소리 재즈 | Rain Sounds and Bedtime Jazz | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":32,"date":"2026-12-03"},{"id":"A8a0Zxik1bI","title":"젖은 우산 접고 듣는 재즈 한 곡 ☔ | Jazz After the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":199,"date":"2026-12-02"},{"id":"1XSH3URNVkE","title":"빗소리 사이로 번지는 피아노 🎹 | Piano Through the Rain | 퍼들피아노재즈 · Puddle Piano Jazz #shorts","views":173,"date":"2026-12-02"}]},{"key":"SideBDiary","name":"Side B Diary","handle":"@SideBDiary","url":"https://www.youtube.com/@SideBDiary","genre":"인디 · 감성","desc":"B면에 적어 둔 듯한 조용한 음악","followers":4,"views":1,"tag":"Side B","tagSub":"인디 감성","accent":"#8a7ac0","pending":false,"videos":[{"id":"htPEDDWiKqs","title":"🕯️ 머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤 | 포근한 크리스마스 7080 올드팝풍","views":0,"date":"2026-12-02"},{"id":"dEQMjI3OYrY","title":"바닥에 쏟아진 단추, 같이 주울래요? 📻 7080 올드팝풍 발라드","views":1,"date":"2026-11-30"},{"id":"ry-5dc1TLO4","title":"📻 따스한 햇살이 드는 방 안에 턴테이블이 놓여 있다 | 7080 올드팝 감성","views":0,"date":"2026-11-28"}],"shorts":[{"id":"3ZMxZmUNgNQ","title":"빗소리와 턴테이블, 그리고 이 노래 | Rain, Turntable, and This Song | 사이드비다이어리 · Side B Diary #shorts","views":105,"date":"2026-12-03"},{"id":"y34eCiCUa6c","title":"엄마가 끓이던 자두잼 냄새 같은 노래 🍑 | Smells Like Plum Jam at Home | 사이드비다이어리 · Side B Diary ♪ Damson Jam #shorts","views":332,"date":"2026-12-02"},{"id":"a0VPNgo74N8","title":"노란 차양 아래 기다리던 오후 ☂️ | Under the Yellow Awning | 사이드비다이어리 · Side B Diary ♪ The Yellow Awning #shorts","views":321,"date":"2026-12-02"}]},{"key":"JoseonK-Gayo","name":"조선 K가요","handle":"@JoseonK-Gayo","url":"https://www.youtube.com/@JoseonK-Gayo","genre":"K가요 · 옛 노래","desc":"눈 내리는 장터, 그리운 K가요","followers":null,"views":0,"tag":"조선 K가요","tagSub":"K가요 옛 노래","accent":"#5aa35f","pending":false,"videos":[{"id":"OYnWCM4OUA8","title":"🌰 눈 내리는 장터에서 군밤 굽는 저녁, 옛날이 그리워지는 K가요","views":0,"date":"2026-12-02"},{"id":"bYZZ2W_v58Y","title":"🍚 밥솥 불 켜진 집으로 가는 골목, 보고 싶은 마음을 담은 K가요","views":0,"date":"2026-12-01"},{"id":"_aShAj7fyTg","title":"버스 창에 낀 서리를 닦아 본 적 있나요? | 가야금·해금 국악 퓨전 팝 🍂","views":0,"date":"2026-11-30"}],"shorts":[{"id":"Ri0gtIC1OfI","title":"CD 플레이어로 밤새 돌려 듣던 노래 | 서리 #shorts","views":146,"date":"2026-12-02"},{"id":"E-M1gcExD8Q","title":"국악과 팝이 만난 노래 | 국자 #shorts","views":517,"date":"2026-11-29"}]},{"key":"JoseonK-Pop","name":"조선 K팝","handle":"@JoseonK-Pop","url":"https://www.youtube.com/@JoseonK-Pop","genre":"조선 케이팝 · 댄스팝","desc":"조선의 흥, 지금의 K팝 — 신나는 케이팝 플레이리스트","followers":1,"views":300,"tag":"조선 K팝","tagSub":"케이팝","accent":"#9b7fd0","pending":false,"videos":[{"id":"0aZZbzT4eUA","title":"궁궐 계단을 무대로 한복 휘날리며 직진 🔥 | 신나는 케이팝 아이돌 플레이리스트","views":176,"date":"2026-12-02"},{"id":"Uz0sq-pHom0","title":"⭐ 간판 속 별은 왜 삐뚤까요? | 달콤한 케이팝 아이돌풍 댄스팝 5시간","views":73,"date":"2026-12-03"},{"id":"FtSyXyMtOaw","title":"눈 내리는 한옥 골목에서 폴짝 하이파이브 ❄️ | 들썩이는 케이팝 아이돌 댄스 모음","views":51,"date":"2026-12-06"}],"shorts":[{"id":"IoRFRRw9E4g","title":"공부하다 지칠 때 듣는 신나는 노래 | Upbeat Songs for Study Fatigue | 조선 케이팝 · Joseon K-Pop ♪ 버스가 너무 빨라 #shorts","views":333,"date":"2026-12-02"}]},{"key":"JoseonOST","name":"조선 OST","handle":"@JoseonOST","url":"https://www.youtube.com/@JoseonOST","genre":"조선 OST · 국악 퓨전","desc":"조선이 드라마라면, 그 OST — 국악 퓨전 발라드","followers":3,"views":150,"tag":"조선 OST","tagSub":"국악 OST","accent":"#c2a068","pending":false,"videos":[{"id":"D-Mi_amWn7Q","title":"보름달 뜬 한옥 마당, 트리 불빛 아래 건네지 못한 말 | 국악 퓨전 OST 발라드 ❄️","views":40,"date":"2026-12-06"},{"id":"T7g9-_R9vmk","title":"🚉 비 오는 밤, 기차 창가에서 편지를 읽었다 | 드라마 OST 감성 발라드 8시간","views":40,"date":"2026-12-05"},{"id":"zMx-LsTa9FQ","title":"유자차 두 잔 사이에 못다 한 말 ☕ 드라마 OST풍 감성 발라드","views":70,"date":"2026-12-03"}],"shorts":[{"id":"rnatmts95yY","title":"드라마 첫 회 오프닝 같은 노래 | Like a Drama Pilot’s Opening | 조선 OST · Joseon OST ♪ 정류장을 지나쳐 #shorts","views":682,"date":"2026-12-02"}]},{"key":"JageunSwimteo","name":"작은 쉼터","handle":"@jageunswimteo","url":"https://www.youtube.com/@jageunswimteo","genre":"한국 CCM · 찬양","desc":"하루 끝, 마음이 잠시 쉬어 가는 작은 쉼터 — 한국 CCM","followers":null,"views":0,"tag":"작은 쉼터","tagSub":"한국 CCM","accent":"#6fa8dc","pending":false,"videos":[],"shorts":[]},{"key":"RedTangoLounge","name":"Red Tango Lounge","handle":"@redtangolounge","url":"https://www.youtube.com/@redtangolounge","genre":"탱고 · 밀롱가","desc":"샹들리에 아래, 반도네온이 흐르는 정열의 밀롱가","followers":null,"views":0,"tag":"Red Tango","tagSub":"탱고 밀롱가","accent":"#c9524a","pending":false,"videos":[],"shorts":[]},{"key":"SummerDriveRadio","name":"Summer Drive Radio","handle":"@summerdriveradio","url":"https://www.youtube.com/@summerdriveradio","genre":"여름 드라이브 팝","desc":"창문 내리고, 해안도로를 달리는 여름","followers":null,"views":0,"tag":"Summer Drive","tagSub":"드라이브 팝","accent":"#33a6c8","pending":false,"videos":[],"shorts":[]},{"key":"JoseonReggaeHan","name":"조선 레게한","handle":"@joseonreggaehan","url":"https://www.youtube.com/@joseonreggaehan","genre":"조선 레게 · 힙합","desc":"조선의 흥에 레게 리듬을 얹었습니다","followers":null,"views":0,"tag":"조선 레게한","tagSub":"레게 힙합","accent":"#4f9e63","pending":false,"videos":[],"shorts":[]},{"key":"JoseonFolkPop","name":"조선 포크팝","handle":"@joseonfolkpop","url":"https://www.youtube.com/@joseonfolkpop","genre":"조선 포크팝 · 7080","desc":"통기타 한 대, 옛 다방의 노래","followers":null,"views":0,"tag":"조선 포크팝","tagSub":"포크 7080","accent":"#b8873f","pending":false,"videos":[],"shorts":[]},{"key":"SupUcheguk","name":"숲속 우체국","handle":"","url":"","genre":"숲속 우체국 · 편지 음악","desc":"숲속 우체국에 도착한 편지 같은 노래","followers":null,"views":0,"tag":"숲속 우체국","tagSub":"편지 음악","accent":"#4aa06a","pending":false,"videos":[],"shorts":[]},{"key":"Khhan","name":"K-hhan","handle":"@K-hhan","url":"https://www.youtube.com/@K-hhan","genre":"케이한 · 직접 부른 노래","desc":"케이한(K-hhan)이 직접 부른 노래 — 잔잔한 피아노와 어쿠스틱","followers":8,"views":96,"tag":"케이한","tagSub":"K-hhan","accent":"#8a7ac0","pending":false,"videos":[{"id":"8Xl74y8Q7cA","title":"너라서 좋아 (Because It’s You) | K-hhan (케이한) [Debut Single]","views":96,"date":""}],"shorts":[]}];
@@ -1131,8 +1146,9 @@ const ART = {
   }
 };
 
-/* ── 쇼츠 채널: 쇼츠 섬(돛단배) 옆에 작은 섬으로 붙는다 ────────────────
-   채널이 늘면 여기에 한 줄 더하고 LAYOUT에 'sh:키' 자리를 잡으면 된다.
+/* ── 쇼츠 채널: 쇼츠 섬(돛단배) 안의 부스 7개 ───────────────────────────
+   지도에는 쇼츠 섬 하나만 두고, 채널은 섬 안 부스로 들어간다.
+   채널이 늘면 여기에 한 줄만 더하면 섬 안 부스 목록이 함께 늘어난다.
    shorts 배열은 그 채널의 새 쇼츠 — 비어 있으면 "새 쇼츠가 올라오면" 안내로 뜬다. */
 const SHORTS_CHANNELS = [
   { key: 'goreumyeon', name: '고르면 보여요', handle: '@고르면보여요', genre: '심리학 · 게임 쇼츠',
@@ -1162,6 +1178,13 @@ const SHORTS_CHANNELS = [
 ];
 /* 한글 CCM 자리: 채널 주소가 오면 url만 채우면 된다 (영상은 채널에서 올리는 중) */
 const KOREAN_CCM = { name: '한글 CCM', url: '' };
+
+/* 부스 바로가기 매핑: 쇼츠 채널 하나 = 쇼츠 섬의 부스 하나.
+   key 는 ../assets/channels-map.js 의 key(?island= slug 가 가리키는 key)와 같다.
+   주소로 들어오면 openShortsIsle(key) 로 쇼츠 섬을 열고 그 부스로 안내한다.
+   (3단계 사주·쇼츠 섬 입장에서도 같은 key 를 쓴다) */
+const SHORTS_BOOTH = {};
+SHORTS_CHANNELS.forEach(c => { SHORTS_BOOTH[c.key] = c; });
 
 /* ── 입구 그림: 쇼츠 섬(돛단배) · 사주 · 한글 CCM ─────────────────── */
 /* 쇼츠 섬: 이름 없이 떠 있던 돛단배에 돛 표시를 달아 '들어가는 배'로 만든다 */
@@ -1224,12 +1247,16 @@ function artShortsMini(accent){
     '</g>' + shoreBits();
 }
 
+/* 사주 섬이 열리는 곳 — 2단계에서 사주 섬 입장이 열리면 아래 한 줄만 바꾼다
+   (예: const SAJU_ISLE_URL = '../island-rooms/?island=saju';) */
+const SAJU_ISLE_URL = '../saju/';
+
 /* 입구 목록: 그림·이름표·누르면 할 일 */
 const ENTRIES = [
-  { key: 'shortsIsle', tag: '쇼츠 섬', sub: '작은 섬 7곳',
-    aria: '쇼츠 섬 · 쇼츠 채널 7곳 모아 보기', art: artShortsBoat() },
-  { key: 'saju', tag: '사주', sub: '사주팔자 보기',
-    aria: '사주 · 사주팔자 페이지로 이동', art: artSaju() },
+  { key: 'shortsIsle', tag: '쇼츠 섬', sub: '작은 채널 7곳',
+    aria: '쇼츠 섬 · 작은 채널 7곳 모아 보기', art: artShortsBoat() },
+  { key: 'saju', tag: '사주 섬', sub: '사주팔자 보기',
+    aria: '사주 섬 · 사주팔자 페이지로 이동', art: artSaju() },
   { key: 'ccm', tag: KOREAN_CCM.name, sub: '한글 찬양',
     aria: '한글 CCM · 한글 찬양 섬 열기', art: artCCM() }
 ];
@@ -1237,7 +1264,7 @@ const ENTRIES = [
 /* 섬 위치: PC / 모바일 따로 잡아 겹치지 않게 한다.
    [x%, y%, 폭px] — y가 클수록 가깝고 크게 보이는 비스듬한 시점.
    · 위쪽 세 줄 = 조선 가족과 재즈·카페 섬 · 넷째 줄 = 감성·여름 섬
-   · 다섯째 줄 = 아래쪽 큰 섬들 · 오른쪽 아래 = 쇼츠 섬과 작은 섬 7곳 */
+   · 다섯째 줄 = 아래쪽 큰 섬들 · 맨 아래 = 사주 섬과 쇼츠 섬 두 곳만 */
 const LAYOUT = {
   desktop: {
     MiraLush:           [50, 45, 320],
@@ -1265,16 +1292,9 @@ const LAYOUT = {
     Khhan:              [47, 73, 114],
     AfternoonParisJazz: [67, 74, 126],
     ccm:                [88, 73, 80],
-    /* 맨 아래 — 쇼츠 섬과 작은 섬 7곳이 나란히 */
-    'sh:goreumyeon':    [7.5, 90, 62],
-    'sh:algomeok':      [18.3, 91.4, 62],
-    'sh:shortdrama':    [29.1, 89.6, 62],
-    saju:               [39.9, 91, 66],
-    shortsIsle:         [50.7, 88.8, 76],
-    'sh:worldcut':      [61.5, 91.2, 62],
-    'sh:waenani':       [72.3, 89.6, 62],
-    'sh:yeonye':        [83.1, 91.4, 62],
-    'sh:thisweek':      [93.6, 90, 62]
+    /* 맨 아래 — 사주 섬과 쇼츠 섬 두 곳만 (쇼츠 채널은 쇼츠 섬 안 부스 7개) */
+    saju:               [39, 88, 100],
+    shortsIsle:         [57, 86.5, 134]
   },
   mobile: {
     MiraLush:           [50, 47, 190],
@@ -1299,16 +1319,9 @@ const LAYOUT = {
     Khhan:              [15, 66, 78],
     AfternoonParisJazz: [50, 65, 84],
     ccm:                [15, 66, 64],
-    /* 쇼츠 섬 + 작은 섬 7곳 — 사주는 쇼츠 섬 바로 옆 */
-    shortsIsle:         [50, 75, 84],
-    saju:               [84, 74, 66],
-    'sh:goreumyeon':    [18, 83.5, 66],
-    'sh:algomeok':      [50, 83.5, 66],
-    'sh:shortdrama':    [82, 83.5, 66],
-    'sh:worldcut':      [26, 90.5, 66],
-    'sh:waenani':       [74, 90.5, 66],
-    'sh:yeonye':        [26, 97, 66],
-    'sh:thisweek':      [74, 97, 66]
+    /* 쇼츠 섬 + 사주 섬 — 사주는 쇼츠 섬 바로 옆 */
+    shortsIsle:         [48, 90, 114],
+    saju:               [82, 88, 88]
   }
 };
 
@@ -1373,28 +1386,14 @@ function renderIslands(){
       '<span class="isle-tag"><b>' + esc(e.tag) + '</b><small>' + esc(e.sub) + '</small></span>';
     b.addEventListener('click', () => {
       if (e.key === 'shortsIsle') openShortsIsle();
-      else if (e.key === 'saju') location.href = '../saju/';
+      else if (e.key === 'saju') location.href = SAJU_ISLE_URL;
       else if (KOREAN_CCM.url) location.href = KOREAN_CCM.url;   /* 채널 주소가 오면 링크만 채운다 */
       else openCCM();
     });
     frag.appendChild(b);
   });
 
-  /* 쇼츠 채널: 쇼츠 섬 옆 작은 섬 7곳 */
-  SHORTS_CHANNELS.forEach((c, i) => {
-    const pos = lay['sh:' + c.key] || [50, 50, 70];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'isle mini';
-    place(b, pos, i + 3);
-    b.setAttribute('data-key', 'sh:' + c.key);
-    b.setAttribute('aria-label', c.name + ' 쇼츠 채널 섬 — 열기');
-    b.innerHTML = '<svg class="isle-art" viewBox="0 0 240 170" aria-hidden="true">' + artShortsMini(c.accent) + '</svg>' +
-      '<span class="isle-tag"><b>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>';
-    b.addEventListener('click', () => openShortsChannel(c));
-    frag.appendChild(b);
-  });
-
+  /* 쇼츠 채널 7곳은 지도에 따로 세우지 않는다 — 쇼츠 섬 안 부스로 들어간다 */
   box.innerHTML = '';
   box.appendChild(frag);
 
@@ -1416,9 +1415,8 @@ function renderLists(){
     '<li><button type="button" data-ch="' + esc(c.key) + '">' +
       '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span class="nm"><b><i style="background:' + c.accent + '"></i>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>' +
-      '<span class="f">' + vText(c.views) + '</span>' +
     '</button></li>').join('');
-  $('#heardSub').textContent = '요즘 가장 많이 열린 섬 순서예요 · 음악 섬 ' + CHANNELS.length + '곳';
+  $('#heardSub').textContent = '섬을 누르면 그 섬의 오늘 음악이 열려요 · 음악 섬 ' + CHANNELS.length + '곳';
 
   const items = CHANNELS.filter(c => c.videos && c.videos.length).map(c => ({ch:c, v:c.videos[0]}));
   $('#plGrid').innerHTML = items.slice(0, 6).map(x =>
@@ -1430,7 +1428,6 @@ function renderLists(){
   const known = CHANNELS.reduce((s,c) => s + (c.followers || 0), 0);
   $('#chips').innerHTML =
     '<span><i></i>음악 섬 <b>' + CHANNELS.length + '</b>곳</span>' +
-    '<span><i></i>구독자 <b>' + (known >= 1000 ? (known/1000).toFixed(1).replace(/\.0$/,'') + 'K+' : fmtN(known)) + '</b></span>' +
     '<span><i></i>최근 업로드 <b id="latestUp">—</b></span>' +
     '<span><i></i>홈 피드 <b>매시간</b></span>';
 }
@@ -1459,7 +1456,7 @@ function videoTile(v, ch, vert){
   const src = thumb(v.id, vert);
   return '<button class="vt' + (vert ? ' vert' : '') + '" type="button" data-id="' + esc(v.id) + '" data-vert="' + (vert ? '1' : '0') + '"' + (ch ? ' data-key="' + esc(ch.key) + '"' : '') + '>' +
     '<span class="im' + (vert ? ' vert' : '') + '"><img src="' + src + '" alt="" loading="lazy" data-id="' + esc(v.id) + '"><span class="pt"><i>▶</i></span></span>' +
-    '<span class="cap"><span class="tt">' + esc(v.title) + '</span>' + (ch ? '<small>' + esc(ch.name) + (v.views != null ? ' · 조회 ' + fmtN(v.views) : '') + '</small>' : '') + '</span>' +
+    '<span class="cap"><span class="tt">' + esc(v.title) + '</span>' + (ch ? '<small>' + esc(ch.name) + '</small>' : '') + '</span>' +
   '</button>';
 }
 
@@ -1471,7 +1468,7 @@ function openChannel(c){
   const head = '<div class="mhead"><div>' +
       '<p class="kicker">' + esc(genreOf(c)) + (isCore ? ' · 메인 섬' : '') + '</p>' +
       '<h3 id="modalLabel">' + esc(c.name) + '</h3>' +
-      '<p class="mmeta">' + (c.followers == null ? '신규 섬' : '구독자 ' + fmtN(c.followers) + '명') + ' · ' + esc(c.desc) + '</p>' +
+      '<p class="mmeta">' + esc(c.desc) + '</p>' +
     '</div>' + closeBtn() + '</div>' +
     '<div class="mactions">' + (c.url ? '<a class="lnk" href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a>' : '') +
     (vids.length ? '<button class="lnk" type="button" data-shuffle>최신 영상 바로 재생 ▶</button>' : '') +
@@ -1500,26 +1497,37 @@ function openChannel(c){
   });
 }
 
-function openShortsIsle(){
-  const head = '<div class="mhead"><div><p class="kicker">SHORTS ISLAND · 쇼츠 섬</p><h3 id="modalLabel">쇼츠 섬</h3>' +
-      '<p class="mmeta">작은 섬 7곳 — 심리·게임, 먹거리, 숏 드라마, 세계 한 컷, 오늘의 이슈, 연예 한 줄, 이번 주 볼 거리</p></div>' + closeBtn() + '</div>' +
+function openShortsIsle(focusKey){
+  const head = '<div class="mhead"><div><p class="kicker">SHORTS ISLAND · 쇼츠 섬</p><h3 id="modalLabel">쇼츠 섬 · 작은 채널 7곳</h3>' +
+      '<p class="mmeta">부스 7개 — 심리·게임, 먹거리, 숏 드라마, 세계 한 컷, 오늘의 이슈, 연예 한 줄, 이번 주 볼 거리</p></div>' + closeBtn() + '</div>' +
     '<div class="mactions"><a class="lnk plaza-go" href="../shorts-plaza/">쇼츠 섬 광장 들어가기 →</a></div>';
-  let body = '';
-  SHORTS_CHANNELS.forEach(c => {
-    if(c.shorts.length){
-      body += '<h4 class="msec">' + esc(c.name) + '</h4>' +
-        '<p class="mmeta" style="margin:-2px 0 10px;font-size:11.5px;color:#5f8094">' + esc(c.genre) +
-        (c.url ? ' · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 ↗</a>' : '') + '</p>' +
+  /* 부스 7개: 부스를 누르면 그 채널의 쇼츠 부스가 열린다 */
+  let body = '<h4 class="msec">부스 7개</h4><div class="booths">' +
+    SHORTS_CHANNELS.map(c =>
+      '<button class="booth" type="button" id="booth-' + esc(c.key) + '" data-shorts-booth="' + esc(c.key) + '">' +
+        '<span class="booth-im" aria-hidden="true"><svg viewBox="0 0 240 170">' + artShortsMini(c.accent) + '</svg></span>' +
+        '<span class="booth-tx"><b>' + esc(c.name) + '</b><small>' + esc(c.genre) + '</small></span>' +
+        (c.shorts.length ? '<i class="dot">' + c.shorts.length + '</i>' : '') +
+      '</button>').join('') + '</div>';
+  const withShorts = SHORTS_CHANNELS.filter(c => c.shorts.length);
+  if(withShorts.length){
+    body += '<h4 class="msec">오늘의 쇼츠</h4>';
+    withShorts.forEach(c => {
+      body += '<p class="mmeta" style="margin:0 0 8px;font-size:11.5px;color:#5f8094">' +
+        '<b style="color:#123a52">' + esc(c.name) + '</b> · ' + esc(c.genre) + '</p>' +
         '<div class="sgrid">' + c.shorts.slice(0, 3).map(v => videoTile(v, null, true)).join('') + '</div>';
-    }else{
-      body += '<h4 class="msec">' + esc(c.name) + '</h4>' +
-        '<p class="mmeta" style="margin:-2px 0 16px;font-size:11.5px;color:#5f8094">' + esc(c.genre) +
-        (c.url ? ' · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">유튜브 채널 ↗</a>' : '') +
-        ' — 새 쇼츠가 올라오면 이 자리에 모아 보여 드려요.</p>';
-    }
-  });
-  body += '<p class="mnote">쇼츠를 누르면 이 화면에서 바로 재생됩니다. 새 쇼츠는 각 채널에 먼저 올라와요.</p>';
+    });
+  }
+  body += '<p class="mnote">부스를 누르면 그 채널의 쇼츠만 모아 볼 수 있어요. 쇼츠를 누르면 이 화면에서 바로 재생됩니다. 새 쇼츠는 각 채널에 먼저 올라와요.</p>';
   openModal(head + body);
+  if(focusKey){
+    const b = sheet.querySelector('#booth-' + (window.CSS && CSS.escape ? CSS.escape(focusKey) : focusKey));
+    if(b){
+      b.classList.add('focus');
+      try { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { /* 무시 */ }
+      setTimeout(() => b.classList.remove('focus'), 4200);
+    }
+  }
 }
 
 /* 쇼츠 채널 한 곳: 그 채널의 새 쇼츠만 모아 보여 준다 */
@@ -1551,14 +1559,11 @@ function openRanking(){
   const rows = ranked().map((c, i) =>
     '<tr><td class="n">' + String(i + 1).padStart(2,'0') + '</td>' +
       '<td><button class="ch" type="button" data-ch="' + esc(c.key) + '">' + esc(c.name) + '<small>' + esc(c.handle) + '</small></button></td>' +
-      '<td>' + esc(c.genre) + '</td>' +
-      '<td class="f">' + vText(c.views) + '</td>' +
-      '<td class="f">' + (c.followers == null ? '—' : fmtN(c.followers)) + '</td></tr>').join('');
-  openModal('<div class="mhead"><div><p class="kicker">MOST LISTENED</p><h3 id="modalLabel">많이 들은 섬</h3>' +
-      '<p class="mmeta">최근 영상 공개 조회수 기준 · 음악 섬 ' + CHANNELS.length + '곳</p></div>' + closeBtn() + '</div>' +
-    '<table class="rank-table"><thead><tr><th>#</th><th>섬</th><th>장르</th><th style="text-align:right">최근 조회</th><th style="text-align:right">구독자</th></tr></thead><tbody>' +
-    rows + '</tbody></table>' +
-    '<p class="mnote">최근 롱폼 영상 최대 3편의 공개 조회수를 합한 값이에요. 숫자는 유튜브 공개 값이며, 홈 피드가 갱신될 때 함께 새로워집니다.</p>');
+      '<td>' + esc(c.genre) + '</td></tr>').join('');
+  openModal('<div class="mhead"><div><p class="kicker">ISLAND LIST</p><h3 id="modalLabel">섬 둘러보기</h3>' +
+      '<p class="mmeta">음악 섬 ' + CHANNELS.length + '곳 · 누르면 그 섬이 열려요</p></div>' + closeBtn() + '</div>' +
+    '<table class="rank-table"><thead><tr><th>#</th><th>섬</th><th>장르</th></tr></thead><tbody>' +
+    rows + '</tbody></table>');
 }
 
 function openPlaylist(focusKey){
@@ -1576,13 +1581,50 @@ function openPlaylist(focusKey){
 function playInline(btn){
   const id = btn.dataset.id, vert = btn.dataset.vert === '1';
   const box = btn.querySelector('.im');
-  if(!box) return;
+  if(!box || btn.classList.contains('playing')) return;
+  /* 퍼가기 막힌 영상은 붙이기 전에 걸러 낸다 (오류 화면 대신 유튜브로 보내고 다음 영상으로) */
+  const G = window.ML_YT;
+  if(!G){ mountInline(btn, box, id, vert); return; }
+  btn.classList.add('checking');
+  G.canEmbed(id).then(ok => {
+    btn.classList.remove('checking');
+    if(!ok){ blockedTile(btn, vert); return; }
+    mountInline(btn, box, id, vert);
+  });
+}
+function mountInline(btn, box, id, vert){
   btn.classList.add('playing');
-  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" ' +
+  const apiId = 'ml' + String(id).replace(/[^A-Za-z0-9_-]/g, '');
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+    '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&playerapiid=' + apiId + '" ' +
     'title="미라러쉬 유튜브 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
     'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   btn.style.cursor = 'default';
   btn.classList.toggle('vert', vert);   /* 세로 영상은 세로 창으로 (CSS 가 크기를 정한다) */
+  /* 재생이 시작된 뒤 오류(101·150)가 나도 그 자리에 오류 화면을 두지 않는다 */
+  if(window.ML_YT){
+    const f = box.querySelector('iframe');
+    window.ML_YT.watch(f, id, () => {
+      btn.classList.remove('playing');
+      box.innerHTML = '';
+      blockedTile(btn, vert);
+    });
+  }
+}
+/* 퍼가기 막힌 영상 자리: 조용한 "유튜브에서 보기" 링크로 바꾸고, 같은 목록의 다음 영상으로 넘긴다 */
+function blockedTile(btn, vert){
+  const id = btn.dataset.id;
+  const box = btn.querySelector('.im');
+  btn.classList.add('noembed');
+  btn.style.cursor = 'default';
+  if(box && window.ML_YT){
+    box.innerHTML = '<a class="ytout" href="' + window.ML_YT.watchUrl(id, vert) +
+      '" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>';
+  }
+  const tiles = Array.prototype.slice.call(sheet.querySelectorAll('.vt:not(.noembed):not(.playing)'));
+  const i = tiles.indexOf(btn);
+  const next = tiles[i + 1] || (i > 0 ? tiles[0] : null);
+  if(next) setTimeout(() => playInline(next), 140);
 }
 
 /* 클릭 위임 */
@@ -1599,6 +1641,12 @@ document.addEventListener('click', e => {
   if(plBtn){ openPlaylist(plBtn.dataset.play); return; }
   const shIsle = e.target.closest('[data-shorts-isle]');
   if(shIsle){ openShortsIsle(); return; }
+  const booth = e.target.closest('[data-shorts-booth]');
+  if(booth){
+    const c = SHORTS_CHANNELS.find(x => x.key === booth.dataset.shortsBooth);
+    if(c) openShortsChannel(c);
+    return;
+  }
   const close = e.target.closest('[data-close]');
   if(close){ closeModal(); return; }
   const vt = e.target.closest('.vt');
@@ -1674,17 +1722,17 @@ setLatest(snapshotLatest());
   try {
     sessionStorage.setItem('miralush.entry', JSON.stringify({ from: fromSlug || '', island: islandSlug, surface: 'universe', at: Date.now() }));
   } catch (err) { /* 무시 */ }
-  var sel = shCh ? 'sh:' + shCh.key : ch.key;
+  var sel = shCh ? 'shortsIsle' : ch.key;
   var el = document.querySelector('.isle[data-key="' + (window.CSS && CSS.escape ? CSS.escape(sel) : sel) + '"]');
   if (el) {
     el.classList.add('entry-focus');
     try { el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); } catch (err) { /* 무시 */ }
     setTimeout(() => el.classList.remove('entry-focus'), 4200);
   }
-  /* 섬으로 시선이 간 뒤 그 채널 소개 패널을 연다 (쇼츠 섬은 쇼츠 채널 패널) */
+  /* 섬으로 시선이 간 뒤 그 채널 소개 패널을 연다 (쇼츠 채널은 쇼츠 섬 안 그 부스) */
   setTimeout(() => {
     try {
-      if (shCh) openShortsChannel(shCh);
+      if (shCh) openShortsIsle(shCh.key);
       else if (ch.key !== 'MiraLush') openChannel(ch);
     } catch (err) { /* 무시 */ }
   }, el ? 620 : 0);

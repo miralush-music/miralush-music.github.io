@@ -820,6 +820,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 </div>
 
 <script src="../assets/channels-map.js"></script>
+<script src="../assets/yt-embed-guard.js"></script>
 
 <script type="importmap">
 { "imports": {
@@ -10302,6 +10303,12 @@ async function start(THREE) {
   let isletArmed = true;
   function openShorts() {
     if (openCinema.ready) { openCinema(0); return; }   /* ⑤ 야외극장은 영화관 모드로 연다 */
+    if (window.ML_YT && ML_YT.isBlocked(shorts.id)) {   /* 퍼가기 막힌 쇼츠는 오류 화면 대신 유튜브로 */
+      $('#sheetPlayer').innerHTML = '<a href="' + ML_YT.watchUrl(shorts.id, true) + '" target="_blank" rel="noopener" style="display:grid;place-items:center;height:100%;color:#fff;font-weight:700;text-decoration:underline">유튜브에서 보기 ↗</a>';
+      sheet.classList.add('on');
+      $('#sheetClose').focus?.();
+      return;
+    }
     $('#sheetPlayer').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + shorts.id +
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="미라러쉬 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     sheet.classList.add('on');
@@ -12717,6 +12724,10 @@ async function start(THREE) {
   function cineRender() {
     const list = CINE_VIDEOS;
     if (!list.length) return;
+    /* 퍼가기 막힌 영상(오류 101·150)은 건너뛰고 다음 편으로 — 오류 화면을 보이지 않는다 */
+    if (window.ML_YT) {
+      for (let g = 0; g < list.length && ML_YT.isBlocked(list[((cineIdx % list.length) + list.length) % list.length].id); g++) cineIdx++;
+    }
     const v = list[(cineIdx % list.length + list.length) % list.length];
     const ch = chOf(v);
     const pl = $('#cinePlayer');
