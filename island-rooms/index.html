@@ -487,6 +487,19 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .eavatars button b{font-size:11.5px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .eavatars button.sel{border-color:#1e8dc4;box-shadow:0 0 0 3px rgba(30,141,196,.18);background:#f2fbff}
 .eavatars button .soon{position:absolute;top:5px;right:6px;font-size:9px;font-weight:800;color:#a8452a;background:#fff0e9;border-radius:999px;padding:2px 5px}
+/* 표정 고르기 — 사람 캐릭터를 골랐을 때만 나온다 */
+.eexpr{margin:-4px 0 14px;padding:9px 11px 10px;border:1px solid rgba(30,141,196,.2);border-radius:14px;background:#f3f9fd}
+.eexpr[hidden]{display:none}
+.eexpr .xlbl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#2c5a78;margin-bottom:7px}
+.eexpr .xlbl em{font-style:normal;font-size:10.5px;font-weight:700;color:#6b8b9e}
+.eexpr .xlbl em[hidden]{display:none}
+.exrow{display:flex;gap:7px;min-width:0}
+.eexpr button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:1.8px solid rgba(13,51,80,.14);
+  border-radius:11px;background:#fff;padding:8px 4px;font-family:inherit;font-size:12px;font-weight:800;color:#2c5a78;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.eexpr button i{font-style:normal;font-size:16px;line-height:1;flex:0 0 auto}
+.eexpr button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eexpr button:hover{border-color:rgba(30,141,196,.45)}
+.eexpr button.sel{border-color:#1e8dc4;background:#f2fbff;box-shadow:0 0 0 3px rgba(30,141,196,.16);color:#0d3350}
 .ename{display:block;font-size:12px;font-weight:800;color:#2c5a78;margin-bottom:4px}
 .ename input{display:block;width:100%;margin-top:6px;border:1.5px solid rgba(13,51,80,.18);border-radius:12px;padding:11px 13px;font-family:inherit;
   font-size:16px;font-weight:700;color:#0d3350;background:#fff;outline:none}
@@ -529,6 +542,8 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .eavatars button b{font-size:10px}
   .eavatars button .em{font-size:26px;height:52px}
   .eavatars button img{max-width:54px}
+  .eexpr{padding:8px 9px 9px}
+  .eexpr button{font-size:11.5px;padding:7px 3px}
 }
 </style>
 </head>
@@ -663,6 +678,13 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
       <h2 id="entryTitle">섬에 오신 것을 환영해요</h2>
       <p class="lead">함께 걸을 캐릭터를 고르고, 머리 위에 걸릴 이름을 지어 주세요.</p>
       <div class="eavatars" id="entryAvatars" role="radiogroup" aria-label="캐릭터 고르기"></div>
+      <div class="eexpr" id="entryExpr" role="radiogroup" aria-label="표정 고르기" hidden>
+        <span class="xlbl">표정 <em id="entryExprNote">웃는 표정 그림은 준비 중이라 지금은 기본 표정으로 보여요</em></span>
+        <div class="exrow">
+          <button type="button" role="radio" aria-checked="true" data-expr="normal"><i>🙂</i><span>기본</span></button>
+          <button type="button" role="radio" aria-checked="false" data-expr="smile"><i>😄</i><span>웃는 표정</span></button>
+        </div>
+      </div>
       <label class="ename" for="entryName">이름 (최대 8글자)
         <input id="entryName" name="nickname" type="text" maxlength="8" autocomplete="nickname" value="여행자" placeholder="여행자">
       </label>
@@ -12333,16 +12355,40 @@ async function start(THREE) {
        · 입장 캐릭터·이름(최대 8글자 · 비속어 차단 · 만 14세 확인) + 머리 위 이름표
        · 새 땅: 동쪽 꽃언덕(15) · 남쪽 낚시 부두(40) · 서쪽 별빛 캠프(65)
                · 북쪽 비밀 온실(90) · 하늘 전망대 섬(115)
-       · 모든 소품은 코드로 그린 기본 도형 — 새 그림 파일은 캐릭터 PNG 두 장뿐
+       · 모든 소품은 코드로 그린 기본 도형 — 그림 파일은 입장 캐릭터 PNG 다섯 장뿐
      ══════════════════════════════════════════════════════════════════ */
 
   /* ── 1. 저장 구조 v2 (기존 localStorage 는 그대로 두고 한 겹 더 쌓는다) ── */
   const SAVE_KEY = 'miralush.island.save.v2';
   const SAVE_VERSION = 2;
-  const DEFAULT_AVATAR = { type: 'kid', nickname: '여행자', age14: false, ageCheckedAt: null };
+  /* 캐릭터 종류: 사람 4종은 정면 PNG 스프라이트, 동물 2종은 3D 모델 */
+  const AVATAR_TYPES = ['kid_basic', 'kid_cathood', 'girl_basic', 'girl_rabbit', 'dog', 'dog2', 'cat'];
+  const HUMAN_AVATAR_TYPES = ['kid_basic', 'kid_cathood', 'girl_basic', 'girl_rabbit'];
+  /* 2026-12-08 이전 저장값(kid·kidcat)은 새 이름으로 옮겨서 읽는다 */
+  const LEGACY_AVATAR_TYPES = { kid: 'kid_basic', kidcat: 'kid_cathood' };
+  const EXPRESSIONS = ['normal', 'smile'];
+  function normalizeAvatarType(t) {
+    if (typeof t !== 'string') return '';
+    const v = LEGACY_AVATAR_TYPES[t] || t;
+    return AVATAR_TYPES.indexOf(v) >= 0 ? v : '';
+  }
+  function isHumanAvatar(t) { return HUMAN_AVATAR_TYPES.indexOf(t) >= 0; }
+  function normalizeExpression(e) { return EXPRESSIONS.indexOf(e) >= 0 ? e : 'normal'; }
+  const DEFAULT_AVATAR = { type: 'kid_basic', nickname: '여행자', age14: false, ageCheckedAt: null, expression: 'normal' };
   let avatarState = Object.assign({}, DEFAULT_AVATAR);
-  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {} };
+  const saveData = { schemaVersion: SAVE_VERSION, updatedAt: null, dex: {}, unlockedZones: [], decor: {}, villas: {}, avatar: Object.assign({}, DEFAULT_AVATAR), settings: {} };
   let decorState = {};
+  /* 채널 섬별 별장 꾸미기 묶음. 지금은 미라러쉬 섬 하나이고, 섬이 늘면 키를 더한다.
+     villas.miralush.decor 는 아래 decorState 와 같은 것을 가리킨다(옛 decor 저장과 양쪽으로 호환). */
+  const VILLA_ISLAND_KEYS = ['miralush'];
+  let villasState = {};
+  function villaSnapshot() {
+    const o = {};
+    VILLA_ISLAND_KEYS.forEach((k) => { o[k] = { decor: (k === 'miralush') ? decorState : ((villasState[k] && villasState[k].decor) || {}) }; });
+    Object.keys(villasState).forEach((k) => { if (!o[k]) o[k] = { decor: (villasState[k] && villasState[k].decor) || {} }; });
+    o.miralush = { decor: decorState };
+    return o;
+  }
   const savedOpenZones = {};
 
   function snapshotDex() {
@@ -12360,6 +12406,7 @@ async function start(THREE) {
       saveData.dex = snapshotDex();
       saveData.unlockedZones = ZONES.filter((z) => z.open).map((z) => z.key);
       saveData.decor = JSON.parse(JSON.stringify(decorState));
+      saveData.villas = villaSnapshot();
       saveData.avatar = Object.assign({}, avatarState);
       localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
     } catch (err) { /* 저장 공간이 없어도 화면은 그대로 */ }
@@ -12371,8 +12418,10 @@ async function start(THREE) {
     if (!d || typeof d !== 'object') return;
     if (d.avatar && typeof d.avatar === 'object') {
       const a = d.avatar;
-      if (typeof a.type === 'string' && ['kid', 'kidcat', 'dog', 'cat'].indexOf(a.type) >= 0) avatarState.type = a.type;
+      const at = normalizeAvatarType(a.type);
+      if (at) avatarState.type = at;
       if (typeof a.nickname === 'string' && a.nickname.trim()) avatarState.nickname = a.nickname.trim().slice(0, 8);
+      avatarState.expression = normalizeExpression(a.expression);
       avatarState.age14 = !!a.age14;
       avatarState.ageCheckedAt = a.ageCheckedAt || null;
     }
@@ -12380,6 +12429,20 @@ async function start(THREE) {
     if (d.decor && typeof d.decor === 'object') {
       Object.keys(d.decor).forEach((k) => { if (d.decor[k] && typeof d.decor[k] === 'object') decorState[k] = Object.assign({}, d.decor[k]); });
     }
+    /* 별장 꾸미기 묶음(villas) — 옛 저장에는 없을 수 있으니 있을 때만 읽는다 */
+    if (d.villas && typeof d.villas === 'object') {
+      Object.keys(d.villas).forEach((k) => {
+        const v = d.villas[k];
+        if (!v || typeof v !== 'object' || !v.decor || typeof v.decor !== 'object') return;
+        const copy = {};
+        Object.keys(v.decor).forEach((p) => { if (v.decor[p] && typeof v.decor[p] === 'object') copy[p] = Object.assign({}, v.decor[p]); });
+        villasState[k] = { decor: copy };
+      });
+      if (villasState.miralush) {
+        Object.keys(villasState.miralush.decor).forEach((p) => { if (!decorState[p]) decorState[p] = Object.assign({}, villasState.miralush.decor[p]); });
+      }
+    }
+    villasState.miralush = { decor: decorState };
     if (d.dex && typeof d.dex === 'object') {
       CODEX_KEYS.forEach((k) => {
         if (!Array.isArray(d.dex[k])) return;
@@ -12393,7 +12456,7 @@ async function start(THREE) {
 
   window.miralushSaveHelper = {
     schemaVersion: SAVE_VERSION,
-    get() { return JSON.parse(JSON.stringify(Object.assign({}, saveData, { dex: snapshotDex(), unlockedZones: ZONES.filter((z) => z.open).map((z) => z.key), decor: decorState, avatar: avatarState }))); },
+    get() { return JSON.parse(JSON.stringify(Object.assign({}, saveData, { dex: snapshotDex(), unlockedZones: ZONES.filter((z) => z.open).map((z) => z.key), decor: decorState, villas: villaSnapshot(), avatar: avatarState }))); },
     exportJSON() { return JSON.stringify(this.get(), null, 2); },
     importJSON(text) {
       let d;
@@ -12411,13 +12474,18 @@ async function start(THREE) {
       }
       if (d.avatar && typeof d.avatar === 'object') {
         const a = d.avatar;
-        if (typeof a.type === 'string' && ['kid', 'kidcat', 'dog', 'cat'].indexOf(a.type) >= 0) avatarState.type = a.type;
+        const at = normalizeAvatarType(a.type);
+        if (at) avatarState.type = at;
         if (typeof a.nickname === 'string' && a.nickname.trim()) avatarState.nickname = a.nickname.trim().slice(0, 8);
+        avatarState.expression = normalizeExpression(a.expression);
         avatarState.age14 = !!a.age14;
         avatarState.ageCheckedAt = a.ageCheckedAt || avatarState.ageCheckedAt;
       }
       if (d.decor && typeof d.decor === 'object') {
         Object.keys(d.decor).forEach((k) => { if (d.decor[k] && typeof d.decor[k] === 'object') decorState[k] = Object.assign({}, d.decor[k]); });
+      }
+      if (d.villas && typeof d.villas === 'object' && d.villas.miralush && d.villas.miralush.decor && typeof d.villas.miralush.decor === 'object') {
+        Object.keys(d.villas.miralush.decor).forEach((p) => { if (!decorState[p] && d.villas.miralush.decor[p] && typeof d.villas.miralush.decor[p] === 'object') decorState[p] = Object.assign({}, d.villas.miralush.decor[p]); });
       }
       saveCodex();
       applyAvatar();
@@ -13307,20 +13375,31 @@ async function start(THREE) {
   }
 
   /* ── 11. 캐릭터·이름 (입장 모달 · 머리 위 이름표) ── */
-  /* 4방향 걷기 PNG 세트가 오면 아래 img 경로만 바꾸고 vizSprite 대신 방향별 텍스처를 고르면 된다. */
+  /* 4방향 걷기 PNG 세트가 오면 아래 img 경로만 바꾸고 vizSprite 대신 방향별 텍스처를 고르면 된다.
+     사람 캐릭터에 `smile` 경로를 넣으면(예: 'assets/avatar_girl_basic_smile.png') 웃는 정면 그림이
+     기본 그림 위에 한 장 더 얹혀 정면 표정만 바뀐다. 지금은 웃는 그림이 없어 빈 문자열로 두었다(404 요청 없음). */
   const AVATARS = [
-    { id: 'kid', name: '꼬마', em: '🧒', img: 'assets/avatar_kid_basic.png' },
-    { id: 'kidcat', name: '고양이 후드', em: '🐱', img: 'assets/avatar_kid_cathood.png' },
+    { id: 'kid_basic', name: '꼬마', em: '🧒', img: 'assets/avatar_kid_basic.png', smile: '' },
+    { id: 'kid_cathood', name: '고양이 후드', em: '🐱', img: 'assets/avatar_kid_cathood.png', smile: '' },
+    { id: 'girl_basic', name: '여자 꼬마', em: '👧', img: 'assets/avatar_girl_basic.png', smile: '' },
+    { id: 'girl_rabbit', name: '토끼 후드', em: '🐰', img: 'assets/avatar_girl_rabbit.png', smile: '' },
     { id: 'dog', name: '강아지', em: '🐶', img: '' },
+    { id: 'dog2', name: '하늘 강아지', em: '🐕', img: 'assets/avatar_dog2.png', smile: '' },
     { id: 'cat', name: '고양이', em: '🐈', img: '' }
   ];
+  const SMILE_ART_READY = AVATARS.some((a) => !!a.smile);
+  function avatarDef(id) {
+    for (let i = 0; i < AVATARS.length; i++) if (AVATARS[i].id === id) return AVATARS[i];
+    return AVATARS[0];
+  }
   let entryMode = 'first';
-  let entryPick = avatarState.type || 'kid';
+  let entryPick = avatarState.type || 'kid_basic';
+  let entryExpr = normalizeExpression(avatarState.expression);
 
   const playerViz = new THREE.Group();
   playerViz.visible = false;
   scene.add(playerViz);
-  let vizKind = null, vizSprite = null, vizPet = null, walkPhase = 0, lastPX = player.pos.x, lastPZ = player.pos.z;
+  let vizKind = null, vizSprite = null, vizPet = null, smileSprite = null, walkPhase = 0, lastPX = player.pos.x, lastPZ = player.pos.z;
   let tagSprite = null;
   const avatarTexCache = {};
   function avatarTexture(path) {
@@ -13371,17 +13450,32 @@ async function start(THREE) {
       const c = playerViz.children.pop();
       if (c.material && c.material.map && c.material.map.dispose) { try { c.material.map.dispose(); } catch (e) {} }
     }
-    vizSprite = null; vizPet = null; tagSprite = null;
+    vizSprite = null; vizPet = null; tagSprite = null; smileSprite = null;
     const type = avatarState.type;
     vizKind = type;
-    if (type === 'kid' || type === 'kidcat') {
-      const path = type === 'kid' ? 'assets/avatar_kid_basic.png' : 'assets/avatar_kid_cathood.png';
-      const mat2 = new THREE.SpriteMaterial({ map: avatarTexture(path), transparent: true, depthWrite: false, alphaTest: 0.02 });
+    const def = avatarDef(type);
+    if (def.img) {
+      const mat2 = new THREE.SpriteMaterial({ map: avatarTexture(def.img), transparent: true, depthWrite: false, alphaTest: 0.02 });
       vizSprite = new THREE.Sprite(mat2);
       vizSprite.scale.set(1.95, 1.95, 1);
       vizSprite.center.set(0.5, 0.03);
       vizSprite.position.set(0, 0, 0);
       playerViz.add(vizSprite);
+      /* 표정: 웃는 정면 그림이 있으면 기본 그림 위에 한 겹 더 올린다. 없으면 기본 그림 그대로(폴백). */
+      if (isHumanAvatar(type) && avatarState.expression === 'smile' && def.smile) {
+        const smileTex = new THREE.TextureLoader().load(def.smile,
+          () => { if (smileSprite) smileSprite.visible = true; },
+          undefined,
+          () => { if (smileSprite) smileSprite.visible = false; });
+        try { smileTex.colorSpace = THREE.SRGBColorSpace; } catch (e) {}
+        smileSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: smileTex, transparent: true, depthWrite: false, alphaTest: 0.02 }));
+        smileSprite.scale.set(1.952, 1.952, 1);
+        smileSprite.center.set(0.5, 0.03);
+        smileSprite.position.set(0, 0, 0);
+        smileSprite.renderOrder = 1;
+        smileSprite.visible = false;
+        playerViz.add(smileSprite);
+      }
       rebuildNameTag();
       tagSprite.position.set(0, 2.15, 0);
     } else {
@@ -13418,7 +13512,29 @@ async function start(THREE) {
       b.addEventListener('click', () => { entryPick = a.id; fillEntry(); });
       box.appendChild(b);
     });
+    fillExpr();
   }
+  /* 표정 선택 — 사람 캐릭터일 때만 보이고, 동물을 고르면 숨긴다 */
+  function fillExpr() {
+    const box = $('#entryExpr'); if (!box) return;
+    box.hidden = !isHumanAvatar(entryPick);
+    const note = $('#entryExprNote');
+    if (note) note.hidden = SMILE_ART_READY;
+    const btns = box.querySelectorAll('button[data-expr]');
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      const on = b.dataset.expr === entryExpr;
+      if (on) b.classList.add('sel'); else b.classList.remove('sel');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  (function bindExpr() {
+    const box = $('#entryExpr'); if (!box) return;
+    const btns = box.querySelectorAll('button[data-expr]');
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', () => { entryExpr = normalizeExpression(btns[i].dataset.expr); fillExpr(); });
+    }
+  })();
   function updateEntryGo() {
     const age = $('#entryAge');
     const go = $('#entryGo');
@@ -13427,7 +13543,8 @@ async function start(THREE) {
   }
   function openEntry(mode) {
     entryMode = mode || 'first';
-    entryPick = avatarState.type || 'kid';
+    entryPick = avatarState.type || 'kid_basic';
+    entryExpr = normalizeExpression(avatarState.expression);
     entryLocked = true;
     const modal = $('#entry');
     $('#entryName').value = avatarState.nickname || '여행자';
@@ -13450,6 +13567,7 @@ async function start(THREE) {
     if (!$('#entryAge').checked) { $('#entryErr').textContent = '만 14세 이상 확인에 체크해 주세요.'; return; }
     avatarState.type = entryPick;
     avatarState.nickname = String(raw).trim();
+    avatarState.expression = isHumanAvatar(entryPick) ? normalizeExpression(entryExpr) : 'normal';
     avatarState.age14 = true;
     avatarState.ageCheckedAt = new Date().toISOString();
     applyAvatar();
@@ -13478,6 +13596,7 @@ async function start(THREE) {
       playerViz.position.set(px, gY + bob, pz);
       if (vizSprite) {
         vizSprite.material.rotation = Math.sin(walkPhase) * (moved > 0.004 ? 0.055 : 0.012);
+        if (smileSprite) smileSprite.material.rotation = vizSprite.material.rotation;
       }
       if (vizPet) {
         vizPet.root.position.y = 0;
@@ -13878,9 +13997,12 @@ async function start(THREE) {
     avatarInfo() {
       return Object.assign({}, avatarState, { viz: vizKind, tag: !!tagSprite, tagVisible: tagSprite ? tagSprite.visible : false, vizVisible: playerViz.visible, vizPos: playerViz.position.toArray().map(v => +v.toFixed(2)), tagText: tagSprite && tagSprite.material.map ? 'canvas' : null });
     },
-    setAvatar(type, nick) {
-      if (['kid', 'kidcat', 'dog', 'cat'].indexOf(type) >= 0) avatarState.type = type;
+    setAvatar(type, nick, expr) {
+      const t = normalizeAvatarType(type);
+      if (t) avatarState.type = t;
       if (nick) avatarState.nickname = String(nick).slice(0, 8);
+      if (expr) avatarState.expression = normalizeExpression(expr);
+      if (!isHumanAvatar(avatarState.type)) avatarState.expression = 'normal';
       avatarState.age14 = true; avatarState.ageCheckedAt = new Date().toISOString();
       applyAvatar(); writeSave();
       return this.avatarInfo();
