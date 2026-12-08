@@ -926,7 +926,7 @@ function openIsland(key, el){
       '<p class="m">작은 채널 7곳이 부스 7개로 들어 있는 섬</p>' +
       '<div class="row"><a class="go" href="../shorts-plaza/">쇼츠 섬 광장 들어가기 →</a></div>' +
       '<div class="list">' + SHORTS_CHANNELS.map((c, i) => c.url
-        ? '<a href="../shorts-plaza/?booth=' + esc(shortsSlugOf(c.key)) + '" id="booth-' + esc(c.key) + '"><i style="font-style:normal;color:#8fa0b1;margin-right:6px">' + String(i + 1).padStart(2, '0') + '</i>' + esc(c.name) + '</a>'
+        ? '<a href="../shorts-plaza/?booth=' + esc(shortsSlugOf(c.key)) + '" id="booth-' + esc(c.key) + '">' + esc(c.name) + '</a>'
         : '<span style="font-size:10.5px;color:#8fa0b1">' + esc(c.name) + '</span>').join('') + '</div>' +
       '<p class="note">부스 하나가 채널 하나예요. 부스를 누르면 <b>쇼츠 섬 장터 거리</b>의 그 부스가 열리고 그 채널의 쇼츠가 세로 영화관에서 재생됩니다. 사주 섬은 바로 옆에 있어요.</p>';
   } else if(key === 'saju'){
