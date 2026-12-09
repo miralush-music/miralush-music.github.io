@@ -1007,6 +1007,9 @@ body.saju-mode .sajudock{display:flex}
     <div class="roomdock" id="roomdock">
       <button class="music" id="rdMusic" type="button" data-on="0">♪ 레코드 틀기</button>
       <button id="rdNext" type="button" hidden>다음 곡 ›</button>
+      <button id="rdTurnL" type="button" title="왼쪽으로 돌아보기">↺ 왼쪽</button>
+      <button id="rdTurnB" type="button" title="뒤돌아보기">⟲ 뒤돌기</button>
+      <button id="rdTurnR" type="button" title="오른쪽으로 돌아보기">오른쪽 ↻</button>
       <button class="exit" id="rdExit" type="button">← 방 나가기</button>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -10298,6 +10301,22 @@ async function start(THREE) {
     const cs = Math.cos(-o.yaw), sn = Math.sin(-o.yaw);
     return { x: ax * cs + az * sn, z: -ax * sn + az * cs };
   }
+  /* 12/9 형님: 방 안에서 앞으로만 가면 벽에 얼굴이 붙어 벽지만 보였다 →
+     뒷벽·옆벽에서 한 걸음 떨어진 곳까지만 걷게 한다. 문 쪽은 가운데(문 폭)로만 나갈 수 있다 */
+  function clampRoomView(c) {
+    const key = player.room;
+    const o = key && roomObjs[key];
+    if (!o) return c;
+    const l = roomLocal(key, c[0], c[1]);
+    const maxX = Math.max(0.5, o.W / 2 - 1.5);
+    const minZ = -o.D / 2 + 2.3;
+    let lx = Math.max(-maxX, Math.min(maxX, l.x));
+    let lz = Math.max(minZ, l.z);
+    if (Math.abs(lx) > 1.4) lz = Math.min(lz, o.D / 2 - 1.0);
+    if (lx === l.x && lz === l.z) return c;
+    const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
+    return [o.group.position.x + lx * cs + lz * sn, o.group.position.z - lx * sn + lz * cs];
+  }
   function insideRoom(key, px, pz) {
     const l = roomLocal(key, px, pz);
     const o = roomObjs[key];
@@ -10384,6 +10403,13 @@ async function start(THREE) {
     auto = null;
   }
   $('#rbExit').addEventListener('click', exitRoom);
+  /* 방 안 돌아보기 단추 (12/9) — 부드럽게 돈다 */
+  let turnAnim = null;
+  function turnView(a) { turnAnim = { left: (turnAnim ? turnAnim.left : 0) + a }; }
+  [['#rdTurnL', Math.PI / 4], ['#rdTurnR', -Math.PI / 4], ['#rdTurnB', Math.PI]].forEach(([id, a]) => {
+    const b = document.querySelector(id);
+    if (b) b.addEventListener('click', (e) => { e.stopPropagation(); turnView(a); });
+  });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (codexEl.classList.contains('on')) { closeCodex(); return; }
@@ -10954,6 +10980,17 @@ async function start(THREE) {
     const cx = ax + vx * t, cz = az + vz * t;
     return Math.hypot(x - cx, z - cz) <= BRIDGE_W;
   }
+  /* 12/9: 홀 바깥(새 땅)에 놓인 방은 방 안·문 앞 마루를 걸을 수 있는 땅으로 친다
+     — 그렇지 않으면 문 앞에서 막히고, 방 안에서 걸으면 홀 쪽으로 튕겨 벽 밖이 보였다 */
+  function inAnyRoomArea(px, pz) {
+    for (const k in roomObjs) {
+      const o = roomObjs[k];
+      if (!o || !o.group) continue;
+      const l = roomLocal(k, px, pz);
+      if (Math.abs(l.x) < o.W / 2 && l.z > -o.D / 2 && l.z < o.D / 2 + 3.2) return true;
+    }
+    return false;
+  }
   function collide(px, pz) {
     /* 홀·섬·다리 밖으로는 나가지 않게 */
     const d = Math.hypot(px, pz);
@@ -10965,7 +11002,7 @@ async function start(THREE) {
         const k = SAJU.walkR / (sd || 1);
         px = SAJU.cx + sx * k; pz = SAJU.cz + sz * k;
       }
-    } else if (d > HALL_R && !onIsletOrBridge(px, pz) && !onParkIslet(px, pz) && !(zoneWalkable && zoneWalkable(px, pz))) {   /* ⑤ 공원 섬·다리, 2026-12-08 새 땅·다리도 걸을 수 있게 */
+    } else if (d > HALL_R && !onIsletOrBridge(px, pz) && !onParkIslet(px, pz) && !(zoneWalkable && zoneWalkable(px, pz)) && !inAnyRoomArea(px, pz)) {   /* ⑤ 공원 섬·다리, 2026-12-08 새 땅·다리도 걸을 수 있게 */
       /* 홀 원·섬 원·다리 선분 중 가장 가까운 곳으로 밀어 넣는다 */
       let bestX = (px / (d || 1)) * HALL_R, bestZ = (pz / (d || 1)) * HALL_R;
       let bestD = Math.hypot(px - bestX, pz - bestZ);
@@ -11048,8 +11085,19 @@ async function start(THREE) {
     if (entryLocked) { ix = 0; iz = 0; }
     if (keys.has('w') || keys.has('arrowup')) iz += 1;
     if (keys.has('s') || keys.has('arrowdown')) iz -= 1;
-    if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
-    if (keys.has('d') || keys.has('arrowright')) ix += 1;
+    if (player.firstPerson && !auto) {
+      /* 12/9 형님: 방 안에서는 ←→(A·D)로 고개를 돌려 구경한다 (옆걸음 대신) */
+      if (keys.has('a') || keys.has('arrowleft')) player.camYaw += dt * 1.9;
+      if (keys.has('d') || keys.has('arrowright')) player.camYaw -= dt * 1.9;
+    } else {
+      if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
+      if (keys.has('d') || keys.has('arrowright')) ix += 1;
+    }
+    if (turnAnim) {
+      const k = Math.min(1, dt * 5), d = turnAnim.left * k;
+      player.camYaw += d; turnAnim.left -= d;
+      if (Math.abs(turnAnim.left) < 0.002) turnAnim = null;
+    }
     const mag = Math.hypot(ix, iz);
     if (mag > 1) { ix /= mag; iz /= mag; }
 
@@ -11093,10 +11141,10 @@ async function start(THREE) {
       /* 방 안·숨은 방: 1인칭 (벽 충돌만) */
       const sinY = Math.sin(player.camYaw), cosY = Math.cos(player.camYaw);
       const fx = -sinY, fz = -cosY, rx = cosY, rz = -sinY;
-      const speed = 3.4;
+      const speed = 2.3;   /* 12/9 형님: 한 번에 확 가지 말고 조금씩 다가가며 구경하게 */
       const nx = player.pos.x + (fx * iz + rx * ix) * speed * dt;
       const nz = player.pos.z + (fz * iz + rz * ix) * speed * dt;
-      const c = secret ? clampSecret(nx, nz) : collide(nx, nz);
+      const c = secret ? clampSecret(nx, nz) : clampRoomView(collide(nx, nz));
       player.pos.x = c[0]; player.pos.z = c[1];
     }
 
