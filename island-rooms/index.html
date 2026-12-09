@@ -10716,8 +10716,8 @@ async function start(THREE) {
       player._wantYaw = undefined;
       try { unlockFocus = null; } catch (err) { /* 아직 준비 전이면 무시 */ }
     }
-    /* 12/9 베타 피드백: 폰은 손가락 따라 화면이 같이 돌게(지도 앱처럼) — 마우스는 그대로 */
-    player.camYaw += (e.pointerType === 'touch' ? 1 : -1) * dx * 0.0055;
+    /* 12/9 22:30 형님 폰 확인: 방 안(1인칭)은 지금 방향이 맞고, 바깥(섬을 뒤에서 보는 시점)은 반대로 느껴짐 → 폰 손가락은 방 안 +, 바깥 − (마우스는 그대로 −) */
+    player.camYaw += (e.pointerType === 'touch' && player.firstPerson ? 1 : -1) * dx * 0.0055;
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
   canvas.addEventListener('pointerup', (e) => {
