@@ -329,6 +329,11 @@ footer .mail{color:var(--ink)}
 .wel .wgo{width:100%;border:0;border-radius:16px;padding:15px;cursor:pointer;font-family:inherit;
   font-size:16px;font-weight:800;color:#241a12;background:linear-gradient(100deg,var(--amber),#f7d6ad)}
 .wel .wfoot{margin:9px 0 0;font-size:10.5px;color:var(--muted)}
+.wel .wnext{
+  display:block;width:100%;margin:7px 0 0;border:0;background:none;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;
+}
+.wel .wnext:hover{color:var(--ink)}
 .wel .wel-links{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:9px 0 0}
 .wel .wel-links a,.wel .wel-links button{
   font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;
@@ -746,7 +751,8 @@ footer .mail{color:var(--ink)}
       </figure>
     </div>
     <div class="wdots" id="welDots" aria-hidden="true"></div>
-    <button class="wgo" id="welGo" type="button">다음</button>
+    <button class="wgo" id="welGo" type="button">바로 시작</button>
+    <button class="wnext" id="welNext" type="button">다음 카드 →</button>
     <div class="wel-links">
       <a href="../game/">🎮 게임 하기 (베타)</a>
       <button type="button" id="welMusic">🎵 음악만 틀어 두기</button>
@@ -974,7 +980,8 @@ footer .mail{color:var(--ink)}
       dots.appendChild(d);
     }
     document.getElementById('welStep').textContent = (idx + 1) + ' / ' + panes.length;
-    document.getElementById('welGo').textContent = idx >= panes.length - 1 ? '바로 시작' : '다음';
+    var nx = document.getElementById('welNext');
+    if (nx) nx.textContent = idx >= panes.length - 1 ? '처음 카드로 ↺' : '다음 카드 →';
   }
   function openWel() {
     if (!wel) return;
@@ -986,11 +993,15 @@ footer .mail{color:var(--ink)}
     wel.classList.remove('on'); wel.hidden = true;
   }
   var goBtn = document.getElementById('welGo'), skipBtn = document.getElementById('welSkip');
-  if (goBtn) goBtn.addEventListener('click', function () {
-    var panes = wel.querySelectorAll('.wpane');
-    if (idx < panes.length - 1) { idx += 1; paint(); return; }
+  if (goBtn) goBtn.addEventListener('click', function () {   /* 한 번 누르면 섬으로 */
     markSeen();
     location.href = '../island-rooms/?tour=1';
+  });
+  var nxBtn = document.getElementById('welNext');
+  if (nxBtn) nxBtn.addEventListener('click', function () {
+    var panes = wel.querySelectorAll('.wpane');
+    idx = (idx + 1) % panes.length;
+    paint();
   });
   if (skipBtn) skipBtn.addEventListener('click', function () { markSeen(); closeWel(); });
   var welMusic = document.getElementById('welMusic');

@@ -861,6 +861,11 @@ body.saju-mode .sajudock{display:flex}
   font-size:16px;font-weight:800;color:#fff;background:linear-gradient(100deg,#39a7d8,#1e8dc4);
   box-shadow:0 10px 24px rgba(30,141,196,.3)}
 .wgo:hover{transform:translateY(-1px)}
+.wnext{
+  display:block;width:100%;margin:8px 0 0;border:0;background:none;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:700;color:#6b8b9e;text-decoration:underline;text-underline-offset:3px;
+}
+.wnext:hover{color:#0d3350}
 .wfoot{margin:8px 0 0;font-size:10.5px;color:#7a97a8;font-weight:600}
 
 /* ③ 안내 고양이 첫 심부름 말풍선 (기존 #guideBanner 자리를 카드로) */
@@ -1248,7 +1253,8 @@ body.saju-mode .sajudock{display:flex}
         </figure>
       </div>
       <div class="wdots" id="welDots" aria-hidden="true"></div>
-      <button class="wgo" id="welGo" type="button">다음</button>
+      <button class="wgo" id="welGo" type="button">바로 시작</button>
+      <button class="wnext" id="welNext" type="button">다음 카드 →</button>
       <p class="wfoot">두 번째 방문부터는 이 안내가 뜨지 않아요</p>
     </div>
   </div>
@@ -16574,8 +16580,8 @@ async function start(THREE) {
     }
     const step = $('#welStep');
     if (step) step.textContent = (welIdx + 1) + ' / ' + panes.length;
-    const go = $('#welGo');
-    if (go) go.textContent = welIdx >= panes.length - 1 ? '바로 시작' : '다음';
+    const nx = $('#welNext');
+    if (nx) nx.textContent = welIdx >= panes.length - 1 ? '처음 카드로 ↺' : '다음 카드 →';
   }
   function openWelcome() {
     if (!welEl) return;
@@ -16591,14 +16597,16 @@ async function start(THREE) {
   }
   (function bindWelcome() {
     if (!welEl) return;
-    const go = $('#welGo'), skip = $('#welSkip');
-    if (go) go.addEventListener('click', () => {
-      const panes = welEl.querySelectorAll('.wpane');
-      if (welIdx < panes.length - 1) { welIdx += 1; paintWelcome(); return; }
-      /* 마지막 장의 「바로 시작」 = 그대로 섬으로 */
+    const go = $('#welGo'), skip = $('#welSkip'), nx = $('#welNext');
+    if (go) go.addEventListener('click', () => {   /* 한 번 누르면 그대로 섬으로 */
       markWelcomeSeen();
       closeWelcome();
       if (typeof quickEnter === 'function') quickEnter(true);
+    });
+    if (nx) nx.addEventListener('click', () => {
+      const panes = welEl.querySelectorAll('.wpane');
+      welIdx = (welIdx + 1) % panes.length;
+      paintWelcome();
     });
     if (skip) skip.addEventListener('click', () => { markWelcomeSeen(); closeWelcome(); });
   })();
