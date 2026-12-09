@@ -674,6 +674,9 @@ body.saju-mode .dock,
 body.saju-mode #roombar,
 body.saju-mode #roomdock,
 body.saju-mode #secretbar{display:none!important}
+/* 2026-12-09: 사주 섬에서는 섬 안내 표시·도감 알약도 감춘다 */
+body.saju-mode .markers,
+body.saju-mode .dexpill{display:none!important}
 
 .sajubar{
   position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);
@@ -803,6 +806,170 @@ body.saju-mode .sajudock{display:flex}
   .sajucard,.sajudoor,.sajusheet{transition:none}
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-09 — 입장 2클릭 · 처음 1분 재미(안내 고양이) · 도감 단계별 오픈
+                · 위/아래 메뉴 최소화 · 한 줄 설명
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ① 입장 창 맨 위 「바로 둘러보기」 + 한 줄 확인 */
+.equick{
+  display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;
+  margin:12px 0 9px;padding:17px 14px 15px;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(100deg,#39a7d8,#1e8dc4 62%,#1a7fae);color:#fff;
+  font-family:inherit;box-shadow:0 12px 26px rgba(30,141,196,.32);
+  transition:transform .15s,box-shadow .15s;
+}
+.equick:hover,.equick:focus-visible{transform:translateY(-1px);box-shadow:0 16px 34px rgba(30,141,196,.4);outline:none}
+.equick b{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.equick small{font-size:11.5px;font-weight:600;color:#eaf8ff;line-height:1.35;text-align:center;word-break:keep-all}
+.eage-line{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;
+  font-size:11.5px;font-weight:700;color:#3f6a82;cursor:pointer;line-height:1.35;text-align:center;
+}
+.eage-line input{width:17px;height:17px;flex:0 0 auto;accent-color:#1e8dc4}
+.eage-line.done{color:#1d6b45}
+.emore{border-top:1px dashed rgba(13,51,80,.16);padding-top:9px;margin-top:2px}
+.emore>summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:800;color:#2c5a78;
+}
+.emore>summary::-webkit-details-marker{display:none}
+.emore>summary::after{content:'▾';margin-left:auto;font-size:11px;color:#6b8b9e}
+.emore[open]>summary::after{content:'▴'}
+.emore[open]>summary{margin-bottom:10px}
+.emore .erow{margin-top:8px}
+
+/* ② 환영 화면 (첫 방문 1회) — 그림 카드 3장 */
+.wel{position:absolute;inset:0;z-index:80;display:none;place-items:center;padding:16px;
+  background:rgba(9,38,58,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wel.on{display:grid}
+.wcard{position:relative;width:min(420px,94vw);background:var(--paper);border-radius:24px;
+  padding:20px 18px 16px;box-shadow:0 24px 70px rgba(4,30,50,.45);color:#0d3350;text-align:center}
+.wx{position:absolute;right:12px;top:11px;border:0;background:#eef4f8;color:#31596f;
+  border-radius:999px;padding:6px 11px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.wstep{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#1e8dc4}
+.wpanes{position:relative;height:238px;margin:6px 0 2px}
+.wpane{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px 6px}
+.wpane.on{display:flex}
+.wico{font-size:58px;line-height:1;filter:drop-shadow(0 6px 12px rgba(7,52,84,.16))}
+.wpane b{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.wpane span{font-size:12.5px;line-height:1.6;color:#4e7488;word-break:keep-all}
+.wdots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}
+.wdots i{width:7px;height:7px;border-radius:50%;background:rgba(13,51,80,.18)}
+.wdots i.on{background:#1e8dc4;width:18px;border-radius:999px}
+.wgo{width:100%;border:0;border-radius:16px;padding:15px 14px;cursor:pointer;font-family:inherit;
+  font-size:16px;font-weight:800;color:#fff;background:linear-gradient(100deg,#39a7d8,#1e8dc4);
+  box-shadow:0 10px 24px rgba(30,141,196,.3)}
+.wgo:hover{transform:translateY(-1px)}
+.wfoot{margin:8px 0 0;font-size:10.5px;color:#7a97a8;font-weight:600}
+
+/* ③ 안내 고양이 첫 심부름 말풍선 (기존 #guideBanner 자리를 카드로) */
+.guide-banner{
+  display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;
+  border-radius:18px;padding:9px 11px 10px 12px;max-width:min(430px,92vw);
+}
+.guide-banner .gb-cat{font-size:17px;line-height:1.15;flex:0 0 auto}
+.guide-banner .gb-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.guide-banner .gb-title{font-size:12.3px;font-weight:800;color:#0f3956;display:flex;align-items:center;gap:6px;line-height:1.25}
+.guide-banner .gb-title em{font-style:normal;font-size:10.5px;font-weight:800;color:#1e8dc4;background:#e2f4fc;border-radius:999px;padding:2px 7px}
+.gb-steps{display:flex;gap:5px;flex-wrap:wrap}
+.gb-steps[hidden]{display:none}
+.gb-steps button{
+  border:1px solid rgba(30,141,196,.3);background:#f2fbff;color:#155a7d;border-radius:999px;
+  padding:4px 9px;font-family:inherit;font-size:10.6px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.gb-steps button:hover{background:#e2f4fc}
+.gb-steps button.done{background:#e9f8ee;border-color:rgba(29,107,69,.3);color:#1d6b45}
+.gb-steps button.done::before{content:'✓ '}
+.guide-banner .gb-txt{font-size:10.8px;font-weight:700;color:#4e7488;line-height:1.4}
+.guide-banner .gb-txt.near{color:#155a7d}
+.guide-banner .gb-near{
+  display:block;font-size:10.8px;font-weight:700;color:#155a7d;line-height:1.4;
+  background:#f2fbff;border:1px solid rgba(30,141,196,.22);border-radius:9px;padding:4px 8px;
+}
+.guide-banner .gb-near[hidden]{display:none}
+.guide-banner .gb-act{align-self:flex-start}
+
+/* ④ 섬 안내 표시 (방·다리 — 한 번 해 보면 사라진다) */
+.markers{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.mk{
+  position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:3px;
+  padding:3px 8px 3px 7px;border-radius:999px;background:rgba(255,253,247,.9);
+  border:1px solid rgba(30,141,196,.3);font-size:10.3px;font-weight:800;color:#0d3350;
+  box-shadow:0 4px 12px rgba(7,40,64,.15);white-space:nowrap;transition:opacity .5s;
+}
+.mk.gone{opacity:0}
+.mk .ar{display:inline-block;animation:mkb 1.5s ease-in-out infinite;color:#1e8dc4}
+@keyframes mkb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.heart{position:absolute;transform:translate(-50%,-50%);font-size:16px;pointer-events:none;
+  animation:heartUp 1.15s ease-out forwards}
+@keyframes heartUp{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-160%) scale(1.15)}
+}
+
+/* ⑤ 도감 진행 알약 · 더보기 메뉴 */
+.dexpill{
+  position:absolute;right:max(14px,env(safe-area-inset-right));
+  bottom:calc(max(16px,env(safe-area-inset-bottom)) + 2px);z-index:24;pointer-events:auto;
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--panel-line);
+  border-radius:999px;background:var(--panel);color:#0d3350;font-family:inherit;
+  font-size:12px;font-weight:800;padding:8px 13px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(7,52,84,.16);transition:transform .15s,box-shadow .15s;
+}
+.dexpill:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(7,52,84,.22)}
+.dexpill b{color:#1e8dc4}
+.dexpill small{font-size:10.5px;font-weight:700;color:#6b8b9e}
+.dexpill.off{display:none}
+.moremenu{position:absolute;inset:0;z-index:55;display:none;place-items:center;padding:16px;pointer-events:auto;
+  background:rgba(9,38,58,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.moremenu.on{display:grid}
+.moremenu .mcard{width:min(430px,94vw);max-height:86vh;overflow:auto;background:var(--paper);
+  border-radius:22px;padding:15px 15px 13px;box-shadow:0 24px 70px rgba(4,30,50,.42);color:#0d3350}
+.moremenu .mhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.moremenu .mhead b{font-family:var(--serif);font-size:19px;font-weight:600;flex:1 1 auto}
+.moremenu .mhead button{border:0;background:#eef4f8;color:#31596f;width:30px;height:30px;border-radius:10px;
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid>button,.mgrid>a{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  border:1px solid rgba(13,51,80,.12);border-radius:15px;background:#fff;padding:11px 12px;
+  font-family:inherit;font-size:13px;font-weight:800;color:#0d3350;cursor:pointer;text-decoration:none;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.mgrid>button:hover,.mgrid>a:hover{transform:translateY(-1px);border-color:rgba(30,141,196,.42);background:#f7fcff}
+.mgrid>button small,.mgrid>a small{font-size:10.3px;font-weight:600;color:#6b8b9e;line-height:1.35}
+.mgrid .wide{grid-column:1/-1}
+.mfoot{margin:10px 0 0;font-size:10.5px;color:#7a97a8;text-align:center}
+
+/* ⑥ 도감 — 잠긴 구역 한 줄 안내 */
+.ctabs button.lock{opacity:.62}
+.cgrid.locked-one{display:block}
+.cgrid .clocked{
+  list-style:none;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;
+  text-align:center;padding:26px 16px;border:1px dashed rgba(30,141,196,.34);border-radius:16px;
+  background:#f6fbfe;color:#2c5a78;
+}
+.cgrid .clocked b{font-size:14.5px;font-weight:800;color:#155a7d}
+.cgrid .clocked span{font-size:12px;line-height:1.55;max-width:24em;word-break:keep-all}
+.cgrid .clocked em{font-style:normal;font-size:10.8px;font-weight:800;color:#1e8dc4;background:#e2f4fc;border-radius:999px;padding:4px 10px;margin-top:3px}
+
+@media (max-width:640px){
+  .guide-banner{
+    top:calc(max(10px,env(safe-area-inset-top)) + 118px);bottom:auto;
+    left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+    transform:none;max-width:none;font-size:11.8px;
+  }
+  .gb-steps button{font-size:10.3px;padding:4px 8px}
+  .dexpill{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 52px);padding:7px 11px;font-size:11.5px}
+  .wpanes{height:250px}
+  .mgrid{gap:7px}
+}
+@media (max-width:400px){
+  .gb-steps button{font-size:9.8px;padding:4px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -838,8 +1005,20 @@ body.saju-mode .sajudock{display:flex}
       <button class="exit" id="rdExit" type="button">← 방 나가기</button>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="markers" id="markers" aria-hidden="true"></div>
+    <!-- 2026-12-09 안내 고양이 — 「노래 1곡 → 고양이 쓰다듬기 → 방 들어가 보기」 3단계 -->
     <div class="guide-banner" id="guideBanner" role="status" aria-live="polite">
-      <span class="gb-txt" id="guideText">🐾 고양이 방·강아지 방·명상 방 중 한 곳을 눌러 들어가 보세요</span>
+      <span class="gb-cat" aria-hidden="true">🐾</span>
+      <div class="gb-body">
+        <b class="gb-title">미야옹의 첫 심부름 <em id="gbCount">0/3</em></b>
+        <div class="gb-steps" id="gbSteps">
+          <button type="button" data-q="music" aria-pressed="false">노래 1곡 듣기</button>
+          <button type="button" data-q="pet" aria-pressed="false">고양이 쓰다듬기</button>
+          <button type="button" data-q="room" aria-pressed="false">방 들어가 보기</button>
+        </div>
+        <span class="gb-txt" id="guideText">1분이면 다 돼요 · 다 하면 첫 보상 🎁</span>
+        <span class="gb-near" id="gbNear" hidden></span>
+      </div>
       <button class="gb-act" id="guideDexBtn" type="button" hidden>도감 열기</button>
       <button class="gb-x" id="guideCloseBtn" type="button" aria-label="안내 닫기">✕</button>
     </div>
@@ -886,15 +1065,33 @@ body.saju-mode .sajudock{display:flex}
       <p id="creditDog" hidden>강아지 모델 <a href="https://mint.gg/free-3d-models" target="_blank" rel="noopener">Mint</a> · CC0</p>
     </div>
 
+    <!-- 아래 메뉴는 꼭 필요한 4개만 (방 셋 + 더보기). 나머지는 더보기 안으로 -->
     <div class="dock" role="group" aria-label="방 고르기">
       <button type="button" data-go="cat"><i aria-hidden="true">🐈</i>고양이 방</button>
       <button type="button" data-go="dog"><i aria-hidden="true">🐕</i>강아지 방</button>
       <button type="button" data-go="zen"><i aria-hidden="true">🕯️</i>명상 방</button>
-      <button type="button" data-go="park"><i aria-hidden="true">🌳</i>산책로</button>
-      <button type="button" class="alt" data-go="shorts"><i aria-hidden="true">🎬</i>야외극장</button>
-      <button type="button" class="dex" id="btnDex"><i aria-hidden="true">📖</i>도감</button>
-      <button type="button" class="expand" id="btnExpand"><i aria-hidden="true">🏝️</i>섬 넓히기</button>
-      <button type="button" class="game" id="btnGame" data-game="1"><i aria-hidden="true">🎮</i>게임(곧 열려요)</button>
+      <button type="button" class="more" id="btnMore" aria-expanded="false" aria-controls="moreMenu"><i aria-hidden="true">⋯</i>더보기</button>
+    </div>
+    <!-- 도감 진행 알약 — 숫자는 모은 자리 수(구독자·조회수 아님) -->
+    <button class="dexpill" id="dexPill" type="button" aria-label="도감 열기">
+      <span aria-hidden="true">📖</span>도감 <b id="dexPillN">0</b><small id="dexPillT">/127</small>
+    </button>
+
+    <div class="moremenu" id="moreMenu" role="dialog" aria-modal="true" aria-labelledby="moreTitle" hidden>
+      <div class="mcard">
+        <div class="mhead"><b id="moreTitle">섬 메뉴</b><button id="moreClose" type="button" aria-label="메뉴 닫기">✕</button></div>
+        <div class="mgrid">
+          <button type="button" data-go="park">🌳 산책로<small>디딤돌 다리를 건너 혼자만의 공원으로</small></button>
+          <button type="button" data-go="shorts">🎬 야외극장<small>스크린을 누르면 영상이 열려요</small></button>
+          <button type="button" id="btnDex">📖 도감<small>구역마다 모아 보는 섬 도감</small></button>
+          <button type="button" id="btnExpand">🏝️ 섬 넓히기<small>도감을 모으면 새 땅이 열려요</small></button>
+          <button type="button" class="game" data-game="1">🎮 게임<small>섬을 꾸미는 게임 · 곧 열려요</small></button>
+          <a href="../island-rooms/?island=saju" id="moreSaju">🏮 사주 섬<small>띠별 오늘의 한마디와 소품</small></a>
+          <a href="../universe/">🗺️ 섬 지도<small>채널 26섬 지도로 돌아가기</small></a>
+          <button type="button" id="moreWelcome">🐾 처음 안내 보기<small>환영 화면과 첫 심부름을 다시</small></button>
+        </div>
+        <p class="mfoot">필요한 것만 모아 두었어요 · 섬 화면은 비워 둡니다</p>
+      </div>
     </div>
   </div>
 
@@ -996,25 +1193,60 @@ body.saju-mode .sajudock{display:flex}
     <div class="ecard">
       <p class="eyebrow">MIRA LUSH ISLAND</p>
       <h2 id="entryTitle">섬에 오신 것을 환영해요</h2>
-      <p class="lead">함께 걸을 캐릭터를 고르고, 머리 위에 걸릴 이름을 지어 주세요.</p>
-      <div class="eavatars" id="entryAvatars" role="radiogroup" aria-label="캐릭터 고르기"></div>
-      <div class="eexpr" id="entryExpr" role="radiogroup" aria-label="표정 고르기" hidden>
-        <span class="xlbl">표정 <em id="entryExprNote">웃는 표정 그림은 준비 중이라 지금은 기본 표정으로 보여요</em></span>
-        <div class="exrow">
-          <button type="button" role="radio" aria-checked="true" data-expr="normal"><i>🙂</i><span>기본</span></button>
-          <button type="button" role="radio" aria-checked="false" data-expr="smile"><i>😄</i><span>웃는 표정</span></button>
+      <p class="lead">누르면 바로 들어가요. 캐릭터와 이름은 들어간 뒤에 바꿀 수 있어요.</p>
+      <button class="equick" id="entryQuick" type="button">
+        <b>🏝️ 바로 둘러보기</b>
+        <small id="entryQuickHint">누르면 만 14세 이상 확인과 함께 바로 입장해요 · 캐릭터는 나중에</small>
+      </button>
+      <label class="eage-line" id="entryAgeLine" for="entryAge"><input type="checkbox" id="entryAge"> 만 14세 이상입니다 · 한 번 확인하면 기억해요</label>
+      <details class="emore" id="entryMore">
+        <summary>캐릭터 고르기 · 이름 짓기</summary>
+        <div class="eavatars" id="entryAvatars" role="radiogroup" aria-label="캐릭터 고르기"></div>
+        <div class="eexpr" id="entryExpr" role="radiogroup" aria-label="표정 고르기" hidden>
+          <span class="xlbl">표정 <em id="entryExprNote">웃는 표정 그림은 준비 중이라 지금은 기본 표정으로 보여요</em></span>
+          <div class="exrow">
+            <button type="button" role="radio" aria-checked="true" data-expr="normal"><i>🙂</i><span>기본</span></button>
+            <button type="button" role="radio" aria-checked="false" data-expr="smile"><i>😄</i><span>웃는 표정</span></button>
+          </div>
         </div>
+        <label class="ename" for="entryName">이름 (최대 8글자)
+          <input id="entryName" name="nickname" type="text" maxlength="8" autocomplete="nickname" value="여행자" placeholder="여행자">
+        </label>
+        <p class="ehint">한글·영문·숫자 1~8글자 · 욕설·비속어는 사용할 수 없어요</p>
+        <p class="eerr" id="entryErr" role="alert"></p>
+        <div class="erow">
+          <button id="entryClose" type="button" hidden>닫기</button>
+          <button id="entryGo" type="button" disabled>이 캐릭터로 들어가기</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 첫 방문 1회 환영 화면 — 카드 3장 · 건너뛰기 · 바로 시작 -->
+  <div class="wel" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welTitle" hidden>
+    <div class="wcard">
+      <button class="wx" id="welSkip" type="button">건너뛰기</button>
+      <p class="wstep" id="welStep">1 / 3</p>
+      <div class="wpanes" id="welPanes">
+        <figure class="wpane on" data-i="0">
+          <div class="wico" aria-hidden="true">🎧</div>
+          <b id="welTitle">노래 틀어 두고 쉬는 곳</b>
+          <span>명상 방의 레코드판을 누르면 미라러쉬와 채널들의 노래가 잔잔히 흐릅니다. 아무것도 하지 않아도 괜찮아요.</span>
+        </figure>
+        <figure class="wpane" data-i="1">
+          <div class="wico" aria-hidden="true">📖</div>
+          <b>섬을 걸으며 도감 모으기</b>
+          <span>방과 마당의 반짝이는 자리를 누르면 한 칸씩 담깁니다. 한 구역을 다 모으면 숨은 방이 열려요.</span>
+        </figure>
+        <figure class="wpane" data-i="2">
+          <div class="wico" aria-hidden="true">✨</div>
+          <b>별을 누르면 그 채널 음악</b>
+          <span>별자리에서 별을 고르면 그 채널의 섬과 음악으로 이어집니다. 마음 가는 대로 골라 보세요.</span>
+        </figure>
       </div>
-      <label class="ename" for="entryName">이름 (최대 8글자)
-        <input id="entryName" name="nickname" type="text" maxlength="8" autocomplete="nickname" value="여행자" placeholder="여행자">
-      </label>
-      <p class="ehint">한글·영문·숫자 1~8글자 · 욕설·비속어는 사용할 수 없어요</p>
-      <label class="eage" for="entryAge"><input type="checkbox" id="entryAge"> 만 14세 이상입니다 <span style="font-weight:600;color:#5d8298">(필수)</span></label>
-      <p class="eerr" id="entryErr" role="alert"></p>
-      <div class="erow">
-        <button id="entryClose" type="button" hidden>닫기</button>
-        <button id="entryGo" type="button" disabled>섬으로 들어가기</button>
-      </div>
+      <div class="wdots" id="welDots" aria-hidden="true"></div>
+      <button class="wgo" id="welGo" type="button">다음</button>
+      <p class="wfoot">두 번째 방문부터는 이 안내가 뜨지 않아요</p>
     </div>
   </div>
 
@@ -1031,8 +1263,8 @@ body.saju-mode .sajudock{display:flex}
   <div class="veil" id="veil">
     <div class="box" id="veilBox">
       <div class="dot"></div>
-      <p id="veilMsg">섬을 불러오는 중…</p>
-      <small id="veilSub">처음 한 번만 잠깐 걸려요</small>
+      <p id="veilMsg">섬으로 가는 중…</p>
+      <small id="veilSub">노래와 방을 준비하고 있어요 · 처음 한 번만 잠깐 걸려요</small>
     </div>
   </div>
 </div>
@@ -7866,6 +8098,35 @@ async function start(THREE) {
   const CODEX_ROOMS = ['cat', 'dog', 'zen'];
   const CODEX_TAG_NAME = { night: '밤 한정', dusk: '노을 한정', dawn: '새벽 한정', day: '낮 한정', winter: '12월 한정' };
 
+  /* ── 2026-12-09 도감 단계별 오픈 ─────────────────────────────────
+     127자리를 한 번에 펼치지 않는다. 마당 공원에서 시작해, 그 구역을
+     지나가거나 방에 들어가면 그 구역 도감만 열린다 (잠긴 구역은 🔒 한 줄 안내). */
+  const DEX_REGION = {
+    cat:     { name: '고양이 방', note: '고양이 방 문을 눌러 들어가면 이 도감이 열려요' },
+    dog:     { name: '강아지 방', note: '강아지 방 문을 눌러 들어가면 이 도감이 열려요' },
+    zen:     { name: '명상 방',   note: '명상 방에 들어가면 이 도감이 열려요' },
+    park:    { name: '마당 공원', note: '여기, 마당 공원에서 시작해요' },
+    stroll:  { name: '산책로',    note: '물 위 디딤돌 다리를 건너 산책로까지 가면 열려요' },
+    dock:    { name: '바닷가',    note: '섬 가장자리 바다·선착장으로 걸어가면 열려요' },
+    theater: { name: '야외극장',  note: '바다 건너 야외극장 섬으로 가면 열려요' }
+  };
+  /* 그 구역 자리 중 하나에 이만큼 가까이 가면 열린다 (방은 문 앞, 바깥은 널널하게) */
+  const DEX_OPEN_R = { cat: 5.5, dog: 5.5, zen: 5.5, park: 11, stroll: 11, dock: 12, theater: 11 };
+  const dexOpen = { cat: false, dog: false, zen: false, park: true, stroll: false, dock: false, theater: false };
+  function dexRegionOpen(k) { return dexOpen[k] !== false; }
+  function dexOpenCount() { return CODEX_KEYS.filter(function (k) { return dexOpen[k]; }).length; }
+  function dexOpenTotal() { return CODEX_KEYS.reduce(function (n, k) { return n + (dexOpen[k] ? CODEX[k].items.length : 0); }, 0); }
+  function dexOpenFound() { return CODEX_KEYS.reduce(function (n, k) { return n + (dexOpen[k] ? codexFound[k].length : 0); }, 0); }
+  function openDexRegion(k, quiet) {
+    if (!CODEX[k] || dexOpen[k]) return false;
+    dexOpen[k] = true;
+    try { writeSave(); } catch (err) { /* 저장이 안 돼도 이번 방문 동안은 열린다 */ }
+    if (!quiet) showToast('📖 「' + CODEX[k].title + '」이 열렸어요 — ' + DEX_REGION[k].name + '의 자리를 눌러 담아 보세요');
+    if (typeof paintDexPill === 'function') paintDexPill();
+    if (typeof codexEl !== 'undefined' && codexEl && codexEl.classList.contains('on')) renderCodex(codexKey);
+    return true;
+  }
+
   const CODEX = {
     cat: {
       title: '고양이 도감', short: '고양이 방', sub: '고양이 방 · 스물한 자리', icon: '🐈',
@@ -9191,14 +9452,15 @@ async function start(THREE) {
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', k === codexKey ? 'true' : 'false');
       const full = codexDone(k);
-      btn.className = full ? 'full' : '';
+      const open = dexRegionOpen(k);
+      btn.className = (full ? 'full' : '') + (open ? '' : ' lock');
       const i = document.createElement('i');
       i.setAttribute('aria-hidden', 'true');
-      i.textContent = c.icon;
+      i.textContent = open ? c.icon : '🔒';
       const t = document.createElement('span');
       t.textContent = c.short;
       const n = document.createElement('small');
-      n.textContent = codexFound[k].length + '/' + c.items.length;
+      n.textContent = open ? (codexFound[k].length + '/' + c.items.length) : '잠금';
       btn.appendChild(i); btn.appendChild(t); btn.appendChild(n);
       btn.addEventListener('click', () => { if (codexKey !== k) renderCodex(k); });
       nav.appendChild(btn);
@@ -9225,14 +9487,18 @@ async function start(THREE) {
       try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (err) { /* 무시 */ }
     }
   }
-  /* 전체 진행 막대와 해금 배지 */
+  /* 전체 진행 막대와 해금 배지 — 열린 구역만 센다 (127자리를 한 번에 보여 주지 않는다) */
   function renderCodexBars() {
     const bar = $('#codexBar'), all = $('#codexAll'), badges = $('#codexBadges');
-    const total = codexTotalAll(), got = codexFoundAll();
+    const total = dexOpenTotal(), got = dexOpenFound();
     if (bar) bar.style.width = Math.round((got / Math.max(1, total)) * 100) + '%';
     if (all) all.textContent = got + ' / ' + total;
     if (badges) {
       badges.innerHTML = '';
+      const c0 = document.createElement('span');
+      c0.textContent = '📖 열린 구역 ' + dexOpenCount() + '/' + CODEX_KEYS.length;
+      if (!dexOpenCount()) c0.className = 'off';
+      badges.appendChild(c0);
       const unlockedKeys = CODEX_KEYS.filter((k) => codexUnlocked[k] || codexDone(k));
       const c1 = document.createElement('span');
       c1.className = unlockedKeys.length ? '' : 'off';
@@ -9253,6 +9519,7 @@ async function start(THREE) {
   function renderCodex(key) {
     if (key === 'music') { renderMusicCodex(); return; }
     if (!CODEX[key]) return;
+    if (!dexRegionOpen(key)) { renderLockedCodex(key); return; }
     codexKey = key;
     const c = CODEX[key], found = codexFound[key];
     $('#codexTitle').textContent = c.title;
@@ -9318,6 +9585,33 @@ async function start(THREE) {
     renderGameLine($('#codexGame'));
     if (typeof renderExpansion === 'function') renderExpansion();
   }
+  /* 잠긴 구역은 스물한 칸을 '?'로 늘어놓지 않고 한 줄 안내만 보여 준다 (중구난방 제거) */
+  function renderLockedCodex(key) {
+    codexKey = key;
+    const c = CODEX[key];
+    $('#codexTitle').textContent = '아직 잠긴 도감';
+    $('#codexSub').textContent = DEX_REGION[key].name + ' · 가 보면 열려요';
+    $('#codexIcon').textContent = '🔒';
+    renderCodexTabs();
+    renderCodexBars();
+    const grid = $('#codexGrid');
+    grid.className = 'cgrid locked-one';
+    grid.innerHTML = '';
+    const li = document.createElement('li');
+    li.className = 'clocked';
+    const b = document.createElement('b'); b.textContent = c.icon + ' ' + c.title;
+    const s = document.createElement('span'); s.textContent = DEX_REGION[key].note;
+    const e = document.createElement('em');
+    e.textContent = '열린 구역 ' + dexOpenCount() + '/' + CODEX_KEYS.length + ' · 모은 자리 ' + dexOpenFound() + '/' + dexOpenTotal();
+    li.appendChild(b); li.appendChild(s); li.appendChild(e);
+    grid.appendChild(li);
+    const cbar = document.querySelector('.cbar'); if (cbar) cbar.style.display = '';
+    $('#codexProg').textContent = '잠금';
+    $('#codexNote').textContent = '그 구역까지 걸어가거나 방에 들어가면 이 도감이 열리고, 그때 그 자리들이 한꺼번에 보여요. 이미 열린 구역은 위 탭에서 바로 볼 수 있어요.';
+    const sb = $('#codexSecret'); sb.hidden = true;
+    renderGameLine($('#codexGame'));
+    if (typeof renderExpansion === 'function') renderExpansion();
+  }
   /* 도감 칸을 누르면: 처음엔 힌트, 한 번 더 누르면 담는다 */
   function tapDexCell(key, id, li) {
     const it = codexItem(key, id);
@@ -9339,7 +9633,9 @@ async function start(THREE) {
     renderCodex(key);
   }
   function openCodex(key) {
-    const k = (key === 'music' || CODEX[key]) ? key : (codexKey && (codexKey === 'music' || CODEX[codexKey]) ? codexKey : 'cat');
+    let k = (key === 'music' || CODEX[key]) ? key : (codexKey && (codexKey === 'music' || CODEX[codexKey]) ? codexKey : 'cat');
+    /* 기본으로는 열린 구역을 보여 준다 — 잠긴 구역은 탭에서 골랐을 때만 */
+    if (k !== 'music' && !dexRegionOpen(k)) k = CODEX_KEYS.filter((x) => dexRegionOpen(x))[0] || 'park';
     renderCodex(k);
     codexEl.classList.add('on');
     $('#codexClose').focus?.();
@@ -9839,6 +10135,7 @@ async function start(THREE) {
     if (h.userData.secret) { tapSecretDoor(h.userData.secret); return; }
     if (h.userData.secretExit) { if (secret) exitSecret(); return; }
     if (h.userData.action === 'music') toggleMusic();
+    if (h.userData.action === 'petcat') { petGuideCat(); return; }   /* 2026-12-09 안내 고양이 쓰다듬기 */
     if (h.userData.action === 'game') { tapGameSign(); return; }
     if (h.userData.action === 'mail') { tapMailbox(); return; }
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
@@ -9902,35 +10199,13 @@ async function start(THREE) {
   }
   let guideClosed = false;
   function updateGuideBanner() {
-    const box = $('#guideBanner');
-    const txt = $('#guideText');
-    const dexBtn = $('#guideDexBtn');
-    if (!box || !txt) return;
-    if (guideClosed || document.body.classList.contains('saju-mode')) { box.hidden = true; return; }
-    box.hidden = false;
-    let totalFound = 0;
-    try {
-      Object.keys(codexFound || {}).forEach((k) => {
-        if (Array.isArray(codexFound[k])) totalFound += codexFound[k].length;
-      });
-    } catch (e) {}
-    if (dexBtn) dexBtn.hidden = totalFound === 0;
-    if (totalFound === 0) {
-      txt.textContent = player.room
-        ? '✨ 방 안 물건을 누르면 도감에 모이고, 설명도 볼 수 있어요'
-        : '🐾 고양이 방·강아지 방·명상 방 중 한 곳을 눌러 들어가 보세요';
-    } else if (totalFound < 3) {
-      txt.textContent = '📖 도감에 소품을 모았어요! 다른 방도 구경하며 소품을 더 찾아보세요';
-    } else if (!musicOn) {
-      txt.textContent = '🎵 명상 방 레코드판을 눌러 음악을 들으며 섬을 둘러보세요';
-    } else {
-      txt.textContent = '🌿 기본 체험 완료! 지도에서 쇼츠 섬·사주 섬도 구경해 보세요';
-    }
+    /* 2026-12-09: 안내 고양이 첫 심부름(3단계) + 가까이 간 것의 한 줄 설명을 그린다 */
+    if (typeof renderQuestBanner === 'function') renderQuestBanner();
   }
   const _gClose = $('#guideCloseBtn');
   if (_gClose) _gClose.addEventListener('click', () => { guideClosed = true; updateGuideBanner(); });
   const _gDex = $('#guideDexBtn');
-  if (_gDex) _gDex.addEventListener('click', () => { const b = $('#btnCodex') || $('.dock button'); if (b) b.click(); });
+  if (_gDex) _gDex.addEventListener('click', () => { openCodex(codexKey && dexRegionOpen(codexKey) ? codexKey : 'park'); hideHint(); });
 
   let toastTimer = null;
   function showToast(text) {
@@ -10037,6 +10312,8 @@ async function start(THREE) {
   function enterRoom(key, quiet) {
     const o = roomObjs[key];
     player.room = key;
+    /* 2026-12-09: 방에 들어오면 그 방 도감이 열리고, 첫 심부름 '방 들어가 보기'가 채워진다 */
+    if (typeof markRoomVisit === 'function') markRoomVisit(key);
     player.firstPerson = true;
     const copy = ROOM_COPY[key];
     $('#rbName').textContent = copy.name;
@@ -10382,6 +10659,7 @@ async function start(THREE) {
 
   function paintMusic() {
     setTimeout(updateGuideBanner, 0);
+    if (typeof checkQuest === 'function') checkQuest();
     const btn = $('#rbMusic'), next = $('#rbNext'), lbl = $('#rbTrack');    if (btn) { btn.dataset.on = musicOn ? '1' : '0'; btn.textContent = musicOn ? '음악 끄기' : '레코드 틀기'; }
     const rd = $('#rdMusic');
     if (rd) { rd.dataset.on = musicOn ? '1' : '0'; rd.textContent = musicOn ? '음악 끄기' : '♪ 레코드 틀기'; }
@@ -13319,6 +13597,7 @@ async function start(THREE) {
       saveData.updatedAt = new Date().toISOString();
       saveData.dex = snapshotDex();
       saveData.unlockedZones = ZONES.filter((z) => z.open).map((z) => z.key);
+      saveData.dexOpen = Object.assign({}, dexOpen);
       saveData.decor = JSON.parse(JSON.stringify(decorState));
       saveData.villas = villaSnapshot();
       saveData.avatar = Object.assign({}, avatarState);
@@ -13359,6 +13638,10 @@ async function start(THREE) {
       if (sj.statues && typeof sj.statues === 'object') SAJU.state.statues = Object.assign({}, sj.statues);
     }
     if (Array.isArray(d.unlockedZones)) d.unlockedZones.forEach((k) => { savedOpenZones[k] = true; });
+    /* 도감 구역 열림 (2026-12-09) — 한 번 열린 구역은 다음 방문에도 열려 있다 */
+    if (d.dexOpen && typeof d.dexOpen === 'object') {
+      Object.keys(dexOpen).forEach((k) => { if (d.dexOpen[k]) dexOpen[k] = true; });
+    }
     if (d.decor && typeof d.decor === 'object') {
       Object.keys(d.decor).forEach((k) => { if (d.decor[k] && typeof d.decor[k] === 'object') decorState[k] = Object.assign({}, d.decor[k]); });
     }
@@ -14544,12 +14827,28 @@ async function start(THREE) {
     const modal = $('#entry');
     $('#entryName').value = avatarState.nickname || '여행자';
     $('#entryAge').checked = !!avatarState.age14;
-    $('#entryClose').hidden = (entryMode === 'first' && !avatarState.age14);
+    $('#entryClose').hidden = false;
     $('#entryErr').textContent = '';
+    paintAgeLine();
     fillEntry();
     updateEntryGo();
     modal.classList.add('on');
-    setTimeout(() => { try { $('#entryName').focus(); $('#entryName').select(); } catch (e) {} }, 220);
+    setTimeout(() => {
+      try {
+        const q = $('#entryQuick');
+        if (q && entryMode === 'first') q.focus();
+        else { $('#entryName').focus(); $('#entryName').select(); }
+      } catch (e) {}
+    }, 220);
+  }
+  /* 만 14세 이상 한 줄 확인 — 체크하면 초록으로, 안 했으면 큰 단추가 함께 확인한다고 알린다 */
+  function paintAgeLine() {
+    const line = $('#entryAgeLine'), age = $('#entryAge');
+    if (line && age) line.classList.toggle('done', !!age.checked);
+    const hint = $('#entryQuickHint');
+    if (hint) hint.innerHTML = (age && age.checked)
+      ? '‘여행자’로 바로 입장 · 캐릭터·이름은 오른쪽 <b>바꾸기</b>에서'
+      : '‘여행자’로 바로 입장 · 누르면 아래 확인까지 함께 돼요';
   }
   function closeEntry() {
     $('#entry').classList.remove('on');
@@ -16182,8 +16481,11 @@ async function start(THREE) {
   (function entryBoot() {
     fillEntry();
     const age = $('#entryAge'), go = $('#entryGo');
-    if (age) age.addEventListener('change', updateEntryGo);
+    if (age) age.addEventListener('change', () => { paintAgeLine(); updateEntryGo(); });
     if (go) go.addEventListener('click', saveEntry);
+    /* 2026-12-09: 한 번 누르면 끝 — 기본 캐릭터 '여행자'로 바로 입장 */
+    const quick = $('#entryQuick');
+    if (quick) quick.addEventListener('click', () => quickEnter());
     const close = $('#entryClose');
     if (close) close.addEventListener('click', closeEntry);
     const name = $('#entryName');
@@ -16220,6 +16522,526 @@ async function start(THREE) {
     veil.setAttribute('hidden', '');
     veil.style.display = 'none';
   });
+
+  /* ══════════════════════════════════════════════════════════════════
+     2026-12-09 — 입장 2클릭 · 처음 1분 재미 · 도감/섬 단계별 오픈
+       · 환영 화면(첫 방문 1회) — 홈·섬이 같은 기록(miralush.welcome.v1)을 본다
+       · 안내 고양이 '미야옹' 첫 심부름 3단계 → 1분 안에 첫 보상(도감 해금 + 소품)
+       · 지나가거나 들어가면 그 구역 도감만 열린다 (잠긴 구역은 한 줄 안내)
+       · 아래 메뉴는 방 셋 + 더보기로, 나머지는 더보기 안에서
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* ── 1. 첫 방문 기록 (홈과 같은 이름을 쓴다) ── */
+  const WELCOME_KEY = 'miralush.welcome.v1';
+  const FIRST_KEY = 'miralush.firstrun.v1';
+  function readLS(k) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+  function writeLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장이 막혀도 화면은 그대로 */ } }
+
+  var welcomeState = Object.assign({ seen: false, seenAt: null, at: null }, readLS(WELCOME_KEY) || {});
+  var firstRun = Object.assign({ quest: {}, reward: false, at: null }, readLS(FIRST_KEY) || {});
+  firstRun.quest = Object.assign({ music: false, pet: false, room: false }, firstRun.quest || {});
+  const QUEST_STEPS = ['music', 'pet', 'room'];
+  const QUEST_LABEL = {
+    music: { idle: '노래 1곡 듣기', act: '노래 틀기' },
+    pet: { idle: '고양이 쓰다듬기', act: '쓰다듬기' },
+    room: { idle: '방 들어가 보기', act: '들어가기' }
+  };
+
+  /* ── 2. 환영 화면 ── */
+  const welEl = $('#welcome');
+  let welIdx = 0;
+  function markWelcomeSeen() {
+    if (welcomeState.seen) return;
+    welcomeState.seen = true;
+    welcomeState.seenAt = welcomeState.at = new Date().toISOString();
+    writeLS(WELCOME_KEY, welcomeState);
+  }
+  function paintWelcome() {
+    if (!welEl) return;
+    const panes = welEl.querySelectorAll('.wpane');
+    for (let i = 0; i < panes.length; i++) panes[i].classList.toggle('on', i === welIdx);
+    const dots = $('#welDots');
+    if (dots) {
+      dots.innerHTML = '';
+      for (let i = 0; i < panes.length; i++) {
+        const d = document.createElement('i');
+        if (i === welIdx) d.className = 'on';
+        dots.appendChild(d);
+      }
+    }
+    const step = $('#welStep');
+    if (step) step.textContent = (welIdx + 1) + ' / ' + panes.length;
+    const go = $('#welGo');
+    if (go) go.textContent = welIdx >= panes.length - 1 ? '바로 시작' : '다음';
+  }
+  function openWelcome() {
+    if (!welEl) return;
+    welIdx = 0;
+    paintWelcome();
+    welEl.hidden = false;
+    welEl.classList.add('on');
+  }
+  function closeWelcome() {
+    if (!welEl) return;
+    welEl.classList.remove('on');
+    welEl.hidden = true;
+  }
+  (function bindWelcome() {
+    if (!welEl) return;
+    const go = $('#welGo'), skip = $('#welSkip');
+    if (go) go.addEventListener('click', () => {
+      const panes = welEl.querySelectorAll('.wpane');
+      if (welIdx < panes.length - 1) { welIdx += 1; paintWelcome(); return; }
+      /* 마지막 장의 「바로 시작」 = 그대로 섬으로 */
+      markWelcomeSeen();
+      closeWelcome();
+      if (typeof quickEnter === 'function') quickEnter(true);
+    });
+    if (skip) skip.addEventListener('click', () => { markWelcomeSeen(); closeWelcome(); });
+  })();
+
+  /* ── 3. 입장: 「바로 둘러보기」 한 번에 ── */
+  function quickEnter(fromWelcome) {
+    if (!normalizeAvatarType(avatarState.type)) avatarState.type = 'kid_basic';
+    if (!avatarState.nickname) avatarState.nickname = '여행자';
+    avatarState.age14 = true;
+    avatarState.ageCheckedAt = avatarState.ageCheckedAt || new Date().toISOString();
+    applyAvatar();
+    writeSave();
+    markWelcomeSeen();
+    closeWelcome();
+    closeEntry();
+    paintDexPill();
+    if (!fromWelcome) {
+      showToast('🏝️ ' + avatarState.nickname + '님, 바로 둘러보러 갑니다! 캐릭터는 오른쪽 위 「바꾸기」에서');
+    }
+    if (typeof gtag === 'function') { try { gtag('event', 'island_quick_enter', { from: 'island-rooms' }); } catch (e) {} }
+  }
+
+  /* ── 4. 안내 고양이 첫 심부름 ── */
+  let guideLine = '';        /* 가까이 간 것의 한 줄 설명 */
+  let guideNearKey = '';
+  function questCount() { return QUEST_STEPS.filter((s) => firstRun.quest[s]).length; }
+  function saveQuest() { writeLS(FIRST_KEY, firstRun); }
+  function checkQuest(silent) {
+    if (!firstRun) return;
+    let changed = false;
+    try { if (musicOn && !firstRun.quest.music) { firstRun.quest.music = true; changed = true; } } catch (err) { /* 아직 준비 전 */ }
+    if (changed) { saveQuest(); renderQuestBanner(); if (!silent) afterQuestStep(); }
+    if (questCount() >= QUEST_STEPS.length && !firstRun.reward) grantFirstReward();
+  }
+  function markQuest(step) {
+    if (!firstRun || firstRun.quest[step]) return false;
+    firstRun.quest[step] = true;
+    saveQuest();
+    renderQuestBanner();
+    afterQuestStep();
+    if (questCount() >= QUEST_STEPS.length && !firstRun.reward) grantFirstReward();
+    return true;
+  }
+  function afterQuestStep() {
+    const n = questCount();
+    if (n < QUEST_STEPS.length) {
+      const left = QUEST_STEPS.filter((s) => !firstRun.quest[s]);
+      showToast('🐾 잘했어요! ' + n + '/' + QUEST_STEPS.length + ' — 다음은 「' + QUEST_LABEL[left[0]].idle + '」');
+    }
+  }
+  function markRoomVisit(key) {
+    if (CODEX[key] && !dexOpen[key]) openDexRegion(key);
+    markQuest('room');
+    paintDexPill();
+  }
+  /* 첫 보상: 고양이 도감 해금 + 마당에 작은 등불 소품 */
+  let firstGift = null;
+  function grantFirstReward() {
+    if (!firstRun || firstRun.reward) return;
+    firstRun.reward = true;
+    firstRun.at = new Date().toISOString();
+    saveQuest();
+    openDexRegion('cat', true);
+    placeFirstGift();
+    renderQuestBanner();
+    paintDexPill();
+    showToast('🎁 첫 보상! 「고양이 도감」이 열렸어요 + 마당에 작은 등불을 놓았어요');
+    if (typeof gtag === 'function') { try { gtag('event', 'island_first_reward', { sec: 60 }); } catch (e) {} }
+  }
+  function placeFirstGift() {
+    if (firstGift) return;
+    try {
+      firstGift = propLantern(island, 4.9, GROUND + 0.02, 7.2);
+      const glow = glowSprite(island, 4.9, GROUND + 2.3, 7.2, 0.7, 0xffe0a0, 0.5);
+      if (glow) firstGift.userData.glow = glow;
+    } catch (err) { firstGift = null; }
+  }
+
+  /* 안내 고양이 말풍선(= #guideBanner) */
+  function renderQuestBanner() {
+    const box = $('#guideBanner');
+    if (!box) return;
+    if (guideClosed || document.body.classList.contains('saju-mode')) { box.hidden = true; return; }
+    box.hidden = false;
+    const done = firstRun ? questCount() : 0;
+    const total = QUEST_STEPS.length;
+    const cnt = $('#gbCount');
+    if (cnt) cnt.textContent = firstRun && firstRun.reward ? '완료' : (done + '/' + total);
+    const stepsBox = $('#gbSteps');
+    if (stepsBox) {
+      const btns = stepsBox.querySelectorAll('button[data-q]');
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i], s = b.dataset.q;
+        const on = !!(firstRun && firstRun.quest[s]);
+        b.classList.toggle('done', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.textContent = QUEST_LABEL[s].idle;
+      }
+      stepsBox.hidden = !firstRun || firstRun.reward;
+    }
+    const txtEl = $('#guideText');
+    if (txtEl) {
+      txtEl.classList.remove('near');
+      if (!firstRun) txtEl.textContent = '섬을 둘러보세요';
+      else if (firstRun.reward) txtEl.textContent = '🎁 첫 보상 받았어요 · 도감에서 담긴 자리를 확인해 보세요';
+      else if (done === 0) txtEl.textContent = '1분이면 다 돼요 · 다 하면 첫 보상 🎁';
+      else txtEl.textContent = '남은 ' + (total - done) + '단계 · 다 하면 첫 보상 🎁';
+    }
+    /* 가까이 간 것의 한 줄 설명 — 심부름 안내 아래에 따로 한 줄 */
+    const nearEl = $('#gbNear');
+    if (nearEl) {
+      nearEl.hidden = !guideLine;
+      if (guideLine) nearEl.textContent = guideLine;
+    }
+    const dexBtn = $('#guideDexBtn');
+    if (dexBtn) dexBtn.hidden = !(firstRun && (firstRun.reward || dexOpenFound() > 0));
+  }
+
+  /* 심부름 단추 — 한 번 누르면 그 일로 데려간다 */
+  function questGo(step) {
+    if (step === 'music') {
+      if (musicOn) { markQuest('music'); return; }
+      playTrack();
+      setTimeout(() => { if (musicOn) markQuest('music'); }, 400);
+      return;
+    }
+    if (step === 'pet') { petGuideCat(); return; }
+    if (step === 'room') {
+      goRoom('cat');
+      showToast('🐈 고양이 방으로 걸어갑니다 · 방에 들어가면 심부름 하나가 채워져요');
+      return;
+    }
+  }
+  (function bindQuest() {
+    const box = $('#guideBanner');
+    if (!box) return;
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest ? e.target.closest('button[data-q]') : null;
+      if (!b) return;
+      questGo(b.dataset.q);
+    });
+  })();
+
+  /* ── 5. 안내 고양이(3D) — 쓰다듬으면 하트가 피어오른다 ── */
+  let guideCat = null, guideCatHop = 0, guidePetCount = 0;
+  (function buildGuideCat() {
+    try {
+      guideCat = makeCat(0xf3b979);
+      guideCat.root.position.set(2.4, GROUND, 6.0);
+      guideCat.root.rotation.y = Math.PI + 0.16;
+      guideCat.root.scale.setScalar(1.02);
+      scene.add(guideCat.root);
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(0.9, 10, 8), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.set(0, 0.55, 0);
+      hit.userData.action = 'petcat';
+      guideCat.root.add(hit);
+      clickables.push({ mesh: hit, action: 'petcat' });
+    } catch (err) { guideCat = null; }
+  })();
+  function spawnHearts(x, y, z, n) {
+    const host = $('#markers');
+    if (!host) return;
+    const p = projectPoint(x, y, z);
+    if (!p) return;
+    for (let i = 0; i < (n || 4); i++) {
+      const s = document.createElement('span');
+      s.className = 'heart';
+      s.textContent = ['💗', '💛', '🤍', '💚'][i % 4];
+      s.style.left = (p.x + (i - 1.5) * 13 + (Math.random() * 8 - 4)) + 'px';
+      s.style.top = (p.y - 6) + 'px';
+      s.style.animationDelay = (i * 90) + 'ms';
+      host.appendChild(s);
+      setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 1500 + i * 90);
+    }
+  }
+  function doPet() {
+    guidePetCount += 1;
+    guideCatHop = 0.55;
+    if (guideCat) spawnHearts(guideCat.root.position.x, GROUND + 1.15, guideCat.root.position.z, 5);
+    const first = !firstRun.quest.pet;
+    if (first) {
+      markQuest('pet');
+      showToast('😽 미야옹이 눈을 감고 골골거려요 — 첫 심부름 하나 완료!');
+    } else {
+      showToast('😽 미야옹이 기분 좋아 보여요 (' + guidePetCount + '번 쓰다듬었어요)');
+    }
+  }
+  function petGuideCat() {
+    if (!guideCat) { markQuest('pet'); return; }
+    const gx = guideCat.root.position.x, gz = guideCat.root.position.z;
+    const d = Math.hypot(gx - player.pos.x, gz - player.pos.z);
+    if (d > 2.6) {
+      const k = (d - 1.7) / d;
+      const tx = player.pos.x + (gx - player.pos.x) * k;
+      const tz = player.pos.z + (gz - player.pos.z) * k;
+      auto = { pts: [[tx, tz]], i: 0, arrive: () => doPet() };
+      showToast('🐾 미야옹에게 걸어갑니다 — 가까이 가면 쓰다듬을 수 있어요');
+      hideHint();
+      return;
+    }
+    doPet();
+  }
+
+  /* ── 6. 화면 좌표 계산 · 섬 안내 표시(방·다리) ── */
+  const _pv = new THREE.Vector3();
+  function projectPoint(x, y, z) {
+    _pv.set(x, y, z).project(camera);
+    if (_pv.z > 1) return null;
+    return { x: (_pv.x * 0.5 + 0.5) * window.innerWidth, y: (-_pv.y * 0.5 + 0.5) * window.innerHeight };
+  }
+  function roomDoorWorld(key) {
+    const o = roomObjs[key];
+    if (!o) return null;
+    const cs = Math.cos(o.yaw), sn = Math.sin(o.yaw);
+    const lz = o.D / 2 + 0.6;
+    return { x: o.group.position.x + lz * sn, z: o.group.position.z + lz * cs };
+  }
+  const visitMark = { cat: false, dog: false, zen: false };
+  const markerEls = {};
+  function makeMarker(id, text) {
+    const host = $('#markers');
+    if (!host) return null;
+    const el = document.createElement('div');
+    el.className = 'mk';
+    el.dataset.mk = id;
+    el.innerHTML = '<span class="ar" aria-hidden="true">▼</span>' + text;
+    host.appendChild(el);
+    markerEls[id] = el;
+    return el;
+  }
+  ['cat', 'dog', 'zen'].forEach((k) => makeMarker('room-' + k, '눌러서 들어가기'));
+  makeMarker('guide', '미야옹 · 쓰다듬어 보기');
+  makeMarker('park', '산책로 · 다리를 따라 걸어가기');
+  makeMarker('theater', '야외극장 · 스크린을 누르면 열려요');
+
+  function updateMarkers() {
+    const hide = !!player.room || !!secret;
+    ['cat', 'dog', 'zen'].forEach((k) => {
+      const el = markerEls['room-' + k];
+      if (!el) return;
+      if (hide || visitMark[k]) { el.classList.add('gone'); return; }
+      const d = roomDoorWorld(k);
+      if (!d) { el.classList.add('gone'); return; }
+      const p = projectPoint(d.x, GROUND + 2.6, d.z);
+      if (!p) { el.classList.add('gone'); return; }
+      el.classList.remove('gone');
+      el.style.left = Math.round(p.x) + 'px';
+      el.style.top = Math.round(p.y) + 'px';
+    });
+    const gc = markerEls.guide;
+    if (gc) {
+      if (!guideCat || (firstRun && firstRun.quest.pet) || hide) gc.classList.add('gone');
+      else {
+        const p = projectPoint(guideCat.root.position.x, GROUND + 1.35, guideCat.root.position.z);
+        if (!p) gc.classList.add('gone');
+        else { gc.classList.remove('gone'); gc.style.left = Math.round(p.x) + 'px'; gc.style.top = Math.round(p.y) + 'px'; }
+      }
+    }
+    const pk = markerEls.park;
+    if (pk) {
+      if (hide || dexOpen.stroll || !PARK_C) pk.classList.add('gone');
+      else {
+        const bx = PARK_DIR.x * 29, bz = PARK_DIR.y * 29;
+        const p = projectPoint(bx, GROUND + 1.6, bz);
+        if (!p) pk.classList.add('gone');
+        else { pk.classList.remove('gone'); pk.style.left = Math.round(p.x) + 'px'; pk.style.top = Math.round(p.y) + 'px'; }
+      }
+    }
+    const th = markerEls.theater;
+    if (th) {
+      if (hide || dexOpen.theater) th.classList.add('gone');
+      else {
+        const p = projectPoint(ISLET_C.x, GROUND + 3.2, ISLET_C.y);
+        if (!p) th.classList.add('gone');
+        else { th.classList.remove('gone'); th.style.left = Math.round(p.x) + 'px'; th.style.top = Math.round(p.y) + 'px'; }
+      }
+    }
+  }
+
+  /* ── 7. 가까이 간 것의 한 줄 설명 (안내 고양이 말풍선에 한 줄로) ── */
+  const NEAR_PLACES = [
+    { id: 'cat', r: 6.2, at: () => roomDoorWorld('cat'), text: '🐈 고양이 방 — 문을 누르면 들어가고, 방 안 소품을 누르면 도감에 담겨요' },
+    { id: 'dog', r: 6.2, at: () => roomDoorWorld('dog'), text: '🐕 강아지 방 — 문을 누르면 들어가요. 장난감·방석을 누르면 도감 칸이 차요' },
+    { id: 'zen', r: 6.2, at: () => roomDoorWorld('zen'), text: '🕯️ 명상 방 — 레코드판을 누르면 노래가 흐르고, 다탁 소품이 도감에 담겨요' },
+    { id: 'park', r: 5.4, at: () => ({ x: PARK_DIR.x * 28.4, z: PARK_DIR.y * 28.4 }), text: '🌳 산책로 — 디딤돌 다리를 따라 걸어가면 연못·꽃밭·우체통이 있어요' },
+    { id: 'theater', r: 7.0, at: () => ({ x: ISLET_C.x, z: ISLET_C.y }), text: '🎬 야외극장 — 스크린을 누르면 그 채널 영상이 영화관 모드로 열려요' },
+    { id: 'box', r: 4.2, at: () => ({ x: GAME_SIGN_AT[0], z: GAME_SIGN_AT[1] }), text: '🎮 게임 표지판 — 섬 도감 친구 찾기 · 곧 열려요' }
+  ];
+  function itemOneLine(it, key) {
+    const got = codexFound[key].indexOf(it.id) >= 0;
+    if (got) return '「' + it.name + '」 — 이미 도감에 담긴 자리예요 (' + DEX_REGION[key].name + ')';
+    return '「' + it.name + '」 — 누르면 도감에 담겨요 · ' + (it.where || DEX_REGION[key].name);
+  }
+  function computeNearLine() {
+    if (!firstRun) return '';
+    /* 가까운 도감 자리 (방 안이면 그 방 것만) */
+    let best = null, bestD = 1e9;
+    CODEX_KEYS.forEach((k) => {
+      if (!dexRegionOpen(k)) return;
+      if (CODEX_ROOMS.indexOf(k) >= 0 && player.room !== k) return;
+      if (CODEX_ROOMS.indexOf(k) < 0 && player.room) return;
+      CODEX[k].items.forEach((it) => {
+        let w;
+        try { w = codexSpot(k, it); } catch (err) { return; }
+        if (!w) return;
+        /* 하늘 높이 뜬 자리(별자리·눈)는 한 줄 설명에서 뺀다 — 손이 닿지 않아 헷갈린다 */
+        if (w.y - GROUND > 2.6) return;
+        const d = Math.hypot(w.x - player.pos.x, w.z - player.pos.z);
+        if (d < bestD) { bestD = d; best = { key: k, it: it }; }
+      });
+    });
+    if (best && bestD < 2.2) return itemOneLine(best.it, best.key);
+    for (let i = 0; i < NEAR_PLACES.length; i++) {
+      const p = NEAR_PLACES[i];
+      const at = p.at();
+      if (!at) continue;
+      const d = Math.hypot(at.x - player.pos.x, at.z - player.pos.z);
+      if (d < p.r) return p.text;
+    }
+    return '';
+  }
+
+  /* ── 8. 도감 구역 열기 — 지나가면 그 구역만 열린다 ── */
+  function nearZoneUnlock() {
+    if (!firstRun) return;
+    CODEX_KEYS.forEach((k) => {
+      if (dexOpen[k]) return;
+      const items = CODEX[k].items;
+      for (let i = 0; i < items.length; i++) {
+        let w;
+        try { w = codexSpot(k, items[i]); } catch (err) { continue; }
+        if (!w) continue;
+        if (Math.hypot(w.x - player.pos.x, w.z - player.pos.z) < DEX_OPEN_R[k]) { openDexRegion(k); break; }
+      }
+    });
+  }
+
+  /* ── 9. 도감 진행 알약 ── */
+  function paintDexPill() {
+    const pill = $('#dexPill');
+    if (!pill) return;
+    const n = $('#dexPillN'), t = $('#dexPillT');
+    const got = dexOpenFound(), total = dexOpenTotal();
+    if (n && n.textContent !== String(got)) n.textContent = got;
+    if (t && t.textContent !== '/' + total) t.textContent = '/' + total;
+    pill.classList.toggle('off', !!player.room || !!secret);
+  }
+
+  /* ── 10. 더보기 메뉴 ── */
+  (function bindMore() {
+    const sheet = $('#moreMenu'), open = $('#btnMore'), close = $('#moreClose');
+    if (!sheet || !open) return;
+    let lastFocus = null;
+    function showMore() {
+      lastFocus = document.activeElement;
+      sheet.hidden = false;
+      sheet.classList.add('on');
+      open.setAttribute('aria-expanded', 'true');
+      const c = $('#moreClose'); if (c) c.focus();
+    }
+    function hideMore() {
+      sheet.classList.remove('on');
+      sheet.hidden = true;
+      open.setAttribute('aria-expanded', 'false');
+      try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+    }
+    open.addEventListener('click', showMore);
+    if (close) close.addEventListener('click', hideMore);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) hideMore(); });
+    sheet.addEventListener('click', (e) => {
+      const t = e.target.closest ? e.target.closest('button,a') : null;
+      if (t && t !== close) setTimeout(hideMore, 30);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('on')) hideMore(); });
+    const w = $('#moreWelcome');
+    if (w) w.addEventListener('click', () => { setTimeout(openWelcome, 60); });
+  })();
+
+  /* ── 11. 섬 화면의 도감 알약·처음 안내 다시 보기 ── */
+  const _dexPill = $('#dexPill');
+  if (_dexPill) _dexPill.addEventListener('click', () => { openCodex(codexKey || 'park'); hideHint(); });
+
+  /* ── 12. 매 프레임: 안내 고양이 꼬리·하트 · 표시 · 가까운 것 ── */
+  let _nearT = 0, _markT = 0;
+  function firstMinuteTick(dt) {
+    if (guideCat) {
+      const t = performance.now() / 1000;
+      if (guideCat.tail) guideCat.tail.rotation.z = Math.sin(t * 1.6) * 0.22;
+      if (guideCatHop > 0) {
+        guideCatHop = Math.max(0, guideCatHop - dt);
+        const k = Math.sin((1 - guideCatHop / 0.55) * Math.PI);
+        guideCat.root.position.y = GROUND + k * 0.34;
+        if (guideCat.head) guideCat.head.rotation.z = Math.sin(t * 9) * 0.1 * k;
+      } else {
+        guideCat.root.position.y = GROUND + Math.abs(Math.sin(t * 1.1)) * 0.012;
+      }
+    }
+    _markT += dt;
+    if (_markT > 0.05) { _markT = 0; updateMarkers(); }
+    _nearT += dt;
+    if (_nearT > 0.28) {
+      _nearT = 0;
+      nearZoneUnlock();
+      const line = computeNearLine();
+      if (line !== guideLine) { guideLine = line; renderQuestBanner(); }
+      paintDexPill();
+      if (player.room) { visitMark[player.room] = true; }
+    }
+  }
+  const _zoneTickBase = zoneTick;
+  zoneTick = function (dt) {
+    if (_zoneTickBase) _zoneTickBase(dt);
+    try { firstMinuteTick(dt); } catch (err) { /* 한 프레임 실패가 섬을 멈추지 않게 */ }
+  };
+
+  /* ── 13. 첫 걸음: 환영 화면 또는 바로 시작 ── */
+  (function bootFirstMinute() {
+    if (firstRun.reward) { paintDexPill(); renderQuestBanner(); return; }
+    paintDexPill();
+    renderQuestBanner();
+    const q = new URLSearchParams(location.search);
+    const forceNo = q.get('welcome') === '0';
+    const forceYes = q.get('welcome') === '1';
+    if (forceNo) { markWelcomeSeen(); }
+    else if (!welcomeState.seen || forceYes) { openWelcome(); }
+  })();
+
+  /* 시험용 열쇠 (화면에는 보이지 않음) */
+  window.__islandFirstMinute = {
+    welcomeOpen: () => !!(welEl && welEl.classList.contains('on')),
+    openWelcome, closeWelcome,
+    quickEnter: () => { quickEnter(); return true; },
+    entryOpen: () => $('#entry').classList.contains('on'),
+    quest: () => ({ quest: Object.assign({}, firstRun.quest), count: questCount(), reward: firstRun.reward, line: guideLine }),
+    go: (step) => { questGo(step); return true; },
+    pet: () => { doPet(); return true; },
+    dexRegions: () => CODEX_KEYS.map((k) => ({ key: k, open: !!dexOpen[k], found: codexFound[k].length, total: CODEX[k].items.length })),
+    openRegion: (k) => openDexRegion(k),
+    dexPill: () => { const p = $('#dexPill'); return p ? { text: p.textContent.trim(), off: p.classList.contains('off') } : null; },
+    nav: () => ({ dock: Array.prototype.map.call(document.querySelectorAll('.dock button'), (b) => b.textContent.trim()), more: !!$('#moreMenu') }),
+    markersVisible: () => Object.keys(markerEls).filter((k) => markerEls[k] && !markerEls[k].classList.contains('gone')),
+    gift: () => !!firstGift,
+    guideCat: () => (guideCat ? guideCat.root.position.toArray().map((v) => +v.toFixed(2)) : null),
+    petCount: () => guidePetCount,
+    resetFirst: () => { try { localStorage.removeItem(FIRST_KEY); localStorage.removeItem(WELCOME_KEY); } catch (e) {} return true; }
+  };
 
   /* 시험용으로 상태를 열어 둔다 (화면에는 보이지 않음) */
   function animalState(slot) {
