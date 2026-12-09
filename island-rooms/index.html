@@ -18305,6 +18305,7 @@ body.entry-open #musicSwitch,body.entry-open #giftBox,body.entry-open #nextHint,
   .ytv-head{touch-action:none;cursor:move}
   /* 아래: 곡 줄 → 그 위 '다음 가 볼 곳' 한 줄 → 그 위 조이스틱·도감 */
   #nextHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px)!important}
+  body.saju-mode #nextHint{display:none!important}   /* 12/9 검증: 사주 섬은 아래 사주 단추(점집·소품·노래·섬)와 문 두드리기 단추가 자리를 써서 한 줄이 겹침 — 사주 섬에선 숨김 */
   body.np-on #nextHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)!important}
   .stick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px)!important;transform:scale(.8);transform-origin:left bottom}
   .dexpill{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)!important}
