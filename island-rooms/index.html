@@ -639,8 +639,9 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .eexpr{padding:8px 9px 9px}
   .eexpr button{font-size:11.5px;padding:7px 3px}
 }
-/* 높이가 낮은 노트북·작은 폰 — 카드 안에서 스크롤하지 않아도 입장 단추까지 보이게 간격을 좁힌다 */
-@media (max-height:830px){
+/* 높이가 낮은 노트북·작은 폰 — 카드 안에서 스크롤하지 않아도 입장 단추까지 보이게 간격을 좁힌다
+   (2026-12-09 캐릭터가 10종이 되며 한 줄 늘어 기준을 830 → 950 으로 올림) */
+@media (max-height:950px){
   .entry .ecard{padding:16px 18px 14px;border-radius:18px}
   .entry h2{font-size:20px;margin:2px 0 4px}
   .entry .lead{margin:0 0 9px;font-size:12px;line-height:1.45}
@@ -657,6 +658,12 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   .eerr{margin:6px 0 2px;min-height:15px}
   .erow{margin-top:4px}
   .erow button{padding:11px 18px}
+}
+/* 아주 낮은 노트북(1366×768 창 등) — 카드가 화면 안에 들어오도록 그림·안내줄을 줄인다 */
+@media (max-height:820px){
+  .eavatars button img{max-width:74px}
+  .ehint{display:none}
+  .entry .lead{margin:0 0 7px;font-size:11.5px}
 }
 
 /* ══════════════════════════════════════════════════════════════════
