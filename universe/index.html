@@ -544,7 +544,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
       <a href="#heard">많이 들은 섬</a>
       <a href="#monthly">이달의 플레이리스트</a>
     </nav>
-    <a class="nav-home" href="../home/">기존 홈 ↗</a>
+    <a class="nav-home" href="../home/">홈 ↗</a>
     <a class="nav-home" href="../space/" style="margin-left:6px" aria-label="별자리 버전으로 이동">별자리 버전 ↗</a>
   </div>
 </header>
@@ -1786,5 +1786,13 @@ addEventListener('resize', () => {
   }catch(err){ /* 오프라인·CORS 등: 내장 스냅샷 사용 */ }
 })();
 </script>
+
+<!-- ══ 12/9 베타 피드백(폰 간결): 위 메뉴 줄 숨김 ══ -->
+<style id="calmMap">
+@media (max-width:640px){
+  .mainnav{display:none!important}
+  .nav-home{font-size:12px!important;padding:6px 10px!important}
+}
+</style>
 </body>
 </html>

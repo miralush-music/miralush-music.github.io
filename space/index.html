@@ -678,7 +678,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
       <a href="#monthly">이달의 플레이리스트</a>
     </nav>
     <a class="nav-home" href="../universe/">아일랜드 버전 ↗</a>
-    <a class="nav-home" href="../home/">기존 홈 ↗</a>
+    <a class="nav-home" href="../home/">홈 ↗</a>
   </div>
 </header>
 
@@ -689,7 +689,7 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
       <div class="hero-copy">
         <p class="eyebrow">미라러쉬 별자리</p>
         <h1 class="wordmark" id="pageTitle">MIRA LUSH <span>CONSTELLATION</span></h1>
-        <p class="tagline">별 하나가 채널 하나, 비슷한 별끼리 모여 별자리를 이뤄요</p>
+        <p class="tagline">별을 누르면 그 채널 음악이 흘러요</p>
       </div>
       <div class="legend" id="legend"></div>
     </div>
@@ -1529,5 +1529,21 @@ NARROW.addEventListener ? NARROW.addEventListener('change', onNarrow) : NARROW.a
   }catch(err){ /* 오프라인·CORS 등: 내장 스냅샷 사용 */ }
 })();
 </script>
+
+<!-- ══ 12/9 베타 피드백: "너무 다크 → 우울 모드", "간결함", "폰으로 보면 정신없음" ══ -->
+<style id="calmSky">
+/* 까만 밤 대신 푸른 저녁 하늘 — 별은 그대로 보이게 */
+body{background:#16285a!important;background-image:radial-gradient(90% 60% at 50% -10%,#4a68b0 0%,rgba(74,104,176,0) 60%),radial-gradient(70% 50% at 100% 20%,rgba(150,120,200,.35) 0%,rgba(150,120,200,0) 60%),linear-gradient(180deg,#2a4384 0%,#1c3068 45%,#152656 100%)!important}
+.topbar{background:rgba(30,50,105,.72)!important}
+@media (max-width:640px){
+  .mainnav,.legend,.strip{display:none!important}      /* 폰: 지도만 바로 보이게 */
+  .hero{padding-top:10px!important;padding-bottom:6px!important}
+  .hero .tagline{font-size:13px!important;margin-top:4px!important}
+  .hero .eyebrow{display:none!important}
+  .wordmark{font-size:30px!important}
+  .wordmark span{display:block;font-size:13px!important;letter-spacing:.3em}
+  .nav-home{font-size:12px!important;padding:6px 10px!important}
+}
+</style>
 </body>
 </html>
