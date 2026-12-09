@@ -317,8 +317,10 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
   border-radius:10px;overflow:hidden;background:#02101a;
 }
 .ytv-body iframe,.ytv-body > div{width:100% !important;height:100% !important;border:0;display:block}
-.ytv.mini{width:340px}
-.ytv.mini .ytv-body{min-height:180px}
+.ytv.mini{width:230px;opacity:.5;transition:opacity .25s}
+.ytv.mini:hover,.ytv.mini:focus-within{opacity:1}
+.ytv.mini .ytv-body{min-height:130px}
+.ytv.mini #zenTvNote{display:none}   /* 12/9 형님: 늘 크게 떠 있으면 너무 노골적 — 처음부터 작고 흐리게, 마우스 올리면 또렷 */
 .ytv-note{margin:5px 2px 0;font-size:10px;line-height:1.4;color:#8fb3c9}
 @media (max-width:720px){
   .ytv{
@@ -11130,6 +11132,7 @@ async function start(THREE) {
   (function wireZenTv() {
     const tv = $('#zenTv'), btn = $('#zenTvMini');
     if (!tv || !btn) return;
+    tv.classList.add('mini'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '펼치기';   /* 처음부터 작게 */
     btn.addEventListener('click', () => {
       const mini = tv.classList.toggle('mini');   /* '작게' ↔ '펼치기' — 숨기는 단추는 두지 않는다 */
       btn.setAttribute('aria-pressed', mini ? 'true' : 'false');
