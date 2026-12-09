@@ -4,7 +4,7 @@
    음표 가까이 닿으면 저절로 담긴다. */
 
 import { TRACKS, trackById } from './tracks.js';
-import { ITEMS, itemById } from './items.js';
+import { ITEMS, itemById, TIERS } from './items.js';
 import { createAudioAdapter } from './audio-adapter.js';
 
 const SAVE_KEY = 'miralush.island.garden.v1';
@@ -199,10 +199,46 @@ function renderWallet() {
   el.rateLine.textContent = playing ? `+${rate}/분` : `정지 중 · +${rate}/분`;
 }
 
+/* ── 소품 단계 (12/9 실장) — 한 번 열린 단계는 소품을 치워도 닫히지 않는다 ── */
+const placedCount = () => state.slots.filter(Boolean).length;
+function tierOpen(t) {
+  if (!t || t <= 1) return true;
+  if (!state.tierOpen || typeof state.tierOpen !== 'object') state.tierOpen = {};
+  if (state.tierOpen[t]) return true;
+  const c = TIERS[t];
+  return !!c && placedCount() >= c.placed && state.tracks.length >= c.tracks;
+}
+function checkTiers(quiet) {
+  if (!state.tierOpen || typeof state.tierOpen !== 'object') state.tierOpen = {};
+  let opened = null;
+  Object.keys(TIERS).map(Number).filter((t) => t > 1).forEach((t) => {
+    if (!state.tierOpen[t] && tierOpen(t)) { state.tierOpen[t] = true; opened = t; }
+  });
+  if (opened) {
+    renderShop();
+    if (!quiet) { toast(`🎉 ${TIERS[opened].label} 소품이 열렸어요! 섬 꾸미기에서 확인해 보세요`); try { chime(783.99); } catch (_) {} }
+    save();
+  }
+}
+function tierHint(t) {
+  const c = TIERS[t];
+  return `🔒 소품 ${c.placed}개를 섬에 놓고, 곡 ${c.tracks}개를 모으면 열려요 (지금 소품 ${placedCount()} · 곡 ${state.tracks.length})`;
+}
+
 /* ── 소품 목록 ── */
 function renderShop() {
   const frag = document.createDocumentFragment();
+  let lastTier = 0;
   ITEMS.forEach((item) => {
+    const tier = item.tier || 1;
+    const open = tierOpen(tier);
+    if (tier !== lastTier) {
+      lastTier = tier;
+      const h = document.createElement('li');
+      h.className = 'tierhead' + (open ? '' : ' locked');
+      h.innerHTML = `<b>${TIERS[tier] ? TIERS[tier].label : ''}</b>` + (open ? '' : `<small>${tierHint(tier)}</small>`);
+      frag.appendChild(h);
+    }
     const owned = !!state.owned[item.id];
     const placedIndex = state.slots.findIndex((s) => s && s.item === item.id);
     const placed = placedIndex >= 0;
@@ -234,6 +270,11 @@ function renderShop() {
     } else if (owned) {
       act.textContent = placingItem === item.id ? '취소' : '놓기';
       act.dataset.action = 'place';
+    } else if (!open) {
+      li.classList.add('locked');
+      act.textContent = '🔒';
+      act.disabled = true;
+      act.title = tierHint(tier);
     } else {
       act.textContent = affordable ? '사기' : `♪ ${item.cost}`;
       act.dataset.action = 'buy';
@@ -314,6 +355,7 @@ function checkUnlocks(quiet) {
     if (!quiet) toast(`새 곡이 도감에 들어왔어요 — ${newly[0].title}${newly.length > 1 ? ` 외 ${newly.length - 1}곡` : ''}`);
     save();
   }
+  checkTiers(quiet);
   return newly;
 }
 
@@ -588,7 +630,7 @@ function setPlacing(id) {
 
 function buyItem(id) {
   const item = itemById(id);
-  if (!item || state.owned[id] || state.notes < item.cost) return;
+  if (!item || state.owned[id] || state.notes < item.cost || !tierOpen(item.tier || 1)) return;
   state.notes -= item.cost;
   state.owned[id] = true;
   renderWallet();
@@ -782,7 +824,7 @@ function refreshShopPrices() {
   el.shop.querySelectorAll('li').forEach((li) => {
     const id = li.dataset.item;
     const item = itemById(id);
-    if (!item || state.owned[id]) return;
+    if (!item || state.owned[id] || !tierOpen(item.tier || 1)) return;
     const btn = li.querySelector('button.act');
     if (!btn || btn.dataset.action !== 'buy') return;
     const affordable = state.notes >= item.cost;
