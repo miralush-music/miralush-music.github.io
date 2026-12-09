@@ -9843,6 +9843,43 @@ async function start(THREE) {
     })(last);
   }
 
+
+  /* ══ 게임 입구 (12/9 형님: "던전 입구·게임 입구는 없어? 들어가는 게 있어야 베타로 해 보라고 하지") ══
+     마당 동쪽에 빛나는 돌문 — 소용돌이가 돌고, 누르면(가까이 가면) 게임 고르기 창(숨은 친구 찾기·음표 정원·섬의 밤). */
+  function buildGameGate() {
+    const P = { x: 10.5, z: 12.5 };
+    const g = new THREE.Group(); g.position.set(P.x, GROUND, P.z);
+    g.rotation.y = Math.atan2(-P.x, -P.z) + Math.PI;   /* 마당 가운데를 보게 */
+    scene.add(g);
+    [-1.35, 1.35].forEach((x) => { add(g, GEO.box, 0x8d8a9a, [x, 1.3, 0], [0.55, 2.6, 0.55]); add(g, GEO.box, 0x6d6a7a, [x, 0.12, 0], [0.75, 0.24, 0.75]); });
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.28, 10, 24, Math.PI), new THREE.MeshLambertMaterial({ color: 0x8d8a9a }));
+    arch.position.y = 2.6; g.add(arch);
+    const swirlTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+      const gr = x.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(160,120,255,.95)'); gr.addColorStop(0.7, 'rgba(70,40,170,.85)'); gr.addColorStop(1, 'rgba(20,10,60,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 3;
+      for (let i = 0; i < 3; i++) { x.beginPath(); for (let t = 0; t < 6.3; t += 0.1) { const r = 6 + t * 8.5; x.lineTo(64 + Math.cos(t + i * 2.1) * r, 64 + Math.sin(t + i * 2.1) * r); } x.stroke(); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+    const disk = new THREE.Mesh(new THREE.CircleGeometry(1.15, 32), new THREE.MeshBasicMaterial({ map: swirlTex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    disk.position.y = 1.55; disk.scale.y = 1.35; g.add(disk);
+    const halo = glowSprite(g, 0, 1.6, 0, 4.2, 0xa98bff, 0.18);
+    const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture('🎮 게임 입구 · 베타', { sub: '숨은 친구 찾기 · 음표 정원 · 섬의 밤' }), transparent: true, depthWrite: false }));
+    sign.scale.set(4.2, 1.25, 1); sign.position.set(0, 4.35, 0); g.add(sign);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.6, 1.6), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.y = 1.8; hit.userData.action = 'gamegate'; g.add(hit);
+    clickables.push({ mesh: hit, action: 'gamegate' });
+    let last = performance.now(), t = 0, near = false;
+    (function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      disk.rotation.z -= dt * 1.4;
+      if (halo && halo.material) halo.material.opacity = 0.14 + Math.sin(t * 2.4) * 0.06;
+      const d = Math.hypot(player.pos.x - P.x, player.pos.z - P.z);
+      if (d < 2.4 && !near && !player.room) { near = true; try { openGame(); } catch (e) { /* 무시 */ } }
+      if (d > 4) near = false;
+      requestAnimationFrame(loop);
+    })(last);
+  }
+
   function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
@@ -10664,6 +10701,7 @@ async function start(THREE) {
     if (h.userData.action === 'music') toggleMusic();
     if (h.userData.action === 'petcat') { petGuideCat(); return; }   /* 2026-12-09 안내 고양이 쓰다듬기 */
     if (h.userData.action === 'game') { tapGameSign(); return; }
+    if (h.userData.action === 'gamegate') { openGame(); return; }
     if (h.userData.action === 'fishing') { showToast('🎣 낚시 게임이 곧 열려요 — 물고기를 낚으면 물고기 도감에 담겨요'); return; }
     if (h.userData.action === 'boardtable') { sitAtTable(); openTableGame(); return; }
     if (h.userData.action === 'mail') { tapMailbox(); return; }
@@ -14182,6 +14220,7 @@ async function start(THREE) {
   buildYardPark();
   buildYardExtra();        /* ⑤-3c: 마당 텃밭·빨랫줄·그네·오리·모닥불 등 */
   buildIslandExtra();      /* ⑤-3d: 부두의 배·등대·조개·눈 */
+  try { buildGameGate(); } catch (err) { console.warn('[gate]', err); }
   try { buildGameTable(); } catch (err) { console.warn('[table]', err); }
   try { buildChristmas(); } catch (err) { console.warn('[xmas]', err); }
   try { buildFishing(); } catch (err) { console.warn('[fish]', err); }
