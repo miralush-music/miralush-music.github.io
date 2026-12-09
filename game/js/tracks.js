@@ -1,4 +1,5 @@
-/* 곡 목록 (미라러쉬 채널)
+/* 곡 목록 — 미라러쉬 섬 = 미라러쉬 6곡 + 다른 채널 4곡 (형님 규칙 60:40, 12/9 실장)
+   - artist: 없으면 Mira Lush
    - youtubeId: 지금 재생에 쓰는 유튜브 영상 ID
    - audioSrc:  나중에 스팀(로컬) 빌드에서 쓸 음원 경로. 값이 있으면 audio-adapter 가
                 유튜브 대신 HTMLAudioElement 로 재생한다. 지금은 모두 null.
@@ -40,23 +41,23 @@ export const TRACKS = [
     unlock: { type: 'notes', value: 400 }
   },
   {
-    id: 't07', title: '설레는 마음이 반짝이는 음악', mood: '밤 · 반짝임',
-    youtubeId: '0dwwnyLvkK0', audioSrc: null, duration: 0, hue: 330,
+    id: 't07', title: '눈 내리는 밤의 골목 산책', artist: '골목하우스', mood: '밤 · 포근함',
+    youtubeId: 'xdE-qbtAgl8', audioSrc: null, duration: 0, hue: 330,
     unlock: { type: 'item', value: 'garland' }
   },
   {
-    id: 't08', title: '먼 길 온 당신, 이제 쉬어요', mood: '쉼 · 위로',
-    youtubeId: 'WWdT8PIqgQw', audioSrc: null, duration: 0, hue: 220,
+    id: 't08', title: '막차가 끊긴 도쿄의 밤', artist: 'Yoake Radio FM', mood: '밤 · 시티팝',
+    youtubeId: 'HIcs4zTqitQ', audioSrc: null, duration: 0, hue: 220,
     unlock: { type: 'notes', value: 700 }
   },
   {
-    id: 't09', title: '서운했던 하루 끝에', mood: '밤 · 다독임',
-    youtubeId: '9Ahl2m3P0LY', audioSrc: null, duration: 0, hue: 12,
+    id: 't09', title: '파리 카페의 따뜻한 밤', artist: 'Afternoon Paris Jazz', mood: '저녁 · 재즈',
+    youtubeId: 'l8z5RWBgTj4', audioSrc: null, duration: 0, hue: 12,
     unlock: { type: 'item', value: 'campfire' }
   },
   {
-    id: 't10', title: '봄을 기다리는 당신에게', mood: '새벽 · 기다림',
-    youtubeId: '69w9Nq-TOug', audioSrc: null, duration: 0, hue: 96,
+    id: 't10', title: '등불 비치는 골목의 로파이', artist: 'Tokyo Kissa Lofi', mood: '새벽 · 로파이',
+    youtubeId: '4BhAI2Rzc3g', audioSrc: null, duration: 0, hue: 96,
     unlock: { type: 'phase', value: 'night' }
   }
 ];

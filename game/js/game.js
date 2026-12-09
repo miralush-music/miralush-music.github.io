@@ -282,7 +282,7 @@ function renderTracks() {
     const b = document.createElement('b');
     b.textContent = unlocked ? track.title : '아직 모르는 곡';
     const s = document.createElement('small');
-    s.textContent = unlocked ? `Mira Lush · ${track.mood}` : unlockHint(track);
+    s.textContent = unlocked ? `${track.artist || 'Mira Lush'} · ${track.mood}` : unlockHint(track);
     tk.append(b, s);
 
     const st = document.createElement('span');
@@ -698,7 +698,7 @@ function renderPlayer() {
   let sub = '곡 도감에서 첫 곡을 골라 보세요';
   if (track) {
     if (s.playing && s.fallback) sub = '영상 연결이 느려 음표는 계속 내려와요';
-    else if (s.playing) sub = `Mira Lush · ${track.mood}`;
+    else if (s.playing) sub = `${track.artist || 'Mira Lush'} · ${track.mood}`;
     else sub = '멈춤 · 재생을 누르면 음표가 다시 내려와요';
   }
   el.nowSub.textContent = sub;
