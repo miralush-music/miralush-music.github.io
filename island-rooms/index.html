@@ -492,7 +492,7 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .ghead small{display:block;margin-top:2px;font-size:9.5px;letter-spacing:.16em;color:#a58a68;font-weight:800}
 .gamesheet p{margin:0;font-size:13px;color:#3f6076;line-height:1.62}
 .gamesheet .sub{margin-top:7px;font-size:11.5px;color:#7d94a0}
-.gamesheet .row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:13px}
+.gamesheet .row{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:13px}
 .gamesheet .row button{
   border:0;border-radius:11px;background:#eef1fa;color:#3b4270;font-family:inherit;
   font-size:12.5px;font-weight:800;padding:10px 14px;cursor:pointer;
@@ -1085,7 +1085,7 @@ body.saju-mode .sajudock{display:flex}
           <button type="button" data-go="shorts">🎬 야외극장<small>스크린을 누르면 영상이 열려요</small></button>
           <button type="button" id="btnDex">📖 도감<small>구역마다 모아 보는 섬 도감</small></button>
           <button type="button" id="btnExpand">🏝️ 섬 넓히기<small>도감을 모으면 새 땅이 열려요</small></button>
-          <button type="button" class="game" data-game="1">🎮 게임<small>섬을 꾸미는 게임 · 곧 열려요</small></button>
+          <button type="button" class="game" data-game="1">🎮 게임 (베타)<small>숨은 친구 찾기 · 음표 정원 · 섬의 밤</small></button>
           <a href="../island-rooms/?island=saju" id="moreSaju">🏮 사주 섬<small>띠별 오늘의 한마디와 소품</small></a>
           <a href="../universe/">🗺️ 섬 지도<small>채널 26섬 지도로 돌아가기</small></a>
           <button type="button" id="moreWelcome">🐾 처음 안내 보기<small>환영 화면과 첫 심부름을 다시</small></button>
@@ -1144,12 +1144,15 @@ body.saju-mode .sajudock{display:flex}
     <div class="card">
       <div class="ghead">
         <span class="gicon" aria-hidden="true">🎵</span>
-        <div><h2 id="gamesheetTitle">내 섬을 꾸미는 게임</h2><small>COMING SOON</small></div>
+        <div><h2 id="gamesheetTitle">섬 게임 · 베타</h2><small>BETA OPEN</small></div>
       </div>
-      <p id="gameMsg">곧 열려요! 음악을 들으며 나만의 섬을 꾸미는 게임이 준비 중이에요.</p>
-      <p class="sub">조금만 기다려 주세요 — 준비가 끝나면 이 표지판에서 바로 열립니다.</p>
+      <p id="gameMsg">먼저 해 보실 수 있게 열어 뒀어요! 혼자 하는 숨은 친구 찾기·음표 정원, 친구랑 링크로 같이 하는 「섬의 밤」이 있어요.</p>
+      <p class="sub">베타라 조금 어설플 수 있어요 — 불편한 점은 섬 밴드·카페에 한 줄 남겨 주세요.</p>
       <div class="row">
         <button type="button" id="gameClose">닫기</button>
+        <a href="../game/" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#f0a23a;color:#fff;font-weight:700;text-decoration:none">🔍 숨은 친구 찾기</a>
+        <a href="../game/note.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#1a6f9c;color:#fff;font-weight:700;text-decoration:none">🎵 음표 정원</a>
+        <a href="../game/party/" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#2b3f6b;color:#fff;font-weight:700;text-decoration:none">🌙 섬의 밤(친구랑)</a>
       </div>
     </div>
   </div>
@@ -9262,7 +9265,7 @@ async function start(THREE) {
     g.fillText(title, W / 2, H * 0.38);
     g.fillStyle = '#a8452a';
     g.font = '800 58px "Noto Sans KR","Malgun Gothic",sans-serif';
-    g.fillText('곧 열려요', W / 2, H * 0.75);
+    g.fillText('베타 오픈!', W / 2, H * 0.75);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 2;
@@ -9438,7 +9441,7 @@ async function start(THREE) {
   const codexEl = $('#codex');
   function renderGameLine(el) {
     if (!el) return;
-    el.innerHTML = '🎵 내 섬을 꾸미는 게임 · <b>곧 열려요</b> — 음악을 들으며 나만의 섬을 꾸미는 게임을 준비 중이에요.';
+    el.innerHTML = '🎮 섬 게임 · <b>베타 오픈</b> — <a href="../game/">숨은 친구 찾기</a> · <a href="../game/note.html">음표 정원</a> · <a href="../game/party/">섬의 밤(친구랑)</a>';
   }
   /* 갈래 탭 — 일곱 권 + 노래(채널 설정) 를 오가며 본다 */
   function renderCodexTabs() {
@@ -9795,7 +9798,7 @@ async function start(THREE) {
   const gamesheet = $('#gamesheet');
   function openGame() {
     gamesheet.classList.add('on');
-    showToast('곧 열려요! 음악을 들으며 나만의 섬을 꾸미는 게임이 준비 중이에요.');
+    showToast('🎮 섬 게임 베타가 열렸어요! 골라서 들어가 보세요.');
     $('#gameClose').focus?.();
   }
   function closeGame() { gamesheet.classList.remove('on'); }
@@ -16882,7 +16885,7 @@ async function start(THREE) {
     { id: 'zen', r: 6.2, at: () => roomDoorWorld('zen'), text: '🕯️ 명상 방 — 레코드판을 누르면 노래가 흐르고, 다탁 소품이 도감에 담겨요' },
     { id: 'park', r: 5.4, at: () => ({ x: PARK_DIR.x * 28.4, z: PARK_DIR.y * 28.4 }), text: '🌳 산책로 — 디딤돌 다리를 따라 걸어가면 연못·꽃밭·우체통이 있어요' },
     { id: 'theater', r: 7.0, at: () => ({ x: ISLET_C.x, z: ISLET_C.y }), text: '🎬 야외극장 — 스크린을 누르면 그 채널 영상이 영화관 모드로 열려요' },
-    { id: 'box', r: 4.2, at: () => ({ x: GAME_SIGN_AT[0], z: GAME_SIGN_AT[1] }), text: '🎮 게임 표지판 — 섬 도감 친구 찾기 · 곧 열려요' }
+    { id: 'box', r: 4.2, at: () => ({ x: GAME_SIGN_AT[0], z: GAME_SIGN_AT[1] }), text: '🎮 게임 표지판 — 숨은 친구 찾기 · 음표 정원 · 친구랑 섬의 밤(베타)' }
   ];
   function itemOneLine(it, key) {
     const got = codexFound[key].indexOf(it.id) >= 0;

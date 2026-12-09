@@ -329,6 +329,13 @@ footer .mail{color:var(--ink)}
 .wel .wgo{width:100%;border:0;border-radius:16px;padding:15px;cursor:pointer;font-family:inherit;
   font-size:16px;font-weight:800;color:#241a12;background:linear-gradient(100deg,var(--amber),#f7d6ad)}
 .wel .wfoot{margin:9px 0 0;font-size:10.5px;color:var(--muted)}
+.wel .wel-links{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:9px 0 0}
+.wel .wel-links a,.wel .wel-links button{
+  font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 13px;background:none;cursor:pointer;
+  transition:.18s;
+}
+.wel .wel-links a:hover,.wel .wel-links button:hover{color:var(--ink);border-color:rgba(240,181,122,.5)}
 @media(max-width:620px){
   h1{font-size:clamp(29px,8.4vw,34px)}
   .lead{font-size:14.5px;max-width:26em}
@@ -447,6 +454,13 @@ footer .mail{color:var(--ink)}
           <h3>🏝️ 미라러쉬 섬 바로 둘러보기</h3>
         </div>
         <span class="go">지도 없이 바로 입장 →</span>
+      </a>
+      <a class="enter-card row" href="../game/">
+        <div>
+          <div class="k">BETA · 섬 게임</div>
+          <h3>🎮 섬 게임 바로 하기</h3>
+        </div>
+        <span class="go">게임 하러 가기 →</span>
       </a>
       <a class="enter-card row" href="https://www.youtube.com/@MiraLush/videos" target="_blank" rel="noopener">
         <div>
@@ -733,6 +747,10 @@ footer .mail{color:var(--ink)}
     </div>
     <div class="wdots" id="welDots" aria-hidden="true"></div>
     <button class="wgo" id="welGo" type="button">다음</button>
+    <div class="wel-links">
+      <a href="../game/">🎮 게임 하기 (베타)</a>
+      <button type="button" id="welMusic">🎵 음악만 틀어 두기</button>
+    </div>
     <p class="wfoot">두 번째 방문부터는 이 안내가 뜨지 않아요</p>
   </div>
 </div>
@@ -975,6 +993,12 @@ footer .mail{color:var(--ink)}
     location.href = '../island-rooms/?tour=1';
   });
   if (skipBtn) skipBtn.addEventListener('click', function () { markSeen(); closeWel(); });
+  var welMusic = document.getElementById('welMusic');
+  if (welMusic) welMusic.addEventListener('click', function () {
+    markSeen(); closeWel();
+    var t = document.getElementById('playlist');
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
   var again = document.getElementById('showWelcome');
   if (again) again.addEventListener('click', function (e) { e.preventDefault(); openWel(); });
   if (!readSeen()) openWel();
