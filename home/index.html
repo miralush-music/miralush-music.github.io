@@ -376,8 +376,8 @@ footer .mail{color:var(--ink)}
     <h1>그냥 틀어 놓기만 해도 <br><span>좋은 음악</span></h1>
     <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
     <div class="cta">
-      <a class="btn primary" href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">▶ 유튜브에서 듣기</a>
-      <a class="btn" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">감정 일기 읽기</a>
+      <a class="btn primary" href="#acts">🎧 지금 바로 듣기</a>
+      <a class="btn" href="../island-rooms/?tour=1">🏝️ 섬으로 가기</a>
     </div>
   </div>
   <div class="wrap">
@@ -1101,5 +1101,21 @@ nav{background:rgba(251,245,236,.86)!important}
 #homeBgm{background:rgba(255,250,243,.96)!important;color:var(--ink)!important;border-color:var(--line)!important}
 footer{color:var(--muted)}
 </style>
+
+<!-- ══ 12/9 형님 "단순하게 · 홈 보면서 바로 진행할 수 있게 · 어렵지 않게" ══ -->
+<style id="simpleHome">
+.hero .tag{display:none!important}
+#new,#shorts,#story{display:none!important}                 /* 위 3칸·플레이리스트와 겹치는 줄은 숨김 */
+#playlist .grid > .card:nth-child(n+4){display:none!important}   /* 플레이리스트는 3개만 */
+#channels .links > .link:nth-child(n+5){display:none}         /* 채널은 4개만, 나머지는 '더 보기' */
+#channels.all .links > .link{display:flex}
+#chMore{display:block;margin:14px auto 0;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#channels.all #chMore{display:none}
+</style>
+<script>
+(function(){var c=document.getElementById('channels');if(!c)return;var w=c.querySelector('.links');if(!w)return;
+var n=w.querySelectorAll('.link').length;if(n<=4)return;var b=document.createElement('button');b.id='chMore';b.type='button';
+b.textContent='채널 '+(n-4)+'개 더 보기';b.onclick=function(){c.classList.add('all')};w.parentNode.appendChild(b);})();
+</script>
 </body>
 </html>
