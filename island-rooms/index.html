@@ -1257,7 +1257,7 @@ body.saju-mode #nowPlay{display:none!important}
     <div class="ytv-head">
       <span class="ytv-ico" aria-hidden="true">🕯️</span>
       <b id="zenTvTitle">섬 라디오 — 레코드판을 눌러 주세요</b>
-      <button class="ytv-mini" id="zenTvMini" type="button" aria-pressed="false" title="창을 '작게'로 접어요 (완전히 숨기지는 않아요)">작게</button>
+      <button class="ytv-mini" id="zenTvMini" type="button" aria-pressed="false" title="창을 '작게'로 접어요 (완전히 숨기지는 않아요)">작게</button><button class="ytv-mini" id="zenTvClose" type="button" aria-label="음악 끄고 창 닫기" title="음악 끄고 창 닫기" style="margin-left:6px">✕ 끄기</button>
     </div>
     <div class="ytv-body" id="zenYtHost"></div>
     <p class="ytv-note" id="zenTvNote">광고는 이 창 안의 <b>건너뛰기</b>로 넘겨 주세요 · 다시 누르면 음악이 꺼져요</p>
@@ -11134,6 +11134,14 @@ async function start(THREE) {
       const mini = tv.classList.toggle('mini');   /* '작게' ↔ '펼치기' — 숨기는 단추는 두지 않는다 */
       btn.setAttribute('aria-pressed', mini ? 'true' : 'false');
       btn.textContent = mini ? '펼치기' : '작게';
+    });
+    /* 12/9 형님: "끄는 건 왜 없어? 끌 수도 있잖아" — ✕ 끄기 = 음악 끄고 창 닫기(기억해서 다시 안 켬, 🔊 단추로 다시 켬) */
+    const cl = $('#zenTvClose');
+    if (cl) cl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      try { localStorage.setItem('mlMusicOff', '1'); } catch (er) { /* 무시 */ }
+      stopMusic();
+      tv.hidden = true;
     });
   })();
   function loadZenApi() {
