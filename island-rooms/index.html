@@ -9744,6 +9744,78 @@ async function start(THREE) {
     })(last);
   }
 
+
+  /* ══ 부두 낚시터 (12/9 형님: "부두 근처에 낚시하는 곳 — 물고기들이 왔다 갔다, 팔딱 뛰는 애도") ══
+     작은 나무 부두(각도 5.95, 반지름 42~52) 끝에 의자·낚싯대·양동이·표지판.
+     부두 둘레 물속을 물고기 9마리가 헤엄치고, 몇 초마다 한 마리가 팔딱 뛰어오르며 물결을 낸다.
+     표지판을 누르면 낚시 게임 안내(게임은 다음 패치에서). */
+  function buildFishing() {
+    const A = 5.95, at2w = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+    const end = at2w(A, 51.2);
+    const g = new THREE.Group(); scene.add(g);
+    const rot = -A + Math.PI / 2;
+    const seat = add(g, GEO.box, 0x8a5a3a, [end[0], 0.75, end[1]], [0.6, 0.12, 0.6]); seat.rotation.y = rot;
+    add(g, GEO.cylLow, 0x6b4a2e, [end[0], 0.6, end[1]], [0.08, 0.3, 0.08]);
+    const bucket = add(g, GEO.cyl, 0x5b8fb5, [end[0] + 0.7, 0.72, end[1] + 0.3], [0.28, 0.4, 0.28]);
+    const rodPos = at2w(A, 52.6);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 3.2, 6), new THREE.MeshLambertMaterial({ color: 0x3b2a1a }));
+    rod.position.set((end[0] + rodPos[0]) / 2, 1.5, (end[1] + rodPos[1]) / 2);
+    rod.lookAt(rodPos[0] * 1.02, 2.6, rodPos[1] * 1.02); rod.rotateX(Math.PI / 2);
+    g.add(rod);
+    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), new THREE.MeshLambertMaterial({ color: 0xff4a3a }));
+    const bobP = at2w(A, 54.2); bob.position.set(bobP[0], 0.05, bobP[1]); g.add(bob);
+    const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture('🎣 부두 낚시터', { sub: '물고기 도감 · 곧 낚시 게임' }), transparent: true, depthWrite: false }));
+    sign.scale.set(3.6, 1.05, 1); sign.position.set(end[0], 2.6, end[1]); g.add(sign);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.set(end[0], 1.2, end[1]); hit.userData.action = 'fishing'; g.add(hit);
+    clickables.push({ mesh: hit, action: 'fishing' });
+    /* 물고기 */
+    const FC = [0xff9a4a, 0xffd35b, 0x6fc3ff, 0xff7a9a, 0xb9e36b, 0xffffff];
+    const fishes = [];
+    for (let i = 0; i < 9; i++) {
+      const f = new THREE.Group();
+      const body = new THREE.Mesh(GEO.sphLow, new THREE.MeshLambertMaterial({ color: FC[i % FC.length] }));
+      body.scale.set(0.42, 0.2, 0.16); f.add(body);
+      const tail = new THREE.Mesh(GEO.cone, new THREE.MeshLambertMaterial({ color: FC[i % FC.length] }));
+      tail.scale.set(0.16, 0.22, 0.06); tail.rotation.z = Math.PI / 2; tail.position.x = -0.46; f.add(tail);
+      const eye = new THREE.Mesh(GEO.sphLow, new THREE.MeshBasicMaterial({ color: 0x111111 })); eye.scale.setScalar(0.035); eye.position.set(0.28, 0.06, 0.12); f.add(eye);
+      f.userData = { a: Math.random() * Math.PI * 2, r: 2.2 + Math.random() * 3.6, sp: (0.35 + Math.random() * 0.4) * (i % 2 ? 1 : -1), y: -0.28 - Math.random() * 0.25, cx: at2w(A, 47 + (i % 3) * 3.2)[0], cz: at2w(A, 47 + (i % 3) * 3.2)[1], jump: -1, tail };
+      g.add(f); fishes.push(f);
+    }
+    const ripples = [];
+    function ripple(x, z) {
+      const m = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.32, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.position.set(x, 0.06, z); g.add(m); ripples.push({ m, t: 0 });
+    }
+    let last = performance.now(), t = 0, nextJump = 2.5;
+    (function loop(now2) {
+      const dt = Math.min(0.05, (now2 - last) / 1000); last = now2; t += dt;
+      bob.position.y = 0.05 + Math.sin(t * 2.1) * 0.05;
+      nextJump -= dt;
+      if (nextJump <= 0) { const f = fishes[Math.floor(Math.random() * fishes.length)]; if (f.userData.jump < 0) { f.userData.jump = 0; ripple(f.position.x, f.position.z); } nextJump = 2.5 + Math.random() * 3.5; }
+      for (const f of fishes) {
+        const u = f.userData;
+        u.a += dt * u.sp * (u.jump >= 0 ? 1.8 : 1);
+        const x = u.cx + Math.cos(u.a) * u.r, z = u.cz + Math.sin(u.a) * u.r;
+        let y = u.y;
+        if (u.jump >= 0) {
+          u.jump += dt; const k = u.jump / 0.9;
+          y = u.y + Math.sin(Math.min(1, k) * Math.PI) * 1.4;
+          f.rotation.z = (0.5 - Math.min(1, k)) * 1.6 * Math.sign(u.sp);
+          if (k >= 1) { u.jump = -1; f.rotation.z = 0; ripple(x, z); }
+        }
+        f.position.set(x, y, z);
+        f.rotation.y = -u.a + (u.sp > 0 ? -Math.PI / 2 : Math.PI / 2);
+        u.tail.rotation.y = Math.sin(t * 9 + u.a * 3) * 0.5;
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i]; r.t += dt; const s = 1 + r.t * 5; r.m.scale.set(s, s, s); r.m.material.opacity = Math.max(0, 0.8 - r.t * 0.8);
+        if (r.t > 1) { g.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); ripples.splice(i, 1); }
+      }
+      requestAnimationFrame(loop);
+    })(last);
+  }
+
   function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
@@ -10559,6 +10631,7 @@ async function start(THREE) {
     if (h.userData.action === 'music') toggleMusic();
     if (h.userData.action === 'petcat') { petGuideCat(); return; }   /* 2026-12-09 안내 고양이 쓰다듬기 */
     if (h.userData.action === 'game') { tapGameSign(); return; }
+    if (h.userData.action === 'fishing') { showToast('🎣 낚시 게임이 곧 열려요 — 물고기를 낚으면 물고기 도감에 담겨요'); return; }
     if (h.userData.action === 'boardtable') { sitAtTable(); openTableGame(); return; }
     if (h.userData.action === 'mail') { tapMailbox(); return; }
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
@@ -14051,6 +14124,7 @@ async function start(THREE) {
   buildIslandExtra();      /* ⑤-3d: 부두의 배·등대·조개·눈 */
   try { buildGameTable(); } catch (err) { console.warn('[table]', err); }
   try { buildChristmas(); } catch (err) { console.warn('[xmas]', err); }
+  try { buildFishing(); } catch (err) { console.warn('[fish]', err); }
   buildSoloPark();
   buildOpenAirTheater();
   buildCinemaDom();
