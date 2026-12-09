@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#63c0e6">
-<title>미라러쉬 아일랜드 | Mira Lush</title>
+<title>미라러쉬 섬 | Mira Lush</title>
 <meta name="description" content="미라러쉬 아일랜드 — 캐릭터를 고르고 이름을 지어 섬을 걸어 보세요. 도감을 모으면 동쪽 꽃언덕·남쪽 낚시 부두·서쪽 별빛 캠프·북쪽 비밀 온실·하늘 전망대 섬이 차례로 열립니다.">
 <meta property="og:title" content="MIRA LUSH ISLAND · 미라러쉬 아일랜드">
 <meta property="og:description" content="캐릭터를 고르고, 도감을 모아 내 섬을 넓혀 보세요.">
@@ -10766,6 +10766,19 @@ async function start(THREE) {
     if (h.userData.sajuDoor) { sajuWalkToDoor(); return; }
     if (h.userData.sajuItem) { sajuTapItem(h.userData.sajuItem); return; }
     if (h.userData.cinema !== undefined) { openCinema(h.userData.cinema); return; }   /* ⑤ 옆 화면 = 영화관 모드 */
+    /* 12/9 형님: 멀리서 눌러도 바로 넘어가던 것 → 가까이(6.5m) 있을 때만 들어가고, 멀면 거기까지 걸어간 뒤 한 번 더 누르게 */
+    if ((h.userData.plaza || h.userData.cineBooth) && !player.firstPerson) {
+      const wp = new THREE.Vector3(); h.getWorldPosition(wp);
+      const dd = Math.hypot(player.pos.x - wp.x, player.pos.z - wp.z);
+      if (dd > 6.5) {
+        const k = 4.5 / dd, tx = wp.x + (player.pos.x - wp.x) * k, tz = wp.z + (player.pos.z - wp.z) * k;
+        const p2 = collide(tx, tz);
+        const nm = h.userData.cineBooth ? '「' + h.userData.cineBooth.name + '」 부스' : '쇼츠 섬 표지판';
+        auto = { pts: [[p2[0], p2[1]]], i: 0, arrive: () => showToast('🎬 ' + nm + ' 앞이에요 · 한 번 더 누르면 들어가요') };
+        showToast('🚶 ' + nm + '까지 걸어가요');
+        return;
+      }
+    }
     if (h.userData.plaza) { location.href = '../shorts-plaza/'; return; }
     if (h.userData.cineBooth) {   /* 야외극장 깃발 = 그 채널 쇼츠 부스 */
       const cb = h.userData.cineBooth;
