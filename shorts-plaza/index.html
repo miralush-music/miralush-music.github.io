@@ -1289,11 +1289,11 @@ footer .dot{opacity:.5}
     if(el){
       el.classList.add('focus');
       try{ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(err){}
-      setTimeout(function(){ el.classList.remove('focus'); }, 5200);
+      setTimeout(function(){ el.classList.remove('focus'); }, 9000);
     }
     /* 주소에 남은 ?booth= 는 지우고, 새로고침해도 다시 열리지 않게 한다 */
     try{ history.replaceState(null, '', location.pathname); }catch(err){}
-    setTimeout(function(){ openCinema(b, true); }, 380);
+    /* 12/9 형님: 쇼츠 섬은 '들어가서 둘러보고 고르는 곳' — 부스를 바로 열지 않고, 고른 부스만 반짝여 알려 준다(누르면 열림) */
   })();
 
   /* 페이지를 떠날 때 재생 정리 */
