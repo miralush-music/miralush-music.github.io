@@ -328,9 +328,11 @@ canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touc
     bottom:calc(max(14px,env(safe-area-inset-bottom)) + 118px);
     width:auto;max-width:none;
   }
-  .ytv.mini{left:50%;right:auto;transform:translateX(-50%);width:min(340px,calc(100vw - 20px))}
+  .ytv.mini{left:50%;right:auto;transform:translateX(-50%);width:230px}   /* 폰에서도 '작게' — 안쪽 플레이어 212×200 */
   /* 폰: 유튜브 약관 200×200 을 지키려고 창 높이를 200px 아래로 내리지 않는다 */
   .ytv-body,.ytv.mini .ytv-body{min-height:200px}
+  /* 폰: 라디오 창(작게, 높이 247px)이 떠 있으면 '다음 가 볼 곳' 한 줄을 그 위로 올린다 */
+  body.np-on #nextHint{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 373px)}
 }
 
 /* ── 불러오기 / 안내 ── */
