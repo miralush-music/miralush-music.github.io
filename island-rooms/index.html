@@ -13251,8 +13251,8 @@ async function start(THREE) {
   /* ── 1. 저장 구조 v2 (기존 localStorage 는 그대로 두고 한 겹 더 쌓는다) ── */
   const SAVE_KEY = 'miralush.island.save.v2';
   const SAVE_VERSION = 2;
-  /* 캐릭터 종류: 사람 4종은 정면 PNG 스프라이트, 동물 2종은 3D 모델 */
-  const AVATAR_TYPES = ['kid_basic', 'kid_cathood', 'girl_basic', 'girl_rabbit', 'dog', 'dog2', 'cat'];
+  /* 캐릭터 종류: 사람 4종·그림 동물 3종은 정면 그림 스프라이트, 동물 2종(강아지·고양이)은 3D 모델 */
+  const AVATAR_TYPES = ['kid_basic', 'kid_cathood', 'girl_basic', 'girl_rabbit', 'dog', 'dog2', 'cat', 'cat2', 'rabbit1', 'rabbit2'];
   const HUMAN_AVATAR_TYPES = ['kid_basic', 'kid_cathood', 'girl_basic', 'girl_rabbit'];
   /* 2026-12-08 이전 저장값(kid·kidcat)은 새 이름으로 옮겨서 읽는다 */
   const LEGACY_AVATAR_TYPES = { kid: 'kid_basic', kidcat: 'kid_cathood' };
@@ -14359,16 +14359,21 @@ async function start(THREE) {
 
   /* ── 11. 캐릭터·이름 (입장 모달 · 머리 위 이름표) ── */
   /* 4방향 걷기 PNG 세트가 오면 아래 img 경로만 바꾸고 vizSprite 대신 방향별 텍스처를 고르면 된다.
-     사람 캐릭터에 `smile` 경로를 넣으면(예: 'assets/avatar_girl_basic_smile.png') 웃는 정면 그림이
-     기본 그림 위에 한 장 더 얹혀 정면 표정만 바뀐다. 지금은 웃는 그림이 없어 빈 문자열로 두었다(404 요청 없음). */
+     사람 캐릭터의 `smile` 에 웃는 정면 그림 경로를 넣으면 '웃는 표정'을 골랐을 때 그 그림으로 바뀐다
+     (2026-12-09 훈 님 웃는 정면 4장 반영). 동물 그림 3종은 `scale` 로 섬에서의 키를 맞춘다. */
   const AVATARS = [
-    { id: 'kid_basic', name: '꼬마', em: '🧒', img: 'assets/avatar_kid_basic.png', smile: '' },
-    { id: 'kid_cathood', name: '고양이 후드', em: '🐱', img: 'assets/avatar_kid_cathood.png', smile: '' },
-    { id: 'girl_basic', name: '여자 꼬마', em: '👧', img: 'assets/avatar_girl_basic.png', smile: '' },
-    { id: 'girl_rabbit', name: '토끼 후드', em: '🐰', img: 'assets/avatar_girl_rabbit.png', smile: '' },
+    { id: 'kid_basic', name: '꼬마', em: '🧒', img: 'assets/avatar_kid_basic.webp', smile: 'assets/avatar_kid_basic_smile.webp' },
+    { id: 'kid_cathood', name: '고양이 후드', em: '🐱', img: 'assets/avatar_kid_cathood.webp', smile: 'assets/avatar_kid_cathood_smile.webp' },
+    { id: 'girl_basic', name: '여자 꼬마', em: '👧', img: 'assets/avatar_girl_basic.webp', smile: 'assets/avatar_girl_basic_smile.webp' },
+    { id: 'girl_rabbit', name: '토끼 후드', em: '🐰', img: 'assets/avatar_girl_rabbit.webp', smile: 'assets/avatar_girl_rabbit_smile.webp' },
     { id: 'dog', name: '강아지', em: '🐶', img: '' },
-    { id: 'dog2', name: '하늘 강아지', em: '🐕', img: 'assets/avatar_dog2.png', smile: '' },
-    { id: 'cat', name: '고양이', em: '🐈', img: '' }
+    { id: 'dog2', name: '하늘 강아지', em: '🐕', img: 'assets/avatar_dog2.webp', smile: '' },
+    { id: 'cat', name: '고양이', em: '🐈', img: '' },
+    /* 그림 동물 3종(김훈 님 제작): 사람 그림보다 몸통이 크게 그려져 있어,
+       섬에 세웠을 때 하늘 강아지와 같은 키가 되도록 scale 을 조금 줄였다. */
+    { id: 'cat2', name: '삼색이', em: '🐈', img: 'assets/avatar_cat2.webp', smile: '', scale: 1.76 },
+    { id: 'rabbit1', name: '흰 토끼', em: '🐇', img: 'assets/avatar_rabbit1.webp', smile: '', scale: 1.76 },
+    { id: 'rabbit2', name: '갈색 롭이어', em: '🐇', img: 'assets/avatar_rabbit2.webp', smile: '', scale: 1.76 }
   ];
   const SMILE_ART_READY = AVATARS.some((a) => !!a.smile);
   function avatarDef(id) {
@@ -14382,7 +14387,7 @@ async function start(THREE) {
   const playerViz = new THREE.Group();
   playerViz.visible = false;
   scene.add(playerViz);
-  let vizKind = null, vizSprite = null, vizPet = null, smileSprite = null, walkPhase = 0, lastPX = player.pos.x, lastPZ = player.pos.z;
+  let vizKind = null, vizSprite = null, vizPet = null, walkPhase = 0, lastPX = player.pos.x, lastPZ = player.pos.z;
   let tagSprite = null;
   const avatarTexCache = {};
   function avatarTexture(path) {
@@ -14433,31 +14438,29 @@ async function start(THREE) {
       const c = playerViz.children.pop();
       if (c.material && c.material.map && c.material.map.dispose) { try { c.material.map.dispose(); } catch (e) {} }
     }
-    vizSprite = null; vizPet = null; tagSprite = null; smileSprite = null;
+    vizSprite = null; vizPet = null; tagSprite = null;
     const type = avatarState.type;
     vizKind = type;
     const def = avatarDef(type);
     if (def.img) {
-      const mat2 = new THREE.SpriteMaterial({ map: avatarTexture(def.img), transparent: true, depthWrite: false, alphaTest: 0.02 });
+      /* 표정: 웃는 정면 그림이 오면 그 그림으로 통째로 바꾼다(같은 구도·같은 발끝 위치라
+         겹쳐 그리지 않아도 된다). 그림이 없으면 기본 그림 그대로(폴백). */
+      const smileOn = isHumanAvatar(type) && avatarState.expression === 'smile' && !!def.smile;
+      const texPath = smileOn ? def.smile : def.img;
+      const mat2 = new THREE.SpriteMaterial({ map: avatarTexture(texPath), transparent: true, depthWrite: false, alphaTest: 0.02 });
       vizSprite = new THREE.Sprite(mat2);
-      vizSprite.scale.set(1.95, 1.95, 1);
+      const avScale = def.scale || 1.95;
+      vizSprite.scale.set(avScale, avScale, 1);
       vizSprite.center.set(0.5, 0.03);
       vizSprite.position.set(0, 0, 0);
       playerViz.add(vizSprite);
-      /* 표정: 웃는 정면 그림이 있으면 기본 그림 위에 한 겹 더 올린다. 없으면 기본 그림 그대로(폴백). */
-      if (isHumanAvatar(type) && avatarState.expression === 'smile' && def.smile) {
-        const smileTex = new THREE.TextureLoader().load(def.smile,
-          () => { if (smileSprite) smileSprite.visible = true; },
-          undefined,
-          () => { if (smileSprite) smileSprite.visible = false; });
-        try { smileTex.colorSpace = THREE.SRGBColorSpace; } catch (e) {}
-        smileSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: smileTex, transparent: true, depthWrite: false, alphaTest: 0.02 }));
-        smileSprite.scale.set(1.952, 1.952, 1);
-        smileSprite.center.set(0.5, 0.03);
-        smileSprite.position.set(0, 0, 0);
-        smileSprite.renderOrder = 1;
-        smileSprite.visible = false;
-        playerViz.add(smileSprite);
+      /* 웃는 그림을 못 불러오면(404·네트워크) 기본 그림으로 되돌린다 */
+      if (smileOn) {
+        const baseTex = avatarTexture(def.img);
+        const smileMat = mat2;
+        new THREE.TextureLoader().load(def.smile, undefined, undefined, () => {
+          if (vizSprite && vizSprite.material === smileMat) { smileMat.map = baseTex; smileMat.needsUpdate = true; }
+        });
       }
       rebuildNameTag();
       tagSprite.position.set(0, 2.15, 0);
@@ -14491,7 +14494,9 @@ async function start(THREE) {
       b.setAttribute('aria-checked', entryPick === a.id ? 'true' : 'false');
       if (entryPick === a.id) b.className = 'sel';
       b.dataset.avatar = a.id;
-      b.innerHTML = (a.img ? '<img src="' + a.img + '" alt="">' : '<span class="em">' + a.em + '</span>') + '<b>' + a.name + '</b>';
+      /* 고른 캐릭터가 사람이고 표정이 웃는 표정이면, 그 칸 그림도 웃는 정면 그림으로 보여 준다 */
+      const tileImg = (a.img && entryPick === a.id && entryExpr === 'smile' && a.smile) ? a.smile : a.img;
+      b.innerHTML = (tileImg ? '<img src="' + tileImg + '" alt="">' : '<span class="em">' + a.em + '</span>') + '<b>' + a.name + '</b>';
       b.addEventListener('click', () => { entryPick = a.id; fillEntry(); });
       box.appendChild(b);
     });
@@ -14515,7 +14520,7 @@ async function start(THREE) {
     const box = $('#entryExpr'); if (!box) return;
     const btns = box.querySelectorAll('button[data-expr]');
     for (let i = 0; i < btns.length; i++) {
-      btns[i].addEventListener('click', () => { entryExpr = normalizeExpression(btns[i].dataset.expr); fillExpr(); });
+      btns[i].addEventListener('click', () => { entryExpr = normalizeExpression(btns[i].dataset.expr); fillEntry(); });
     }
   })();
   function updateEntryGo() {
@@ -14579,7 +14584,6 @@ async function start(THREE) {
       playerViz.position.set(px, gY + bob, pz);
       if (vizSprite) {
         vizSprite.material.rotation = Math.sin(walkPhase) * (moved > 0.004 ? 0.055 : 0.012);
-        if (smileSprite) smileSprite.material.rotation = vizSprite.material.rotation;
       }
       if (vizPet) {
         vizPet.root.position.y = 0;
