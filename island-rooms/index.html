@@ -1033,6 +1033,10 @@ body.saju-mode #nowPlay{display:none!important}
   /* 폰: 위는 안내 카드, 아래는 섬 라디오 창이 자리를 쓴다 — 그 사이 띠에 둔다(광고 건너뛰기 단추를 가리지 않게) */
   #giftBox{top:326px!important;bottom:auto!important;right:10px!important;padding:9px 12px!important;font-size:13px!important}
 }
+/* 폰: 🔊/🔇 음악 단추가 첫 심부름 안내 카드(위)·🎁 선물 단추(오른쪽)와 겹치지 않게 — 선물 단추와 같은 줄 왼쪽에 둔다 */
+@media (max-width:640px){
+  #musicSwitch{left:max(10px,env(safe-area-inset-left))!important;right:auto!important;top:326px!important;padding:8px 12px!important;font-size:12.5px!important}
+}
 
 </style>
 </head>
