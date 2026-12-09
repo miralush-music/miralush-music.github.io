@@ -1035,5 +1035,46 @@ footer .mail{color:var(--ink)}
 })();
 </script>
 
+
+<!-- 12/9 형님: "홈피도 들어왔는데 아무 소리도 없잖아" — 처음 한 번 누르면 미라러쉬 음악이 작은 창으로 흐른다(끄면 기억) -->
+<style>
+#homeBgm{position:fixed;right:12px;bottom:12px;z-index:40;width:232px;background:rgba(20,14,18,.92);border:1px solid rgba(240,181,122,.35);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;font-size:12px;color:#f4ece4}
+#homeBgm.on{display:block}
+#homeBgm .bar{display:flex;align-items:center;gap:6px;padding:6px 8px}
+#homeBgm .bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeBgm button{border:0;background:rgba(255,255,255,.12);color:#f4ece4;border-radius:999px;padding:4px 9px;cursor:pointer;font:inherit}
+#homeBgm iframe{display:block;width:232px;height:130px;border:0}
+</style>
+<div id="homeBgm" aria-label="지금 흐르는 음악"><div class="bar"><span id="homeBgmT">🎵 Mira Lush</span><button type="button" id="homeBgmX">끄기</button></div><div id="homeBgmF"></div></div>
+<script>
+(function () {
+  var off = false; try { off = localStorage.getItem('mlMusicOff') === '1'; } catch (e) {}
+  var box = document.getElementById('homeBgm'), fr = document.getElementById('homeBgmF');
+  var h = new Date().getHours();
+  var pick = h >= 22 || h < 6 ? { id: 'PBrPG1ZKKCM', t: '잠 안 올 때' } : h < 10 ? { id: 'ict9OyQ1Utc', t: '아침 출근길' } : h < 18 ? { id: 'XhArM_AqoZQ', t: '일할 때' } : { id: 'Gz2LRSH2Nt4', t: '지친 날 저녁' };
+  function start() {
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { removeEventListener(ev, onFirst, true); });
+    if (off || box.classList.contains('on')) return;
+    var mood = document.getElementById('moodSheet');
+    if (mood && mood.classList.contains('on')) return;   /* 기분 음악 창을 연 경우엔 그쪽만 */
+    document.getElementById('homeBgmT').textContent = '🎵 Mira Lush · ' + pick.t;
+    fr.innerHTML = '<iframe src="https://www.youtube.com/embed/' + pick.id + '?autoplay=1&rel=0&modestbranding=1" title="Mira Lush 음악" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+    box.classList.add('on');
+    try { gtag('event', 'home_bgm', { pick: pick.t }); } catch (e) {}
+  }
+  function onFirst(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (a && !/^#/.test(a.getAttribute('href') || '')) return;   /* 다른 쪽으로 가는 링크를 누른 경우엔 켜지 않음 */
+    setTimeout(start, 80);
+  }
+  if (!off) ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, onFirst, true); });
+  document.getElementById('homeBgmX').addEventListener('click', function () {
+    fr.innerHTML = ''; box.classList.remove('on'); try { localStorage.setItem('mlMusicOff', '1'); } catch (e) {}
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mood'), function (b) {   /* 기분 음악을 고르면 작은 창은 닫는다 */
+    b.addEventListener('click', function () { fr.innerHTML = ''; box.classList.remove('on'); });
+  });
+})();
+</script>
 </body>
 </html>

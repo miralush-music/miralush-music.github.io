@@ -11205,8 +11205,22 @@ async function start(THREE) {
       playZenMp3();
     }, 10000);
   }
+  /* 12/9 형님: "섬에 들어왔는데 아무 소리도 없잖아" — 브라우저는 사람이 한 번 누르기 전엔 소리를 못 낸다.
+     그래서 섬에서 처음 누르거나(화면·단추 아무거나) 키를 치는 순간 섬 음악을 자동으로 켠다.
+     직접 음악을 끈 사람은 기억해 두고 다시 켜지 않는다. */
+  (function autoStartMusic() {
+    let off = false; try { off = localStorage.getItem('mlMusicOff') === '1'; } catch (e) { /* 무시 */ }
+    if (off) return;
+    const go = () => {
+      ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => removeEventListener(ev, go, true));
+      setTimeout(() => { try { if (!musicOn && !secret) playTrack(); } catch (e) { /* 무시 */ } }, 60);
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, go, true));
+  })();
+
   function toggleMusic() {
-    if (musicOn) { stopMusic(); return; }
+    if (musicOn) { try { localStorage.setItem('mlMusicOff', '1'); } catch (e) { /* 무시 */ } stopMusic(); return; }
+    try { localStorage.removeItem('mlMusicOff'); } catch (e) { /* 무시 */ }
     if (player.room !== 'zen') { goRoom('zen'); return; }
     playTrack();
   }
