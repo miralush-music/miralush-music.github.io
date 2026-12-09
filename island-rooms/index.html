@@ -10633,7 +10633,13 @@ async function start(THREE) {
     if (h.userData.sajuDoor) { sajuWalkToDoor(); return; }
     if (h.userData.sajuItem) { sajuTapItem(h.userData.sajuItem); return; }
     if (h.userData.cinema !== undefined) { openCinema(h.userData.cinema); return; }   /* ⑤ 옆 화면 = 영화관 모드 */
-    if (h.userData.plaza) { location.href = '../shorts-plaza/'; return; }             /* 극장 옆 표지판 = 쇼츠 섬 광장 */
+    if (h.userData.plaza) { location.href = '../shorts-plaza/'; return; }
+    if (h.userData.cineBooth) {   /* 야외극장 깃발 = 그 채널 쇼츠 부스 */
+      const cb = h.userData.cineBooth;
+      showToast('🎬 「' + cb.name + '」 부스로 가요');
+      setTimeout(() => { location.href = cb.slug ? '../shorts-plaza/?booth=' + encodeURIComponent(cb.slug) : cb.url; }, 500);
+      return;
+    }             /* 극장 옆 표지판 = 쇼츠 섬 광장 */
     if (h.userData.shorts) {
       const far = Math.hypot(player.pos.x - ISLET_C.x, player.pos.z - ISLET_C.y);
       if (far > 8.2) {
@@ -13940,6 +13946,15 @@ async function start(THREE) {
       s.scale.set(1.8, 0.5625, 1);
       s.position.set(0, 2.72, 0);
       g.add(s);
+      /* 12/9 형님: "부스는 있는데 눌러서 하는 건 아니야? 다 누를 수 있게" — 깃발·이름표를 누르면 그 채널 쇼츠 부스로 */
+      {
+        const chm = (window.MIRALUSH_CHANNELS || []).find((c) => c.name === ch.name || (c.name || '').replace(/\s/g, '') === ch.name.replace(/\s/g, ''));
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3.2, 1.0), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.set(0.3, 1.6, 0);
+        hit.userData.cineBooth = { slug: chm ? chm.slug : '', url: ch.url, name: ch.name };
+        g.add(hit);
+        clickables.push({ mesh: hit, action: 'cinebooth' });
+      }
       softShadow(T, px, GY + 0.012, pz, 1.2, 1.2, 0.1);
       T.add(g);
     });
