@@ -9657,6 +9657,93 @@ async function start(THREE) {
     setTimeout(() => { sitAtTable(); openTableGame(q.get('game') === 'night' ? 'night' : 'thief', code); }, 2500);
   })();
 
+
+  /* ══ 크리스마스 섬 (12/9 형님: "곧 크리스마스인데 트리 하나뿐") — 12/1~12/31에만 ══
+     하늘에서 눈이 내리고, 마당 둘레에 반짝이 전구, 트리 3그루 더(별·전구·선물 상자),
+     눈사람 둘, 하늘을 도는 산타 썰매. 그림 없이 도형으로만. */
+  function buildChristmas() {
+    const now = new Date();
+    if (now.getMonth() !== 11) return;
+    const fx = { bulbs: [], sleigh: null, snow: null, stars: [] };
+    /* 1) 눈 — 섬 위 넓게 */
+    const N = isCoarse ? 900 : 1800, R = 70, H = 40;
+    const pos = new Float32Array(N * 3), spd = new Float32Array(N);
+    for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * R * 2; pos[i * 3 + 1] = Math.random() * H; pos[i * 3 + 2] = (Math.random() - 0.5) * R * 2; spd[i] = 1.2 + Math.random() * 1.6; }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    fx.snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: isCoarse ? 0.32 : 0.22, transparent: true, opacity: 0.85, depthWrite: false }));
+    scene.add(fx.snow);
+    /* 2) 마당 둘레 반짝이 전구 */
+    const COLS = [0xff5b5b, 0xffd35b, 0x5bd38a, 0x5bb6ff, 0xff9ad5];
+    const bulbGeo = new THREE.SphereGeometry(0.13, 8, 6);
+    const ringR = 17.5;
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const m = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: COLS[i % COLS.length] }));
+      m.position.set(Math.cos(a) * ringR, GROUND + 2.2 - Math.abs(Math.sin(a * 9)) * 0.45, Math.sin(a) * ringR);   /* 줄에 매달린 듯 출렁 */
+      scene.add(m); fx.bulbs.push({ m, c: COLS[i % COLS.length], ph: i * 0.7 });
+    }
+    /* 3) 트리 3그루 더 (마당 가장자리) */
+    function tree(x, z, s) {
+      const g = new THREE.Group(); g.position.set(x, GROUND, z); g.scale.setScalar(s); scene.add(g);
+      add(g, GEO.cyl, 0x7a4a2a, [0, 0.35, 0], [0.22, 0.7, 0.22]);
+      [[1.5, 1.2, 1.6], [1.15, 2.1, 1.3], [0.8, 2.9, 1.0]].forEach(([r, y, h]) => add(g, GEO.cone, 0x2e7d4f, [0, y, 0], [r, h, r]));
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), new THREE.MeshBasicMaterial({ color: 0xffe066 }));
+      star.position.y = 3.65; g.add(star); fx.stars.push(star);
+      for (let i = 0; i < 14; i++) {
+        const t = i / 14, y = 0.9 + t * 2.4, rr = 1.45 * (1 - t * 0.75), a = i * 2.2;
+        const b = new THREE.Mesh(bulbGeo, new THREE.MeshBasicMaterial({ color: COLS[i % COLS.length] }));
+        b.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr); g.add(b); fx.bulbs.push({ m: b, c: COLS[i % COLS.length], ph: i * 1.3 + x });
+      }
+      [[0.9, 0.2, 0xe84a4a], [-0.8, 0.5, 0x3d8be8], [0.2, -0.9, 0xf2c14e]].forEach(([dx, dz, c]) => {
+        add(g, GEO.box, c, [dx, 0.22, dz], [0.45, 0.44, 0.45]);
+        add(g, GEO.box, 0xffffff, [dx, 0.45, dz], [0.47, 0.06, 0.12]);
+      });
+    }
+    tree(-14, -6, 0.9); tree(15, -4, 0.85); tree(4, 19, 0.8);
+    /* 4) 눈사람 둘 */
+    function snowman(x, z, rot) {
+      const g = new THREE.Group(); g.position.set(x, GROUND, z); g.rotation.y = rot; scene.add(g);
+      add(g, GEO.sph, 0xfbfdff, [0, 0.55, 0], [0.62, 0.58, 0.62]);
+      add(g, GEO.sph, 0xfbfdff, [0, 1.3, 0], [0.42, 0.42, 0.42]);
+      add(g, GEO.cone, 0xf08a2a, [0, 1.32, 0.42], [0.06, 0.28, 0.06]).rotation.x = Math.PI / 2;
+      add(g, GEO.sph, 0x222222, [0.14, 1.44, 0.36], [0.05, 0.05, 0.05]);
+      add(g, GEO.sph, 0x222222, [-0.14, 1.44, 0.36], [0.05, 0.05, 0.05]);
+      add(g, GEO.cyl, 0xd8453b, [0, 1.06, 0], [0.48, 0.12, 0.48]);
+      add(g, GEO.cyl, 0x2b2b33, [0, 1.78, 0], [0.32, 0.36, 0.32]);
+      add(g, GEO.cyl, 0x2b2b33, [0, 1.62, 0], [0.48, 0.05, 0.48]);
+    }
+    snowman(-6, 21, 0.4); snowman(11, 15, -0.6);
+    /* 5) 하늘을 도는 산타 썰매 */
+    const sl = new THREE.Group();
+    add(sl, GEO.box, 0xc8302c, [0, 0, 0], [1.6, 0.5, 0.8]);
+    add(sl, GEO.box, 0xffd35b, [0, -0.32, 0], [1.9, 0.08, 0.9]);
+    add(sl, GEO.sph, 0xd8453b, [0.1, 0.55, 0], [0.38, 0.38, 0.38]);
+    add(sl, GEO.sph, 0xf1d3b8, [0.1, 0.98, 0], [0.22, 0.22, 0.22]);
+    add(sl, GEO.cone, 0xd8453b, [0.1, 1.28, 0], [0.2, 0.35, 0.2]);
+    for (let i = 0; i < 2; i++) { add(sl, GEO.box, 0x8a5a3a, [2.2 + i * 1.3, 0.1, 0], [0.9, 0.45, 0.35]); add(sl, GEO.box, 0x8a5a3a, [2.6 + i * 1.3, 0.5, 0], [0.3, 0.35, 0.25]); }
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a }));
+    nose.position.set(3.95, 0.55, 0); sl.add(nose);
+    scene.add(sl); fx.sleigh = sl;
+    /* 움직임 — 따로 돈다 */
+    let last = performance.now(), t = 0;
+    (function loop(now2) {
+      const dt = Math.min(0.05, (now2 - last) / 1000); last = now2; t += dt;
+      const p = fx.snow.geometry.attributes.position;
+      for (let i = 0; i < N; i++) {
+        let y = p.array[i * 3 + 1] - spd[i] * dt;
+        if (y < 0) y += H;
+        p.array[i * 3 + 1] = y; p.array[i * 3] += Math.sin(t * 0.6 + i) * dt * 0.25;
+      }
+      p.needsUpdate = true;
+      for (const b of fx.bulbs) { const k = 0.45 + 0.55 * Math.max(0, Math.sin(t * 2.2 + b.ph)); b.m.material.color.setHex(b.c).multiplyScalar(k); }
+      for (const s of fx.stars) s.rotation.y += dt * 1.2;
+      const a = t * 0.12;
+      fx.sleigh.position.set(Math.cos(a) * 55, 26 + Math.sin(t * 0.8) * 1.2, Math.sin(a) * 55);
+      fx.sleigh.rotation.y = -a + Math.PI;
+      requestAnimationFrame(loop);
+    })(last);
+  }
+
   function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
@@ -11120,7 +11207,20 @@ async function start(THREE) {
     }
     return out;
   }
+  /* 12/9 형님: 12월엔 크리스마스 노래도 — 공개된 우리 채널 크리스마스·눈 곡을 3곡에 1곡꼴로 섞는다 */
+  const XMAS_SONGS = [
+    { id: 'htPEDDWiKqs', title: '머그잔 곁에 촛불이 일렁이는 거실의 크리스마스 밤', channel: 'sideb' },
+    { id: 'f-ca-e374F4', title: '창가엔 그랜드 피아노 — 크리스마스 재즈', channel: 'redjazz' },
+    { id: '5p7yMFhra4I', title: '빨간 피아노가 놓인 호텔 로비, 눈 내리는 밤의 라운지 재즈', channel: 'redjazz' },
+    { id: 'jwZfj-4kT9I', title: '눈 내리는 불빛 거리 — 골목하우스의 겨울 산책', channel: 'golmokhouse' },
+    { id: 'xdE-qbtAgl8', title: '창밖에 눈 내리는 밤 — 골목하우스의 겨울 산책', channel: 'golmokhouse' }
+  ];
+  let xmasIdx = Math.floor(Math.random() * XMAS_SONGS.length), xmasTurn = 0;
   function nextMusicTrack() {
+    if (new Date().getMonth() === 11 && (xmasTurn++ % 3 === 0)) {
+      const x = XMAS_SONGS[xmasIdx++ % XMAS_SONGS.length];
+      if (!isExcluded(x.channel)) return x;
+    }
     let guard = 0;
     while (guard++ < 60) {
       if (!musicCycle.length || musicCycleAt >= musicCycle.length) { musicCycle = buildMusicCycle(); musicCycleAt = 0; }
@@ -13950,6 +14050,7 @@ async function start(THREE) {
   buildYardExtra();        /* ⑤-3c: 마당 텃밭·빨랫줄·그네·오리·모닥불 등 */
   buildIslandExtra();      /* ⑤-3d: 부두의 배·등대·조개·눈 */
   try { buildGameTable(); } catch (err) { console.warn('[table]', err); }
+  try { buildChristmas(); } catch (err) { console.warn('[xmas]', err); }
   buildSoloPark();
   buildOpenAirTheater();
   buildCinemaDom();
