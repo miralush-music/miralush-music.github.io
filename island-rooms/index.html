@@ -1028,6 +1028,10 @@ body.np-on .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 182px)}
   body.np-on .dexpill{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px)}
 }
 body.saju-mode #nowPlay{display:none!important}
+/* 폰에서는 안내 카드(첫 심부름)가 화면 위쪽을 차지해요 — 접속 선물 단추가 카드에 가리지 않게 아래쪽으로 */
+@media (max-width:560px){
+  #giftBox{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 152px)!important}
+}
 
 </style>
 </head>
