@@ -1779,6 +1779,7 @@ async function start(THREE) {
   const seaFoam = [], seaRipples = [];   /* 물가 거품 띠·부두 잔물결 */
   const gulls = [];                 /* 갈매기 */
   let sailBoat = null;              /* 멀리 떠가는 돛단배 */
+  const moreBoats = [];             /* 12/9 형님: 바다가 비어 보여서 — 가까운 돛단배·부표 */
   let seaT = 0;                     /* 바다·구름 애니메이션 시간 */
   applyTod(todAt(currentHour()));
 
@@ -2763,9 +2764,9 @@ async function start(THREE) {
     }
 
     /* 멀리 떠가는 작은 돛단배 */
-    (function boat() {
+    function makeBoat(sailColor, hullColor) {
       const g = new THREE.Group();
-      const hullMat = new THREE.MeshLambertMaterial({ color: 0xf2e6d2 });
+      const hullMat = new THREE.MeshLambertMaterial({ color: hullColor });
       const hull = new THREE.Mesh(GEO.sphLow, hullMat);
       hull.scale.set(1.7, 0.42, 0.6); hull.position.y = 0.1;
       g.add(hull);
@@ -2775,7 +2776,7 @@ async function start(THREE) {
       const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 4.3, 6), new THREE.MeshLambertMaterial({ color: 0xbfa887 }));
       mast.position.set(0.1, 2.4, 0);
       g.add(mast);
-      const sailMat = new THREE.MeshLambertMaterial({ color: 0xfdfdff, side: THREE.DoubleSide });
+      const sailMat = new THREE.MeshLambertMaterial({ color: sailColor, side: THREE.DoubleSide });
       const sailShape = new THREE.Shape();
       sailShape.moveTo(0, 0); sailShape.lineTo(0, 3.9); sailShape.lineTo(1.85, 0.12); sailShape.closePath();
       const sail = new THREE.Mesh(new THREE.ShapeGeometry(sailShape), sailMat);
@@ -2786,13 +2787,35 @@ async function start(THREE) {
       const jib = new THREE.Mesh(new THREE.ShapeGeometry(jibShape), sailMat);
       jib.position.set(-0.02, 0.5, 0);
       g.add(jib);
-      g.scale.setScalar(1.35);
       g.userData.sailMat = sailMat;
       g.userData.hullMat = hullMat;
+      return g;
+    }
+    (function boat() {
+      const g = makeBoat(0xfdfdff, 0xf2e6d2);
+      g.scale.setScalar(1.35);
       g.userData.a = 2.72; g.userData.r = 118;
       scene.add(g);
       sailBoat = g;
     })();
+    /* 12/9: 섬 가까이 도는 돛단배 3척 (방향·속도 다르게) + 출렁이는 부표 */
+    [[0.6, 64, 1.15, 0.0062, 0xfff3e0, 0xd9825b], [3.9, 82, 1.25, -0.0048, 0xe8f4ff, 0x4f7da0], [5.2, 98, 1.3, 0.0039, 0xffe7ea, 0xf2e6d2]]
+      .forEach(([a, r, sc, sp, sail, hull]) => {
+        const g = makeBoat(sail, hull);
+        g.scale.setScalar(sc);
+        g.userData.a = a; g.userData.r = r; g.userData.sp = sp; g.userData.ph = a * 1.7;
+        scene.add(g); moreBoats.push(g);
+      });
+    [[0.3, 40, 0xe8665a], [1.25, 42, 0xfff4e6], [2.4, 39, 0xe8665a], [3.6, 43, 0xfff4e6], [4.7, 41, 0xe8665a]].forEach(([a, r, col]) => {
+      const b = new THREE.Group();
+      const m = new THREE.Mesh(GEO.sphLow, new THREE.MeshLambertMaterial({ color: col }));
+      m.scale.set(0.45, 0.55, 0.45); b.add(m);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 5), new THREE.MeshLambertMaterial({ color: 0x5b5b66 }));
+      top.position.y = 0.7; b.add(top);
+      b.position.set(Math.cos(a) * r, -0.15, Math.sin(a) * r);
+      b.userData = { buoy: true, ph: a * 2.3 };
+      scene.add(b); moreBoats.push(b);
+    });
 
     /* 멀리 나는 갈매기 — 날개를 천천히 퍼덕인다 */
     const wingShape = new THREE.Shape();
@@ -2826,6 +2849,15 @@ async function start(THREE) {
       gull(1.8, 44, 21, 0.062, 4.0);
       gull(2.62, 72, 30, 0.038, 5.4);
     }
+    /* 12/9 형님: 가까이 나는 갈매기가 없다 → 섬 둘레를 낮게 도는 갈매기 (반대 방향도) */
+    gull(0.4, 36, 11, 0.11, 1.0);
+    gull(3.3, 40, 13, -0.095, 3.2);
+    gull(5.0, 33, 9.5, 0.13, 5.1);
+    if (!isCoarse) {
+      gull(1.5, 45, 15, -0.08, 0.6);
+      gull(4.2, 38, 12, 0.1, 2.7);
+    }
+    gulls.slice(-5).forEach((gu) => gu.g.scale.setScalar(1.7));
   })();
 
   /* ══════════════════════════════════════════════════════════════
@@ -11280,11 +11312,19 @@ async function start(THREE) {
         sailBoat.rotation.y = -b.a - Math.PI / 2;
         sailBoat.rotation.z = Math.sin(swt * 0.55 + 1.2) * 0.045;
       }
+      for (const mb of moreBoats) {
+        const u = mb.userData;
+        if (u.buoy) { mb.position.y = -0.15 + Math.sin(swt * 1.3 + u.ph) * 0.12; mb.rotation.z = Math.sin(swt * 1.1 + u.ph) * 0.12; continue; }
+        u.a += dt * u.sp;
+        mb.position.set(Math.cos(u.a) * u.r, -0.28 + Math.sin(swt * 0.8 + u.ph) * 0.1, Math.sin(u.a) * u.r);
+        mb.rotation.y = -u.a + (u.sp > 0 ? -Math.PI / 2 : Math.PI / 2);
+        mb.rotation.z = Math.sin(swt * 0.6 + u.ph) * 0.05;
+      }
       /* 갈매기: 멀리서 날개를 퍼덕인다 */
       for (const gu of gulls) {
         gu.a += dt * gu.sp;
         gu.g.position.set(Math.cos(gu.a) * gu.r, gu.y + Math.sin(swt * 0.5 + gu.ph) * 1.1, Math.sin(gu.a) * gu.r);
-        gu.g.rotation.y = -gu.a - Math.PI / 2;
+        gu.g.rotation.y = -gu.a + (gu.sp > 0 ? -Math.PI / 2 : Math.PI / 2);
         const fl = Math.sin(swt * gu.flap + gu.ph) * 0.55;
         for (const w of gu.wings) w.pivot.rotation.z = fl * w.side;
       }
@@ -12547,6 +12587,27 @@ async function start(THREE) {
       const halo = glowSprite(g, 0, 4.28, 0, 2.6, 0xffe6ae, 0.06);
       halo.userData.base = 0.06;
       yardFx.warm.push({ bulb: lamp, halo, base: 0.06 });
+    })();
+
+    /* ── 2-1. 빨간 등대 (12/9 형님) — 반대쪽 바다 방파제 끝, 밤엔 깜빡 ── */
+    (function redLighthouse() {
+      const p = at2(4.15, 37.5);
+      const g = new THREE.Group();
+      g.position.set(p[0], -0.9, p[1]);
+      g.rotation.y = Math.atan2(-p[0], -p[1]);                           /* 방파제가 섬 쪽을 보게 */
+      island.add(g);
+      add(g, GEO.box, 0xcfc8b8, [0, 0.6, 4.4], [1.8, 0.7, 8.8]);         /* 오이도처럼 섬에서 등대까지 이어진 방파제 길 */
+      for (let i = 0; i < 5; i++) add(g, GEO.cyl, 0x6b6258, [0.95, 1.25, 1.2 + i * 1.6], [0.06, 0.7, 0.06]);   /* 난간 기둥 */
+      add(g, GEO.sphLow, 0xb1ab9c, [0, 0.5, 0], [2.4, 1.3, 2.2]);        /* 바위 */
+      add(g, GEO.cyl, 0xd8453b, [0, 2.6, 0], [0.7, 4.2, 0.7]);           /* 빨간 탑 */
+      add(g, GEO.cyl, 0xfbf6ee, [0, 3.2, 0], [0.73, 0.3, 0.73]);         /* 흰 띠 */
+      add(g, GEO.cyl, 0x5d5a55, [0, 4.8, 0], [0.82, 0.16, 0.82]);        /* 난간 */
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffd0c0 }));
+      lamp.position.y = 5.15; g.add(lamp);
+      add(g, GEO.cone, 0xd8453b, [0, 5.55, 0], [0.5, 0.45, 0.5]);
+      const halo = glowSprite(g, 0, 5.15, 0, 2.8, 0xff9a86, 0.07);
+      halo.userData.base = 0.07;
+      yardFx.warm.push({ bulb: lamp, halo, base: 0.07 });
     })();
 
     /* ── 3. 바닷가 조개 · 모래 위 발자국 ── */
