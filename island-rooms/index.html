@@ -10082,6 +10082,7 @@ async function start(THREE) {
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     pointerMoved += Math.abs(dx) + Math.abs(dy);
+    if (pointerMoved > 8 && auto) player._wantYaw = undefined;   /* 12/9: 끌어서 돌아보는 동안엔 걷기 방향으로 끌려가지 않게 */
     player.camYaw -= dx * 0.0055;
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
@@ -10405,7 +10406,7 @@ async function start(THREE) {
   $('#rbExit').addEventListener('click', exitRoom);
   /* 방 안 돌아보기 단추 (12/9) — 부드럽게 돈다 */
   let turnAnim = null;
-  function turnView(a) { turnAnim = { left: (turnAnim ? turnAnim.left : 0) + a }; }
+  function turnView(a) { if (player.firstPerson) { auto = null; player._wantYaw = undefined; } turnAnim = { left: (turnAnim ? turnAnim.left : 0) + a }; }
   [['#rdTurnL', Math.PI / 4], ['#rdTurnR', -Math.PI / 4], ['#rdTurnB', Math.PI]].forEach(([id, a]) => {
     const b = document.querySelector(id);
     if (b) b.addEventListener('click', (e) => { e.stopPropagation(); turnView(a); });
@@ -11079,6 +11080,7 @@ async function start(THREE) {
     if (keys.has('s') || keys.has('arrowdown')) iz -= 1;
     if (player.firstPerson && !auto) {
       /* 12/9 형님: 방 안에서는 ←→(A·D)로 고개를 돌려 구경한다 (옆걸음 대신) */
+      if (keys.has('a') || keys.has('arrowleft') || keys.has('d') || keys.has('arrowright')) player._wantYaw = undefined;
       if (keys.has('a') || keys.has('arrowleft')) player.camYaw += dt * 1.9;
       if (keys.has('d') || keys.has('arrowright')) player.camYaw -= dt * 1.9;
     } else {
@@ -11106,8 +11108,13 @@ async function start(THREE) {
         const step = Math.min(dist, sp * dt);
         const cA = secret
           ? clampSecret(player.pos.x + (dx / dist) * step, player.pos.z + (dz / dist) * step)
-          : collide(player.pos.x + (dx / dist) * step, player.pos.z + (dz / dist) * step);
+          : (player.firstPerson ? clampRoomView(collide(player.pos.x + (dx / dist) * step, player.pos.z + (dz / dist) * step))
+                                : collide(player.pos.x + (dx / dist) * step, player.pos.z + (dz / dist) * step));
+        /* 12/9: 벽에 막혀 더 못 가면 걷기를 멈춘다 — 안 멈추면 카메라가 계속 앞쪽으로 끌려 돌아갔다 */
+        const movedA = Math.hypot(cA[0] - player.pos.x, cA[1] - player.pos.z);
+        auto._stuck = movedA < step * 0.25 ? (auto._stuck || 0) + dt : 0;
         player.pos.x = cA[0]; player.pos.z = cA[1];
+        if (auto._stuck > 0.35) { auto = null; player._wantYaw = undefined; }
         player.yaw = Math.atan2(dx, dz);
       }
       /* 걸어가는 동안 카메라가 따라 돈다 */
