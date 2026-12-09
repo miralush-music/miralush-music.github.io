@@ -10438,13 +10438,8 @@ async function start(THREE) {
     { title: '봄을 기다리는 당신에게',         youtubeId: '69w9Nq-TOug' }
   ];
   /* 유튜브를 못 쓸 때 쓰는 예전 음원 (그대로 남겨 둔다) */
-  const ZEN_FALLBACK = [
-    { title: '고요한 저녁', src: 'audio/zen-1-goyohan-jeonyeok.mp3' },
-    { title: '창가의 빛',   src: 'audio/zen-2-changga-ui-bit.mp3' },
-    { title: '숨 고르기',   src: 'audio/zen-3-sum-goreugi.mp3' },
-    { title: '밤의 물결',   src: 'audio/zen-4-bam-ui-mulgyeol.mp3' },
-    { title: '작은 새벽',   src: 'audio/zen-5-jageun-saebyeok.mp3' }
-  ];
+  /* 12/9 형님: 예전 mp3 5곡은 기계로 만든 '삐—' 소리라 뺐다. 나중에 형님 미라러쉬 음원으로 채운다 */
+  const ZEN_FALLBACK = [{ title: '', src: '' }];
   const ZEN_YT_API = 'https://www.youtube.com/iframe_api';
 
   /* ══════════════════════════════════════════════════════════════
@@ -10682,14 +10677,11 @@ async function start(THREE) {
     return a;
   }
   function playZenMp3() {
-    const a = zenEl();
-    const t = zenCur();
-    a.src = t.src;
-    musicOn = true;
+    /* 12/9 형님: 예전 mp3(삐— 하는 기계음)는 빼기로 함 — 유튜브가 안 되면 조용히 멈추고 알려 준다 */
+    musicOn = false;
+    try { zenEl().pause(); } catch (err) { /* 무시 */ }
     paintMusic();
-    /* 클릭(사용자 제스처) 안에서 바로 play()를 불러야 모바일에서도 소리가 난다 */
-    const p = a.play();
-    if (p && p.catch) p.catch(() => { musicOn = false; paintMusic(); });
+    showToast('지금은 유튜브 음악이 열리지 않아요 · 잠시 뒤 다시 눌러 주세요');
   }
 
   function paintMusic() {
@@ -16379,21 +16371,9 @@ async function start(THREE) {
     b.textContent = sajuMusicOn ? '♪ 노래 끄기' : '♪ 노래';
   }
   function sajuPlayTrack() {
-    if (!sajuAudio) {
-      sajuAudio = new Audio();
-      sajuAudio.volume = 0.5;
-      sajuAudio.preload = 'none';
-      sajuAudio.addEventListener('ended', () => {
-        sajuTrackIdx = (sajuTrackIdx + 1) % ZEN_FALLBACK.length;
-        sajuPlayTrack();
-      });
-    }
-    const t = ZEN_FALLBACK[sajuTrackIdx % ZEN_FALLBACK.length];
-    sajuAudio.src = t.src;
-    sajuMusicOn = true;
-    const pr = sajuAudio.play();
-    if (pr && pr.catch) pr.catch(() => { sajuMusicOn = false; sajuPaintMusicBtn(); });
-    sajuPaintMusicBtn();
+    /* 12/9: 예전 mp3(기계음)는 쓰지 않는다 — 섬 음악(미라러쉬 유튜브)으로 */
+    sajuMusicOn = false; sajuPaintMusicBtn();
+    showToast('사주 섬 노래는 형님 미라러쉬 곡으로 새로 넣는 중이에요 🎵');
   }
   function sajuMusicToggle() {
     if (sajuMusicOn) {
