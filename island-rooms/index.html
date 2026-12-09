@@ -10556,6 +10556,20 @@ async function start(THREE) {
   /* 홀에서 섬까지 디딤돌 다리 — 걸어서 건너갈 수 있게 */
   const ISLET_C = new THREE.Vector2(islet.position.x, islet.position.z);
   const bridgeDir = ISLET_C.clone().normalize();
+  /* 12/9 형님 "들어갔다 다시 그 섬으로 와야 하고": 쇼츠 섬에서 '← 미라러쉬 섬으로'(?back=shorts)로 오면 야외극장 앞에 서서 극장을 보게 */
+  (function backFromShorts() {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    if (q.get('back') !== 'shorts') return;
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* 무시 */ }
+    setTimeout(() => {
+      try {
+        const p = collide(ISLET_C.x - bridgeDir.x * 7, ISLET_C.y - bridgeDir.y * 7);
+        player.pos.x = p[0]; player.pos.z = p[1];
+        player.camYaw = Math.atan2(-bridgeDir.x, -bridgeDir.y); player._wantYaw = undefined; auto = null;
+        showToast('🎬 야외극장 앞으로 돌아왔어요');
+      } catch (e) { console.warn('[backFromShorts]', e); }
+    }, 2600);
+  })();
   for (let i = 0; i < 11; i++) {
     const f = 25.8 + i * 1.55;
     const px = bridgeDir.x * f, pz = bridgeDir.y * f;
