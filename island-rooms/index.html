@@ -1556,7 +1556,9 @@ async function start(THREE) {
   function currentHour() {
     if (hourOverride !== null) return hourOverride;
     const d = new Date();
-    return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+    const H = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+    /* 12/9 베타 피드백: "첫 느낌이 너무 다크 → 힐링보다 우울 모드" — 어두운 밤·새벽 대신 늘 밝고 따뜻한 오후 빛 (시험은 ?hour=22) */
+    return (H >= 14.5 || H < 7.5) ? 14.5 : H;
   }
 
   const _c1 = new THREE.Color(), _c2 = new THREE.Color(), _c3 = new THREE.Color(), _c4 = new THREE.Color();
@@ -10714,7 +10716,8 @@ async function start(THREE) {
       player._wantYaw = undefined;
       try { unlockFocus = null; } catch (err) { /* 아직 준비 전이면 무시 */ }
     }
-    player.camYaw -= dx * 0.0055;
+    /* 12/9 베타 피드백: 폰은 손가락 따라 화면이 같이 돌게(지도 앱처럼) — 마우스는 그대로 */
+    player.camYaw += (e.pointerType === 'touch' ? 1 : -1) * dx * 0.0055;
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
   canvas.addEventListener('pointerup', (e) => {
@@ -11568,7 +11571,7 @@ async function start(THREE) {
     b.type = 'button'; b.id = 'musicSwitch';
     b.style.cssText = 'position:fixed;right:14px;top:182px;z-index:56;border:1px solid rgba(150,200,225,.45);border-radius:999px;padding:8px 13px;background:rgba(7,24,36,.88);color:#e6f1fa;font:700 13px/1 inherit;cursor:pointer;box-shadow:0 6px 18px rgba(2,20,32,.3)';
     document.body.appendChild(b);
-    const welOpen = () => { const w = document.getElementById('welcome'); return !!(w && !w.hidden && getComputedStyle(w).display !== 'none'); };
+    const welOpen = () => { const w = document.getElementById('entry') || document.getElementById('welcome'); return !!(w && !w.hidden && getComputedStyle(w).display !== 'none'); };
     const paint = () => { b.style.display = welOpen() ? 'none' : ''; const on = !!musicOn && !musicPaused; b.textContent = on ? '🔊 음악 켜짐' : (innerWidth < 560 ? '🔈 음악 켜기' : '🔈 음악을 듣고 싶으면 스피커를 켜 주세요'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.background = on ? 'rgba(7,24,36,.88)' : 'rgba(224,161,60,.95)'; b.style.color = on ? '#e6f1fa' : '#2a1606'; };
     b.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -18278,6 +18281,65 @@ async function start(THREE) {
     }
   };
 }
+</script>
+
+<!-- ══ 12/9 베타 피드백(폰): 들어가자마자·들어가서도 정신없음 → 한 화면에 꼭 필요한 것만 ══ -->
+<style id="phoneCalm">
+/* 첫 입장 카드가 떠 있을 땐 다른 단추를 다 숨긴다 */
+body.entry-open #musicSwitch,body.entry-open #giftBox,body.entry-open #nextHint,body.entry-open .guide-banner,body.entry-open #zenTv{display:none!important}
+@media (max-width:640px){
+  .hud .chip,#btnAvatar{display:none!important}
+  /* 위 1줄: 왼쪽 음악, 오른쪽 섬 지도 */
+  #musicSwitch{top:max(12px,env(safe-area-inset-top))!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;
+    padding:8px 12px!important;font-size:12px!important;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 위 2줄: 방 단추(그대로) / 위 3줄: 왼쪽 심부름(접힘), 오른쪽 선물 */
+  .guide-banner{top:calc(max(10px,env(safe-area-inset-top)) + 116px)!important;bottom:auto!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;
+    transform:none!important;max-width:calc(100vw - 170px)!important;border-radius:14px!important;padding:6px 10px!important;font-size:11.5px!important;cursor:pointer}
+  .guide-banner:not(.open) .gb-steps,.guide-banner:not(.open) .gb-txt,.guide-banner:not(.open) .gb-near,.guide-banner:not(.open) .gb-act,.guide-banner:not(.open) .gb-x{display:none!important}
+  .guide-banner.open{max-width:calc(100vw - 24px)!important;z-index:40}
+  #giftBox{top:calc(max(10px,env(safe-area-inset-top)) + 116px)!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;
+    padding:7px 11px!important;font-size:12px!important;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #giftBox[disabled]{display:none!important}   /* 이번 선물 받았으면 폰에선 숨김 */
+  /* 라디오 창: 가운데를 가리지 않게 오른쪽 위 구석, 머리줄을 끌면 옮길 수 있음 */
+  .ytv,.ytv.mini{left:auto!important;right:max(10px,env(safe-area-inset-right))!important;top:calc(max(10px,env(safe-area-inset-top)) + 160px)!important;bottom:auto!important;transform:none!important;width:212px!important}
+  .ytv-head{touch-action:none;cursor:move}
+  /* 아래: 곡 줄 → 그 위 '다음 가 볼 곳' 한 줄 → 그 위 조이스틱·도감 */
+  #nextHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px)!important}
+  body.np-on #nextHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)!important}
+  .stick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px)!important;transform:scale(.8);transform-origin:left bottom}
+  .dexpill{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px)!important}
+  body.np-on .stick{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px)!important}
+  body.np-on .dexpill{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 120px)!important}
+}
+</style>
+<script>
+(function () {
+  /* 첫 입장 카드가 떠 있는 동안 body.entry-open */
+  function entryOpen() { var w = document.getElementById('entry'); return !!(w && !w.hidden && getComputedStyle(w).display !== 'none' && getComputedStyle(w).visibility !== 'hidden' && +getComputedStyle(w).opacity > 0.05); }
+  setInterval(function () { document.body.classList.toggle('entry-open', entryOpen()); }, 400);
+  /* 폰: 심부름 카드는 접어 두고, 누르면 펼침 */
+  document.addEventListener('click', function (e) {
+    var gb = e.target.closest && e.target.closest('.guide-banner');
+    if (!gb || window.innerWidth > 640) return;
+    if (e.target.closest('button') && gb.classList.contains('open')) return;
+    gb.classList.toggle('open');
+  });
+  /* 라디오 창 머리줄을 끌어 옮기기 (폰·PC 모두) */
+  var drag = null;
+  document.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest && e.target.closest('.ytv-head'); if (!h || e.target.closest('button')) return;
+    var box = h.closest('.ytv'); var r = box.getBoundingClientRect();
+    drag = { box: box, dx: e.clientX - r.left, dy: e.clientY - r.top }; e.preventDefault();
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return; var b = drag.box, W = window.innerWidth, H = window.innerHeight;
+    var x = Math.max(4, Math.min(W - b.offsetWidth - 4, e.clientX - drag.dx));
+    var y = Math.max(4, Math.min(H - 60, e.clientY - drag.dy));
+    b.style.setProperty('left', x + 'px', 'important'); b.style.setProperty('top', y + 'px', 'important');
+    b.style.setProperty('right', 'auto', 'important'); b.style.setProperty('bottom', 'auto', 'important'); b.style.setProperty('transform', 'none', 'important');
+  });
+  document.addEventListener('pointerup', function () { drag = null; });
+})();
 </script>
 </body>
 </html>

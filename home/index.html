@@ -374,7 +374,7 @@ footer .mail{color:var(--ink)}
   <div class="wrap">
     <div class="tag">SINCE 2025 · SEOUL</div>
     <h1>그냥 틀어 놓기만 해도 <br><span>좋은 음악</span></h1>
-    <p class="lead">말 대신 흐르는 선율로, 하루의 한쪽을 조용히 덮어 드립니다. 미라러쉬가 만드는 음악과 이야기.</p>
+    <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
     <div class="cta">
       <a class="btn primary" href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">▶ 유튜브에서 듣기</a>
       <a class="btn" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">감정 일기 읽기</a>
@@ -396,15 +396,13 @@ footer .mail{color:var(--ink)}
 <section class="acts" id="acts" aria-label="여기서 할 수 있는 것 세 가지">
   <div class="wrap">
     <div class="acts-head">
-      <h2>여기서 할 수 있는 것 3가지</h2>
-      <p>고민 없이 하나만 골라 누르세요</p>
+      <h2>무엇을 할까요?</h2>
     </div>
     <div class="acts-grid">
 
       <div class="act-card">
         <div class="k">01 · MOOD</div>
-        <h3>지금 기분 고르기</h3>
-        <p>고르면 그 기분에 맞는 미라러쉬 음악이 바로 흘러요.</p>
+        <h3>🎧 기분 골라 듣기</h3>
         <div class="moods" id="moods" role="group" aria-label="기분 고르기">
           <button class="mood" type="button" data-mood="tired"><i aria-hidden="true">🌙</i>지친 날</button>
           <button class="mood" type="button" data-mood="rain"><i aria-hidden="true">☔</i>비 오는 날</button>
@@ -417,18 +415,19 @@ footer .mail{color:var(--ink)}
 
       <div class="act-card">
         <div class="k">02 · ISLAND</div>
-        <h3>섬에서 놀기</h3>
-        <p>음악을 틀어 두고 섬을 걸으며 도감을 모아요. 두 번 누르면 섬 안이에요.</p>
-        <a class="act-go" href="../island-rooms/?tour=1">🏝️ 섬 바로 둘러보기 →</a>
+        <h3>🏝️ 섬에서 놀기</h3>
+        <p>걸으며 음악 듣고 도감 모으기</p>
+        <a class="act-go" href="../island-rooms/?tour=1">섬으로 가기 →</a>
       </div>
 
       <div class="act-card">
-        <div class="k">03 · TODAY</div>
-        <h3>오늘의 한마디</h3>
+        <div class="k">03 · STARS</div>
+        <h3>✨ 별자리 · 오늘 운세</h3>
         <p class="act-say" id="todayLine">오늘도 잘 쉬어 가세요.</p>
         <div class="act-links">
-          <a href="../island-rooms/?island=saju">🏮 사주 섬에서 보기</a>
+          <a href="../space/">🌌 별자리 우주</a>
           <a href="../horoscope/">✨ 별자리 운세</a>
+          <a href="../island-rooms/?island=saju">🏮 사주</a>
         </div>
       </div>
 
@@ -1076,5 +1075,31 @@ footer .mail{color:var(--ink)}
   });
 })();
 </script>
+
+<!-- ══ 12/9 베타 피드백: "첫 느낌이 너무 다크 — 힐링보다 우울 모드", "간결함" → 밝고 따뜻한 낮 색, 겹치는 입구 줄임 ══ -->
+<style id="lightHome">
+:root{--ink:#3d302a;--muted:#8a766a;--bg:#fbf5ec;--amber:#d98a45;--rose:#d9837f;--card:#ffffff;--line:rgba(120,80,50,.13)}
+body{background:var(--bg);color:var(--ink)}
+body::before{background:radial-gradient(60% 40% at 15% 0%,rgba(255,206,150,.45),transparent 70%),radial-gradient(50% 40% at 90% 10%,rgba(255,190,190,.35),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(190,215,240,.35),transparent 70%)}
+nav{background:rgba(251,245,236,.86)!important}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--amber)!important;color:var(--amber)!important}
+.btn:not(.primary){background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important}
+.card,.act-card,.link,.enter-card{background:#fff!important;border-color:var(--line)!important;box-shadow:0 6px 22px rgba(120,80,50,.08)}
+.card .thumb{background:#efe6da}
+.mood{background:#fbf5ec!important;color:var(--ink)!important;border-color:var(--line)!important}
+.act-links a,.act-go{color:var(--ink)!important}
+.act-go{background:linear-gradient(90deg,#f6c391,#f9dcb6)!important}
+.act-card .k,.acts .k{color:var(--amber)!important}
+.act-card h3{color:var(--ink)}
+.enter{display:none!important}   /* 위 '무엇을 할까요?' 3칸과 같은 입구라 숨김(섬·별자리·게임 다 거기 있음) */
+.strip img{opacity:1!important;filter:none!important}
+.wel .wcard,.moodsheet .ms-card{background:#fffaf3!important;color:var(--ink)!important;border-color:var(--line)!important}
+.wel{background:rgba(250,240,228,.72)!important}
+.wel .wx{background:#f1e7da!important;color:var(--ink)!important}
+.wel .wpane p,.wel p{color:var(--muted)!important}
+.wel h2,.wel h3,.wel .wt{color:var(--ink)!important}
+#homeBgm{background:rgba(255,250,243,.96)!important;color:var(--ink)!important;border-color:var(--line)!important}
+footer{color:var(--muted)}
+</style>
 </body>
 </html>
