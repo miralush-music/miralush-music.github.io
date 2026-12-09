@@ -65,6 +65,9 @@ input.name{font-size:16px;padding:11px 12px;border-radius:14px;border:1px solid 
 .hide{display:none!important}
 .net{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 </style>
+<script>/* 섬 놀이 탁자 창 안(iframe)에서는 머리줄·새 방 만들기를 숨긴다 — 탁자 코드 하나로만 */
+if (window.top !== window && /[?&]room=/.test(location.search)) document.documentElement.classList.add('in-table');</script>
+<style>.in-table header,.in-table #mk,.in-table #mk + .how{display:none!important}</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>

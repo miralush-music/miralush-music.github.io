@@ -43,6 +43,9 @@ input.code{width:120px;text-align:center;letter-spacing:.3em;text-transform:uppe
 .quick button{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer;font-family:inherit}
 .timer{font-variant-numeric:tabular-nums}
 </style>
+<script>/* 섬 놀이 탁자 창 안(iframe)에서는 머리줄·새 방 만들기를 숨긴다 — 탁자 코드 하나로만 */
+if (window.top !== window && /[?&]room=/.test(location.search)) document.documentElement.classList.add('in-table');</script>
+<style>.in-table header,.in-table #mk,.in-table #mk + .how{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
