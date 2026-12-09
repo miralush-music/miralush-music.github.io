@@ -18293,15 +18293,15 @@ body.entry-open #musicSwitch,body.entry-open #giftBox,body.entry-open #nextHint,
   #musicSwitch{top:max(12px,env(safe-area-inset-top))!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:auto!important;
     padding:8px 12px!important;font-size:12px!important;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* 위 2줄: 방 단추(그대로) / 위 3줄: 왼쪽 심부름(접힘), 오른쪽 선물 */
-  .guide-banner{top:calc(max(10px,env(safe-area-inset-top)) + 116px)!important;bottom:auto!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;
+  .guide-banner{top:calc(max(10px,env(safe-area-inset-top)) + 122px)!important;bottom:auto!important;left:max(12px,env(safe-area-inset-left))!important;right:auto!important;
     transform:none!important;max-width:calc(100vw - 170px)!important;border-radius:14px!important;padding:6px 10px!important;font-size:11.5px!important;cursor:pointer}
   .guide-banner:not(.open) .gb-steps,.guide-banner:not(.open) .gb-txt,.guide-banner:not(.open) .gb-near,.guide-banner:not(.open) .gb-act,.guide-banner:not(.open) .gb-x{display:none!important}
   .guide-banner.open{max-width:calc(100vw - 24px)!important;z-index:40}
-  #giftBox{top:calc(max(10px,env(safe-area-inset-top)) + 116px)!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;
+  #giftBox{top:calc(max(10px,env(safe-area-inset-top)) + 122px)!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;
     padding:7px 11px!important;font-size:12px!important;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #giftBox[disabled]{display:none!important}   /* 이번 선물 받았으면 폰에선 숨김 */
   /* 라디오 창: 가운데를 가리지 않게 오른쪽 위 구석, 머리줄을 끌면 옮길 수 있음 */
-  .ytv,.ytv.mini{left:auto!important;right:max(10px,env(safe-area-inset-right))!important;top:calc(max(10px,env(safe-area-inset-top)) + 160px)!important;bottom:auto!important;transform:none!important;width:212px!important}
+  .ytv,.ytv.mini{left:auto!important;right:max(10px,env(safe-area-inset-right))!important;top:calc(max(10px,env(safe-area-inset-top)) + 160px)!important;bottom:auto!important;transform:none!important;width:220px!important}   /* 12/9 검증: 212px이면 안쪽 플레이어가 194px — 유튜브 약관 200×200 아래라 220px(안쪽 204×200) */
   .ytv-head{touch-action:none;cursor:move}
   /* 아래: 곡 줄 → 그 위 '다음 가 볼 곳' 한 줄 → 그 위 조이스틱·도감 */
   #nextHint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px)!important}
