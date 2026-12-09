@@ -975,6 +975,60 @@ body.saju-mode .sajudock{display:flex}
   .gb-steps button{font-size:9.8px;padding:4px 7px}
 }
 
+/* ── 늘 보이는 '지금 듣는 곡' 줄 (2026-12-09) ──
+   유튜브 창(섬 라디오)을 '작게' 접어도 무슨 곡인지·어느 채널 곡인지 알 수 있게
+   화면 아래에 작게 남긴다. 하단 메뉴(PC)·조이스틱·도감 알약과 겹치지 않게 자리를 비켜 준다. */
+.np{
+  position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);
+  transform:translateX(-50%);z-index:25;pointer-events:auto;
+  display:flex;align-items:center;gap:7px;max-width:calc(100vw - 24px);
+  padding:5px 6px 5px 11px;border-radius:999px;
+  background:rgba(7,24,36,.92);border:1px solid rgba(150,200,225,.32);
+  box-shadow:0 10px 26px rgba(2,20,32,.34),inset 0 1px 0 rgba(200,230,250,.1);
+  color:#e6f1fa;font-family:inherit;
+}
+.np[hidden]{display:none!important}
+.np-ico{flex:0 0 auto;font-size:13px;line-height:1;color:#8fd8c8;animation:npbeat 2.2s ease-in-out infinite}
+.np.paused .np-ico{animation:none;opacity:.55}
+@keyframes npbeat{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.np-title{
+  flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:.01em;color:#f2f8fd;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(44vw,330px);
+}
+.np-ch{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  padding:3px 8px;border-radius:999px;background:rgba(143,216,200,.16);color:#a9e7d8;white-space:nowrap;
+}
+.np-ch.other{background:rgba(255,196,120,.18);color:#ffd7a3}
+.np-btn{
+  flex:0 0 auto;border:1px solid rgba(160,200,230,.34);background:rgba(255,255,255,.09);
+  color:#e6f1fa;font-family:inherit;font-size:11.5px;font-weight:800;border-radius:999px;
+  padding:7px 11px;cursor:pointer;white-space:nowrap;transition:background .15s;
+}
+.np-btn:hover{background:rgba(255,255,255,.18)}
+.np-btn.next{background:rgba(143,216,200,.18);border-color:rgba(143,216,200,.42);color:#c6f2e7}
+/* 음악이 나는 동안 하단 메뉴가 곡 줄 위로 올라온다 (PC·넓은 화면) */
+body.np-on .dock{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)}
+body.np-on .dexpill{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 102px)}
+/* 방 안 조작 단추(음악 끄기·다음 곡·방 나가기)는 그 위로 */
+body.np-on #roomdock{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 157px)}
+/* 음악 줄이 떠 있을 때는 알림도 그 위에 뜨게 */
+body.np-on .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 182px)}
+@media (max-width:560px){
+  .np{
+    left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+    transform:none;max-width:none;justify-content:center;
+    bottom:calc(max(10px,env(safe-area-inset-bottom)) + 2px);
+  }
+  .np-title{flex:1 1 auto;max-width:none;min-width:0;font-size:12px}
+  .np-btn{padding:8px 10px;font-size:11px}
+  /* 폰은 하단 메뉴가 위쪽에 있으니 곡 줄만 아래에 두고, 조이스틱·도감 알약을 그 위로 올린다 */
+  body.np-on .dock{bottom:auto}
+  body.np-on .stick{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px)}
+  body.np-on .dexpill{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px)}
+}
+body.saju-mode #nowPlay{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1198,6 +1252,15 @@ body.saju-mode .sajudock{display:flex}
     </div>
     <div class="ytv-body" id="zenYtHost"></div>
     <p class="ytv-note" id="zenTvNote">광고는 이 창 안의 <b>건너뛰기</b>로 넘겨 주세요 · 다시 누르면 음악이 꺼져요</p>
+  </div>
+
+  <!-- 늘 보이는 '지금 듣는 곡' 줄 — 창을 접어도 곡 제목·채널·멈춤/재생·다음 곡이 보인다 -->
+  <div class="np" id="nowPlay" role="status" aria-live="polite" aria-atomic="false" hidden>
+    <span class="np-ico" aria-hidden="true">♪</span>
+    <b class="np-title" id="npTitle">섬 라디오</b>
+    <span class="np-ch" id="npCh">Mira Lush</span>
+    <button class="np-btn" id="npPause" type="button" aria-pressed="false" aria-label="음악 멈춤">⏸ 멈춤</button>
+    <button class="np-btn next" id="npNext" type="button" aria-label="다음 곡">다음 곡 ›</button>
   </div>
 
   <div class="entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
@@ -10195,7 +10258,12 @@ async function start(THREE) {
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     pointerMoved += Math.abs(dx) + Math.abs(dy);
-    if (pointerMoved > 8 && auto) player._wantYaw = undefined;   /* 12/9: 끌어서 돌아보는 동안엔 걷기 방향으로 끌려가지 않게 */
+    /* 12/9: 끌어서 시점을 돌리면 걷기 방향·해금 연출로 카메라가 끌려가지 않는다.
+       (전에는 auto 걷기 중일 때만 풀어서, 걷기가 끝난 뒤에도 예전 방향으로 돌아갔다) */
+    if (pointerMoved > 8) {
+      player._wantYaw = undefined;
+      try { unlockFocus = null; } catch (err) { /* 아직 준비 전이면 무시 */ }
+    }
     player.camYaw -= dx * 0.0055;
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
@@ -10204,6 +10272,8 @@ async function start(THREE) {
     if (activePts.size < 2) pinchDist = 0;
     if (e.pointerId !== pointerId) return;
     dragging = false; pointerId = null;
+    /* 시점을 끌어 돌린 뒤에는 그 자리에서 걷기를 시작하지도, 카메라를 되돌리지도 않는다 */
+    if (pointerMoved > 8) { player._wantYaw = undefined; return; }
     if (!didPinch && pointerMoved < 8) pick(e.clientX, e.clientY);
   });
   canvas.addEventListener('pointercancel', (e) => {
@@ -10221,6 +10291,7 @@ async function start(THREE) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   function pick(cx, cy) {
+    player._wantYaw = undefined;      /* 누른 자리로 걸어갈 때 예전 방향으로 카메라가 돌지 않게 */
     const r = canvas.getBoundingClientRect();
     ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
@@ -10289,6 +10360,8 @@ async function start(THREE) {
   const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const groundHit = new THREE.Vector3();
   function walkTo(cx, cy) {
+    /* 바닥을 눌러 걸어갈 때는 예전 걷기 방향으로 카메라를 돌리지 않는다 (형님이 돌려 둔 시점 유지) */
+    player._wantYaw = undefined;
     const r = canvas.getBoundingClientRect();
     ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
@@ -10580,6 +10653,7 @@ async function start(THREE) {
   let zenErrStreak = 0;             /* 연달아 재생에 실패한 곡 수 */
   let zenWatchdog = null;           /* 눌렀는데 소리가 안 나면 mp3 로 넘어가는 타이머 */
   let musicOn = false, trackIdx = 0; /* trackIdx = mp3 예전 음원 번호 */
+  let musicPaused = false;           /* '지금 듣는 곡' 줄의 멈춤/재생 — 멈춰도 무슨 곡인지는 계속 보인다 */
 
   /* ── 노래 도감: 채널별로 모은 곡 · 끈 채널 · 다시 넣기 진행 ─────────────
      · songsByChannel[slug] = [유튜브 영상 id, ...]  (그 채널 도감에 쌓인 곡)
@@ -10812,6 +10886,49 @@ async function start(THREE) {
       lbl.textContent = musicOn ? ('♪ ' + t.title + who) : '';
     }
     paintZenTv();
+    paintNowPlay();
+  }
+
+  /* ── 늘 보이는 '지금 듣는 곡' 줄 (2026-12-09) ──
+     유튜브 창을 '작게' 접어도 이 줄은 남아, 곡 제목 · 채널(미라러쉬 곡이면 Mira Lush,
+     다른 채널 40% 곡이면 그 채널 이름) · 멈춤/재생 · 다음 곡을 늘 보여 준다. */
+  function paintNowPlay() {
+    const bar = $('#nowPlay');
+    if (!bar) return;
+    const show = !!musicOn;
+    bar.hidden = !show;
+    bar.classList.toggle('paused', !!(show && musicPaused));
+    document.body.classList.toggle('np-on', show);
+    if (!show) return;
+    const t = zenCur() || {};
+    const slug = t.channel || 'miralush';
+    const other = slug !== 'miralush';
+    const ti = $('#npTitle');
+    if (ti) ti.textContent = t.title || '섬 라디오';
+    const ch = $('#npCh');
+    if (ch) {
+      ch.textContent = other ? chName(slug) : 'Mira Lush';
+      ch.classList.toggle('other', other);
+      ch.title = other ? (chName(slug) + ' 채널 곡') : '미라러쉬 곡';
+    }
+    const pb = $('#npPause');
+    if (pb) {
+      pb.textContent = musicPaused ? '▶ 재생' : '⏸ 멈춤';
+      pb.setAttribute('aria-pressed', musicPaused ? 'true' : 'false');
+      pb.setAttribute('aria-label', musicPaused ? '음악 재생' : '음악 멈춤');
+    }
+  }
+  /* 멈춤/재생 — 멈춰도 줄은 남아 곡 정보를 계속 보여 준다 */
+  function togglePauseMusic() {
+    if (!musicOn) { playTrack(); return; }
+    musicPaused = !musicPaused;
+    if (zenMode !== 'mp3' && zenPlayer && zenReady) {
+      try { musicPaused ? zenPlayer.pauseVideo() : zenPlayer.playVideo(); } catch (err) { /* 무시 */ }
+    }
+    if (zenAudio) {
+      try { musicPaused ? zenAudio.pause() : zenAudio.play(); } catch (err) { /* 무시 */ }
+    }
+    paintMusic();
   }
 
   /* ── 10곡 묶음 짓기 ──────────────────────────────────────────────
@@ -10910,6 +11027,7 @@ async function start(THREE) {
     }
     zenErrStreak = 0;
     musicOn = true;
+    musicPaused = false;
     collectSong(musicTrack);
     paintMusic();
     const id = musicTrack.id;
@@ -10966,6 +11084,7 @@ async function start(THREE) {
   }
   function stopMusic() {
     musicOn = false;
+    musicPaused = false;
     clearTimeout(zenWatchdog);
     if (zenAudio) {
       try { zenAudio.pause(); zenAudio.removeAttribute('src'); zenAudio.load(); } catch (err) { /* 무시 */ }
@@ -10980,6 +11099,12 @@ async function start(THREE) {
   }
   $('#rbMusic').addEventListener('click', toggleMusic);
   $('#rbNext').addEventListener('click', nextTrack);
+  /* '지금 듣는 곡' 줄의 멈춤/재생 · 다음 곡 */
+  (function wireNowPlay() {
+    const pb = $('#npPause'), nb = $('#npNext');
+    if (pb) pb.addEventListener('click', (e) => { e.stopPropagation(); togglePauseMusic(); });
+    if (nb) nb.addEventListener('click', (e) => { e.stopPropagation(); nextTrack(); });
+  })();
 
   /* ══════════════════════════════════════════════════════════════════
      채널 바로가기 주소 (?island=<slug>&from=<slug>) — 2026-12-08
