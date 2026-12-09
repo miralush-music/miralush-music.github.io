@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WK8BQMPWL4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WK8BQMPWL4');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1420">
+<title>섬의 도둑잡기 · 같이 하는 카드게임 | MIRA LUSH ISLAND</title>
+<meta name="description" content="내 카드는 나만 보여요. 경찰만 도둑을 알아요. 말로 도둑을 찾아내는 섬 카드게임.">
+<meta property="og:title" content="MIRA LUSH · 섬의 도둑잡기">
+<meta property="og:description" content="내 카드는 나만 · 경찰만 도둑을 알아요 · 말로 찾아내는 카드게임. 링크만 보내면 같이 해요.">
+<style>
+:root{--ink:#f6efe6;--muted:#b8a9b8;--amber:#f2b86a;--rose:#ef8e8e;--teal:#6fd3c4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#3a2440 0%,#1b1420 60%,#0e0a12 100%);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 30px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+header h1{margin:0;font-size:18px;flex:1}header h1 small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.panel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--amber);color:#2a1606}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal);color:#062320}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font-family:inherit;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+input.code{width:120px;text-align:center;letter-spacing:.3em;text-transform:uppercase;font-size:20px}
+.how{font-size:13.5px;line-height:1.65;color:var(--muted)}.how b{color:var(--ink)}
+.hide{display:none!important}
+.status{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.status b{color:var(--amber)}
+.players{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.pl{padding:10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pl.me{border-color:var(--amber)}.pl .tag{font-size:12px;color:var(--muted)}
+.pl button{font-size:12px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer}
+.pl.thief-known{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose) inset}
+.mycard{margin:10px auto;width:150px;height:200px;border-radius:18px;background:#fdf6e6;color:#2a1d0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;user-select:none}
+.mycard .big{font-size:58px}.mycard b{font-size:20px}.mycard small{font-size:12px;color:#8a6a3a;text-align:center;padding:0 10px}
+.mycard.back{background:linear-gradient(135deg,#6a3d7a,#3b2a5c);color:#fff}.mycard.back small{color:#e8d8f0}
+.msg{text-align:center;color:var(--teal);font-size:14.5px;min-height:22px;margin:6px 0}.msg.bad{color:var(--rose)}
+.chat{height:150px;overflow:auto;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.55}
+.chat p{margin:0 0 4px}.chat b{color:var(--amber)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.quick button{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer;font-family:inherit}
+.timer{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="../../island-rooms/" target="_top">🏝️ 섬으로</a><h1>섬의 도둑잡기 <small>WHO IS THE THIEF · BETA</small></h1><a href="./">🌙 섬의 밤</a></header>
+
+  <section id="lobby" class="panel">
+    <p class="how" style="font-size:15px;color:var(--ink)">🃏 <b>내 카드는 나만</b> 볼 수 있어요. 누가 도둑일까?</p>
+    <p class="how">· 3~6명. 카드 = <b>🕵️ 도둑 1 · 👮 경찰 1 · 🙂 섬 주민</b> 나머지.<br>· <b>경찰만 누가 도둑인지 알아요.</b> 나머지는 몰라요.<br>· 2분 동안 채팅으로 토론 — "난 도둑 아니야!"<br>· 투표로 도둑을 잡으면 주민·경찰 승! 그런데… <b>잡힌 도둑이 경찰을 맞히면 도둑 역전승.</b> 경찰은 너무 티 내면 안 돼요.</p>
+    <input id="nm" maxlength="8" placeholder="내 이름" style="width:100%;margin:8px 0">
+    <div class="row" style="margin-bottom:8px"><span class="how">자리 정하기:</span><label class="how"><input type="radio" name="sm" value="first" checked> 🏃 선착순</label><label class="how"><input type="radio" name="sm" value="pick"> 👑 방장이 뽑기</label></div>
+    <div class="row"><button class="btn" id="mk">새 탁자 만들기</button><span class="how">또는</span><input id="code" class="code" maxlength="4" placeholder="코드"><button class="btn ghost" id="jn">앉기</button></div>
+  </section>
+
+  <section id="room" class="hide">
+    <div class="panel">
+      <div class="status"><span>탁자 <b id="rc">----</b></span><span id="phaseTxt">모이는 중</span><span class="timer" id="timer"></span></div>
+      <div class="players" id="players"></div>
+      <div id="cardWrap" class="hide">
+        <div class="mycard back" id="mycard"><span class="big">🂠</span><b>내 카드</b><small>눌러서 보기<br>(다른 사람 화면엔 안 보여요)</small></div>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="row" style="justify-content:center"><button class="btn teal" id="start">카드 나눠 주기</button><button class="btn ghost" id="copy">초대 링크</button></div>
+    </div>
+    <div class="panel" id="talk">
+      <div class="chat" id="chat"></div>
+      <div class="quick" id="quick"><button>난 도둑 아니야!</button><button>수상한데…</button><button>믿어 볼게</button><button>증거 있어?</button><button>🤫</button><button>😂</button></div>
+      <div class="row"><input id="say" maxlength="60" placeholder="한마디 (60자)" style="flex:1"><button class="btn ghost" id="send">보내기</button></div>
+    </div>
+    <div class="how" id="net" style="text-align:center">연결 중…</div>
+  </section>
+</div>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const LOCAL = qs.get('local') === '1';
+const APP = 'miralush-thief-v1';
+const TALK_SEC = 120;
+let myName = ''; try { myName = localStorage.getItem('mlName') || ''; } catch (e) {}
+$('#nm').value = myName;
+function readName() { myName = ($('#nm').value || '').trim().slice(0, 8) || ('섬친구' + Math.floor(Math.random() * 90 + 10)); try { localStorage.setItem('mlName', myName); } catch (e) {} }
+
+/* ── 전송: 공개 상태는 모두에게, 내 카드는 나에게만(개인 메시지) ── */
+let selfId = Math.random().toString(36).slice(2, 10);
+let sendAll = () => {}, sendTo = () => {}, onMsg = () => {}, peers = new Set();
+async function connect(code) {
+  if (LOCAL) {
+    const ch = new BroadcastChannel(APP + code);
+    sendAll = (m) => ch.postMessage({ from: selfId, ...m });
+    sendTo = (id, m) => ch.postMessage({ from: selfId, to: id, ...m });
+    ch.onmessage = (e) => { const m = e.data; if (m.from === selfId) return; if (m.to && m.to !== selfId) return;
+      if (m.t === 'hello' && !peers.has(m.from)) { peers.add(m.from); sendAll({ t: 'hello' }); onPeers(); }
+      onMsg(m, m.from); };
+    sendAll({ t: 'hello' }); $('#net').textContent = '시험 모드'; return;
+  }
+  const mod = await import('https://esm.run/trystero');
+  selfId = mod.selfId;
+  const room = mod.joinRoom({ appId: APP, password: 'ml-' + code }, code);
+  const [sA, gA] = room.makeAction('m');
+  sendAll = (m) => sA(m); sendTo = (id, m) => sA(m, id);
+  gA((m, from) => onMsg(m, from));
+  room.onPeerJoin((id) => { peers.add(id); onPeers(); });
+  room.onPeerLeave((id) => { peers.delete(id); onPeers(); });
+  addEventListener('beforeunload', () => { try { room.leave(); } catch (e) {} });
+  $('#net').textContent = '친구를 기다리는 중… (같은 탁자 코드면 자동으로 이어져요)';
+}
+const allIds = () => [selfId, ...peers].sort();
+const isHost = () => allIds()[0] === selfId;
+
+/* 공개 상태 S (방장이 관리) · 비밀 H (방장만: 역할표) · 내 카드 mine */
+const MAX_SEATS = 6;
+let S = { phase: 'wait', mode: 'first', names: {}, seats: [], ends: 0, votes: {}, result: '', seq: 0, out: '' };
+const seated = (id) => S.seats.includes(id);
+let H = { roles: {} };
+let mine = null; let shown = false;
+
+function onPeers() {
+  $('#net').textContent = peers.size ? `탁자에 ${peers.size + 1}명` : '친구를 기다리는 중…';
+  if (isHost()) { for (const id of Object.keys(S.names)) if (id !== selfId && !peers.has(id)) delete S.names[id];
+    S.seats = S.seats.filter((id) => id === selfId || peers.has(id)); S.names[selfId] = myName; seatFill(); pub(); }
+  else sendAll({ t: 'name', name: myName });
+  render();
+}
+function seatFill() { /* 선착순: 판이 안 돌 때만 빈자리에 앉힌다 */
+  if (!(S.phase === 'wait' || S.phase === 'end')) return;
+  if (!S.seats.includes(selfId) && isHost()) S.seats.unshift(selfId);
+  if (S.mode === 'pick') return;   /* 방장이 뽑기: 방장이 「앉히기」를 눌러야 앉는다 */
+  [selfId, ...peers].forEach((id) => { if (S.names[id] && !S.seats.includes(id) && S.seats.length < MAX_SEATS) S.seats.push(id); });
+}
+function pub() { S.seq++; sendAll({ t: 'state', S }); render(); }
+function deal() {
+  seatFill();
+  const ids = S.seats.filter((id) => id === selfId || peers.has(id));
+  if (ids.length < 3) { say('system', '3명 이상 앉아야 시작할 수 있어요'); return; }
+  const sh = ids.slice(); for (let i = sh.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+  H.roles = {}; sh.forEach((id, i) => { H.roles[id] = i === 0 ? 'thief' : i === 1 ? 'police' : 'citizen'; });
+  const thief = sh[0];
+  ids.forEach((id) => {
+    const card = { role: H.roles[id], thief: H.roles[id] === 'police' ? thief : null };
+    if (id === selfId) { mine = card; shown = false; } else sendTo(id, { t: 'card', card });
+  });
+  S.phase = 'talk'; S.ends = Date.now() + TALK_SEC * 1000; S.votes = {}; S.result = ''; S.out = '';
+  pub(); say('system', '카드를 나눴어요. 각자 카드를 확인하고 토론 시작! (2분)');
+}
+function finishVote() {
+  const tally = {}; Object.values(S.votes).forEach((v) => { tally[v] = (tally[v] || 0) + 1; });
+  let top = null, n = 0, tie = false;
+  for (const [id, c] of Object.entries(tally)) { if (c > n) { top = id; n = c; tie = false; } else if (c === n) tie = true; }
+  const thief = Object.keys(H.roles).find((id) => H.roles[id] === 'thief');
+  if (!top || tie || top !== thief) {
+    S.phase = 'end'; S.result = `🕵️ 도둑 승! 도둑은 ${S.names[thief] || '?'}님이었어요.` + (tie ? ' (표가 갈렸어요)' : '');
+    S.reveal = H.roles; pub(); return;
+  }
+  S.phase = 'last'; S.out = thief; S.result = `잡았다! ${S.names[thief]}님이 도둑! …그런데 도둑에게 마지막 기회 — 경찰을 맞히면 역전승!`; pub();
+}
+function hostAct(a, from) {
+  if (a.t === 'name') { S.names[from] = a.name; seatFill(); pub(); return; }
+  if (a.t === 'seat' && from === selfId && (S.phase === 'wait' || S.phase === 'end')) {
+    if (S.seats.includes(a.id)) { if (a.id !== selfId) S.seats = S.seats.filter((x) => x !== a.id); }
+    else if (S.seats.length < MAX_SEATS) S.seats.push(a.id);
+    pub(); return; }
+  if (a.t === 'start' && (S.phase === 'wait' || S.phase === 'end')) { S.reveal = null; deal(); return; }
+  if (a.t === 'vote' && S.phase === 'vote' && seated(from) && seated(a.target)) { S.votes[from] = a.target; pub();
+    const live = S.seats.filter((id) => id === selfId || peers.has(id));
+    if (live.every((id) => S.votes[id])) finishVote(); return; }
+  if (a.t === 'guess' && S.phase === 'last' && from === S.out) {
+    const police = Object.keys(H.roles).find((id) => H.roles[id] === 'police');
+    S.phase = 'end'; S.reveal = H.roles;
+    S.result = a.target === police ? `🕵️ 역전! 도둑이 경찰(${S.names[police]})을 맞혔어요. 도둑 승!` : `👮 주민·경찰 승! 경찰은 ${S.names[police]}님이었어요.`;
+    pub(); return; }
+  if (a.t === 'chat') {
+    const who = S.names[from] || '?';
+    if (S.phase !== 'wait' && S.phase !== 'end' && !seated(from)) return;   /* 구경꾼은 판 도중 말할 수 없음 */
+    [...peers].forEach((id) => sendTo(id, seated(id) || S.phase === 'wait' || S.phase === 'end' ? { t: 'chatb', who, text: a.text } : { t: 'bubble', who }));
+    if (seated(selfId) || S.phase === 'wait' || S.phase === 'end') addChat(who, a.text); else addChat(who, '💬 …');
+  }
+}
+function act(a) { if (isHost()) hostAct(a, selfId); else sendAll(a); }
+onMsg = (m, from) => {
+  if (m.t === 'state') { if (!isHost()) { S = m.S; render(); } return; }
+  if (m.t === 'card') { mine = m.card; shown = false; render(); return; }
+  if (m.t === 'chatb') { addChat(m.who, m.text); return; }
+  if (m.t === 'bubble') { addChat(m.who, '💬 … (탁자 사람들만 보여요)'); return; }
+  if (m.t === 'sys') { addChat('📣', m.text); return; }
+  if (isHost()) hostAct(m, from);
+};
+function say(_, text) { sendAll({ t: 'sys', text }); addChat('📣', text); }
+function addChat(who, text) { const p = document.createElement('p'); p.innerHTML = `<b></b> `; p.querySelector('b').textContent = who; p.append(document.createTextNode(text)); const c = $('#chat'); c.appendChild(p); c.scrollTop = c.scrollHeight; }
+
+/* 방장 시계: 토론 끝 → 투표 */
+setInterval(() => {
+  if (S.phase === 'talk') { const left = Math.max(0, Math.round((S.ends - Date.now()) / 1000)); $('#timer').textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (isHost() && left <= 0) { S.phase = 'vote'; pub(); say('system', '토론 끝! 도둑이라고 생각하는 사람에게 투표하세요.'); } }
+  else $('#timer').textContent = '';
+}, 500);
+
+const ROLE = { thief: ['🕵️', '도둑', '들키지 말고 끝까지 버텨요. 잡히면 경찰을 맞혀 역전!'], police: ['👮', '경찰', '도둑을 알고 있어요. 티 나지 않게 주민들을 이끌어요.'], citizen: ['🙂', '섬 주민', '말을 잘 듣고 도둑을 찾아요.'] };
+function render() {
+  $('#phaseTxt').textContent = { wait: '모이는 중', talk: '🗣 토론', vote: '🗳 투표', last: '🕵️ 도둑의 마지막 기회', end: '끝' }[S.phase];
+  const pl = $('#players'); pl.innerHTML = '';
+  allIds().forEach((id) => {
+    const nm = id === selfId ? myName : (S.names[id] || '…');
+    const d = document.createElement('div'); d.className = 'pl' + (id === selfId ? ' me' : '');
+    if (mine && mine.thief === id && shown) d.classList.add('thief-known');
+    let tag = seated(id) ? '' : '👀 구경';
+    if (S.reveal && S.reveal[id]) tag = ROLE[S.reveal[id]][0] + ' ' + ROLE[S.reveal[id]][1];
+    else if (S.phase === 'vote') tag = S.votes && Object.keys(S.votes).includes(id) ? '투표함' : '고민 중';
+    d.innerHTML = `<span>${id === selfId ? '⭐ ' : ''}<span class="nm"></span> <span class="tag">${tag}</span></span>`;
+    d.querySelector('.nm').textContent = nm;
+    if (S.mode === 'pick' && isHost() && id !== selfId && (S.phase === 'wait' || S.phase === 'end')) { const b = document.createElement('button'); b.textContent = seated(id) ? '빼기' : '👑 앉히기'; b.onclick = () => act({ t: 'seat', id }); d.appendChild(b); }
+    if (S.phase === 'vote' && id !== selfId) { const b = document.createElement('button'); b.textContent = S.votes && S.votes[selfId] === id ? '✓ 투표' : '도둑!'; b.onclick = () => act({ t: 'vote', target: id }); d.appendChild(b); }
+    if (S.phase === 'last' && S.out === selfId && id !== selfId) { const b = document.createElement('button'); b.textContent = '이 사람이 경찰'; b.onclick = () => act({ t: 'guess', target: id }); d.appendChild(b); }
+    pl.appendChild(d);
+  });
+  const cw = $('#cardWrap'); cw.classList.toggle('hide', !mine);
+  const c = $('#mycard');
+  if (mine) {
+    if (shown) { const r = ROLE[mine.role]; c.className = 'mycard';
+      c.innerHTML = `<span class="big">${r[0]}</span><b>${r[1]}</b><small>${r[2]}${mine.thief ? '<br><br>🔎 도둑은 <b>' + esc(S.names[mine.thief] || '?') + '</b>' : ''}<br><br>(다시 눌러 가리기)</small>`; }
+    else { c.className = 'mycard back'; c.innerHTML = '<span class="big">🂠</span><b>내 카드</b><small>눌러서 보기<br>(다른 사람 화면엔 안 보여요)</small>'; }
+  }
+  const spectator = !seated(selfId) && S.phase !== 'wait';
+  $('#msg').textContent = S.result || (S.phase === 'wait' ? `자리 ${S.seats.length}/${MAX_SEATS} (${S.mode === 'pick' ? '방장이 뽑기' : '선착순'}) · 3명 이상이면 「카드 나눠 주기」` : spectator ? '👀 구경 중 — 다음 판에 빈자리가 나면 앉아요 · 토론 글은 탁자 사람들만 보여요' : '');
+  $('#start').classList.toggle('hide', !(S.phase === 'wait' || S.phase === 'end'));
+  $('#start').textContent = S.phase === 'end' ? '한 판 더' : '카드 나눠 주기';
+}
+const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+$('#mycard').onclick = () => { shown = !shown; render(); };
+$('#start').onclick = () => act({ t: 'start' });
+function sendChat(text) { text = String(text || '').trim().slice(0, 60); if (!text) return; act({ t: 'chat', text }); $('#say').value = ''; }
+$('#send').onclick = () => sendChat($('#say').value);
+$('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat($('#say').value); });
+$('#quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) sendChat(b.textContent); });
+
+async function enter(code) {
+  readName(); code = code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  if (code.length < 4) { alert('탁자 코드 4글자를 넣어 주세요'); return; }
+  $('#lobby').classList.add('hide'); $('#room').classList.remove('hide'); $('#rc').textContent = code;
+  const url = location.origin + location.pathname + '?room=' + code + (LOCAL ? '&local=1' : '');
+  history.replaceState(null, '', url);
+  $('#copy').onclick = async () => { const text = `🃏 미라러쉬 「섬의 도둑잡기」 같이 해요! 탁자 ${code}\n${url}`;
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) {}
+    try { await navigator.clipboard.writeText(text); $('#copy').textContent = '복사됐어요 ✓'; } catch (e) { prompt('이 링크를 보내 주세요', url); } };
+  S.names[selfId] = myName; render();
+  try { await connect(code); } catch (e) { $('#net').textContent = '연결이 안 돼요 — 새로고침해 주세요'; return; }
+  onPeers();
+  try { gtag('event', 'thief_join', { room: code }); } catch (e) {}
+}
+const newCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+$('#mk').onclick = () => { const m = document.querySelector('input[name=sm]:checked'); S.mode = m ? m.value : 'first'; enter(newCode()); };
+$('#jn').onclick = () => enter($('#code').value);
+if (qs.get('room')) $('#code').value = qs.get('room');
+if (qs.get('room') && qs.get('auto') === '1' && myName) enter(qs.get('room'));
+</script>
+</body>
+</html>

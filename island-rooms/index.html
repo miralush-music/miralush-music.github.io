@@ -9574,6 +9574,84 @@ async function start(THREE) {
   setTimeout(giftPaint, 1500);
   setInterval(giftPaint, 60000);
 
+
+  /* ══ 섬 놀이 탁자 (12/9 형님: "자리 4개에 앉으면 각자 화면에서 카드게임 · 코드로 초대하면 자연스럽게 같이 앉게") ══
+     마당 서쪽에 둥근 탁자 + 의자 4개. 누르면 게임 고르기(🃏 도둑잡기 / 🌙 섬의 밤) → 섬 위에 게임 창이 뜬다.
+     초대 링크 = 섬 주소 + ?table=코드&game=… → 받은 사람은 섬에 들어오자마자 탁자 옆에 앉고 같은 판으로. */
+  const TABLE_POS = { x: -10.5, z: 12.5 };
+  function buildGameTable() {
+    const g = new THREE.Group();
+    g.position.set(TABLE_POS.x, GROUND, TABLE_POS.z);
+    scene.add(g);
+    add(g, GEO.cyl, 0x8a5a3a, [0, 0.42, 0], [0.18, 0.84, 0.18]);
+    add(g, GEO.cyl, 0xc89462, [0, 0.88, 0], [1.25, 0.1, 1.25]);
+    add(g, GEO.cyl, 0x2f6b4f, [0, 0.94, 0], [1.05, 0.02, 1.05]);           /* 초록 카드 천 */
+    add(g, GEO.box, 0xfdf6e6, [0.25, 0.97, 0.1], [0.3, 0.02, 0.42], 0.4);    /* 카드 두 장 */
+    add(g, GEO.box, 0xfdf6e6, [-0.2, 0.97, -0.15], [0.3, 0.02, 0.42], -0.3);
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + Math.PI / 4, cx = Math.sin(a) * 1.85, cz = Math.cos(a) * 1.85;
+      add(g, GEO.box, 0xa86f45, [cx, 0.5, cz], [0.62, 0.1, 0.62], a);
+      add(g, GEO.box, 0xa86f45, [cx + Math.sin(a) * 0.28, 0.85, cz + Math.cos(a) * 0.28], [0.62, 0.62, 0.08], a);
+      add(g, GEO.box, [0xf2b86a, 0x6fd3c4, 0xef8e8e, 0xb9a0ff][i], [cx, 0.57, cz], [0.5, 0.05, 0.5], a);   /* 방석 */
+    }
+    const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture('🃏 놀이 탁자', { sub: '앉아서 친구들과 카드게임' }), transparent: true, depthWrite: false }));
+    sign.scale.set(3.4, 1.0, 1); sign.position.set(0, 2.5, 0); g.add(sign);
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1.6, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.y = 0.8; hit.userData.action = 'boardtable'; g.add(hit);
+    clickables.push({ mesh: hit, action: 'boardtable' });
+    walls.push([TABLE_POS.x - 1.1, TABLE_POS.z, TABLE_POS.x + 1.1, TABLE_POS.z]);   /* 탁자 몸통만 막는다 */
+  }
+  const TABLE_GAMES = { thief: { name: '🃏 섬의 도둑잡기', path: '../game/party/thief.html', note: '내 카드는 나만 · 경찰만 도둑을 알아요 · 3~6명' },
+                        night: { name: '🌙 섬의 밤', path: '../game/party/', note: '말 없이 음표를 작은 순서대로 · 2~4명' } };
+  function tableCode() { return Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join(''); }
+  function sitAtTable() {
+    const a = Math.random() * Math.PI * 2;
+    player.pos.x = TABLE_POS.x + Math.sin(a) * 2.6; player.pos.z = TABLE_POS.z + Math.cos(a) * 2.6;
+    player.camYaw = Math.atan2(player.pos.x - TABLE_POS.x, player.pos.z - TABLE_POS.z);
+    auto = null;
+  }
+  function openTableGame(gameKey, code) {
+    let el = document.getElementById('tableSheet');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'tableSheet';
+      el.style.cssText = 'position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(10,8,14,.55);padding:12px';
+      document.body.appendChild(el);
+    }
+    if (!gameKey) {
+      el.innerHTML = '<div style="width:min(94vw,420px);background:#fffaf1;color:#2f2418;border-radius:20px;padding:18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)">'
+        + '<b style="font-size:18px">🃏 놀이 탁자에 앉았어요</b><p style="font-size:13.5px;color:#7a6a58;margin:6px 0 14px">무슨 게임을 할까요? 친구를 부르려면 들어가서 「초대」를 눌러요.</p>'
+        + Object.entries(TABLE_GAMES).map(([k, v]) => '<button data-g="' + k + '" style="display:block;width:100%;margin:8px 0;padding:13px;border-radius:14px;border:1px solid #e6d8c2;background:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">' + v.name + '<br><small style="font-weight:400;color:#8a7a66">' + v.note + '</small></button>').join('')
+        + '<button data-x style="margin-top:6px;padding:9px 16px;border-radius:999px;border:1px solid #e6d8c2;background:none;cursor:pointer;font-family:inherit">일어나기</button></div>';
+      el.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => openTableGame(b.dataset.g, tableCode()));
+      el.querySelector('[data-x]').onclick = () => { el.style.display = 'none'; };
+      el.style.display = 'flex';
+      return;
+    }
+    const gm = TABLE_GAMES[gameKey] || TABLE_GAMES.thief;
+    const invite = location.origin + location.pathname + '?table=' + code + '&game=' + gameKey;
+    el.innerHTML = '<div style="width:min(96vw,560px);height:min(92vh,860px);background:#1b1420;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.5)">'
+      + '<div style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:#2a1f30;color:#f6efe6;font-size:13px">'
+      + '<b style="flex:1">' + gm.name + ' · 탁자 ' + code + '</b>'
+      + '<button data-inv style="padding:7px 12px;border-radius:999px;border:0;background:#f2b86a;font-weight:700;cursor:pointer;font-family:inherit">👋 친구 초대</button>'
+      + '<button data-x style="padding:7px 12px;border-radius:999px;border:1px solid #5a4a60;background:none;color:#f6efe6;cursor:pointer;font-family:inherit">섬으로</button></div>'
+      + '<iframe title="놀이 탁자 게임" src="' + gm.path + '?room=' + code + '&auto=1" style="flex:1;border:0;width:100%"></iframe></div>';
+    el.querySelector('[data-x]').onclick = () => { el.style.display = 'none'; el.innerHTML = ''; };
+    el.querySelector('[data-inv]').onclick = async () => {
+      const text = '🏝️ 미라러쉬 섬 놀이 탁자에서 같이 해요! (' + gm.name + ' · 탁자 ' + code + ')\n' + invite;
+      try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { /* 무시 */ }
+      try { await navigator.clipboard.writeText(text); showToast('초대 링크를 복사했어요 — 카톡에 붙여 넣으세요'); } catch (e) { prompt('이 링크를 보내 주세요', invite); }
+    };
+    el.style.display = 'flex';
+    try { gtag('event', 'table_game', { game: gameKey }); } catch (e) { /* 무시 */ }
+  }
+  /* 초대 링크로 들어오면: 탁자 옆에 앉고 같은 판 창을 연다 */
+  (function tableInvite() {
+    const q = new URLSearchParams(location.search);
+    const code = (q.get('table') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    if (code.length !== 4) return;
+    setTimeout(() => { sitAtTable(); openTableGame(q.get('game') === 'night' ? 'night' : 'thief', code); }, 2500);
+  })();
+
   function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
@@ -10389,6 +10467,7 @@ async function start(THREE) {
     if (h.userData.action === 'music') toggleMusic();
     if (h.userData.action === 'petcat') { petGuideCat(); return; }   /* 2026-12-09 안내 고양이 쓰다듬기 */
     if (h.userData.action === 'game') { tapGameSign(); return; }
+    if (h.userData.action === 'boardtable') { sitAtTable(); openTableGame(); return; }
     if (h.userData.action === 'mail') { tapMailbox(); return; }
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
     if (h.userData.action === 'dogbook') { tapCodexBook('dog'); return; }
@@ -13851,6 +13930,7 @@ async function start(THREE) {
   buildYardPark();
   buildYardExtra();        /* ⑤-3c: 마당 텃밭·빨랫줄·그네·오리·모닥불 등 */
   buildIslandExtra();      /* ⑤-3d: 부두의 배·등대·조개·눈 */
+  try { buildGameTable(); } catch (err) { console.warn('[table]', err); }
   buildSoloPark();
   buildOpenAirTheater();
   buildCinemaDom();
