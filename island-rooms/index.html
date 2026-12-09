@@ -1030,7 +1030,8 @@ body.np-on .toast{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 228px)}
 body.saju-mode #nowPlay{display:none!important}
 /* 폰에서는 안내 카드(첫 심부름)가 화면 위쪽을 차지해요 — 접속 선물 단추가 카드에 가리지 않게 아래쪽으로 */
 @media (max-width:560px){
-  #giftBox{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 152px)!important}
+  /* 폰: 위는 안내 카드, 아래는 섬 라디오 창이 자리를 쓴다 — 그 사이 띠에 둔다(광고 건너뛰기 단추를 가리지 않게) */
+  #giftBox{top:326px!important;bottom:auto!important;right:10px!important;padding:9px 12px!important;font-size:13px!important}
 }
 
 </style>
