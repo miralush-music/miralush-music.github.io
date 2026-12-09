@@ -1173,5 +1173,15 @@ if (typeof module !== 'undefined') module.exports = {computeSaju:computeSaju, so
   })();
 })();
 </script>
+
+<!-- 12/9 형님 "들어가고 다시 돌아가는 길이 없네" — 왼쪽 위 '← 돌아가기' (위쪽에 이미 길 단추가 있으면 내려 읽을 때만, 섬 안 창으로 열릴 땐 숨김) -->
+<a id="mlBack" href="../home/" style="position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,250,243,.94);color:#3d302a;font:700 13px/1 'Pretendard','Noto Sans KR',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← 돌아가기</a>
+<script>
+(function(){var mb=document.getElementById('mlBack');if(!mb)return;
+try{if(window.self!==window.top){mb.style.display='none';return;}}catch(e){}
+var top=[].slice.call(document.querySelectorAll('a[href*="universe"],a[href*="home"]')).filter(function(a){return a!==mb&&a.getBoundingClientRect().top<160;});
+if(top.length){var f=function(){mb.style.display=(window.scrollY>160)?'inline-flex':'none';};f();addEventListener('scroll',f,{passive:true});}
+mb.addEventListener('click',function(e){try{var r=document.referrer;if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(err){}});})();
+</script>
 </body>
 </html>
