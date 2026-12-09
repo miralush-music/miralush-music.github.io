@@ -1089,7 +1089,7 @@ body.saju-mode .sajudock{display:flex}
       <div class="mcard">
         <div class="mhead"><b id="moreTitle">섬 메뉴</b><button id="moreClose" type="button" aria-label="메뉴 닫기">✕</button></div>
         <div class="mgrid">
-          <button type="button" data-go="park">🌳 산책로<small>디딤돌 다리를 건너 혼자만의 공원으로</small></button>
+          <button type="button" data-go="park">🌳 산책로<small>도장 4개 모으면 도감 선물 · 버스킹 곡 · 오늘의 한 잔</small></button>
           <button type="button" data-go="shorts">🎬 야외극장<small>스크린을 누르면 영상이 열려요</small></button>
           <button type="button" id="btnDex">📖 도감<small>구역마다 모아 보는 섬 도감</small></button>
           <button type="button" id="btnExpand">🏝️ 섬 넓히기<small>도감을 모으면 새 땅이 열려요</small></button>
@@ -9375,6 +9375,87 @@ async function start(THREE) {
     const it = CODEX[key].items.find((x) => x.id === id);
     if (it && it._spark) it._spark.material.opacity = 0;
   }
+
+  /* ══ 산책로 도장 산책 (12/9 형님: "아무것도 없으면 산책로 안 가지 · 도감이라도 주던가") ══
+     다리 → 버스킹 무대 → 카페 수레 → 우체통. 가까이 가면(3.2m) 도장 + 그 자리 도감이 담기고
+     자리마다 작은 선물 카드가 뜬다. 넷 다 찍으면 산책로 도감 3칸을 더 채워 준다(도장은 하루마다 새로). */
+  const STROLL_STOPS = [
+    { id: 'stroll-bridge',  icon: '🌉', name: '디딤돌 다리',   kind: 'start' },
+    { id: 'stroll-stage',   icon: '🎤', name: '버스킹 무대',   kind: 'song' },
+    { id: 'stroll-cart',    icon: '☕', name: '카페 수레',     kind: 'line' },
+    { id: 'stroll-mailbox', icon: '📮', name: '산책로 우체통', kind: 'letter' }
+  ];
+  const STROLL_LINES = [
+    '오늘 하루, 여기까지 걸어온 것만으로도 충분해요.',
+    '천천히 가도 괜찮아요. 바다는 기다려 주니까요.',
+    '따뜻한 한 잔처럼, 오늘의 마음도 식지 않기를.',
+    '잘하고 있어요. 생각보다 훨씬 더요.',
+    '바람이 살랑 볼을 스치면, 잠깐 눈 감아도 돼요.',
+    '오늘 못 한 건 내일의 나에게 부탁해요.',
+    '좋아하는 노래 한 곡이면 하루가 조금 가벼워져요.',
+    '쉬어 가는 것도 길을 가는 방법이에요.'
+  ];
+  const STROLL_KEY = 'mlStrollStamps1';
+  const strollToday = () => new Date().toISOString().slice(0, 10);
+  let strollSt = { day: '', got: [], done: false };
+  try { const v = JSON.parse(localStorage.getItem(STROLL_KEY) || 'null'); if (v && v.day === strollToday()) strollSt = v; } catch (e) { /* 무시 */ }
+  function strollSave() { try { localStorage.setItem(STROLL_KEY, JSON.stringify(strollSt)); } catch (e) { /* 무시 */ } }
+  let strollNear = null;
+  function strollTick() {
+    if (!CODEX || !CODEX.stroll) return;
+    if (strollSt.day !== strollToday()) strollSt = { day: strollToday(), got: [], done: false };
+    let near = null;
+    for (const st of STROLL_STOPS) {
+      const it = codexItem('stroll', st.id); if (!it) continue;
+      const w = codexSpot('stroll', it); if (!w) continue;
+      if (Math.hypot(player.pos.x - w.x, player.pos.z - w.z) < 3.2) { near = st; break; }
+    }
+    if (near === strollNear) return;
+    strollNear = near;
+    if (near && !strollSt.got.includes(near.id)) strollStamp(near);
+  }
+  function strollStamp(st) {
+    strollSt.got.push(st.id); strollSave();
+    if (!codexFound.stroll.includes(st.id)) { try { collectCodex('stroll', st.id); } catch (e) { /* 무시 */ } }
+    let body = '', btn = '';
+    if (st.kind === 'start') body = '산책로 도장 산책을 시작해요! 버스킹 무대 · 카페 수레 · 우체통까지 들르면 선물이 있어요.';
+    if (st.kind === 'song') {
+      const list = (typeof ZEN_MAIN_SONGS !== 'undefined' && ZEN_MAIN_SONGS.length) ? ZEN_MAIN_SONGS : [];
+      const song = list.length ? list[new Date().getDate() % list.length] : null;
+      body = '🎤 오늘의 버스킹 곡' + (song ? ' — 「' + String(song.title).replace(/#shorts/g, '').trim() + '」' : '');
+      if (song) btn = '<a href="https://www.youtube.com/watch?v=' + song.id + '" target="_blank" rel="noopener">▶ 듣기</a>';
+    }
+    if (st.kind === 'line') body = '☕ 오늘의 한 잔 — "' + STROLL_LINES[(new Date().getDate() + new Date().getMonth()) % STROLL_LINES.length] + '"';
+    if (st.kind === 'letter') { body = '📮 오늘의 편지가 와 있어요 — 미라러쉬 블로그의 오늘 이야기.'; btn = '<a href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">✉ 편지 읽기</a>'; }
+    const n = strollSt.got.length, tot = STROLL_STOPS.length;
+    const stamps = STROLL_STOPS.map((x) => strollSt.got.includes(x.id) ? x.icon : '◯').join(' ');
+    strollCard(st.icon + ' ' + st.name + ' 도장 (' + n + '/' + tot + ')', body, btn, stamps);
+    if (n >= tot && !strollSt.done) {
+      strollSt.done = true; strollSave();
+      const rest = CODEX.stroll.items.filter((it) => !codexFound.stroll.includes(it.id) && !it.tag).slice(0, 3);
+      setTimeout(() => {
+        rest.forEach((it) => { try { collectCodex('stroll', it.id); } catch (e) { /* 무시 */ } });
+        showToast('🎉 도장 4개 완성! 산책로 도감 ' + rest.length + '칸을 선물로 채웠어요');
+      }, 2600);
+    }
+  }
+  function strollCard(title, body, btn, stamps) {
+    let el = document.getElementById('strollCard');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'strollCard';
+      el.style.cssText = 'position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:60;width:min(92vw,380px);background:rgba(255,252,244,.97);color:#3a2f22;border-radius:18px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:14px;line-height:1.55;text-align:center';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<b style="font-size:15px">' + title + '</b><div style="margin:6px 0 8px">' + body + '</div>'
+      + '<div style="font-size:20px;letter-spacing:6px">' + stamps + '</div>'
+      + '<div style="margin-top:8px;display:flex;gap:8px;justify-content:center">'
+      + btn.replace(/<a /g, '<a style="padding:7px 12px;border-radius:999px;background:#e0a13c;color:#fff;text-decoration:none;font-weight:700" ')
+      + '<button type="button" style="padding:7px 12px;border-radius:999px;border:1px solid #d9cdb8;background:#fff;cursor:pointer">닫기</button></div>';
+    el.style.display = 'block';
+    el.querySelector('button').onclick = () => { el.style.display = 'none'; };
+    clearTimeout(strollCard._t); strollCard._t = setTimeout(() => { el.style.display = 'none'; }, 9000);
+  }
+
   function collectCodex(key, id, fromDex) {
     const it = codexItem(key, id);
     if (!it) return false;
@@ -11188,6 +11269,7 @@ async function start(THREE) {
       }
     }
 
+    if (!secret && !player.room && typeof strollTick === 'function') strollTick();
     /* 방 안/밖 판정 (걸어서 들어가고 나올 때) */
     if (!secret && !player.room && !auto) {
       for (const k in roomObjs) {
