@@ -6251,6 +6251,29 @@ async function start(THREE) {
   const ANIMAL_DEFAULT = { cat: 'cat_chibi_toy', dog: 'dog_puppy' };
   const animalAssets = {};   // model → Promise<{ gltf, SkeletonUtils, url, ms }>
 
+
+  /* 12/9 형님: "블록 고양이 대신 방에 있는 고양이를 데려다 놓던가, 걸어다니는 강아지를" —
+     밖에 있는 블록 동물(안내 고양이·길고양이·따라오는 동물)을 방에서 쓰는 3D 모델로 바꿔 끼운다.
+     모델이 늦거나 실패하면 블록 동물이 그대로 남는다. */
+  function swapToModel(root, key, height) {
+    if (!root || !ANIMAL_MODELS[key]) return;
+    loadAnimalAsset(key).then(({ gltf, SkeletonUtils }) => {
+      const m = SkeletonUtils.clone(gltf.scene);
+      const box = new THREE.Box3().setFromObject(m), size = new THREE.Vector3(); box.getSize(size);
+      const k = height / Math.max(0.01, size.y);
+      m.scale.setScalar(k);
+      m.position.y = -box.min.y * k;
+      root.children.forEach((c) => { if (!(c.userData && c.userData.action)) c.visible = false; });
+      root.add(m);
+      if (gltf.animations && gltf.animations.length) {
+        const mixer = new THREE.AnimationMixer(m);
+        const clip = gltf.animations.find((a) => /walk|idle/i.test(a.name)) || gltf.animations[0];
+        mixer.clipAction(clip).play();
+        let last = performance.now();
+        (function tick(now) { mixer.update(Math.min(0.05, (now - last) / 1000)); last = now; requestAnimationFrame(tick); })(last);
+      }
+    }).catch((err) => { console.warn('[swapModel]', key, err && err.message); });
+  }
   function loadAnimalAsset(key) {
     const def = ANIMAL_MODELS[key];
     if (!def) return Promise.reject(new Error('모르는 동물 모델: ' + key));
@@ -11391,6 +11414,23 @@ async function start(THREE) {
     ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, go, true));
   })();
 
+  /* 12/9 형님: "음악만 나오면 안 돼, 안 듣는 사람도 있으니 옆에 듣고·끄는 표시가 있어야" —
+     오른쪽 위에 늘 보이는 🔊/🔇 단추. 끄면 기억(mlMusicOff), 켜면 바로 섬 음악. */
+  (function musicSwitch() {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'musicSwitch';
+    b.style.cssText = 'position:fixed;right:14px;top:182px;z-index:56;border:1px solid rgba(150,200,225,.45);border-radius:999px;padding:8px 13px;background:rgba(7,24,36,.88);color:#e6f1fa;font:700 13px/1 inherit;cursor:pointer;box-shadow:0 6px 18px rgba(2,20,32,.3)';
+    document.body.appendChild(b);
+    const paint = () => { const on = !!musicOn && !musicPaused; b.textContent = on ? '🔊 음악 켜짐' : '🔇 음악 꺼짐'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (musicOn && !musicPaused) { try { localStorage.setItem('mlMusicOff', '1'); } catch (er) { /* 무시 */ } stopMusic(); }
+      else { try { localStorage.removeItem('mlMusicOff'); } catch (er) { /* 무시 */ } if (musicOn && musicPaused) togglePauseMusic(); else playTrack(); }
+      paint();
+    });
+    paint(); setInterval(paint, 800);
+  })();
+
   function toggleMusic() {
     if (musicOn) { try { localStorage.setItem('mlMusicOff', '1'); } catch (e) { /* 무시 */ } stopMusic(); return; }
     try { localStorage.removeItem('mlMusicOff'); } catch (e) { /* 무시 */ }
@@ -13619,6 +13659,7 @@ async function start(THREE) {
       const cat = makeCat(0x9a8b78);
       cat.root.scale.setScalar(0.85);
       G.add(cat.root);
+      swapToModel(cat.root, 'cat_chibi_toy', 1.0);
       /* 연못 둘레를 한 바퀴 도는 길 (연못·벤치를 비켜 간다) */
       const catCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(1.2, 0, -0.3), new THREE.Vector3(0.1, 0, 1.7),
@@ -15410,6 +15451,7 @@ async function start(THREE) {
     } else {
       let pet = null;
       try { pet = (type === 'dog') ? makeDog(0xd8b48c) : makeCat(0xf1e6d6); } catch (e) { pet = null; }
+      if (pet) swapToModel(pet.root, type === 'dog' ? 'dog_corgi' : 'cat_chibi_toy', type === 'dog' ? 0.95 : 0.9);
       if (pet && pet.root) {
         pet.root.scale.setScalar(type === 'dog' ? 0.95 : 0.9);
         vizPet = pet;
@@ -17391,6 +17433,7 @@ async function start(THREE) {
       guideCat.root.rotation.y = Math.PI + 0.16;
       guideCat.root.scale.setScalar(1.02);
       scene.add(guideCat.root);
+      swapToModel(guideCat.root, 'cat_kitten_white', 1.05);
       const hit = new THREE.Mesh(new THREE.SphereGeometry(0.9, 10, 8), new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.set(0, 0.55, 0);
       hit.userData.action = 'petcat';
