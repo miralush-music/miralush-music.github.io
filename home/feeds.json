@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "Xk94cMV-vFg",
+      "title": "🚂 그냥 틀어놓기만 해도, 눈 덮인 기찻길마저 따스해지는 음악 | A Warm Ride Home | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=Xk94cMV-vFg",
+      "published": "2026-12-10T22:00:11+00:00",
+      "thumb": "https://i.ytimg.com/vi/Xk94cMV-vFg/hq720.jpg"
+    },
+    {
       "id": "EO0ArUM_nA0",
       "title": "🥐 그냥 틀어놓기만 해도, 눈 오는 밤길마저 고소해지는 음악 | Warm Music for Snowy Nights | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=EO0ArUM_nA0",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=yBNd3UaLJj0",
       "published": "2026-12-08T22:00:07+00:00",
       "thumb": "https://i.ytimg.com/vi/yBNd3UaLJj0/hq720.jpg"
-    },
-    {
-      "id": "-CdFhsQ33Lg",
-      "title": "🧶 그냥 틀어놓기만 해도, 창가의 저녁마저 따뜻해지는 음악 | Music to Warm Evenings | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=-CdFhsQ33Lg",
-      "published": "2026-12-07T22:00:20+00:00",
-      "thumb": "https://i.ytimg.com/vi/-CdFhsQ33Lg/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/8ljKWqvyGqQ/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-10T10:36:48Z"
+  "updatedAt": "2026-12-10T22:36:46Z"
 }
