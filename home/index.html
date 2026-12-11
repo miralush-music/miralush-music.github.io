@@ -397,7 +397,7 @@ footer .mail{color:var(--ink)}
   </div>
 </header>
 
-<section class="acts" id="acts" aria-label="여기서 할 수 있는 것 세 가지">
+<section class="acts" id="acts" aria-label="여기서 할 수 있는 것 네 가지">
   <div class="wrap">
     <div class="acts-head">
       <h2>무엇을 할까요?</h2>
@@ -435,6 +435,16 @@ footer .mail{color:var(--ink)}
           <a href="../space/">🌌 별자리 우주</a>
           <a href="../horoscope/">✨ 별자리 운세</a>
           <a href="../island-rooms/?island=saju">🏮 사주</a>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="k">04 · GAME</div>
+        <h3>🎮 게임 (베타)</h3>
+        <p>음표 모으기, 친구랑 같이 하는 섬의 밤</p>
+        <a class="act-go" href="../game/">게임 하러 가기 →</a>
+        <div class="act-links">
+          <a href="../game/party/">🌙 섬의 밤 (같이 하기)</a>
         </div>
       </div>
 
@@ -1146,6 +1156,7 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 #channels .link.big .txt strong{font-size:17px}
 #channels .link.big .txt span{font-size:13px}
 #channels .link:not(.big){opacity:.92}
+@media(min-width:901px){.acts-grid{grid-template-columns:1fr 1fr}}  /* 12/12: 게임 칸 추가로 4칸 → PC는 2×2, 폰은 한 줄씩 */
 /* 12/12 형님 "위 메뉴에도 게임 칸" — 폰에선 메뉴가 숨으니 게임 하나만 작게 보이게 */
 @media(max-width:620px){
   nav ul{display:flex!important;gap:0;margin-left:auto}
