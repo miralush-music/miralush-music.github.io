@@ -761,7 +761,7 @@ footer .mail{color:var(--ink)}
     <button class="wnext" id="welNext" type="button">다음 카드 →</button>
     <div class="wel-links">
       <a href="../game/">🎮 게임 하기 (베타)</a>
-      <button type="button" id="welMusic">🎵 음악만 틀어 두기</button>
+      <button type="button" id="welMusic">🎵 플레이리스트 보기</button>
     </div>
     <p class="wfoot">두 번째 방문부터는 이 안내가 뜨지 않아요</p>
   </div>
@@ -999,9 +999,10 @@ footer .mail{color:var(--ink)}
     wel.classList.remove('on'); wel.hidden = true;
   }
   var goBtn = document.getElementById('welGo'), skipBtn = document.getElementById('welSkip');
-  if (goBtn) goBtn.addEventListener('click', function () {   /* 한 번 누르면 섬으로 */
-    markSeen();
-    location.href = '../island-rooms/?tour=1';
+  if (goBtn) goBtn.addEventListener('click', function () {   /* 12/12: 한 번 누르면 기분 고르기로 (유튜브는 직접 고를 때만) */
+    markSeen(); closeWel();
+    var t = document.getElementById('acts');
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
   });
   var nxBtn = document.getElementById('welNext');
   if (nxBtn) nxBtn.addEventListener('click', function () {
@@ -1073,7 +1074,7 @@ footer .mail{color:var(--ink)}
     if (a && !/^#/.test(a.getAttribute('href') || '')) return;   /* 다른 쪽으로 가는 링크를 누른 경우엔 켜지 않음 */
     setTimeout(start, 80);
   }
-  if (!off) ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, onFirst, true); });
+  /* 12/12 형님: "들어가 누르니까 광고부터 나와" — 처음 누를 때 유튜브가 저절로 켜지던 것 끔. 음악은 방문자가 직접 고를 때만 */
   document.getElementById('homeBgmX').addEventListener('click', function () {
     fr.innerHTML = ''; box.classList.remove('on'); try { localStorage.setItem('mlMusicOff', '1'); } catch (e) {}
   });
