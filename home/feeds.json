@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "eNZl0mNUmvg",
+      "title": "🍠 그냥 틀어놓기만 해도, 군고구마 골목마저 달콤해지는 음악 | Sweet Winter Nights | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=eNZl0mNUmvg",
+      "published": "2026-12-11T22:00:11+00:00",
+      "thumb": "https://i.ytimg.com/vi/eNZl0mNUmvg/hq720.jpg"
+    },
+    {
       "id": "Xk94cMV-vFg",
       "title": "🚂 그냥 틀어놓기만 해도, 눈 덮인 기찻길마저 따스해지는 음악 | A Warm Ride Home | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=Xk94cMV-vFg",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=EO0ArUM_nA0",
       "published": "2026-12-09T22:00:42+00:00",
       "thumb": "https://i.ytimg.com/vi/EO0ArUM_nA0/hq720.jpg"
-    },
-    {
-      "id": "yBNd3UaLJj0",
-      "title": "🏮 그냥 틀어놓기만 해도, 크리스마스 장터마저 반짝이는 음악 | Music That Makes Markets Sparkle | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=yBNd3UaLJj0",
-      "published": "2026-12-08T22:00:07+00:00",
-      "thumb": "https://i.ytimg.com/vi/yBNd3UaLJj0/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/UCixpA8nm3g/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-11T10:49:26Z"
+  "updatedAt": "2026-12-11T22:49:25Z"
 }
