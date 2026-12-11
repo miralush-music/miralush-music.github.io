@@ -621,9 +621,15 @@ footer .mail{color:var(--ink)}
     </div>
     <div class="links">
 
-      <a class="link" href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">
+      <a class="link big" href="https://www.youtube.com/@MiraLush" target="_blank" rel="noopener">
         <div class="ico"><img id="ch-thumb" alt="" hidden><em>▶</em></div>
-        <div class="txt"><strong>유튜브</strong><span>@MiraLush · 최신 영상</span></div>
+        <div class="txt"><strong>유튜브</strong><span>@MiraLush · 음악 플레이리스트</span></div>
+        <div class="arrow">↗</div>
+      </a>
+
+      <a class="link big" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">
+        <div class="ico">✎</div>
+        <div class="txt"><strong>네이버 블로그</strong><span>곡에 얹힌 이야기 · 감정 일기</span></div>
         <div class="arrow">↗</div>
       </a>
 
@@ -642,12 +648,6 @@ footer .mail{color:var(--ink)}
       <a class="link" href="https://audiomack.com/hhan00go" target="_blank" rel="noopener">
         <div class="ico">♬</div>
         <div class="txt"><strong>Audiomack</strong><span>hhan00go · 음원</span></div>
-        <div class="arrow">↗</div>
-      </a>
-
-      <a class="link" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">
-        <div class="ico">✎</div>
-        <div class="txt"><strong>네이버 블로그</strong><span>miralush_garden</span></div>
         <div class="arrow">↗</div>
       </a>
 
@@ -1120,8 +1120,30 @@ footer{color:var(--muted)}
 </style>
 <script>
 (function(){var c=document.getElementById('channels');if(!c)return;var w=c.querySelector('.links');if(!w)return;
-var n=w.querySelectorAll('.link').length;if(n<=4)return;var b=document.createElement('button');b.id='chMore';b.type='button';
-b.textContent='채널 '+(n-4)+'개 더 보기';b.onclick=function(){c.classList.add('all')};w.parentNode.appendChild(b);})();
+var n=w.querySelectorAll('.link').length;if(n<=2)return;var b=document.createElement('button');b.id='chMore';b.type='button';
+b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.classList.add('all')};w.parentNode.appendChild(b);})();
 </script>
+
+<!-- ══ 12/12 형님 "들어가면 집중되는 게 없어 · 글도 안 읽혀 · 유튜브 옆에 네이버 블로그" → 눈 갈 곳 하나, 글씨 진하게, 채널은 유튜브·블로그 먼저 ══ -->
+<style id="focusHome">
+:root{--muted:#6a5649;--ink:#33271f}
+.lead{color:var(--ink)!important;font-size:clamp(16px,2.6vw,18px)!important}
+.act-card p,.meta,.link .txt span,.head p{color:var(--muted)!important}
+.act-card p{font-size:13.5px!important}
+.card h3{color:var(--ink)}
+/* 첫 화면: '지금 바로 듣기' 하나만 크게, 섬 가기는 작은 글자 링크로 */
+.hero .cta{flex-direction:column;align-items:center;gap:12px}
+.hero .btn.primary{font-size:18px!important;padding:17px 38px!important;background:linear-gradient(100deg,#c9742f,#e9a35f)!important;color:#fff!important;box-shadow:0 10px 26px rgba(201,116,47,.35)}
+.hero .btn:not(.primary){background:none!important;border:0!important;box-shadow:none!important;padding:4px 8px!important;font-size:14px!important;font-weight:600;color:var(--muted)!important;text-decoration:underline;text-underline-offset:4px}
+/* 채널: 유튜브·네이버 블로그만 크게, 나머지는 '더 보기' 뒤로 */
+#channels .links > .link:nth-child(n+3){display:none}
+#channels.all .links > .link{display:flex}
+#channels .link.big{padding:20px 20px;border-color:rgba(201,116,47,.35)!important}
+#channels .link.big .ico{width:48px;height:48px;flex:0 0 48px;font-size:20px}
+@media(min-width:700px){#channels .link.big{grid-column:span 2}}
+#channels .link.big .txt strong{font-size:17px}
+#channels .link.big .txt span{font-size:13px}
+#channels .link:not(.big){opacity:.92}
+</style>
 </body>
 </html>
