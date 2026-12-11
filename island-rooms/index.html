@@ -1056,7 +1056,7 @@ body.saju-mode #nowPlay{display:none!important}
 
   <div class="hud">
     <div class="chip"><b>Mira Lush Island</b><small>방 세 개 · 도감 · 숨은 방</small></div>
-    <a class="back" href="../universe/">섬 지도 <span aria-hidden="true">↗</span></a>
+    <a class="back" href="../universe/">아일랜드 (전체 보기) <span aria-hidden="true">↗</span></a>
     <button class="back avatarBtn" id="btnAvatar" type="button"><span aria-hidden="true">🙂</span><b id="btnAvatarName">여행자</b> 바꾸기</button>
 
     <div class="roombar" id="roombar" role="status" aria-live="polite">
@@ -1162,7 +1162,7 @@ body.saju-mode #nowPlay{display:none!important}
           <button type="button" id="btnExpand">🏝️ 섬 넓히기<small>도감을 모으면 새 땅이 열려요</small></button>
           <button type="button" class="game" data-game="1">🎮 게임 (베타)<small>숨은 친구 찾기 · 음표 정원 · 섬의 밤</small></button>
           <a href="../island-rooms/?island=saju" id="moreSaju">🏮 사주 섬<small>띠별 오늘의 한마디와 소품</small></a>
-          <a href="../universe/">🗺️ 섬 지도<small>채널 26섬 지도로 돌아가기</small></a>
+          <a href="../universe/">🗺️ 아일랜드 (전체 보기)<small>채널 26섬 한눈에 보기</small></a>
           <button type="button" id="moreWelcome">🐾 처음 안내 보기<small>환영 화면과 첫 심부름을 다시</small></button>
         </div>
         <p class="mfoot">필요한 것만 모아 두었어요 · 섬 화면은 비워 둡니다</p>
@@ -1395,7 +1395,7 @@ function fail(msg, sub, retry) {
     acts.appendChild(b);
   }
   const a = document.createElement('a');
-  a.href = '../universe/'; a.textContent = '섬 지도로 ↗';
+  a.href = '../universe/'; a.textContent = '아일랜드 (전체 보기) ↗';
   acts.appendChild(a);
   $('#veilBox').appendChild(acts);
 }
@@ -9466,7 +9466,7 @@ async function start(THREE) {
 
   /* 우체통을 누르면 편지·구독 안내만 조용히 알린다 */
   function tapMailbox() {
-    showToast('📮 우체통 — 새 소식 편지가 쌓여 있어요. 야외극장의 「구독」과 섬 지도에서 새 소식을 받아 보세요.');
+    showToast('📮 우체통 — 새 소식 편지가 쌓여 있어요. 야외극장의 「구독」과 아일랜드(전체 보기)에서 새 소식을 받아 보세요.');
     hideHint();
     updateGuideBanner();
   }
