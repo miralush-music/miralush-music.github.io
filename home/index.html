@@ -368,6 +368,7 @@ footer .mail{color:var(--ink)}
       <li><a href="#playlist">플레이리스트</a></li>
       <li><a href="../universe/">섬 지도</a></li>
       <li><a href="../space/">별자리</a></li>
+      <li class="nav-game"><a href="../game/">게임</a></li>
       <li><a href="#channels">채널</a></li>
     </ul>
   </div>
@@ -1144,6 +1145,14 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 #channels .link.big .txt strong{font-size:17px}
 #channels .link.big .txt span{font-size:13px}
 #channels .link:not(.big){opacity:.92}
+/* 12/12 형님 "위 메뉴에도 게임 칸" — 폰에선 메뉴가 숨으니 게임 하나만 작게 보이게 */
+@media(max-width:620px){
+  nav ul{display:flex!important;gap:0;margin-left:auto}
+  nav ul li{display:none}
+  nav ul li.nav-game{display:block}
+  nav ul li.nav-game a{display:block;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-weight:700}
+  nav ul li.nav-game a::before{content:"🎮 "}
+}
 </style>
 </body>
 </html>
