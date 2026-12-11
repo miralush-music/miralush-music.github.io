@@ -156,7 +156,7 @@ async function connect(code) {
     $('#net').textContent = '시험 모드(같은 브라우저)';
     return;
   }
-  const mod = await import('https://esm.run/trystero');
+  const mod = await import('https://esm.run/trystero@0.22.0');
   selfId = mod.selfId;
   const room = mod.joinRoom({ appId: APP, password: 'ml-' + code }, code);
   const [sendAct, getAct] = room.makeAction('m');
