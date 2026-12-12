@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "NmdndS0d3ts",
+      "title": "🎁 그냥 틀어놓기만 해도, 선물 포장하는 밤마저 설레는 음악 | A Little Christmas Magic | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=NmdndS0d3ts",
+      "published": "2026-12-12T22:00:31+00:00",
+      "thumb": "https://i.ytimg.com/vi/NmdndS0d3ts/hq720.jpg"
+    },
+    {
       "id": "eNZl0mNUmvg",
       "title": "🍠 그냥 틀어놓기만 해도, 군고구마 골목마저 달콤해지는 음악 | Sweet Winter Nights | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=eNZl0mNUmvg",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=Xk94cMV-vFg",
       "published": "2026-12-10T22:00:11+00:00",
       "thumb": "https://i.ytimg.com/vi/Xk94cMV-vFg/hq720.jpg"
-    },
-    {
-      "id": "EO0ArUM_nA0",
-      "title": "🥐 그냥 틀어놓기만 해도, 눈 오는 밤길마저 고소해지는 음악 | Warm Music for Snowy Nights | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=EO0ArUM_nA0",
-      "published": "2026-12-09T22:00:42+00:00",
-      "thumb": "https://i.ytimg.com/vi/EO0ArUM_nA0/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/65G-u28QsiE/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-12T10:49:11Z"
+  "updatedAt": "2026-12-12T22:36:40Z"
 }
