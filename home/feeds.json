@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "59-dAnJwHp4",
+      "title": "📖 그냥 틀어놓기만 해도, 벽난로 옆 독서마저 포근해지는 음악 | By the Firelight | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=59-dAnJwHp4",
+      "published": "2026-12-13T22:00:36+00:00",
+      "thumb": "https://i.ytimg.com/vi/59-dAnJwHp4/hq720.jpg"
+    },
+    {
       "id": "NmdndS0d3ts",
       "title": "🎁 그냥 틀어놓기만 해도, 선물 포장하는 밤마저 설레는 음악 | A Little Christmas Magic | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=NmdndS0d3ts",
@@ -13,13 +20,6 @@
       "url": "https://www.youtube.com/watch?v=eNZl0mNUmvg",
       "published": "2026-12-11T22:00:11+00:00",
       "thumb": "https://i.ytimg.com/vi/eNZl0mNUmvg/hq720.jpg"
-    },
-    {
-      "id": "Xk94cMV-vFg",
-      "title": "🚂 그냥 틀어놓기만 해도, 눈 덮인 기찻길마저 따스해지는 음악 | A Warm Ride Home | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=Xk94cMV-vFg",
-      "published": "2026-12-10T22:00:11+00:00",
-      "thumb": "https://i.ytimg.com/vi/Xk94cMV-vFg/hq720.jpg"
     }
   ],
   "shorts": [
@@ -45,5 +45,5 @@
       "thumb": "https://i.ytimg.com/vi/ZcbnljJqTWE/hq720.jpg"
     }
   ],
-  "updatedAt": "2026-12-13T10:36:38Z"
+  "updatedAt": "2026-12-13T23:04:38Z"
 }
