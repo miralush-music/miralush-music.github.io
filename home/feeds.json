@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "LUogAK34zHw",
+      "title": "⛸️ 그냥 틀어놓기만 해도, 얼어붙은 연못마저 따스해지는 음악 | When Winter Softens | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=LUogAK34zHw",
+      "published": "2026-12-14T22:00:40+00:00",
+      "thumb": "https://i.ytimg.com/vi/LUogAK34zHw/hq720.jpg"
+    },
+    {
       "id": "59-dAnJwHp4",
       "title": "📖 그냥 틀어놓기만 해도, 벽난로 옆 독서마저 포근해지는 음악 | By the Firelight | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=59-dAnJwHp4",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=NmdndS0d3ts",
       "published": "2026-12-12T22:00:31+00:00",
       "thumb": "https://i.ytimg.com/vi/NmdndS0d3ts/hq720.jpg"
-    },
-    {
-      "id": "eNZl0mNUmvg",
-      "title": "🍠 그냥 틀어놓기만 해도, 군고구마 골목마저 달콤해지는 음악 | Sweet Winter Nights | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=eNZl0mNUmvg",
-      "published": "2026-12-11T22:00:11+00:00",
-      "thumb": "https://i.ytimg.com/vi/eNZl0mNUmvg/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "w9Cy81o_2eQ",
+      "title": "마음 쓰느라 바빴던 밤에 건네는 30초 위로 🎁 | Rest Your Heart | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/w9Cy81o_2eQ",
+      "published": "2026-12-14T10:00:38+00:00",
+      "thumb": "https://i.ytimg.com/vi/w9Cy81o_2eQ/oar2.jpg"
+    },
     {
       "id": "_qP1SGIPReo",
       "title": "선물 싸는 저녁이 설레는 노래 | Wrapped in Wonder | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/4h_0Xj1ThEU",
       "published": "2026-12-13T10:00:07+00:00",
       "thumb": "https://i.ytimg.com/vi/4h_0Xj1ThEU/oar2.jpg"
-    },
-    {
-      "id": "dI0Brn163PY",
-      "title": "추운 밤 주머니가 따뜻해지는 노래 | A Little Winter Warmth | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/dI0Brn163PY",
-      "published": "2026-12-13T03:00:12+00:00",
-      "thumb": "https://i.ytimg.com/vi/dI0Brn163PY/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-14T09:10:24Z"
+  "updatedAt": "2026-12-14T23:07:46Z"
 }
