@@ -7,8 +7,7 @@
 ## 듣는 곳
 - [미라러쉬 홈](https://miralush-music.github.io/home/): 첫 화면에서 '음악 듣기'를 누르면 바로 재생됩니다.
 - [유튜브 Mira Lush](https://www.youtube.com/@MiraLush): 플레이리스트와 쇼츠
-- [미라러쉬 섬](https://miralush-music.github.io/island-rooms/): 걸으며 음악을 듣는 작은 섬
-- [미라러쉬 별자리](https://miralush-music.github.io/space/): 채널들이 별자리로 모여 있는 우주
+- 홈의 '더 보기'에서 걸으며 음악을 듣는 미라러쉬 섬과, 채널들이 별자리로 모여 있는 우주로 갈 수 있어요.
 
 ## 함께하는 곳
 - [네이버 카페 · 미라러쉬와 시월의 가을](https://cafe.naver.com/miralush)
