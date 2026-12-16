@@ -4,13 +4,23 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WK8BQMPWL4"></script>
 <script>
+  /* 12/16 팀·로봇 방문은 세지 않음: 주소 끝 ?team=1 로 한 번 열면 그 브라우저는 그 뒤로 안 셈(?team=0 이면 다시 셈). 자동 브라우저도 안 셈 — 구글 공식 끄기 표시 ga-disable */
+  (function () {
+    try {
+      var q = location.search;
+      if (/[?&]team=1/.test(q)) localStorage.setItem('ml_team', '1');
+      if (/[?&]team=0/.test(q)) localStorage.removeItem('ml_team');
+      var bot = navigator.webdriver || /Headless|bot|crawler|spider|Lighthouse/i.test(navigator.userAgent);
+      if (bot || localStorage.getItem('ml_team') === '1') window['ga-disable-G-WK8BQMPWL4'] = true;
+    } catch (e) {}
+  })();
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-WK8BQMPWL4');
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mira Lush · 미라러쉬 — 그냥 틀어 놓기만 해도 좋은 음악</title>
 <meta name="description" content="미라러쉬의 음악과 이야기. 유튜브 플레이리스트, 감정 일기, 그리고 모든 채널을 한곳에서.">
 <meta property="og:title" content="Mira Lush · 미라러쉬">
@@ -354,6 +364,30 @@ footer .mail{color:var(--ink)}
   .head{gap:10px}
   .head p{font-size:12px}
 }
+/* 12/16 형님 02:09 — 입구: 첫 화면은 소녀 그림 + '음악 듣기' 하나, 나머지는 '더 보기' 뒤 / 폰 확대·옆 밀림·혼자 움직임 막기 */
+html{scroll-behavior:auto!important;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{overflow-x:clip}
+img,iframe,video{max-width:100%}
+input,select,textarea{font-size:16px!important}
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+@media(hover:none){a:hover,button:hover,.card:hover,.btn:hover,.link:hover,.mood:hover,.act-go:hover,.enter-isle:hover,.enter-card:hover,.card:hover .thumb img{transform:none!important}}
+#welcome,#hello,#showWelcome{display:none!important}
+body:not(.more) > :not(nav):not(.entry):not(script):not(style){display:none!important}
+body:not(.more) nav .universe-link,body:not(.more) nav ul{display:none!important}
+.entry{position:relative;min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden;text-align:center}
+.entry .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:0}
+.entry::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,14,18,0) 38%,rgba(16,14,18,.55) 70%,rgba(16,14,18,.92) 100%)}
+.entry > *:not(.pic){position:relative;z-index:2}
+.entry .say{margin:0 0 16px;font-family:"Nanum Myeongjo",Georgia,serif;font-size:22px;line-height:1.4;color:#fff6ea;text-shadow:0 2px 12px rgba(0,0,0,.55);word-break:keep-all}
+.entry .listen{display:block;width:min(340px,100%);border:0;border-radius:999px;padding:18px 20px;font:inherit;font-size:19px;font-weight:800;
+  color:#3a2210;background:linear-gradient(100deg,#f3bd7c,#e3894d);box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer}
+.entry .listen.playing{background:#f4ece4}
+.entry .eplayer{width:min(420px,100%);aspect-ratio:16/9;margin:14px 0 0;border-radius:14px;overflow:hidden;background:#000}
+.entry .eplayer iframe{width:100%;height:100%;border:0;display:block}
+.entry .more-btn{margin-top:14px;border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:#f4ece4;padding:12px 18px;
+  text-decoration:underline;text-underline-offset:5px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+body.more .entry .more-btn{display:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -373,6 +407,14 @@ footer .mail{color:var(--ink)}
     </ul>
   </div>
 </nav>
+
+<section class="entry" id="entry" aria-label="미라러쉬 입구">
+  <img class="pic" src="assets/entry_girl.jpg?v=1216b" alt="햇살 아래 풀밭에 앉아 웃는 미라러쉬 소녀">
+  <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
+  <button class="listen" type="button" id="entryPlay" aria-pressed="false">🎧 음악 듣기</button>
+  <div class="eplayer" id="entryPlayer" hidden></div>
+  <button class="more-btn" type="button" id="entryMore">더 보기 ↓</button>
+</section>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -1166,5 +1208,29 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
   nav ul li.nav-game a::before{content:"🎮 "}
 }
 </style>
+<script>
+/* 12/16 입구: '음악 듣기' = 그 자리에서 인기 플레이리스트 재생(홈에 이미 걸린 4개), '더 보기' = 나머지 펼치기. 혼자 스크롤·움직임 없음 */
+(function () {
+  var btn = document.getElementById('entryPlay'), box = document.getElementById('entryPlayer'), more = document.getElementById('entryMore');
+  if (!btn || !box) return;
+  var LIST = ['Gz2LRSH2Nt4', 'LBoxgXOE1q4', 'PBrPG1ZKKCM', '0dwwnyLvkK0'];
+  var d = new Date(), pick = LIST[(d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % LIST.length];
+  var on = false;
+  btn.addEventListener('click', function () {
+    if (on) { box.innerHTML = ''; box.hidden = true; on = false; btn.classList.remove('playing'); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '🎧 음악 듣기'; return; }
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + pick + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="미라러쉬 음악" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    box.hidden = false; on = true; btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '⏹ 음악 끄기';
+    if (typeof gtag === 'function') { try { gtag('event', 'home_play', { v: pick, from: 'entry' }); } catch (x) {} }
+  });
+  function openMore() { document.body.classList.add('more'); }
+  if (more) more.addEventListener('click', function () {
+    openMore();
+    var t = document.getElementById('top'), n = document.querySelector('nav');   /* 손님이 누른 뒤 한 번만, 미끄러짐 없이 */
+    if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - (n ? n.offsetHeight : 0)));
+    if (typeof gtag === 'function') { try { gtag('event', 'home_more'); } catch (x) {} }
+  });
+  if (location.hash && location.hash !== '#top' && location.hash !== '#entry') openMore();   /* #playlist 같은 바로가기 주소는 바로 펼침 */
+})();
+</script>
 </body>
 </html>
