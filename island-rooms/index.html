@@ -18304,7 +18304,7 @@ async function start(THREE) {
     debug() {
       const rooms = {};
       for (const k in roomObjs) rooms[k] = roomObjs[k].group.position.toArray();
-      return { cam: camera.position.toArray(), look: [player.pos.x, player.pos.z], rooms, fov: camera.fov, aspect: camera.aspect };
+      return { cam: camera.position.toArray(), look: [player.pos.x, player.pos.z], rooms, fov: camera.fov, aspect: camera.aspect, room: player.room || null, fp: !!player.firstPerson };   /* 12/16 별자리 문이 방 안·1인칭에서 숨으려고 room·fp 더함 */
     }
   };
 }
@@ -18369,5 +18369,6 @@ body.entry-open #musicSwitch,body.entry-open #giftBox,body.entry-open #nextHint,
   document.addEventListener('pointerup', function () { drag = null; });
 })();
 </script>
+<script src="sky-gate.js?v=1216" defer></script><!-- 12/16 섬 하늘 별자리 문 -->
 </body>
 </html>
