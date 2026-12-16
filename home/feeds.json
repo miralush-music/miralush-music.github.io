@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "61VKYyxf6YQ",
+      "title": "🍲 그냥 틀어놓기만 해도, 수프 끓는 부엌마저 따스해지는 음악 | A Little Winter Warmth | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=61VKYyxf6YQ",
+      "published": "2026-12-16T22:00:42+00:00",
+      "thumb": "https://i.ytimg.com/vi/61VKYyxf6YQ/hq720.jpg"
+    },
+    {
       "id": "wxbaYhyhZTY",
       "title": "🎄 그냥 틀어놓기만 해도, 트리 꾸미는 저녁마저 반짝이는 음악 | When the Tree Glows | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=wxbaYhyhZTY",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=LUogAK34zHw",
       "published": "2026-12-14T22:00:40+00:00",
       "thumb": "https://i.ytimg.com/vi/LUogAK34zHw/hq720.jpg"
-    },
-    {
-      "id": "59-dAnJwHp4",
-      "title": "📖 그냥 틀어놓기만 해도, 벽난로 옆 독서마저 포근해지는 음악 | By the Firelight | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=59-dAnJwHp4",
-      "published": "2026-12-13T22:00:36+00:00",
-      "thumb": "https://i.ytimg.com/vi/59-dAnJwHp4/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "foEJ4Q02IMM",
+      "title": "넘어진 날에 건네는 30초 위로 ⛸️ | Take Your Time | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/foEJ4Q02IMM",
+      "published": "2026-12-16T10:00:31+00:00",
+      "thumb": "https://i.ytimg.com/vi/foEJ4Q02IMM/oar2.jpg"
+    },
     {
       "id": "p5XlXL5TTxE",
       "title": "얼어붙은 연못이 따뜻해지는 노래 | A Little Thaw | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/m1FBy6EZE4M",
       "published": "2026-12-15T10:00:03+00:00",
       "thumb": "https://i.ytimg.com/vi/m1FBy6EZE4M/oar2.jpg"
-    },
-    {
-      "id": "osmoHzRiRM8",
-      "title": "혼자 읽는 밤이 포근해지는 노래 | Between the Quiet Pages | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/osmoHzRiRM8",
-      "published": "2026-12-15T03:00:15+00:00",
-      "thumb": "https://i.ytimg.com/vi/osmoHzRiRM8/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-16T09:10:24Z"
+  "updatedAt": "2026-12-16T23:06:50Z"
 }
