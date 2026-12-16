@@ -12,15 +12,15 @@
     var a = ML.show('<div class="m-pg"><div class="m-sky" style="background-image:url(' + ML.url('m/img/sky.jpg') + ')">' +
       '<p class="m-k">MIRA LUSH  CONSTELLATION</p>' +
       '<div class="m-panel"><p class="t">오늘의 한 줄 · 위로 별자리</p><q>' + ML.esc(line) + '</q>' +
-      '<button type="button" class="m-go" id="mSkyPlay">🎧 이 기분 노래 듣기</button><div id="mSkyBox"></div>' +
+      '<button type="button" class="m-go" id="mSkyPlay">이 기분 노래 듣기</button><div id="mSkyBox"></div>' +
       '<a class="m-back" href="' + back + '">← 섬으로 돌아가기</a><br>' +
       '<button type="button" class="m-small" id="mSkyAll">별자리 지도 전체 보기</button></div></div></div>');
     var on = false;
     a.querySelector('#mSkyPlay').onclick = function () {
       var bx = document.getElementById('mSkyBox');
-      if (on) { bx.innerHTML = ''; on = false; this.textContent = '🎧 이 기분 노래 듣기'; return; }
+      if (on) { bx.innerHTML = ''; on = false; this.textContent = '이 기분 노래 듣기'; return; }
       bx.innerHTML = '<div class="m-play"><iframe src="https://www.youtube.com/embed/' + song + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="오늘의 별자리 노래" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
-      on = true; this.textContent = '⏹ 노래 끄기';
+      on = true; this.textContent = '노래 끄기';
       ML.ev('m_play', { ch: 'sky' });
     };
     a.querySelector('#mSkyAll').onclick = function () { closed = true; ML.hide(); ML.ev('m_sky_all'); };

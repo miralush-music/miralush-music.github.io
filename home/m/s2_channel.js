@@ -36,7 +36,7 @@
     if (ch) {
       var isle = document.createElement('a'); isle.className = 'm-isle';
       isle.href = '../island-rooms/?island=' + encodeURIComponent(key);
-      isle.textContent = '🏝️ ' + ch.name + ' 섬 안으로 들어가기';
+      isle.textContent = ch.name + ' 섬 안으로 들어가기';
       en.appendChild(isle);
     }
     document.title = (ch ? ch.name : sea.name) + ' · Mira Lush 미라러쉬';
@@ -51,9 +51,9 @@
       e.preventDefault(); e.stopPropagation();
       var p = document.getElementById('entryPlayer');
       if (!song) { if (yt) window.open(yt, '_blank', 'noopener'); return; }
-      if (on) { p.innerHTML = ''; p.hidden = true; on = false; b.classList.remove('playing'); b.textContent = '🎧 음악 듣기'; return; }
+      if (on) { p.innerHTML = ''; p.hidden = true; on = false; b.classList.remove('playing'); b.textContent = '음악 듣기'; return; }
       p.innerHTML = '<iframe src="https://www.youtube.com/embed/' + song + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="' + ML.esc(ch ? ch.name : sea.name) + ' 음악" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      p.hidden = false; on = true; b.classList.add('playing'); b.textContent = '⏹ 음악 끄기';
+      p.hidden = false; on = true; b.classList.add('playing'); b.textContent = '음악 끄기';
       ML.ev('m_play', { ch: key });
     }, true);
     ML.ev('m_channel', { ch: key });

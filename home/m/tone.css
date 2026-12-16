@@ -1,0 +1,9 @@
+/* 단추 색 정리 — 12/17 형님 02:27·02:28, 9번 (PC·폰 같이)
+   밝은 바탕 위 단추 = 차분한 진한 주황 + 흰 글씨 / 어두운 바탕 위 단추 = 밝은 주황 + 진한 글씨.
+   색은 바탕 하나 + 주황 하나만, 그라데이션 없음. 글·자리는 그대로, 색만. */
+:root{--tone-dk:#C2703A;--tone-lt:#EAB27E;--tone-ink:#2B1A0E}
+.act-go,.hero .btn.primary,.btn.primary,.wel .wgo{background:var(--tone-dk)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(110,55,20,.16)!important}
+.entry .listen{background:var(--tone-lt)!important;color:var(--tone-ink)!important;box-shadow:0 10px 26px rgba(0,0,0,.3)!important}
+.entry .listen.playing{background:#f4ece4!important;color:var(--tone-ink)!important}
+/* '그냥 틀어 놓기만 해도'는 첫 화면 한 번만 — 더 보기 아래 같은 큰 제목은 화면에서만 숨김(읽기 도구는 그대로 읽음) */
+.hero h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -34,7 +34,7 @@
     '#skyAsk .ph-k{display:block;margin:0 0 10px;font:500 10.5px/1 "Pretendard","Noto Sans KR",sans-serif;color:#f2a35c}' +
     '#skyAsk b{font:400 19px/1.4 "Nanum Myeongjo","Noto Serif KR",serif;margin:0 0 18px}' +
     '#skyAsk .btns{display:flex;gap:10px}#skyAsk .btns button{flex:1 1 0;min-height:44px;border-radius:999px;font:600 15px/1 "Pretendard","Noto Sans KR",sans-serif}' +
-    '#skyAsk .go{color:#fff;background:linear-gradient(100deg,#f2a35c,#e2843f)}#skyAsk .stay{margin-top:0;background:rgba(255,255,255,.06);border:1px solid rgba(226,232,248,.35)}}';
+    '#skyAsk .go{color:#2B1A0E;background:#EAB27E}#skyAsk .stay{margin-top:0;background:rgba(255,255,255,.06);border:1px solid rgba(226,232,248,.35)}}';
   document.head.appendChild(css);
 
   /* 별자리 모양: 점 6개를 잇는 작은 국자 모양 (코드로 그림, 그림 파일 없음) */
