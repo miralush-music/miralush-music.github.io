@@ -1,0 +1,30 @@
+/* 누를 수 있는 것 '손 대면 반응' — 12/17 형님 02:22·02:23·02:25, 9번
+   PC: 마우스 올리면 살짝 커짐 + 주황 빛 + 손가락 커서, 가까이(80px) 오면 미리 조금(react.js 가 --nr 값을 줌), 누르면 살짝 눌림.
+   폰: 손 대는 순간 커짐 + 빛 + 누른 자리에서 동그란 빛 퍼짐. 진동 없음.
+   '음악 듣기' 하나만 3.6초마다 숨 쉬듯. '움직임 줄이기' 설정이면 움직임은 끄고 빛만. 글·모양·자리는 그대로. */
+.r-t{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  --nr:0;--mx:0px;--my:0px}
+.r-t.r-near{transform:translate(var(--mx),var(--my)) scale(calc(1 + var(--nr) * .03));
+  box-shadow:0 0 0 calc(var(--nr) * 1.5px) rgba(242,163,92,calc(var(--nr) * .55)),0 6px calc(var(--nr) * 22px) rgba(226,132,63,calc(var(--nr) * .3))}
+@media (hover:hover){
+  body .r-t:hover{transform:translate(var(--mx),var(--my)) scale(1.05);
+    box-shadow:0 0 0 2px rgba(242,163,92,.6),0 10px 26px rgba(226,132,63,.32)}
+  body .r-t.r-card:hover{transform:translate(var(--mx),var(--my)) translateY(-4px) scale(1.03)}
+  a.r-txt:hover{color:#e2843f!important;text-shadow:0 0 12px rgba(242,163,92,.55)}
+}
+body .r-t:active{transform:scale(.97)!important;transition-duration:.08s}
+body .r-press.r-press{transform:scale(1.05)!important;box-shadow:0 0 0 2px rgba(242,163,92,.65),0 0 24px rgba(242,163,92,.45)!important}
+body .r-card.r-press.r-press{transform:translateY(-3px) scale(1.03)!important}
+.r-ring{position:fixed;z-index:200;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,160,.75),rgba(242,163,92,.35) 55%,rgba(242,163,92,0) 72%);
+  animation:rRing .55s ease-out forwards}
+@keyframes rRing{from{transform:scale(1);opacity:1}to{transform:scale(7);opacity:0}}
+/* 제일 중요한 단추 하나만 숨 쉬듯 (누르고 있거나 재생 중이면 멈춤) */
+#entryPlay:not(.playing){animation:rBreath 3.6s ease-in-out infinite}
+#entryPlay:hover,#entryPlay.r-press{animation:none}
+@keyframes rBreath{0%,70%,100%{transform:scale(1)}35%{transform:scale(1.035);box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 22px rgba(242,163,92,.45)}}
+@media (prefers-reduced-motion:reduce){
+  .r-t,.r-t.r-near,body .r-t:hover,body .r-press.r-press,body .r-t:active{transform:none!important}
+  #entryPlay:not(.playing){animation:none}
+  .r-ring{display:none}
+}

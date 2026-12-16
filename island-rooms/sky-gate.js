@@ -24,7 +24,17 @@
     'background:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 78% 12%,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 88% 44%,#ffe9c4 60%,transparent),radial-gradient(1.2px 1.2px at 30% 72%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 62% 86%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 6% 58%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 46% 34%,#fff 60%,transparent),linear-gradient(180deg,#060a1c 0%,#0e1a3a 60%,#1c3159 100%)}' +
     '#skyRise.on{transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .5s ease;transform:none;opacity:1}' +
     'body.sky-rising canvas{transition:transform .8s cubic-bezier(.3,.7,.2,1);transform:translateY(40%)}' +
-    '@media(prefers-reduced-motion:reduce){#skyRise.on{transition:none}body.sky-rising canvas{transition:none;transform:none}}';
+    '@media(prefers-reduced-motion:reduce){#skyRise.on{transition:none}body.sky-rising canvas{transition:none;transform:none}}' +
+    /* 12/17 형님 02:11 — 폰만 피클 시안 7 '섬 안 별자리' 모양(작은 창). PC는 위 모양 그대로 */
+    '#skyAsk .ph,#skyAsk .ph-k,#skyAsk .ph-top{display:none}' +
+    '@media(max-width:700px){#skyAsk .pc,#skyAsk .ico,#skyAsk p.say{display:none}#skyAsk .ph{display:inline}' +
+    '#skyAsk{background:linear-gradient(180deg,rgba(6,10,24,.72),rgba(6,10,24,.25) 55%,rgba(6,10,24,.1))}' +
+    '#skyAsk .ph-top{display:block;position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 22px);margin:0;text-align:center;font:400 12px/1 "Nanum Myeongjo","Noto Serif KR",serif;letter-spacing:.24em;color:#e6e9f2}' +
+    '#skyAsk .card{width:min(300px,100%);padding:20px 16px 18px;border-radius:14px;background:rgba(30,40,64,.72);border:1px solid rgba(226,232,248,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+    '#skyAsk .ph-k{display:block;margin:0 0 10px;font:500 10.5px/1 "Pretendard","Noto Sans KR",sans-serif;color:#f2a35c}' +
+    '#skyAsk b{font:400 19px/1.4 "Nanum Myeongjo","Noto Serif KR",serif;margin:0 0 18px}' +
+    '#skyAsk .btns{display:flex;gap:10px}#skyAsk .btns button{flex:1 1 0;min-height:44px;border-radius:999px;font:600 15px/1 "Pretendard","Noto Sans KR",sans-serif}' +
+    '#skyAsk .go{color:#fff;background:linear-gradient(100deg,#f2a35c,#e2843f)}#skyAsk .stay{margin-top:0;background:rgba(255,255,255,.06);border:1px solid rgba(226,232,248,.35)}}';
   document.head.appendChild(css);
 
   /* 별자리 모양: 점 6개를 잇는 작은 국자 모양 (코드로 그림, 그림 파일 없음) */
@@ -41,8 +51,9 @@
 
   var ask = document.createElement('div');
   ask.id = 'skyAsk'; ask.setAttribute('role', 'dialog'); ask.setAttribute('aria-modal', 'true'); ask.setAttribute('aria-labelledby', 'skyAskT');
-  ask.innerHTML = '<div class="card"><div style="font-size:30px">🌌</div><b id="skyAskT">별자리로 떠날까요?</b><p>하늘로 올라가 우주 별자리에서<br>조용히 음악을 들어요.</p>' +
-    '<button type="button" class="go" id="skyGo">떠나기</button><button type="button" class="stay" id="skyStay">섬에 머물기</button></div>';
+  ask.innerHTML = '<p class="ph-top">MIRA LUSH  CONSTELLATION</p><div class="card"><div class="ico" style="font-size:30px">🌌</div><span class="ph-k">오늘의 별자리</span>' +
+    '<b id="skyAskT"><span class="pc">별자리로 떠날까요?</span><span class="ph">이 별자리로 떠날까요?</span></b><p class="say">하늘로 올라가 우주 별자리에서<br>조용히 음악을 들어요.</p>' +
+    '<div class="btns"><button type="button" class="go" id="skyGo"><span class="pc">떠나기</span><span class="ph">떠날까요</span></button><button type="button" class="stay" id="skyStay"><span class="pc">섬에 머물기</span><span class="ph">머물기</span></button></div></div>';
   document.body.appendChild(ask);
   var rise = document.createElement('div'); rise.id = 'skyRise'; document.body.appendChild(rise);
 

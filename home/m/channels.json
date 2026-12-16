@@ -1,0 +1,290 @@
+{
+ "_설명": "폰 화면(피클 7장 시안) 데이터 한 곳. 채널 추가·이름·링크·그림은 여기만 고침. 채널 이름·유튜브·노래는 assets/channels-map.js 에서 옮겨 옴(12/17).",
+ "seas": [
+  {
+   "id": "joseon",
+   "name": "조선 바다",
+   "en": "JOSEON SEA",
+   "chip": "조선 · 옛 감성",
+   "img": "m/img/sea_joseon.jpg",
+   "title": "간판 같은 하루,\n흐릿한 우리 가락",
+   "sub": "기와 밑 등롱과 옛 가락을 모아 둔 바다",
+   "chs": [
+    "joseon-kpop",
+    "joseon-ost",
+    "joseon-kgayo",
+    "joseon-trot",
+    "joseon-medley",
+    "joseon-reggae",
+    "joseon-folk"
+   ]
+  },
+  {
+   "id": "jazz",
+   "name": "재즈 바다",
+   "en": "JAZZ SEA",
+   "chip": "재즈 · 밤의 라운지",
+   "img": "m/img/sea_jazz.jpg",
+   "title": "불 켜진 창가,\n느린 재즈 한 잔",
+   "sub": "붉은 네온과 빗소리 피아노를 모아 둔 바다",
+   "chs": [
+    "redjazz",
+    "paris",
+    "puddle",
+    "redtango"
+   ]
+  },
+  {
+   "id": "dawn",
+   "name": "새벽 · 일본 바다",
+   "en": "DAWN SEA",
+   "chip": "새벽 · 일본 감성",
+   "img": "m/img/sea_dawn.jpg",
+   "title": "새벽 골목,\n불 꺼지기 전의 노래",
+   "sub": "도쿄의 밤과 오래된 레코드를 모아 둔 바다",
+   "chs": [
+    "yoake",
+    "kissa",
+    "sideb",
+    "summerdrive"
+   ]
+  },
+  {
+   "id": "rest",
+   "name": "쉼 바다",
+   "en": "REST SEA",
+   "chip": "쉼 · 포근한 오후",
+   "img": "m/img/sea_rest.jpg",
+   "title": "창가 의자에서\n잠깐 쉬어 가요",
+   "sub": "골목 겨울밤과 조용한 오후를 모아 둔 바다",
+   "chs": [
+    "golmokhouse",
+    "soomiya",
+    "swimteo"
+   ]
+  },
+  {
+   "id": "shorts",
+   "name": "쇼츠 바다",
+   "en": "SHORTS SEA",
+   "chip": "쇼츠 · 짧게 한 편",
+   "img": "m/img/sea_shorts.jpg",
+   "title": "짧게 보고\n가볍게 웃는 곳",
+   "sub": "심리 게임·음식 이야기·오늘의 소식을 모아 둔 바다",
+   "chs": [
+    "goreumyeon",
+    "algomeok",
+    "segye",
+    "waenani",
+    "yeonye",
+    "thisweek",
+    "joseon-drama"
+   ]
+  }
+ ],
+ "mapSpots": {
+  "_뜻": "섬 지도 그림(m/img/map.jpg) 위 누르는 자리 = 가운데 x%, y%",
+  "jazz": [
+   74,
+   33
+  ],
+  "joseon": [
+   27,
+   42
+  ],
+  "dawn": [
+   71,
+   55
+  ],
+  "rest": [
+   24,
+   68
+  ],
+  "shorts": [
+   72,
+   82
+  ]
+ },
+ "cards": {
+  "_뜻": "바다 화면 카드: 그림·작은 글·(보이는 이름)",
+  "redjazz": {
+   "name": "Red Jazz Corner",
+   "img": "m/img/card_redjazz.jpg",
+   "sub": "붉은 네온의 재즈 클럽"
+  },
+  "paris": {
+   "img": "m/img/card_paris.jpg",
+   "sub": "파리 카페의 오후"
+  },
+  "puddle": {
+   "img": "m/img/card_puddle.jpg",
+   "sub": "비 오는 피아노 방"
+  },
+  "redtango": {
+   "img": "m/img/card_redtango.jpg",
+   "sub": "탱고가 흐르는 홀"
+  }
+ },
+ "channels": {
+  "miralush": {
+   "name": "Mira Lush",
+   "youtube": "https://www.youtube.com/@MiraLush",
+   "song": "XhArM_AqoZQ"
+  },
+  "golmokhouse": {
+   "name": "golmokhouse",
+   "youtube": "https://www.youtube.com/@golmokhouse",
+   "song": "xdE-qbtAgl8"
+  },
+  "soomiya": {
+   "name": "Soomiya Room",
+   "youtube": "https://www.youtube.com/@soomiyaroom",
+   "song": "-aFlPejheGM"
+  },
+  "yoake": {
+   "name": "Yoake Radio FM",
+   "youtube": "https://www.youtube.com/@YoakeRadioFM",
+   "song": "HIcs4zTqitQ"
+  },
+  "paris": {
+   "name": "Afternoon Paris Jazz",
+   "youtube": "https://www.youtube.com/@AfternoonParisJazz",
+   "song": "l8z5RWBgTj4"
+  },
+  "sideb": {
+   "name": "Side B Diary",
+   "youtube": "https://www.youtube.com/@SideBDiary",
+   "song": "htPEDDWiKqs"
+  },
+  "kissa": {
+   "name": "Tokyo Kissa Lofi",
+   "youtube": "https://www.youtube.com/@TokyoKissaLofi",
+   "song": "4BhAI2Rzc3g"
+  },
+  "joseon-ost": {
+   "name": "조선 OST",
+   "youtube": "https://www.youtube.com/@JoseonOST",
+   "song": "D-Mi_amWn7Q"
+  },
+  "goreumyeon": {
+   "name": "고르면 보여요",
+   "youtube": "https://www.youtube.com/@고르면보여요",
+   "song": "Z6oQPz9Fi7g"
+  },
+  "algomeok": {
+   "name": "알고 먹으면 더 맛있다",
+   "youtube": "https://www.youtube.com/@알고먹으면더맛있다",
+   "song": "vPjRfyHIzts"
+  },
+  "redjazz": {
+   "name": "RedJazzCorner",
+   "youtube": "https://www.youtube.com/@RedJazzCorner",
+   "song": "f-ca-e374F4"
+  },
+  "joseon-medley": {
+   "name": "조선 메들리",
+   "youtube": "https://www.youtube.com/@JoseonMedley",
+   "song": "GLmAb73NNVU"
+  },
+  "puddle": {
+   "name": "Puddle Piano Jazz",
+   "youtube": "https://www.youtube.com/@PuddlePianoJazz",
+   "song": "vcS-qGvekqc"
+  },
+  "joseon-trot": {
+   "name": "조선 트롯가요",
+   "youtube": "https://www.youtube.com/@JoseonTrotGayo",
+   "song": "zZZ9YgzEfqg"
+  },
+  "joseon-kgayo": {
+   "name": "조선 K가요",
+   "youtube": "https://www.youtube.com/@JoseonK-Gayo",
+   "song": "OYnWCM4OUA8"
+  },
+  "joseon-kpop": {
+   "name": "조선 K팝",
+   "youtube": "https://www.youtube.com/@JoseonK-Pop",
+   "song": "0aZZbzT4eUA"
+  },
+  "swimteo": {
+   "name": "작은 쉼터",
+   "youtube": "https://www.youtube.com/@jageunswimteo",
+   "song": ""
+  },
+  "summerdrive": {
+   "name": "Summer Drive Radio",
+   "youtube": "https://www.youtube.com/@summerdriveradio",
+   "song": ""
+  },
+  "redtango": {
+   "name": "Red Tango Lounge",
+   "youtube": "https://www.youtube.com/@redtangolounge",
+   "song": ""
+  },
+  "joseon-reggae": {
+   "name": "조선 레게한",
+   "youtube": "https://www.youtube.com/@joseonreggaehan",
+   "song": ""
+  },
+  "joseon-folk": {
+   "name": "조선 포크팝",
+   "youtube": "https://www.youtube.com/@joseonfolkpop",
+   "song": ""
+  },
+  "joseon-drama": {
+   "name": "조선 숏드라마",
+   "youtube": "https://www.youtube.com/@joseonshortdrama",
+   "song": ""
+  },
+  "segye": {
+   "name": "오늘의 세계 한 컷",
+   "youtube": "https://www.youtube.com/@segyehancut",
+   "song": ""
+  },
+  "waenani": {
+   "name": "오늘 왜 난리야",
+   "youtube": "https://www.youtube.com/@oneulwaenanriya",
+   "song": ""
+  },
+  "yeonye": {
+   "name": "오늘의 연예 한 줄",
+   "youtube": "https://www.youtube.com/@yeonyehanjul",
+   "song": ""
+  },
+  "thisweek": {
+   "name": "이번 주 볼 거리",
+   "youtube": "https://www.youtube.com/@ibeonjubolgeori",
+   "song": ""
+  },
+  "ucheguk": {
+   "name": "숲속 우체국",
+   "youtube": "",
+   "song": ""
+  },
+  "siwol": {
+   "name": "시월의 가을",
+   "youtube": "",
+   "song": ""
+  }
+ },
+ "lines": [
+  "오늘은 잘 비운 것만으로도 충분해요.",
+  "천천히 가도 도착은 해요.",
+  "오늘 하루, 여기까지 온 것도 잘한 거예요.",
+  "말하지 않아도 괜찮은 밤이에요.",
+  "따뜻한 것 한 잔, 그걸로 충분해요.",
+  "내일 일은 내일의 내가 해요.",
+  "조용한 노래 하나면 돼요."
+ ],
+ "moodSongs": [
+  "Gz2LRSH2Nt4",
+  "LBoxgXOE1q4",
+  "PBrPG1ZKKCM",
+  "0dwwnyLvkK0"
+ ],
+ "links": {
+  "youtube": "https://www.youtube.com/@MiraLush",
+  "cafe": "https://cafe.daum.net/miralush",
+  "blog": "https://blog.naver.com/miralush_garden"
+ }
+}

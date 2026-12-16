@@ -409,7 +409,7 @@ body.more .entry .more-btn{display:none}
 </nav>
 
 <section class="entry" id="entry" aria-label="미라러쉬 입구">
-  <img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="별이 가득한 밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀">
+  <picture class="pic"><source media="(max-width:700px)" srcset="m/img/entry_mug.jpg?v=1217"><img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀"></picture>
   <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
   <button class="listen" type="button" id="entryPlay" aria-pressed="false">🎧 음악 듣기</button>
   <div class="eplayer" id="entryPlayer" hidden></div>
@@ -1229,8 +1229,18 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
     if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - (n ? n.offsetHeight : 0)));
     if (typeof gtag === 'function') { try { gtag('event', 'home_more'); } catch (x) {} }
   });
-  if (location.hash && location.hash !== '#top' && location.hash !== '#entry') openMore();   /* #playlist 같은 바로가기 주소는 바로 펼침 */
+  if (location.hash && location.hash !== '#top' && location.hash !== '#entry' && !/^#m\//.test(location.hash)) openMore();   /* #playlist 같은 바로가기 주소는 바로 펼침 (#m/… 는 폰 화면) */
 })();
 </script>
+<!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
+<link rel="stylesheet" href="m/common.css?v=1217">
+<script src="m/app.js?v=1217" defer></script>
+<script src="m/s2_channel.js?v=1217" defer></script>
+<script src="m/s3_more.js?v=1217" defer></script>
+<script src="m/s4_map.js?v=1217" defer></script>
+<script src="m/s5_sea.js?v=1217" defer></script>
+<!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
+<link rel="stylesheet" href="m/react.css?v=1217">
+<script src="m/react.js?v=1217" defer></script>
 </body>
 </html>
