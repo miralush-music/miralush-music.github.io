@@ -28,7 +28,7 @@
     /* 12/17 형님 02:11 — 폰만 피클 시안 7 '섬 안 별자리' 모양(작은 창). PC는 위 모양 그대로 */
     '#skyAsk .ph,#skyAsk .ph-k,#skyAsk .ph-top{display:none}' +
     '@media(max-width:700px){#skyAsk .pc,#skyAsk .ico,#skyAsk p.say{display:none}#skyAsk .ph{display:inline}' +
-    '#skyAsk{background:linear-gradient(180deg,rgba(6,10,24,.72),rgba(6,10,24,.25) 55%,rgba(6,10,24,.1))}' +
+    '#skyAsk{background:rgba(7,11,26,.9);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}' +   /* 15번 16:53: 섬 단추 위 글씨 겹침 → 창 뒤를 밤하늘처럼 어둡게 덮음 */
     '#skyAsk .ph-top{display:block;position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 22px);margin:0;text-align:center;font:400 12px/1 "Nanum Myeongjo","Noto Serif KR",serif;letter-spacing:.24em;color:#e6e9f2}' +
     '#skyAsk .card{width:min(300px,100%);padding:20px 16px 18px;border-radius:14px;background:rgba(30,40,64,.72);border:1px solid rgba(226,232,248,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
     '#skyAsk .ph-k{display:block;margin:0 0 10px;font:500 10.5px/1 "Pretendard","Noto Sans KR",sans-serif;color:#f2a35c}' +
