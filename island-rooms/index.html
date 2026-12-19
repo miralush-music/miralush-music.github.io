@@ -10963,7 +10963,7 @@ async function start(THREE) {
   /* 12/20 — 폰 입장 1.5초 연출: 처음엔 섬 전체(줌아웃) → 1.35초 뒤 캐릭터·주변 환경으로 부드럽게 확대 */
   const PHONE_INTRO = { startDist: 38, startPitch: 0.8, holdMs: 1350, zoomMs: 1050 };
   let phoneIntro = null;         /* 진행 중이면 {t0} */
-  let phoneIntroDone = false;    /* 이번 입장에서 연출을 마쳤는지 */
+  let phoneIntroDone = !!reduce; /* 이번 입장에서 연출을 마쳤는지 (모션 줄이기 설정이면 처음부터 끝난 것으로) */
   function startPhoneIntro(force) {
     if (!isPhoneScreen() || reduce) return false;
     if (phoneIntroDone && !force) return false;
@@ -14437,7 +14437,7 @@ async function start(THREE) {
     const w = window.innerWidth, h = window.innerHeight;
     camera.aspect = w / h;
     camera.fov = fovFor(w, h);
-    if (!userZoom) camDist = (isPhoneScreen() && !phoneIntroDone) ? PHONE_INTRO.startDist : baseDist();   /* 12/20 폰 입장 연출 전엔 줌아웃 상태 유지 */
+    if (!userZoom) camDist = (isPhoneScreen() && !phoneIntroDone && !reduce) ? PHONE_INTRO.startDist : baseDist();   /* 12/20 폰 입장 연출 전엔 줌아웃 상태 유지 (모션 줄이기면 바로 기본 시점) */
     if (typeof paintStars === 'function') paintStars();
     const k = (w / h < 0.85) ? 0.8 : 1;   // 세로 화면에서는 간판을 조금 작게
     Object.values(roomObjs).forEach(o => o.sign.scale.set((o.signW || 3.9) * k, (o.signH || 1.21) * k, 1));
