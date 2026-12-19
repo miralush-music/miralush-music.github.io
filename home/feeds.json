@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "GTaBuKeixSA",
+      "title": "🪴 그냥 틀어놓기만 해도, 눈 내린 아침 창가마저 포근해지는 음악 | Snowfall and Soft Light | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=GTaBuKeixSA",
+      "published": "2026-12-19T08:33:39+00:00",
+      "thumb": "https://i.ytimg.com/vi/GTaBuKeixSA/hq720.jpg"
+    },
+    {
       "id": "tbclYbkJlrw",
       "title": "📻 그냥 틀어놓기만 해도, 눈 오는 밤 라디오마저 다정해지는 음악 | Snowfall on the Radio | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=tbclYbkJlrw",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=61VKYyxf6YQ",
       "published": "2026-12-16T22:00:42+00:00",
       "thumb": "https://i.ytimg.com/vi/61VKYyxf6YQ/hq720.jpg"
-    },
-    {
-      "id": "wxbaYhyhZTY",
-      "title": "🎄 그냥 틀어놓기만 해도, 트리 꾸미는 저녁마저 반짝이는 음악 | When the Tree Glows | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=wxbaYhyhZTY",
-      "published": "2026-12-15T22:00:05+00:00",
-      "thumb": "https://i.ytimg.com/vi/wxbaYhyhZTY/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "Np6xEeIvQAI",
+      "title": "눈 오는 밤 라디오마저 다정해지는 노래 | Snowfall and Soft Melodies | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/Np6xEeIvQAI",
+      "published": "2026-12-19T08:41:03+00:00",
+      "thumb": "https://i.ytimg.com/vi/Np6xEeIvQAI/oar2.jpg"
+    },
     {
       "id": "BZ2WB34NDE4",
       "title": "지친 저녁에 건네는 30초 위로 🍲 | Rest Easy Tonight | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/RZ4IsCf8Byg",
       "published": "2026-12-18T03:00:35+00:00",
       "thumb": "https://i.ytimg.com/vi/RZ4IsCf8Byg/oar2.jpg"
-    },
-    {
-      "id": "CM4W1clOlEs",
-      "title": "한 해를 돌아보는 밤에 건네는 30초 위로 🎄 | Rest Your Heart | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/CM4W1clOlEs",
-      "published": "2026-12-17T10:00:20+00:00",
-      "thumb": "https://i.ytimg.com/vi/CM4W1clOlEs/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-18T23:02:55Z"
+  "updatedAt": "2026-12-19T09:02:28Z"
 }
