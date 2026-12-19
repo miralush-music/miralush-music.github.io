@@ -26,7 +26,8 @@
   .m-bar{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:10px;height:52px;padding:0 18px;background:var(--m-cream);border-bottom:1px solid rgba(0,0,0,.08)}
   .m-bar a{display:flex;align-items:baseline;gap:9px;height:100%;padding-top:14px;text-decoration:none;color:var(--m-ink);font:400 21px/1 var(--m-serif)}
   .m-bar small{font:400 11px/1 var(--m-sans);color:#7c6e64}
-  .m-pg{padding:24px 20px calc(30px + env(safe-area-inset-bottom));min-height:calc(100svh - 52px);box-sizing:border-box;display:flex;flex-direction:column}
+  /* 12/20 망고 — 폰 브라우저의 둥근 '맨 위로 ^' 떠 있는 단추(화면 아래 가운데)가 맨 아래 글씨를 가리지 않게 하단 여백을 넉넉히 */
+  .m-pg{padding:24px 20px calc(96px + env(safe-area-inset-bottom));min-height:calc(100svh - 52px);box-sizing:border-box;display:flex;flex-direction:column}
   .m-k{font:600 10.5px/1 var(--m-sans);letter-spacing:.22em;color:var(--m-orange1);margin:0 0 10px}
   .m-k.w{color:#cfd6e6}
   .m-h{margin:0;font:400 30px/1.25 var(--m-serif);color:#fff}
@@ -198,6 +199,7 @@
 
 /* ④ 책 표지(.bk) — 손 대는 동안(.r-hold) 표지가 1.04배로 커지고 금빛 테두리 (커지는 값은 react.css) */
 .m-open-box .bk-row{padding:8px 6px 12px}
+.m-open-box .bk-kind{background:rgba(234,178,126,.16);border:1px solid rgba(234,178,126,.55);color:#f8e3c4;font-weight:600}   /* 12/20 망고 — 표지 위 줄 배지, 어두운 카드에 맞춘 톤 */
 .m-open-box .bk.r-t{cursor:pointer}
 .m-open-box .bk.r-hold.r-hold{transform:scale(1.04)!important}
 .m-open-box .bk.r-hold.r-hold .bk-cover,.m-open-box .bk.r-press.r-press .bk-cover{box-shadow:0 0 0 2px rgba(234,208,138,.9),0 0 22px rgba(234,208,138,.5),0 12px 26px rgba(0,0,0,.4)}

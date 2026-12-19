@@ -73,7 +73,7 @@
   function loadBooks() {
     if (window.MiraBooks) { Array.prototype.forEach.call(document.querySelectorAll('#mApp [data-bookcards]:empty'), window.MiraBooks.paint); return; }
     if (document.getElementById('mBookJs')) return;
-    var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1220'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1220b'; document.body.appendChild(s);
   }
   /* 예전 홈(플레이리스트·쇼츠·채널·게임) 그대로 보기 */
   function openOld(where) {

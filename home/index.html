@@ -409,7 +409,7 @@ body.more .entry .more-btn{display:none}
 </nav>
 
 <section class="entry" id="entry" aria-label="미라러쉬 입구">
-  <picture class="pic"><source media="(max-width:700px)" srcset="m/img/entry_mug.jpg?v=1220"><img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀"></picture>
+  <picture class="pic"><source media="(max-width:700px)" srcset="m/img/entry_mug.jpg?v=1220b"><img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀"></picture>
   <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
   <button class="listen" type="button" id="entryPlay" aria-pressed="false">음악 듣기</button>
   <div class="eplayer" id="entryPlayer" hidden></div>
@@ -981,11 +981,13 @@ body.more .entry .more-btn{display:none}
   function closeMood() {
     if (!sheet) return;
     sheet.classList.remove('on');
+    sheet.removeAttribute('data-mood');
     if (frame) frame.innerHTML = '';   /* 닫으면 소리도 멈춘다 */
   }
   function openMood(key) {
     var m = MOODS[key];
     if (!m || !sheet || !frame) return;
+    sheet.setAttribute('data-mood', key);   /* 12/20 망고 — 고른 기분 색을 창 그라데이션·테두리·제목·단추에 */
     titleEl.textContent = '「' + m.label + '」 — ' + m.title;
     linkEl.href = 'https://www.youtube.com/watch?v=' + m.id;
     frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + m.id +
@@ -1239,16 +1241,63 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
-<link rel="stylesheet" href="m/common.css?v=1220">
-<script src="m/app.js?v=1220" defer></script>
-<script src="m/s2_channel.js?v=1220" defer></script>
-<script src="m/s3_more.js?v=1220" defer></script>
-<script src="m/s4_map.js?v=1220" defer></script>
-<script src="m/s5_sea.js?v=1220" defer></script>
+<link rel="stylesheet" href="m/common.css?v=1220b">
+<script src="m/app.js?v=1220b" defer></script>
+<script src="m/s2_channel.js?v=1220b" defer></script>
+<script src="m/s3_more.js?v=1220b" defer></script>
+<script src="m/s4_map.js?v=1220b" defer></script>
+<script src="m/s5_sea.js?v=1220b" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
-<link rel="stylesheet" href="m/react.css?v=1220">
-<script src="m/react.js?v=1220" defer></script>
+<link rel="stylesheet" href="m/react.css?v=1220b">
+<script src="m/react.js?v=1220b" defer></script>
 <!-- 12/17 형님 02:27·02:28 — 단추 색(밝은 바탕 = 차분한 진한 주황·흰 글씨 / 어두운 바탕 = 밝은 주황·진한 글씨), 반복 제목 숨김 -->
-<link rel="stylesheet" href="m/tone.css?v=1220">
+<link rel="stylesheet" href="m/tone.css?v=1220b">
+
+<style id="moodGlass">
+/* 12/20 망고 — 기분 음악 창(유튜브 플레이어 모달): 하얀 배경 → 어둡고 아늑한 유리질 톤.
+   고른 기분(지친 날 호박빛 · 비 오는 날 블루 · 잠 안 올 때 보라 · 운전 주황 · 일할 때 브라운골드 · 설레는 날 핑크) 색이
+   그라데이션 배경·테두리 빛·제목·유튜브 링크·닫기 단추에 은은하게 반영. 닫기 ×, 유튜브에서 보기, 안내 문구는 밝은 글씨로 또렷하게. */
+#moodSheet{--ms-rgb:242,163,92;--ms-rgb2:224,132,63;--ms-ink:#f7efe4;--ms-soft:rgba(226,231,244,.84);
+  background:radial-gradient(92% 60% at 50% 42%,rgba(var(--ms-rgb),.12),transparent 70%),rgba(6,8,15,.80)!important;
+  backdrop-filter:blur(10px) saturate(1.12);-webkit-backdrop-filter:blur(10px) saturate(1.12)}
+#moodSheet[data-mood="tired"]{--ms-rgb:243,223,168;--ms-rgb2:212,150,69}    /* 지친 날 — 호박·금빛 */
+#moodSheet[data-mood="rain"]{--ms-rgb:143,199,240;--ms-rgb2:86,134,214}      /* 비 오는 날 — 블루 */
+#moodSheet[data-mood="sleep"]{--ms-rgb:192,176,255;--ms-rgb2:132,112,232}    /* 잠 안 올 때 — 보라 */
+#moodSheet[data-mood="drive"]{--ms-rgb:242,163,92;--ms-rgb2:224,132,63}      /* 운전 — 주황 */
+#moodSheet[data-mood="work"]{--ms-rgb:224,176,122;--ms-rgb2:150,106,62}      /* 일할 때 — 브라운골드 */
+#moodSheet[data-mood="love"]{--ms-rgb:245,155,184;--ms-rgb2:216,112,150}     /* 설레는 날 — 핑크 */
+/* 바다 채널 색 — 바다 노래도 이 창을 쓸 때를 위해 함께 둠 */
+#moodSheet[data-mood="jazz"]{--ms-rgb:242,163,92;--ms-rgb2:224,132,63}
+#moodSheet[data-mood="joseon"]{--ms-rgb:111,214,184;--ms-rgb2:64,158,134}
+#moodSheet[data-mood="dawn"]{--ms-rgb:127,157,240;--ms-rgb2:84,108,196}
+#moodSheet[data-mood="rest"]{--ms-rgb:243,226,196;--ms-rgb2:196,168,124}
+#moodSheet[data-mood="shorts"]{--ms-rgb:255,133,119;--ms-rgb2:214,86,74}
+#moodSheet .ms-card{position:relative;overflow:hidden;color:var(--ms-ink)!important;border-radius:24px!important;
+  background:
+    radial-gradient(120% 85% at 0% 0%,rgba(var(--ms-rgb),.30),rgba(var(--ms-rgb),.08) 46%,transparent 72%),
+    radial-gradient(110% 90% at 100% 100%,rgba(var(--ms-rgb2),.26),transparent 62%),
+    linear-gradient(155deg,rgba(30,34,50,.93) 0%,rgba(17,20,32,.95) 52%,rgba(10,12,20,.97) 100%)!important;
+  border:1.5px solid rgba(var(--ms-rgb),.60)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 26px 70px rgba(0,0,0,.62),0 0 46px rgba(var(--ms-rgb),.28)!important;
+  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
+#moodSheet .ms-card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42) 28%,rgba(var(--ms-rgb),.85) 50%,rgba(255,255,255,.42) 72%,transparent)}
+#moodSheet .ms-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 32%,transparent 70%,rgba(var(--ms-rgb),.07))}
+#moodSheet .ms-card > *{position:relative;z-index:1}
+#moodSheet .ms-head b{color:#fff7ec;font-weight:700;letter-spacing:-.01em;text-shadow:0 0 18px rgba(var(--ms-rgb),.5)}
+#moodSheet .ms-x{width:32px;height:32px;border-radius:999px;background:rgba(var(--ms-rgb),.15);color:#fff6ea;
+  border:1px solid rgba(var(--ms-rgb),.55);font-size:13px;line-height:1;transition:background .18s,box-shadow .18s}
+#moodSheet .ms-x:hover,#moodSheet .ms-x:focus-visible{background:rgba(var(--ms-rgb),.32);box-shadow:0 0 14px rgba(var(--ms-rgb),.5);outline:none}
+#moodSheet .ms-frame{border:1px solid rgba(var(--ms-rgb),.42);border-radius:14px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 10px 26px rgba(0,0,0,.5),0 0 24px rgba(var(--ms-rgb),.2)}
+#moodSheet .ms-foot a{color:rgb(var(--ms-rgb))!important;font-weight:700;letter-spacing:.01em;text-shadow:0 0 12px rgba(var(--ms-rgb),.4)}
+#moodSheet .ms-foot a:hover,#moodSheet .ms-foot a:focus-visible{color:#fff!important}
+#moodSheet .ms-foot button{background:rgba(var(--ms-rgb),.18);color:#fff7ec;border:1px solid rgba(var(--ms-rgb),.55);font-weight:700;transition:background .18s,box-shadow .18s}
+#moodSheet .ms-foot button:hover,#moodSheet .ms-foot button:focus-visible{background:rgba(var(--ms-rgb),.32);box-shadow:0 0 14px rgba(var(--ms-rgb),.42);outline:none}
+#moodSheet .ms-note{color:var(--ms-soft)!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+#moodSheet .ms-note b{color:#fff7ec}
+@media (prefers-reduced-motion:reduce){#moodSheet .ms-x,#moodSheet .ms-foot button{transition:none}}
+</style>
 </body>
 </html>
