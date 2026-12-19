@@ -43,7 +43,9 @@
 
     /* 음악 듣기 = 이 채널(바다면 첫 채널) 노래 그 자리 재생 */
     var song = ch ? ch.song : '', yt = ch ? ch.youtube : '';
-    if (!song) sea.chs.some(function (s) { var c = d.channels[s]; if (c && c.song) { song = c.song; yt = c.youtube; return true; } return false; });
+    if (!ch && !song) sea.chs.some(function (s) { var c = d.channels[s]; if (c && c.song) { song = c.song; yt = c.youtube; return true; } return false; });
+    /* 12/20 망고 — 노래가 아직 없는 채널(조선 숏드라마)은 다른 채널 노래를 빌리지 않고 자기 유튜브 채널을 연다 */
+    if (ch && !song && yt) { var eb = document.getElementById('entryPlay'); if (eb) eb.textContent = '유튜브에서 보기 ↗'; }
     var on = false;
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('#entryPlay');
