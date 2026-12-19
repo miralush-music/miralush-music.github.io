@@ -28,3 +28,11 @@ body .r-card.r-press.r-press{transform:translateY(-3px) scale(1.03)!important}
   #entryPlay:not(.playing){animation:none}
   .r-ring{display:none}
 }
+
+/* 형님 12/19 23:05 — 카드·섬 칸: 손가락 대고 있는 동안(폰)·마우스 올리면(PC) 그 칸 전체가 살짝 커지고(1.04, 0.15초) 테두리 밝게, 떼면 원래대로 */
+.r-card,.m-spot{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,filter .15s ease}
+body .r-card.r-hold.r-hold,body .m-spot.r-hold.r-hold{transform:scale(1.04)!important;border-color:rgba(255,255,255,.8)!important;filter:brightness(1.12)}
+@media (hover:hover){
+  body .r-t.r-card:hover,body .m-spot:hover{transform:scale(1.04);border-color:rgba(255,255,255,.8);filter:brightness(1.12)}
+}
+@media (prefers-reduced-motion:reduce){body .r-card.r-hold.r-hold,body .m-spot.r-hold.r-hold{transform:none!important}}

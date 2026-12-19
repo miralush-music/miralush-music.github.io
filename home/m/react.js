@@ -62,6 +62,17 @@
     setTimeout(function () { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 600);
   }, { passive: true });
 
+  /* 형님 12/19 23:05 — 카드·섬 칸은 손가락 대고 있는 동안 그 칸이 살짝 커지고 테두리 밝게, 떼면 원래대로 */
+  var held = null;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var el = e.target.closest && e.target.closest('.r-card,.m-spot');
+    if (!el) return;
+    held = el; el.classList.add('r-hold');
+  }, { passive: true });
+  function letGo() { if (held) { held.classList.remove('r-hold'); held = null; } }
+  ['pointerup', 'pointercancel', 'scroll'].forEach(function (n) { document.addEventListener(n, letGo, { passive: true, capture: true }); });
+
   /* 새로 그려지는 화면(폰 더 보기·섬 지도 등)도 같이 */
   var tm = 0;
   new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(mark, 120); }).observe(document.body, { childList: true, subtree: true });
