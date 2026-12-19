@@ -60,6 +60,30 @@
   .m-map::before,.m-map::after{content:"";position:absolute;left:0;right:0;height:70px;pointer-events:none;z-index:1}
   .m-map::before{top:0;background:linear-gradient(180deg,#131c31,rgba(19,28,49,0))}
   .m-map::after{bottom:0;background:linear-gradient(0deg,#0d1427,rgba(13,20,39,0))}
+  /* 12/20 망고 — 살아 있는 섬 지도: 섬 주변 은은한 빛이 숨 쉬고, 금빛·하늘빛 별가루 24개가 샤르르 떠다니며 반짝 (전부 pointer-events:none — .m-spot 터치를 가로채지 않음, transform/opacity만 써서 가볍게) */
+  .m-map .m-glow{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.75;
+    animation:mGlowBreath 5.4s ease-in-out infinite;will-change:opacity}
+  .m-map .m-sparks{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .m-sparks i,.m-sparks i::before,.m-sparks i::after{pointer-events:none}
+  .m-sparks i{position:absolute;display:block;width:0;height:0;
+    animation:mSparkDrift var(--d,7s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+  .m-sparks i::before{content:"";position:absolute;left:calc(var(--s,3px) / -2);top:calc(var(--s,3px) / -2);width:var(--s,3px);height:var(--s,3px);border-radius:50%;
+    background:radial-gradient(circle,#fff 0%,var(--c,#ffe3a6) 48%,rgba(255,255,255,0) 76%);
+    box-shadow:0 0 calc(var(--s,3px) * 2.4) calc(var(--s,3px) * .55) var(--c,#ffe3a6);
+    animation:mSparkTwinkle var(--tw,2.6s) ease-in-out var(--dl,0s) infinite;will-change:transform,opacity}
+  /* 별가루 4개 중 1개는 십자 반짝임(✦) 추가 */
+  .m-sparks i.st::after{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:0;
+    background:linear-gradient(90deg,transparent 44%,var(--c,#ffe3a6) 50%,transparent 56%),linear-gradient(0deg,transparent 44%,var(--c,#ffe3a6) 50%,transparent 56%);
+    filter:drop-shadow(0 0 4px var(--c,#ffe3a6));
+    animation:mSparkTwinkle var(--tw,2.6s) ease-in-out var(--dl,0s) infinite;will-change:transform,opacity}
+  @keyframes mGlowBreath{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes mSparkDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--dx,0px),var(--dy,-14px),0)}}
+  @keyframes mSparkTwinkle{0%,100%{opacity:.08;transform:scale(.55)}36%{opacity:1;transform:scale(1.5)}56%{opacity:.42;transform:scale(.95)}78%{opacity:.95;transform:scale(1.18)}}
+  @media (prefers-reduced-motion:reduce){
+    .m-map .m-glow{animation:none;opacity:.8}
+    .m-sparks i,.m-sparks i::before,.m-sparks i::after{animation:none!important}
+    .m-sparks i::before{opacity:.6}.m-sparks i::after{opacity:.5}
+  }
   /* 자리 = channels.json mapSpots [x%, y%, 너비%, 높이%] — 평소엔 은은한 테두리·빛, 손 대면 바다 색 빛 고리(react.css) */
   .m-spot{position:absolute;z-index:2;width:var(--sw,44%);height:var(--sh,20%);transform:translate(-50%,-50%);padding:0;
     border:2px solid rgba(var(--sr,242,163,92),.18);border-radius:36%;
