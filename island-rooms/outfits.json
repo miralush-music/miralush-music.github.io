@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "note": "미라러쉬 섬 옷장 칸 — 지금은 여자아이 2종 무료, 나머지는 별 상점(4단계)에서 열 예정. 새 옷은 이 파일 outfits 배열에 추가하면 섬이 읽는다.",
+  "avatars": [
+    { "id": "kid_basic", "name": "꼬마", "defaultOutfit": "kid_basic_default", "outfits": ["kid_basic_default"] },
+    { "id": "kid_cathood", "name": "고양이 후드", "defaultOutfit": "kid_cathood_default", "outfits": ["kid_cathood_default"] },
+    { "id": "girl_basic", "name": "여자 꼬마", "defaultOutfit": "girl_basic_default", "outfits": ["girl_basic_default"] },
+    { "id": "girl_rabbit", "name": "토끼 후드", "defaultOutfit": "girl_rabbit_default", "outfits": ["girl_rabbit_default"] },
+    { "id": "dog2", "name": "하늘 강아지", "defaultOutfit": "dog2_default", "outfits": ["dog2_default"] },
+    { "id": "cat2", "name": "삼색이", "defaultOutfit": "cat2_default", "outfits": ["cat2_default"] },
+    { "id": "rabbit1", "name": "흰 토끼", "defaultOutfit": "rabbit1_default", "outfits": ["rabbit1_default"] },
+    { "id": "rabbit2", "name": "갈색 롭이어", "defaultOutfit": "rabbit2_default", "outfits": ["rabbit2_default"] }
+  ],
+  "outfits": [
+    { "id": "kid_basic_default", "avatar": "kid_basic", "name": "기본 옷(민트 후드)", "img": "assets/avatar_kid_basic.webp", "smile": "assets/avatar_kid_basic_smile.webp", "free": true, "priceStars": 0, "dirs": { "front": "assets/avatar_kid_basic.webp", "back": "assets/avatar_kid_basic_back.webp", "left": "assets/avatar_kid_basic_left.webp" } },
+    { "id": "kid_cathood_default", "avatar": "kid_cathood", "name": "기본 옷(고양이 후드)", "img": "assets/avatar_kid_cathood.webp", "smile": "assets/avatar_kid_cathood_smile.webp", "free": true, "priceStars": 0 },
+    { "id": "girl_basic_default", "avatar": "girl_basic", "name": "무료 옷 1 · 여자 꼬마 기본", "img": "assets/avatar_girl_basic.webp", "smile": "assets/avatar_girl_basic_smile.webp", "free": true, "priceStars": 0 },
+    { "id": "girl_rabbit_default", "avatar": "girl_rabbit", "name": "무료 옷 2 · 토끼 후드 기본", "img": "assets/avatar_girl_rabbit.webp", "smile": "assets/avatar_girl_rabbit_smile.webp", "free": true, "priceStars": 0 },
+    { "id": "dog2_default", "avatar": "dog2", "name": "기본 옷(하늘 강아지)", "img": "assets/avatar_dog2.webp", "smile": "", "free": true, "priceStars": 0 },
+    { "id": "cat2_default", "avatar": "cat2", "name": "기본 옷(삼색이)", "img": "assets/avatar_cat2.webp", "smile": "", "free": true, "priceStars": 0 },
+    { "id": "rabbit1_default", "avatar": "rabbit1", "name": "기본 옷(흰 토끼)", "img": "assets/avatar_rabbit1.webp", "smile": "", "free": true, "priceStars": 0 },
+    { "id": "rabbit2_default", "avatar": "rabbit2", "name": "기본 옷(갈색 롭이어)", "img": "assets/avatar_rabbit2.webp", "smile": "", "free": true, "priceStars": 0 }
+  ],
+  "shopSlots": [
+    { "id": "slot_kid_1", "avatar": "kid_basic", "name": "꼬마 새 옷 1", "priceStars": 8, "ready": false },
+    { "id": "slot_girl_1", "avatar": "girl_basic", "name": "여자 꼬마 새 옷 1", "priceStars": 8, "ready": false }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>섬 캐릭터 시제품 — 꼬마(kid_basic) 4방향 걷기 | Mira Lush Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{color-scheme:light}
+  body{margin:0;min-height:100vh;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#22314f;
+    background:linear-gradient(180deg,#bfe5f6 0%,#e8f4dd 60%,#cfe6b8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+  h1{margin:0;font:700 20px/1.3 "Nanum Myeongjo","Noto Serif KR",serif}
+  .note{margin:0;font-size:12.5px;color:#4c6a7d;text-align:center;line-height:1.5}
+  .stage{position:relative;width:min(360px,92vw);height:min(360px,92vw);border-radius:24px;overflow:hidden;
+    background:radial-gradient(circle at 50% 60%,#d8efc4,#a9d98e 55%,#7fbf74);box-shadow:0 14px 34px rgba(30,70,40,.25)}
+  .stage::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(20,60,30,.12))}
+  .doll{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-58%);transition:none}
+  .doll img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 5px 4px rgba(30,50,30,.28))}
+  .shadow{position:absolute;left:50%;top:50%;width:74px;height:28px;transform:translate(-50%,40px);border-radius:50%;background:radial-gradient(ellipse,rgba(20,50,30,.35),rgba(20,50,30,0) 70%)}
+  .walk{animation:bob .34s ease-in-out infinite alternate}
+  .walk img{animation:tilt .34s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translate(-50%,-58%) translateY(0)}to{transform:translate(-50%,-58%) translateY(-5px)}}
+  @keyframes tilt{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+  .btns{display:grid;grid-template-columns:repeat(3,auto);gap:8px;justify-content:center}
+  .btns button{min-width:86px;min-height:44px;border-radius:999px;border:1px solid #e5d5bd;background:#fffaf1;color:#3a2b18;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 3px 0 #e2cfb2}
+  .btns button:active{transform:translateY(2px);box-shadow:0 1px 0 #e2cfb2}
+  .btns button.on{background:#f8c389;border-color:#e9a45f;color:#3b2410}
+  .legend{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:#42607a}
+  .legend span{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 10px}
+  .how{font-size:12px;color:#55707f;text-align:center;line-height:1.6;max-width:360px}
+  a.back{font-size:12.5px;color:#1a6f9c;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <h1>섬 캐릭터 시제품 · 꼬마(kid_basic)</h1>
+  <p class="note">살아 있는 섬에 바로 올리기 전에 확인하는 시험용 페이지예요.<br>기존 2D 그림 얼굴·머리·비율 그대로, 앞·뒤·왼·오른 4방향으로 걷습니다.</p>
+  <div class="stage" aria-label="캐릭터 걷기 시험 무대">
+    <div class="shadow"></div>
+    <div class="doll" id="doll"><img id="pic" src="../../island-rooms/assets/avatar_kid_basic.webp" alt="꼬마"></div>
+  </div>
+  <div class="btns" role="group" aria-label="방향">
+    <button type="button" data-dir="front">↓ 앞(얼굴)</button>
+    <button type="button" data-dir="back">↑ 뒤(뒷모습)</button>
+    <button type="button" data-dir="left">← 왼쪽 옆</button>
+    <button type="button" data-dir="right">오른쪽 옆 →</button>
+    <button type="button" id="autoBtn">자동 걷기 ▶</button>
+    <button type="button" id="idleBtn">두리번</button>
+  </div>
+  <div class="legend">
+    <span>화면 안쪽(위)으로 가면 → 뒷모습</span><span>내 쪽(아래)으로 오면 → 얼굴</span><span>왼쪽 → 왼옆</span><span>오른쪽 → 오른옆</span>
+  </div>
+  <p class="how">옷장 규격은 <code>island-rooms/outfits.json</code>에 정리되어 있어요. 방향별 그림: <code>avatar_kid_basic.webp</code>(앞) · <code>_smile.webp</code>(웃는 앞) · <code>_back.webp</code> · <code>_left.webp</code>(오른쪽은 좌우 반전).</p>
+  <a class="back" href="../">← 섬 시제품 목록으로</a>
+<script>
+(function () {
+  var doll = document.getElementById('doll'), pic = document.getElementById('pic');
+  var A = '../../island-rooms/assets/';
+  var SRC = { front: A + 'avatar_kid_basic.webp', back: A + 'avatar_kid_basic_back.webp', left: A + 'avatar_kid_basic_left.webp' };
+  var cur = 'front';
+  function show(dir) {
+    cur = dir;
+    var key = dir === 'right' ? 'left' : dir;
+    pic.src = SRC[key];
+    pic.style.transform = dir === 'right' ? 'scaleX(-1)' : 'none';
+    document.querySelectorAll('.btns [data-dir]').forEach(function (b) { b.classList.toggle('on', b.dataset.dir === dir); });
+  }
+  document.querySelectorAll('.btns [data-dir]').forEach(function (b) {
+    b.addEventListener('click', function () { stopAuto(); doll.classList.add('walk'); show(b.dataset.dir); });
+  });
+  var timer = null;
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; document.getElementById('autoBtn').classList.remove('on'); } }
+  document.getElementById('autoBtn').addEventListener('click', function () {
+    if (timer) { stopAuto(); doll.classList.remove('walk'); show('front'); return; }
+    this.classList.add('on'); doll.classList.add('walk');
+    var seq = ['front', 'right', 'back', 'left'], i = 0; show(seq[0]);
+    timer = setInterval(function () { i = (i + 1) % seq.length; show(seq[i]); }, 900);
+  });
+  document.getElementById('idleBtn').addEventListener('click', function () {
+    stopAuto(); doll.classList.remove('walk'); show('front');
+    setTimeout(function () { show('left'); }, 500);
+    setTimeout(function () { show('front'); }, 1050);
+    setTimeout(function () { show('right'); }, 1300);
+    setTimeout(function () { show('front'); }, 1850);
+  });
+})();
+</script>
+</body>
+</html>

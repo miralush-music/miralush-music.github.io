@@ -1229,6 +1229,11 @@ body.saju-mode #nowPlay{display:none!important}
         <a href="../game/note.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#1a6f9c;color:#fff;font-weight:700;text-decoration:none">🎵 음표 정원</a>
         <a href="../game/party/" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#2b3f6b;color:#fff;font-weight:700;text-decoration:none">🌙 섬의 밤(친구랑)</a>
       </div>
+      <!-- 12/20 8번: 섬 게임 3·4단계(부두 낚시 · 별 상점) -->
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="gsFishBtn" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#ef8f4a;color:#fff;border:0;font:700 13px/1 inherit;cursor:pointer">🎣 부두 낚시</button>
+        <button type="button" id="gsShopBtn" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#e2b13c;color:#4b3212;border:0;font:700 13px/1 inherit;cursor:pointer">⭐ 별 상점</button>
+      </div>
     </div>
   </div>
 
@@ -9799,7 +9804,7 @@ async function start(THREE) {
     g.add(rod);
     const bob = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), new THREE.MeshLambertMaterial({ color: 0xff4a3a }));
     const bobP = at2w(A, 54.2); bob.position.set(bobP[0], 0.05, bobP[1]); g.add(bob);
-    const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture('🎣 부두 낚시터', { sub: '물고기 도감 · 곧 낚시 게임' }), transparent: true, depthWrite: false }));
+    const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture('🎣 부두 낚시터', { sub: '물고기를 낚아 별을 모아요' }), transparent: true, depthWrite: false }));
     sign.scale.set(3.6, 1.05, 1); sign.position.set(end[0], 2.6, end[1]); g.add(sign);
     const hit = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.set(end[0], 1.2, end[1]); hit.userData.action = 'fishing'; g.add(hit);
@@ -9913,7 +9918,7 @@ async function start(THREE) {
       { id: 'gate',  name: '🎮 게임 입구',    pos: () => ({ x: 10.5, z: 12.5 }),  here: '보라 문으로 들어가면 게임을 골라요' },
       { id: 'table', name: '🃏 놀이 탁자',    pos: () => ({ x: -10.5, z: 12.5 }), here: '탁자를 누르면 앉아서 친구랑 카드게임' },
       { id: 'walk',  name: '🌉 산책로',       pos: strollPos,                     here: '다리·무대·카페·우체통 도장 4개 모으면 선물' },
-      { id: 'fish',  name: '🎣 부두 낚시터',  pos: () => at2w(5.95, 50),          here: '물고기 구경 · 낚시 게임 곧 열려요' },
+      { id: 'fish',  name: '🎣 부두 낚시터',  pos: () => at2w(5.95, 50),          here: '낚시를 하면 물고기와 별을 받아요' },
       { id: 'zen',   name: '🕯️ 명상 방',      pos: () => roomPos('zen'),          here: '레코드를 누르면 음악이 흘러요' },
       { id: 'dog',   name: '🐕 강아지 방',    pos: () => roomPos('dog'),          here: '방 안 반짝이는 걸 누르면 도감에 담겨요' }
     ];
@@ -9962,7 +9967,7 @@ async function start(THREE) {
         + sec('🎵 음악', ['오른쪽 위 🔈 단추를 누르면 섬 음악이 흘러요 (미라러쉬 + 우리 채널 노래)', '아래 줄에 지금 듣는 곡 · ⏸ 멈춤 · 다음 곡', '끄고 싶으면 🔊 단추나 창의 ✕ 끄기'])
         + sec('📖 도감', ['✨ 반짝이는 물건을 누르면 도감에 담겨요', '도감이 차면 새 땅(꽃언덕·낚시 부두·별빛 캠프…)이 열려요', '들은 노래도 채널별 노래 도감에 쌓여요'])
         + sec('🎁 매일', ['선물 상자 하루 3번(아침·오후·저녁) — 눌러서 받기', '산책로 도장 4개(다리·무대·카페·우체통) — 다 모으면 도감 선물'])
-        + sec('🎮 놀거리', ['🎮 게임 입구(보라 문): 숨은 친구 찾기 · 음표 정원 · 섬의 밤', '🃏 놀이 탁자: 앉아서 친구랑 도둑잡기 · 섬의 밤 — 「👋 친구 초대」로 링크 보내기', '🎣 부두 낚시터: 물고기 구경 (낚시 게임 곧)'])
+        + sec('🎮 놀거리', ['🎮 게임 입구(보라 문): 숨은 친구 찾기 · 음표 정원 · 섬의 밤', '🃏 놀이 탁자: 앉아서 친구랑 도둑잡기 · 섬의 밤 — 「👋 친구 초대」로 링크 보내기', '🎣 부두 낚시터: 낚시 미니게임 — 물고기를 낚아 별을 모으고, 별 상점에서 바꿔요'])
         + sec('🏠 방', ['🐈 고양이 방 · 🐕 강아지 방 · 🕯️ 명상 방 — 문으로 걸어 들어가요', '나갈 땐 「← 방 나가기」'])
         + '<div style="text-align:center;margin-top:14px"><button type="button" data-x style="padding:9px 18px;border-radius:999px;border:1px solid #e6d8c2;background:#fff;cursor:pointer;font-family:inherit">닫기</button></div></div>';
       g.addEventListener('click', (e) => { if (e.target === g || e.target.hasAttribute('data-x')) g.style.display = 'none'; });
@@ -10714,6 +10719,7 @@ async function start(THREE) {
     if (activePts.size >= 2) {
       const d = getPinchDist();
       if (pinchDist > 0 && d > 0) {
+        if (phoneIntro) cancelPhoneIntro();   /* 12/20 폰: 손으로 당기면 입장 연출은 바로 멈추고 조작을 따라간다 */
         userZoom = true;
         camDist = Math.max(8, Math.min(30, camDist - (d - pinchDist) * 0.04));
       }
@@ -10729,6 +10735,7 @@ async function start(THREE) {
     if (pointerMoved > 8) {
       player._wantYaw = undefined;
       try { unlockFocus = null; } catch (err) { /* 아직 준비 전이면 무시 */ }
+      if (phoneIntro) cancelPhoneIntro();
     }
     /* 12/9 22:30 형님 폰 확인: 방 안(1인칭)은 지금 방향이 맞고, 바깥(섬을 뒤에서 보는 시점)은 반대로 느껴짐 → 폰 손가락은 방 안 +, 바깥 − (마우스는 그대로 −) */
     player.camYaw += (e.pointerType === 'touch' && player.firstPerson ? 1 : -1) * dx * 0.0055;
@@ -10750,6 +10757,7 @@ async function start(THREE) {
   });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
+    if (phoneIntro) cancelPhoneIntro();
     userZoom = true;
     camDist = Math.max(8, Math.min(30, camDist + Math.sign(e.deltaY) * 0.8));
   }, { passive: false });
@@ -10821,7 +10829,7 @@ async function start(THREE) {
     if (h.userData.action === 'petcat') { petGuideCat(); return; }   /* 2026-12-09 안내 고양이 쓰다듬기 */
     if (h.userData.action === 'game') { tapGameSign(); return; }
     if (h.userData.action === 'gamegate') { openGame(); return; }
-    if (h.userData.action === 'fishing') { showToast('🎣 낚시 게임이 곧 열려요 — 물고기를 낚으면 물고기 도감에 담겨요'); return; }
+    if (h.userData.action === 'fishing') { if (typeof window.__islandFishOpen === 'function') { window.__islandFishOpen('sign'); return; } showToast('🎣 낚시 게임이 곧 열려요 — 물고기를 낚으면 물고기 도감에 담겨요'); return; }
     if (h.userData.action === 'boardtable') { sitAtTable(); openTableGame(); return; }
     if (h.userData.action === 'mail') { tapMailbox(); return; }
     if (h.userData.action === 'catbook') { tapCodexBook('cat'); return; }
@@ -10947,11 +10955,32 @@ async function start(THREE) {
   /* 세로 화면에서는 방 세 개가 한눈에 들어오도록 조금 뒤에서 본다 */
   let userZoom = false;
   function isPortrait() { return window.innerWidth / window.innerHeight < 0.85; }
+  /* 12/20 — 폰(가로 768px 이하)은 섬과 캐릭터가 화면 대부분을 차지하도록 가까운 시점, PC 는 기존 그대로 */
+  function isPhoneScreen() { return window.innerWidth <= 768; }
   /* 세로 화면은 세 방이 한눈에 들어오도록 조금 멀리·높이서 */
-  function baseDist() { return isPortrait() ? 26 : 17; }
-  function basePitch() { return isPortrait() ? 0.58 : 0.48; }
+  function baseDist() { return isPhoneScreen() ? 14.5 : (isPortrait() ? 26 : 17); }
+  function basePitch() { return isPhoneScreen() ? 0.42 : (isPortrait() ? 0.58 : 0.48); }
+  /* 12/20 — 폰 입장 1.5초 연출: 처음엔 섬 전체(줌아웃) → 1.35초 뒤 캐릭터·주변 환경으로 부드럽게 확대 */
+  const PHONE_INTRO = { startDist: 38, startPitch: 0.8, holdMs: 1350, zoomMs: 1050 };
+  let phoneIntro = null;         /* 진행 중이면 {t0} */
+  let phoneIntroDone = false;    /* 이번 입장에서 연출을 마쳤는지 */
+  function startPhoneIntro(force) {
+    if (!isPhoneScreen() || reduce) return false;
+    if (phoneIntroDone && !force) return false;
+    phoneIntro = { t0: performance.now() };
+    phoneIntroDone = false;
+    userZoom = false;
+    camDist = PHONE_INTRO.startDist; player.camPitch = PHONE_INTRO.startPitch;
+    return true;
+  }
+  function cancelPhoneIntro() {
+    if (!phoneIntro) return;
+    phoneIntro = null;
+    camDist = baseDist(); player.camPitch = basePitch();
+  }
   let camDist = baseDist();
   player.camPitch = basePitch();
+  if (isPhoneScreen() && !reduce) { camDist = PHONE_INTRO.startDist; player.camPitch = PHONE_INTRO.startPitch; }
   let auto = null;   // 자동 걷기 {x,z,cb}
   let hintHidden = false;
   function hideHint() {
@@ -11965,6 +11994,24 @@ async function start(THREE) {
     /* 사주 섬: 불빛·연기·물결과 볼거리 만남 (2026-12-08 3단계) */
     if (SAJU.on) sajuTick(dt);
 
+    /* 12/20 폰 입장 1.5초 연출 — 입장 카드·환영 화면이 모두 닫히면 시작, 조작하면 바로 일반 시점으로 */
+    if (phoneIntro) {
+      const elp = performance.now() - phoneIntro.t0;
+      if (elp < PHONE_INTRO.holdMs) {
+        camDist = PHONE_INTRO.startDist; player.camPitch = PHONE_INTRO.startPitch;
+      } else {
+        const k = Math.min(1, (elp - PHONE_INTRO.holdMs) / PHONE_INTRO.zoomMs);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        camDist = PHONE_INTRO.startDist + (baseDist() - PHONE_INTRO.startDist) * e;
+        player.camPitch = PHONE_INTRO.startPitch + (basePitch() - PHONE_INTRO.startPitch) * e;
+        if (k >= 1) { phoneIntro = null; phoneIntroDone = true; camDist = baseDist(); player.camPitch = basePitch(); }
+      }
+      if (player.room || player.firstPerson || secret) cancelPhoneIntro();
+    } else if (isPhoneScreen() && !phoneIntroDone && !reduce && !entryLocked && !player.room && !secret && !player.firstPerson
+               && !$('#entry').classList.contains('on') && !document.getElementById('welcome').classList.contains('on')) {
+      startPhoneIntro();
+    }
+    if (phoneIntro && (mag > 0.02 || auto)) cancelPhoneIntro();
     /* 캐릭터·카메라 */
     /* 새 땅·구름다리에서는 바닥 높이가 달라진다 */
     const gY = GROUND + (zoneGroundOffset ? zoneGroundOffset(player.pos.x, player.pos.z) : 0);
@@ -12010,11 +12057,12 @@ async function start(THREE) {
         }
       }
       camera.position.lerp(desired, 1 - Math.pow(0.0009, dt));
-      /* 시선을 캐릭터보다 조금 앞에 두어 앞쪽 풍경이 넓게 보이게 한다 */
+      /* 시선을 캐릭터보다 조금 앞에 두어 앞쪽 풍경이 넓게 보이게 한다 (폰은 캐릭터가 화면 가운데에 오게 덜 앞을 본다) */
+      const lookAhead = isPhoneScreen() ? 4.2 : 7.5;
       camera.lookAt(
-        player.pos.x - Math.sin(player.camYaw) * 7.5,
+        player.pos.x - Math.sin(player.camYaw) * lookAhead,
         gY + 1.25,
-        player.pos.z - Math.cos(player.camYaw) * 7.5
+        player.pos.z - Math.cos(player.camYaw) * lookAhead
       );
     }
 
@@ -14389,7 +14437,7 @@ async function start(THREE) {
     const w = window.innerWidth, h = window.innerHeight;
     camera.aspect = w / h;
     camera.fov = fovFor(w, h);
-    if (!userZoom) camDist = baseDist();
+    if (!userZoom) camDist = (isPhoneScreen() && !phoneIntroDone) ? PHONE_INTRO.startDist : baseDist();   /* 12/20 폰 입장 연출 전엔 줌아웃 상태 유지 */
     if (typeof paintStars === 'function') paintStars();
     const k = (w / h < 0.85) ? 0.8 : 1;   // 세로 화면에서는 간판을 조금 작게
     Object.values(roomObjs).forEach(o => o.sign.scale.set((o.signW || 3.9) * k, (o.signH || 1.21) * k, 1));
@@ -15562,6 +15610,20 @@ async function start(THREE) {
   scene.add(playerViz);
   let vizKind = null, vizSprite = null, vizPet = null, walkPhase = 0, lastPX = player.pos.x, lastPZ = player.pos.z;
   let tagSprite = null;
+  /* 12/20 — kid_basic 4방향(앞·뒤·왼·오른) 걷기: 기존 얼굴 그림 그대로, 뒤·옆은 같은 그림에서 이어 만든 시트를 쓴다 */
+  let kid4On = false, kid4Smile = false, kid4Scale = 1.95, kid4Dir = 'front', kid4Shown = '';
+  let kidIdleT = 0, kidLookT = 0, kidLookDir = 'front';
+  function applyKidDir(d) {
+    if (!vizSprite || !kid4On) return;
+    if (d === kid4Shown) return;
+    kid4Shown = d;
+    const path = d === 'front'
+      ? (kid4Smile ? 'assets/avatar_kid_basic_smile.webp' : 'assets/avatar_kid_basic.webp')
+      : (d === 'back' ? 'assets/avatar_kid_basic_back.webp' : 'assets/avatar_kid_basic_left.webp');
+    vizSprite.material.map = avatarTexture(path);
+    vizSprite.material.needsUpdate = true;
+    vizSprite.scale.set(d === 'right' ? -kid4Scale : kid4Scale, kid4Scale, 1);
+  }
   const avatarTexCache = {};
   function avatarTexture(path) {
     if (!avatarTexCache[path]) {
@@ -15612,6 +15674,7 @@ async function start(THREE) {
       if (c.material && c.material.map && c.material.map.dispose) { try { c.material.map.dispose(); } catch (e) {} }
     }
     vizSprite = null; vizPet = null; tagSprite = null;
+    kid4On = false; kid4Shown = '';
     const type = avatarState.type;
     vizKind = type;
     const def = avatarDef(type);
@@ -15627,6 +15690,15 @@ async function start(THREE) {
       vizSprite.center.set(0.5, 0.03);
       vizSprite.position.set(0, 0, 0);
       playerViz.add(vizSprite);
+      /* 12/20 kid_basic: 4방향 걷기 + 발밑 그림자 (기본 인형·새 얼굴 아님 — 기존 그림 그대로) */
+      if (type === 'kid_basic') {
+        kid4On = true; kid4Smile = smileOn; kid4Scale = avScale; kid4Dir = 'front'; kid4Shown = '';
+        try { applyKidDir('front'); } catch (e) {}
+        const shTex = (function () { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const gr = x.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(10,30,40,.36)'); gr.addColorStop(1, 'rgba(10,30,40,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+        const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.6), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false }));
+        sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.02, 0.02); sh.userData.kidShadow = true;
+        playerViz.add(sh);
+      }
       /* 웃는 그림을 못 불러오면(404·네트워크) 기본 그림으로 되돌린다 */
       if (smileOn) {
         const baseTex = avatarTexture(def.img);
@@ -15765,15 +15837,39 @@ async function start(THREE) {
     const px = player.pos.x, pz = player.pos.z;
     const gY = GROUND + (zoneGroundOffset ? zoneGroundOffset(px, pz) : 0);
     const moved = Math.hypot(px - lastPX, pz - lastPZ);
-    if (moved > 0.004) walkPhase += Math.min(dt * 12, 0.6);
+    const moving = moved > 0.004;
+    if (moving) walkPhase += Math.min(dt * 12, 0.6);
     lastPX = px; lastPZ = pz;
     const inRoom = !!player.room || !!secret || player.firstPerson;
     playerViz.visible = !inRoom;
     if (!inRoom) {
-      const bob = Math.abs(Math.sin(walkPhase)) * (moved > 0.004 ? 0.09 : 0.012);
+      const bob = Math.abs(Math.sin(walkPhase)) * (moving ? 0.09 : 0.012);
       playerViz.position.set(px, gY + bob, pz);
       if (vizSprite) {
-        vizSprite.material.rotation = Math.sin(walkPhase) * (moved > 0.004 ? 0.055 : 0.012);
+        vizSprite.material.rotation = Math.sin(walkPhase) * (moving ? 0.055 : 0.012);
+        if (kid4On) {
+          /* 화면 기준 방향: 안쪽(위)으로 가면 뒷모습 · 내 쪽(아래)으로 오면 얼굴 · 왼쪽은 왼옆 · 오른쪽은 오른옆 */
+          if (moving) {
+            kidIdleT = 0; kidLookT = 0; kidLookDir = 'front';
+            const rel = Math.atan2(Math.sin(player.yaw - player.camYaw), Math.cos(player.yaw - player.camYaw));
+            const ar = Math.abs(rel);
+            const d = ar < Math.PI / 4 ? 'front' : (ar > Math.PI * 3 / 4 ? 'back' : (rel > 0 ? 'right' : 'left'));
+            kid4Dir = d; applyKidDir(d);
+          } else {
+            /* 서 있을 때 두리번: 가끔 왼쪽·오른쪽을 살짝 둘러보고 다시 정면 */
+            kidIdleT += dt;
+            if (kidLookT > 0) {
+              kidLookT -= dt;
+              if (kidLookT <= 0) { kid4Dir = 'front'; kidLookDir = 'front'; applyKidDir('front'); }
+            } else if (kidIdleT > 4.2) {
+              kidIdleT = 0; kidLookT = 0.8; kidLookDir = (kidLookDir === 'left' ? 'right' : 'left');
+              kid4Dir = kidLookDir; applyKidDir(kidLookDir);
+            }
+          }
+          /* 걷기·뛰기: 걸을 때 살짝 늘었다 줄었다 + 서 있을 땐 잔잔한 숨쉬기 */
+          const sq = moving ? Math.sin(walkPhase * 2) * 0.03 : Math.sin(performance.now() / 900) * 0.012;
+          vizSprite.scale.set(kid4Shown === 'right' ? -kid4Scale : kid4Scale, kid4Scale * (1 + sq), 1);
+        }
       }
       if (vizPet) {
         vizPet.root.position.y = 0;
@@ -18121,7 +18217,16 @@ async function start(THREE) {
       });
       return out;
     },
-    setView(yaw, pitch, dist) { player.camYaw = yaw; player.camPitch = pitch; camDist = dist; },
+    setView(yaw, pitch, dist) { if (phoneIntro) phoneIntro = null; player.camYaw = yaw; player.camPitch = pitch; camDist = dist; },
+    /* 12/20 폰 입장 1.5초 연출·kid_basic 4방향 시험용 */
+    phoneIntro(force) { const ok = startPhoneIntro(!!force); return { started: ok, info: this.introInfo() }; },
+    introInfo() { return { active: !!phoneIntro, done: phoneIntroDone, camDist: +camDist.toFixed(2), pitch: +player.camPitch.toFixed(2), baseDist: +baseDist().toFixed(2), basePitch: +basePitch().toFixed(2), phone: isPhoneScreen(), holdMs: PHONE_INTRO.holdMs, zoomMs: PHONE_INTRO.zoomMs }; },
+    /* 시험용: 느린 시험 환경에서도 연출 중간 상태를 잡을 수 있게 시간을 바꿔 끼운다 (실제 화면에는 영향 없음) */
+    setIntroTiming(hold, zoom) { if (hold !== undefined) PHONE_INTRO.holdMs = Math.max(0, +hold || 0); if (zoom !== undefined) PHONE_INTRO.zoomMs = Math.max(0, +zoom || 0); return { holdMs: PHONE_INTRO.holdMs, zoomMs: PHONE_INTRO.zoomMs }; },
+    introSeek(k) { if (!phoneIntro) return false; phoneIntro.t0 = performance.now() - (PHONE_INTRO.holdMs + Math.max(0, Math.min(1, +k)) * PHONE_INTRO.zoomMs); return true; },
+    avatarDirInfo() { return { kid4: kid4On, dir: kid4Dir, shown: kid4Shown, yaw: +player.yaw.toFixed(2), camYaw: +player.camYaw.toFixed(2), smile: kid4Smile }; },
+    openGuide: () => { openGuide(); return true; },
+    openFishing() { if (typeof window.__islandFishOpen === 'function') { window.__islandFishOpen('api'); return true; } return false; },
     turn(d) { player.camYaw += d; },
     /* 시험용: 실제 시계 대신 이 시각으로 그린다 (null 이면 실제 시계로 돌아간다) */
     setHour(h) {
@@ -18369,6 +18474,681 @@ body.entry-open #musicSwitch,body.entry-open #giftBox,body.entry-open #nextHint,
   document.addEventListener('pointerup', function () { drag = null; });
 })();
 </script>
+<!-- ══ 12/20 7번 — 폰 섬 화면 정리(김훈 시안 1·2) + 8번 게임(낚시·별 상점) ══ -->
+<style id="phone1220">
+/* 폰(≤768px)에서만: 새 폰 HUD·서랍·게임 화면 / PC 는 기존 그대로 */
+#phoneHud,#phoneScrim,#phoneDrawer,#game1220{display:none}
+@media (max-width:768px){
+  /* ── 옛 위 단추 9개 + 아래 도감·안내·전체 설명·조이스틱 자리는 새 HUD 뒤로 ── */
+  .hud .chip,#btnAvatar,.hud .back,.dock,#dexPill,#nextHint,.guide-banner,#giftBox,#musicSwitch,#btnMore,#moreMenu,#hint,#skyGate{display:none!important}
+  body.saju-mode #phoneHud,body.saju-mode #phoneScrim,body.saju-mode #phoneDrawer{display:none!important}
+  body.entry-open #phoneHud,body.entry-open #phoneScrim,body.entry-open #phoneDrawer,body.ph-modal #phoneHud,body.ph-modal #phoneScrim,body.ph-modal #phoneDrawer{display:none!important}
+  body.ph-inroom #phoneHud{display:none!important}
+  /* 음악이 켜지면 '지금 듣는 곡' 줄은 두 단추 위로 */
+  body.np-on #nowPlay{bottom:calc(env(safe-area-inset-bottom) + 136px)!important}
+  .toast{bottom:calc(env(safe-area-inset-bottom) + 150px)!important;z-index:70!important}
+  /* 이동 조이스틱은 두 단추 위 왼쪽에 작게 */
+  .stick{bottom:calc(env(safe-area-inset-bottom) + 142px)!important;left:14px!important;transform:scale(.78)!important;transform-origin:left bottom!important;opacity:.82}
+
+  /* ── 폰 기본 섬 뷰 HUD ── */
+  #phoneHud{display:block;position:fixed;inset:0;z-index:28;pointer-events:none}
+  .ph-head{position:absolute;left:24px;top:calc(env(safe-area-inset-top) + 20px);color:#fff;pointer-events:none}
+  .ph-eyebrow{font:600 11px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.28em;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(8,20,40,.55)}
+  .ph-title{margin-top:7px;font:700 28px/1.1 "Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",Georgia,serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 14px rgba(6,18,38,.65)}
+  .ph-scrim{position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(180deg,rgba(8,18,36,0) 0%,rgba(8,20,40,.42) 42%,rgba(5,12,26,.9) 100%)}
+  .ph-actions{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none}
+  .ph-main{pointer-events:auto;width:min(342px,calc(100vw - 46px));height:54px;border:0;border-radius:999px;
+    background:linear-gradient(100deg,#f9c389,#ee9354);color:#fff;font:800 18px/1 "Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+    box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.6);-webkit-tap-highlight-color:transparent}
+  .ph-main:active{transform:scale(.985)}
+  .ph-main.on{background:linear-gradient(100deg,#8fc9da,#4f8fa8)}
+  .ph-more{pointer-events:auto;width:184px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.42);
+    background:rgba(22,36,60,.42);color:#fff;font:700 16px/1 "Pretendard","Noto Sans KR",sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}
+  .ph-more b{font-weight:700;font-size:15px}
+
+  /* ── 더 보기 바텀시트 (시안 2) ── */
+  #phoneScrim{display:block;position:fixed;inset:0;z-index:56;background:rgba(6,10,22,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .26s}
+  #phoneScrim.on{opacity:1;pointer-events:auto}
+  #phoneDrawer{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:57;flex-direction:column;
+    background:#FCF6EA;border-radius:26px 26px 0 0;box-shadow:0 -12px 42px rgba(0,0,0,.4);
+    transform:translateY(103%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:88vh;font-family:"Pretendard","Noto Sans KR",sans-serif;color:#22314F}
+  #phoneDrawer.on{transform:translateY(0)}
+  .ph-handle{flex:0 0 auto;width:46px;height:5px;border-radius:99px;background:#d9c8ae;margin:10px auto 0}
+  .ph-dhead{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding:10px 22px 2px}
+  .ph-dtitle{margin:0;font:700 27px/1.25 "Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",Georgia,serif;color:#1e2b45;letter-spacing:-.01em}
+  .ph-dsub{margin-top:5px;font:500 13.5px/1.35 "Pretendard","Noto Sans KR",sans-serif;color:#8d8f98}
+  .ph-x{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:#f3e7d3;color:#3b4a66;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ph-dbody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px calc(env(safe-area-inset-bottom) + 22px)}
+  .ph-sec{margin-top:15px}
+  .ph-sec-t{display:flex;align-items:center;gap:8px;margin:0 0 9px 2px;font:800 14.5px/1 "Pretendard","Noto Sans KR",sans-serif;color:#c98246;letter-spacing:-.01em}
+  .ph-sec-t::before{content:"";width:4px;height:14px;border-radius:2px;background:#ef9a5c}
+  .ph-music{width:100%;min-height:64px;border:0;border-radius:18px;background:linear-gradient(100deg,#f8b878,#ee8f50);
+    display:flex;align-items:center;gap:12px;padding:8px 14px;color:#fff;cursor:pointer;font-family:inherit;
+    box-shadow:0 8px 18px rgba(238,143,80,.28);-webkit-tap-highlight-color:transparent}
+  .ph-music.on{background:linear-gradient(100deg,#8fc9da,#4f8fa8);box-shadow:0 8px 18px rgba(79,143,168,.25)}
+  .ph-music .ph-ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#fffaf2;display:flex;align-items:center;justify-content:center;font-size:21px;color:#e58d4f}
+  .ph-music .ph-lab{flex:1;text-align:left;font:800 19px/1.2 "Pretendard","Noto Sans KR",sans-serif}
+  .ph-music .ph-lab small{display:block;font:600 11px/1.3 "Pretendard","Noto Sans KR",sans-serif;color:rgba(255,255,255,.82);margin-top:3px}
+  .ph-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#fffaf2;color:#e58d4f;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ph-grid3{grid-template-columns:repeat(3,1fr);gap:9px}
+  .ph-card{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 12px;border-radius:18px;background:#fffdf8;border:1px solid #f0e2cd;
+    box-shadow:0 2px 8px rgba(120,90,50,.07);color:#22314f;font:800 15.5px/1.2 "Pretendard","Noto Sans KR",sans-serif;text-align:left;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .ph-card:active{transform:scale(.98);background:#fff7e9}
+  .ph-card .ph-ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#fbead6;display:flex;align-items:center;justify-content:center;font-size:19px;color:#c5824a}
+  .ph-card .ph-tx{flex:1;min-width:0}
+  .ph-card small{display:block;font:600 10.5px/1.3 "Pretendard","Noto Sans KR",sans-serif;color:#a09a90;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph-card .ph-chev{flex:0 0 auto;color:#b3a693;font-size:17px;font-weight:700;line-height:1}
+  .ph-grid3 .ph-card{flex-direction:column;gap:6px;justify-content:center;text-align:center;padding:10px 4px;min-height:72px;font-size:13.5px}
+  .ph-grid3 .ph-card .ph-ico{width:36px;height:36px;font-size:18px}
+  .ph-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .ph-chip{border:1px solid #ecdec8;background:#fffaf1;border-radius:999px;padding:8px 12px;font:700 12px/1 "Pretendard","Noto Sans KR",sans-serif;color:#5d5a5a;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .ph-chip:active{background:#fbead6}
+  .ph-dfoot{margin:16px 2px 0;font:600 11px/1.5 "Pretendard","Noto Sans KR",sans-serif;color:#a39a8c;text-align:center}
+
+  /* 첫 심부름(미야옹) — 서랍에서 열면 아래쪽 카드로 펼쳐 보인다 */
+  body.ph-guide-show .guide-banner{display:flex!important;position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 136px)!important;
+    transform:none!important;max-width:none!important;z-index:46!important;flex-wrap:wrap;align-items:center;padding:10px 12px!important;font-size:12px!important;border-radius:16px!important}
+  body.ph-guide-show .guide-banner .gb-steps,body.ph-guide-show .guide-banner .gb-txt,body.ph-guide-show .guide-banner .gb-near{display:flex!important}
+  body.ph-guide-show .guide-banner .gb-txt{flex:1 1 100%}
+  body.ph-guide-show .guide-banner .gb-steps{flex-wrap:wrap;gap:5px}
+
+}
+/* ── 8번: 부두 낚시(3단계) · 별 상점(4단계) — 폰·PC 모두에서 열리는 화면 (평소엔 숨김) ── */
+@media all{
+
+  #game1220{display:none;position:fixed;inset:0;z-index:82;font-family:"Pretendard","Noto Sans KR",sans-serif;color:#3b2a1c}
+  #game1220.on{display:block}
+  .g-screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#b9d8ef 0%,#f4d8c0 30%,#f6c39a 48%,#8cc9d8 48.2%,#3f97bb 72%,#2f7fa5 100%)}
+  .g-screen[hidden]{display:none!important}
+  .g-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 0}
+  .g-back{width:42px;height:42px;border-radius:50%;border:2px solid #b07a4a;background:#fff7e8;color:#8a5a2a;font:800 26px/1 "Pretendard",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:3px;box-shadow:0 3px 0 #d9b48e}
+  .g-stars{display:flex;align-items:center;gap:6px;min-width:104px;justify-content:center;padding:7px 14px 7px 9px;border-radius:999px;background:#fff7e8;border:2px solid #b07a4a;box-shadow:0 3px 0 #d9b48e;font:800 17px/1 "Pretendard",sans-serif;color:#6b4423}
+  .g-stars img{width:26px;height:26px;display:block}
+  .g-bar{flex:0 0 auto;margin:12px auto 0;width:min(250px,62vw);height:14px;border-radius:999px;background:#e9dcc6;border:2px solid #b28a60;overflow:hidden;box-shadow:inset 0 2px 3px rgba(90,60,30,.18)}
+  .g-bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(115deg,#c5d79a 0 8px,#b7cd88 8px 16px);transition:width .4s}
+  .g-scene{position:relative;flex:1 1 auto;min-height:250px;margin-top:6px;overflow:hidden}
+  .g-sun{position:absolute;left:8%;top:4%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,228,.95) 0%,rgba(255,238,190,.5) 40%,rgba(255,238,190,0) 70%);pointer-events:none}
+  .g-cloud{position:absolute;background:#fff;border-radius:999px;opacity:.8;filter:blur(1px);pointer-events:none}
+  .g-cloud.c1{width:120px;height:34px;left:6%;top:10%}
+  .g-cloud.c2{width:90px;height:26px;right:8%;top:16%}
+  .g-lh{position:absolute;right:12%;top:23%;width:16px;height:44px;background:repeating-linear-gradient(180deg,#fff 0 8px,#d9534f 8px 16px);border-radius:3px 3px 0 0;opacity:.9}
+  .g-lh::before{content:"";position:absolute;left:-4px;top:-9px;width:24px;height:11px;background:#d9534f;border-radius:5px 5px 0 0}
+  .g-horizon{position:absolute;left:0;right:0;top:30%;height:2px;background:rgba(255,255,255,.35)}
+  .g-dock{position:absolute;left:-4%;bottom:8%;width:66%;height:30%;background:linear-gradient(180deg,#c79a68,#a67848 55%,#8a5f35);
+    border-radius:6px 18px 0 0;box-shadow:0 8px 0 rgba(0,0,0,.12);transform:skewY(-2deg)}
+  .g-dock::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(90,55,25,.25) 0 2px,transparent 2px 34px),repeating-linear-gradient(180deg,rgba(90,55,25,.2) 0 2px,transparent 2px 22px)}
+  .g-dock::after{content:"";position:absolute;left:8%;bottom:-38px;width:16px;height:60px;background:#7c5630;border-radius:4px;box-shadow:80px -4px 0 #7c5630,170px 2px 0 #7c5630,270px -6px 0 #7c5630}
+  .g-kid{position:absolute;left:6%;bottom:24%;height:46%;max-height:250px;z-index:2;filter:drop-shadow(0 4px 3px rgba(40,20,0,.25))}
+  .g-rod{position:absolute;left:24%;bottom:44%;height:34%;max-height:190px;z-index:1;transform:rotate(-10deg);filter:drop-shadow(0 3px 2px rgba(40,20,0,.2))}
+  .g-cat{position:absolute;left:39%;bottom:24%;height:19%;max-height:110px;z-index:2;filter:drop-shadow(0 3px 2px rgba(40,20,0,.22))}
+  .g-bobber{position:absolute;right:13%;bottom:28%;width:30px;height:30px;z-index:2;opacity:0;transform:translate(-140px,-120px) scale(.7)}
+  .g-bobber i{display:block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 44%,#fff 46%,#e14b3b 50%,#b9372a 100%);border:2px solid #7e2b22;box-shadow:0 0 0 0 rgba(255,255,255,.6)}
+  .g-bobber.cast{opacity:1;transform:translate(0,0) scale(1);transition:transform .7s cubic-bezier(.25,.7,.3,1),opacity .2s}
+  .g-bobber.cast i{animation:gBob 2s ease-in-out .7s infinite}
+  .g-bobber.bite i{animation:gDip .28s ease-in-out infinite alternate}
+  .g-bobber.bite::after{content:"";position:absolute;left:-14px;top:-14px;width:58px;height:58px;border-radius:50%;border:3px solid rgba(255,255,255,.85);animation:gRing 1s ease-out infinite}
+  @keyframes gBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes gDip{from{transform:translateY(0) scale(1)}to{transform:translateY(9px) scale(1.05,.9)}}
+  @keyframes gRing{from{transform:scale(.5);opacity:.9}to{transform:scale(1.4);opacity:0}}
+  .g-bite{position:absolute;right:11%;bottom:43%;width:46px;height:46px;border-radius:50%;background:#ff8a4c;border:3px solid #b04b18;color:#fff;font:900 28px/1 "Pretendard",sans-serif;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s;z-index:4;box-shadow:0 4px 0 #b04b18}
+  .g-bite.on{opacity:1;transform:scale(1);animation:gPop .35s ease-in-out infinite alternate}
+  @keyframes gPop{from{transform:scale(1) rotate(-6deg)}to{transform:scale(1.12) rotate(6deg)}}
+  .g-card{position:relative;z-index:3;flex:0 0 auto;margin:-52px 20px 0;min-height:112px;border-radius:20px;background:#fffaf0;border:3px solid #c79a63;
+    box-shadow:0 8px 0 #a67848,0 14px 24px rgba(40,25,10,.25);display:flex;align-items:center;gap:12px;padding:12px 14px}
+  .g-card-l{flex:0 0 auto;width:82px;height:82px;border-radius:16px;background:#fff1dc;border:2px solid #ecd2ae;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .g-card-l img{width:92%;height:92%;object-fit:contain}
+  .g-card-r{flex:1;min-width:0}
+  .g-card-r b{display:block;font:800 17px/1.3 "Pretendard","Noto Sans KR",sans-serif;color:#4b3016}
+  .g-card-r span{display:block;margin-top:3px;font:600 12px/1.4 "Pretendard","Noto Sans KR",sans-serif;color:#8d7458}
+  .g-starrow{display:flex;gap:4px;margin-top:6px;font-size:22px;line-height:1;color:#e8d8c0}
+  .g-starrow span.on{color:#ffbf3c;text-shadow:0 0 8px rgba(255,190,60,.6)}
+  .g-bottom{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:26px;padding:14px 0 calc(env(safe-area-inset-bottom) + 18px)}
+  .g-hook{width:96px;height:96px;border-radius:50%;border:3px solid #a65425;background:radial-gradient(circle at 35% 28%,#ffcf9a,#f08a43 60%,#d9702c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+    box-shadow:0 6px 0 #955027,0 12px 22px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
+  .g-hook svg{width:40px;height:40px;display:block;filter:drop-shadow(0 2px 1px rgba(90,40,0,.35))}
+  .g-hook span{font:800 12px/1 "Pretendard","Noto Sans KR",sans-serif;text-shadow:0 1px 2px rgba(90,40,0,.4)}
+  .g-hook:active{transform:translateY(3px);box-shadow:0 3px 0 #955027}
+  .g-hook.wait{filter:saturate(.75) brightness(.94)}
+  .g-hook.bite{animation:gHook .28s ease-in-out infinite alternate}
+  @keyframes gHook{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.05)}}
+  .g-mini{width:54px;height:54px;border-radius:50%;border:3px solid #c9b291;background:#fff7e8;color:#d99326;font-size:24px;cursor:pointer;box-shadow:0 4px 0 #c9b291;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  .g-mini:active{transform:translateY(2px);box-shadow:0 2px 0 #c9b291}
+
+  /* 별 상점 (4단계) */
+  .g-shop{background:linear-gradient(180deg,#cfe3f2 0%,#f7d6b8 30%,#f3c39c 46%,#c98f5f 46.2%,#a9774a 100%)}
+  .g-stall{position:relative;flex:0 0 auto;height:270px;margin-top:4px;overflow:hidden}
+  .g-awning{position:absolute;left:8%;right:8%;top:14px;height:64px;border-radius:14px 14px 6px 6px;z-index:3;
+    background:repeating-linear-gradient(90deg,#7fb5a8 0 38px,#f4ead8 38px 76px);box-shadow:0 4px 0 rgba(90,60,30,.25)}
+  .g-awning::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:20px;background:radial-gradient(circle at 19px 0,#7fb5a8 9px,transparent 10px) repeat-x;background-size:38px 20px}
+  .g-woodsign{position:absolute;left:50%;transform:translateX(-50%);top:6px;width:120px;height:30px;border-radius:8px;background:#b98a58;border:2px solid #8a6035;z-index:4;box-shadow:0 2px 0 #8a6035}
+  .g-stallbody{position:absolute;left:13%;right:13%;top:74px;bottom:0;background:linear-gradient(180deg,#e7c59b,#cfa172);border-radius:10px 10px 0 0;z-index:1;box-shadow:inset 0 6px 12px rgba(90,60,30,.18)}
+  .g-shelf{position:absolute;left:17%;right:17%;top:86px;height:8px;background:#9a6d40;border-radius:4px;z-index:2}
+  .g-shelf::before{content:"⭐  ⭐";position:absolute;left:6px;top:-24px;font-size:16px;letter-spacing:8px}
+  .g-shelf::after{content:"⭐  ⭐";position:absolute;right:6px;top:-24px;font-size:16px;letter-spacing:8px}
+  .g-keeper{position:absolute;left:50%;transform:translateX(-50%);bottom:36px;height:172px;z-index:2;filter:drop-shadow(0 4px 3px rgba(40,20,0,.25))}
+  .g-cat2{position:absolute;left:60%;bottom:34px;height:76px;z-index:2;filter:drop-shadow(0 3px 2px rgba(40,20,0,.22))}
+  .g-jar{position:absolute;left:24%;bottom:30px;width:58px;height:74px;border-radius:12px 12px 16px 16px;background:rgba(255,246,220,.72);border:2px solid #b48b5c;z-index:2;font-size:15px;line-height:1.15;letter-spacing:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .g-jar::before{content:"";position:absolute;left:8px;right:8px;top:-8px;height:12px;border-radius:6px;background:#b48b5c}
+  .g-counter{position:absolute;left:10%;right:10%;bottom:0;height:34px;background:linear-gradient(180deg,#d6ab79,#b98a58);border-top:3px solid #8a6035;z-index:3}
+  .g-lantern2{position:absolute;top:82px;width:30px;height:42px;border-radius:12px;background:#ffe6a6;border:2px solid #b5874d;z-index:4;box-shadow:0 0 16px rgba(255,220,140,.8)}
+  .g-lantern2.l{left:5%}.g-lantern2.r{right:5%}
+  .g-banner{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin:8px 20px 0;padding:12px 14px;border-radius:18px;background:#fffaf0;border:2px solid #e9d4b4;box-shadow:0 4px 0 rgba(150,110,70,.2);z-index:5;position:relative}
+  .g-banner img{flex:0 0 auto;width:54px;height:54px}
+  .g-banner b{font:800 14px/1.4 "Pretendard","Noto Sans KR",sans-serif;color:#6b4a26}
+  .g-grid{flex:1 1 auto;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 20px 4px;align-content:start}
+  .g-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 9px;border-radius:16px;background:#fffaf0;border:2px solid #e2cba9;box-shadow:0 3px 0 #d3b58c;cursor:pointer;font-family:inherit;color:#5b3d1f;-webkit-tap-highlight-color:transparent}
+  .g-item:active{transform:translateY(2px);box-shadow:0 1px 0 #d3b58c}
+  .g-item .g-pic{width:62px;height:62px;display:flex;align-items:center;justify-content:center;font-size:42px;line-height:1}
+  .g-item .g-pic img{width:100%;height:100%;object-fit:contain}
+  .g-item b{font:800 12px/1.2 "Pretendard","Noto Sans KR",sans-serif}
+  .g-item .g-price{display:flex;align-items:center;gap:4px;margin-top:2px;padding:4px 9px;border-radius:999px;background:#f5e7cf;border:1px solid #dcc39d;font:800 12px/1 "Pretendard",sans-serif;color:#7a5626}
+  .g-item .g-price img{width:14px;height:14px}
+  .g-item.owned{border-color:#9cc9a0;background:#f4fbf2;box-shadow:0 3px 0 #b7d9ba}
+  .g-item.owned .g-price{background:#e1f3e1;border-color:#a9d0ac;color:#2e7a45}
+  .g-item.owned .g-pic{opacity:.75}
+  .g-item.shake{animation:gShake .3s ease-in-out}
+  @keyframes gShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .g-shopfoot{flex:0 0 auto;padding:10px 20px calc(env(safe-area-inset-bottom) + 18px);display:flex;justify-content:center}
+  .g-wide{width:min(300px,84vw);height:50px;border-radius:999px;border:3px solid #b06c2a;background:linear-gradient(100deg,#f8c17c,#ee954a);color:#5b3410;font:800 16px/1 "Pretendard","Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 0 #b06c2a}
+  .g-wide img{width:22px;height:22px}
+  .g-wide:active{transform:translateY(2px);box-shadow:0 2px 0 #b06c2a}
+  .g-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translateX(-50%) translateY(8px);z-index:86;background:rgba(40,26,14,.9);color:#fff7e6;font:700 13px/1.3 "Pretendard","Noto Sans KR",sans-serif;padding:9px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+  .g-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+}
+</style>
+
+<!-- ══ 12/20 7번 — 폰 기본 섬 뷰 HUD + 더 보기 바텀시트 (김훈 시안 1·2) ══ -->
+<div id="phoneHud">
+  <div class="ph-head"><div class="ph-eyebrow">MIRA LUSH ISLAND</div><h1 class="ph-title">미라러쉬 섬</h1></div>
+  <div class="ph-scrim" aria-hidden="true"></div>
+  <div class="ph-actions">
+    <button type="button" class="ph-main" id="phMusic" aria-pressed="false">♪ 음악 켜기</button>
+    <button type="button" class="ph-more" id="phMore" aria-expanded="false" aria-controls="phoneDrawer"><span aria-hidden="true">⌃</span><b>더 보기</b></button>
+  </div>
+</div>
+<div id="phoneScrim"></div>
+<div id="phoneDrawer" role="dialog" aria-modal="true" aria-labelledby="phDTitle" aria-hidden="true">
+  <div class="ph-handle" aria-hidden="true"></div>
+  <div class="ph-dhead">
+    <div><h2 class="ph-dtitle" id="phDTitle">더 보기</h2><p class="ph-dsub">섬에서 하고 싶은 일을 골라 보세요</p></div>
+    <button type="button" class="ph-x" id="phClose" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <div class="ph-dbody">
+    <section class="ph-sec">
+      <h3 class="ph-sec-t">음악</h3>
+      <button type="button" class="ph-music" data-ph="music" id="phMusicCard">
+        <span class="ph-ico" aria-hidden="true">♪</span>
+        <span class="ph-lab">음악 켜기<small id="phMusicSub">미라러쉬와 채널들의 노래</small></span>
+        <span class="ph-play" aria-hidden="true">▶</span>
+      </button>
+    </section>
+    <section class="ph-sec">
+      <h3 class="ph-sec-t">섬 둘러보기</h3>
+      <div class="ph-grid">
+        <button type="button" class="ph-card" data-ph="room-cat"><span class="ph-ico" aria-hidden="true">🐱</span><span class="ph-tx">고양이 방</span></button>
+        <button type="button" class="ph-card" data-ph="room-dog"><span class="ph-ico" aria-hidden="true">🐶</span><span class="ph-tx">강아지 방</span></button>
+        <button type="button" class="ph-card" data-ph="room-zen"><span class="ph-ico" aria-hidden="true">🕯️</span><span class="ph-tx">명상 방</span></button>
+        <button type="button" class="ph-card" data-ph="map"><span class="ph-ico" aria-hidden="true">📍</span><span class="ph-tx">섬 지도</span></button>
+      </div>
+      <div class="ph-chips">
+        <button type="button" class="ph-chip" data-ph="park">🌳 산책로</button>
+        <button type="button" class="ph-chip" data-ph="shorts">🎬 야외극장</button>
+        <button type="button" class="ph-chip" data-ph="fish">🎣 부두 낚시</button>
+        <button type="button" class="ph-chip" data-ph="shop">⭐ 별 상점</button>
+        <button type="button" class="ph-chip" data-ph="saju">🏮 사주 섬</button>
+        <button type="button" class="ph-chip" data-ph="sky">✨ 별자리</button>
+      </div>
+    </section>
+    <section class="ph-sec">
+      <h3 class="ph-sec-t">오늘의 이야기</h3>
+      <div class="ph-grid">
+        <button type="button" class="ph-card" data-ph="quest"><span class="ph-ico" aria-hidden="true">🐾</span><span class="ph-tx">미야옹의 첫 심부름</span><span class="ph-chev" aria-hidden="true">›</span></button>
+        <button type="button" class="ph-card" data-ph="gift"><span class="ph-ico" aria-hidden="true">🎁</span><span class="ph-tx">저녁 선물<small id="phGiftSub">오늘의 선물 상자</small></span><span class="ph-chev" aria-hidden="true">›</span></button>
+      </div>
+      <div class="ph-chips">
+        <button type="button" class="ph-chip" data-ph="game">🎮 게임 (베타)</button>
+        <button type="button" class="ph-chip" data-ph="expand">🏝️ 섬 넓히기</button>
+        <button type="button" class="ph-chip" data-ph="welcome">🐾 처음 안내 보기</button>
+      </div>
+    </section>
+    <section class="ph-sec">
+      <h3 class="ph-sec-t">함께하기</h3>
+      <div class="ph-grid ph-grid3">
+        <button type="button" class="ph-card" data-ph="closeup"><span class="ph-ico" aria-hidden="true">💛</span><span class="ph-tx">가까이</span></button>
+        <button type="button" class="ph-card" data-ph="dex"><span class="ph-ico" aria-hidden="true">📖</span><span class="ph-tx">도감</span></button>
+        <button type="button" class="ph-card" data-ph="help"><span class="ph-ico" aria-hidden="true">ⓘ</span><span class="ph-tx">안내</span></button>
+      </div>
+    </section>
+    <p class="ph-dfoot">MIRA LUSH ISLAND · 미라러쉬 팀</p>
+  </div>
+</div>
+
+<!-- ══ 12/20 8번 — 섬 게임 3단계(부두 낚시) · 4단계(별 상점) ══ -->
+<div id="game1220" role="dialog" aria-modal="true" aria-label="섬 게임 — 부두 낚시와 별 상점" hidden>
+  <div class="g-screen" id="gFish">
+    <div class="g-top">
+      <button type="button" class="g-back" id="gFishBack" aria-label="섬으로 돌아가기">‹</button>
+      <div class="g-stars" aria-label="모은 별"><img src="assets/icon_star_reward.png" alt=""><b id="gFishStars">0</b></div>
+    </div>
+    <div class="g-bar" aria-hidden="true"><i id="gFishBarFill"></i></div>
+    <div class="g-scene">
+      <div class="g-sun"></div>
+      <div class="g-cloud c1"></div>
+      <div class="g-cloud c2"></div>
+      <div class="g-lh"></div>
+      <div class="g-horizon"></div>
+      <div class="g-dock"></div>
+      <img class="g-kid" src="assets/avatar_kid_basic_smile.webp" alt="낚시하는 꼬마">
+      <img class="g-rod" src="assets/icon_fish_rod.png" alt="">
+      <img class="g-cat" src="assets/avatar_cat2.webp" alt="">
+      <div class="g-bobber" id="gBobber"><i></i></div>
+      <div class="g-bite" id="gBite">!</div>
+    </div>
+    <div class="g-card" id="gCard">
+      <div class="g-card-l"><img id="gCatchIcon" src="assets/icon_fish_rod.png" alt=""></div>
+      <div class="g-card-r">
+        <b id="gCatchName">낚시를 해 볼까요?</b>
+        <span id="gCatchDesc">빨간 찌를 물속에 던져 보세요</span>
+        <div class="g-starrow" id="gStarRow"><span>★</span><span>★</span><span>★</span></div>
+      </div>
+    </div>
+    <div class="g-bottom">
+      <button type="button" class="g-hook" id="gCast" aria-label="낚싯대 던지기">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 5c0 14-2 24-2 28a9 9 0 1 1-17 4" fill="none" stroke="#f3f6fb" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="8" r="4" fill="none" stroke="#f3f6fb" stroke-width="4"/></svg>
+        <span id="gCastLbl">던지기</span>
+      </button>
+      <button type="button" class="g-mini" id="gShopGo" aria-label="별 상점 열기">⭐</button>
+    </div>
+  </div>
+
+  <div class="g-screen g-shop" id="gShop" hidden>
+    <div class="g-top">
+      <button type="button" class="g-back" id="gShopBack" aria-label="낚시로 돌아가기">‹</button>
+      <div class="g-stars" aria-label="모은 별"><img src="assets/icon_star_reward.png" alt=""><b id="gShopStars">0</b></div>
+    </div>
+    <div class="g-stall">
+      <div class="g-awning"></div>
+      <div class="g-woodsign"></div>
+      <div class="g-stallbody"></div>
+      <div class="g-shelf"></div>
+      <div class="g-jar">⭐⭐⭐</div>
+      <img class="g-keeper" src="assets/avatar_kid_basic_smile.webp" alt="상점 주인">
+      <img class="g-cat2" src="assets/avatar_cat2.webp" alt="">
+      <div class="g-lantern2 l"></div>
+      <div class="g-lantern2 r"></div>
+      <div class="g-counter"></div>
+    </div>
+    <div class="g-banner"><img src="assets/icon_star_reward.png" alt=""><b id="gShopMsg">모은 별로 마음에 드는 걸 골라 보세요</b></div>
+    <div class="g-grid" id="gShopGrid"></div>
+    <div class="g-shopfoot"><button type="button" class="g-wide" id="gGoFish"><img src="assets/icon_star_reward.png" alt=""><span>낚시하러 가기</span></button></div>
+  </div>
+</div>
+<div id="gToast" class="g-toast" role="status" aria-live="polite"></div>
+
 <script src="sky-gate.js?v=1217" defer></script><!-- 12/16 섬 하늘 별자리 문 -->
+<script id="phone1220Js">
+(function () {
+  'use strict';
+  function $(s) { return document.querySelector(s); }
+  function g_(id) { return document.getElementById(id); }
+  function isPhone() { return window.innerWidth <= 768; }
+
+  /* ══ 1. 폰 기본 HUD · '더 보기' 바텀시트 서랍 (7번 · 김훈 시안 1·2) ══ */
+  var drawer = g_('phoneDrawer');
+  var scrim = g_('phoneScrim');
+  var moreBtn = g_('phMore');
+  var mainBtn = g_('phMusic');
+  var drawerOpen = false;
+
+  function openDrawer() {
+    if (!isPhone()) return;
+    drawerOpen = true;
+    drawer.classList.add('on'); scrim.classList.add('on');
+    drawer.setAttribute('aria-hidden', 'false');
+    moreBtn.setAttribute('aria-expanded', 'true');
+    syncDrawer();
+  }
+  function closeDrawer() {
+    drawerOpen = false;
+    if (drawer) drawer.classList.remove('on');
+    if (scrim) scrim.classList.remove('on');
+    if (drawer) drawer.setAttribute('aria-hidden', 'true');
+    if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (moreBtn) moreBtn.addEventListener('click', function () { if (drawerOpen) closeDrawer(); else openDrawer(); });
+  var phClose = g_('phClose');
+  if (phClose) phClose.addEventListener('click', closeDrawer);
+  if (scrim) scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawerOpen) closeDrawer(); });
+
+  function clickHidden(sel) { var el = document.querySelector(sel); if (el) { el.click(); return true; } return false; }
+
+  function doAct(a) {
+    if (a === 'music') { clickHidden('#musicSwitch'); syncMusic(); return; }
+    if (a === 'room-cat' || a === 'room-dog' || a === 'room-zen') { clickHidden('[data-go="' + a.split('-')[1] + '"]'); return; }
+    if (a === 'map') { location.href = '../universe/'; return; }
+    if (a === 'park') { clickHidden('[data-go="park"]'); return; }
+    if (a === 'shorts') { clickHidden('[data-go="shorts"]'); return; }
+    if (a === 'fish') { if (window.__islandFishOpen) window.__islandFishOpen('drawer'); return; }
+    if (a === 'shop') { if (window.__islandShopOpen) window.__islandShopOpen('drawer'); return; }
+    if (a === 'saju') { location.href = '../island-rooms/?island=saju'; return; }
+    if (a === 'sky') { clickHidden('#skyGate'); return; }
+    if (a === 'quest') {
+      var gb = document.querySelector('.guide-banner');
+      if (gb) { document.body.classList.add('ph-guide-show'); gb.classList.add('open'); try { gb.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      return;
+    }
+    if (a === 'gift') { clickHidden('#giftBox'); return; }
+    if (a === 'game') { clickHidden('[data-game="1"]'); return; }
+    if (a === 'expand') { clickHidden('#btnExpand'); return; }
+    if (a === 'welcome') { clickHidden('#moreWelcome'); return; }
+    if (a === 'closeup') {
+      var w = window.__islandRooms;
+      if (w && w.where) { var st = w.where(); w.setView(st.yaw, 0.26, 10.2); }
+      return;
+    }
+    if (a === 'dex') {
+      var d = window.__islandRooms;
+      if (d && d.openCodex) { try { d.openCodex('park'); return; } catch (e) {} }
+      clickHidden('#dexPill'); return;
+    }
+    if (a === 'help') {
+      var gbtn = document.querySelector('#nextHint button');
+      if (gbtn) { gbtn.click(); return; }
+      var r = window.__islandRooms;
+      if (r && r.openGuide) r.openGuide();
+      return;
+    }
+  }
+  if (drawer) drawer.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ph]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-ph');
+    closeDrawer();
+    setTimeout(function () { doAct(act); }, 150);
+  });
+
+  /* 첫 심부름 카드: 닫히면 함께 숨김 */
+  (function () {
+    var gb = document.querySelector('.guide-banner');
+    if (!gb || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (!gb.classList.contains('open')) document.body.classList.remove('ph-guide-show');
+    }).observe(gb, { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  function syncMusic() {
+    var ms = g_('musicSwitch');
+    var on = !!(ms && ms.getAttribute('aria-pressed') === 'true');
+    if (mainBtn) {
+      mainBtn.classList.toggle('on', on);
+      mainBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      mainBtn.textContent = on ? '♪ 음악 켜짐' : '♪ 음악 켜기';
+    }
+    var card = g_('phMusicCard');
+    if (card) {
+      card.classList.toggle('on', on);
+      var lab = card.querySelector('.ph-lab');
+      if (lab && lab.firstChild && lab.firstChild.nodeType === 3) lab.firstChild.nodeValue = on ? '음악 켜짐' : '음악 켜기';
+      var pl = card.querySelector('.ph-play');
+      if (pl) pl.textContent = on ? '❚❚' : '▶';
+    }
+  }
+  if (mainBtn) mainBtn.addEventListener('click', function () { clickHidden('#musicSwitch'); syncMusic(); });
+
+  function syncDrawer() {
+    var gb = g_('giftBox');
+    var gs2 = g_('phGiftSub');
+    if (gb && gs2) { var t = (gb.textContent || '').replace(/^🎁\s*/, '').trim(); gs2.textContent = t || '오늘의 선물 상자'; }
+    var ms = g_('musicSwitch');
+    var on = !!(ms && ms.getAttribute('aria-pressed') === 'true');
+    var sub = g_('phMusicSub');
+    if (sub) sub.textContent = on ? '지금 듣는 중 · 누르면 꺼져요' : '미라러쉬와 채널들의 노래';
+  }
+
+  /* 폰 상태 동기화: 방 안·모달 열림·음악 상태 */
+  setInterval(function () {
+    var st = window.__islandRooms && window.__islandRooms.state;
+    var inroom = !!(st && (st.room || st.firstPerson || st.secret));
+    document.body.classList.toggle('ph-inroom', inroom);
+    var entry = g_('entry');
+    var wel = g_('welcome');
+    var modal = !!(entry && entry.classList.contains('on')) || !!(wel && wel.classList.contains('on'));
+    document.body.classList.toggle('ph-modal', modal);
+    syncMusic();
+    if (drawerOpen) syncDrawer();
+  }, 450);
+
+  /* ══ 2. 8번 — 부두 낚시(3단계) · 별 상점(4단계) ══ */
+  var GKEY = 'miralush.island.fish.v1';
+  var gs = { stars: 0, caught: {}, owned: [], plays: 0, best: 0 };
+  try {
+    var rawG = localStorage.getItem(GKEY);
+    if (rawG) {
+      var pG = JSON.parse(rawG);
+      if (pG && typeof pG === 'object') {
+        gs.stars = pG.stars | 0; gs.caught = pG.caught || {};
+        gs.owned = Array.isArray(pG.owned) ? pG.owned : []; gs.plays = pG.plays | 0; gs.best = pG.best | 0;
+      }
+    }
+  } catch (e) {}
+  function saveG() { try { localStorage.setItem(GKEY, JSON.stringify(gs)); } catch (e) {} }
+
+  var SHOP_ITEMS = [
+    { id: 'fish1', name: '금빛 물고기', price: 2, img: 'assets/icon_fish1.png' },
+    { id: 'rod', name: '별빛 낚싯대', price: 4, img: 'assets/icon_fish_rod.png' },
+    { id: 'fish2', name: '별빛 물고기', price: 3, img: 'assets/icon_fish2.png' },
+    { id: 'shell', name: '바다 조개', price: 2, em: '🐚' },
+    { id: 'lantern', name: '부두 등불', price: 3, em: '🏮' },
+    { id: 'bunny', name: '토끼 인형', price: 5, em: '🐰' }
+  ];
+
+  var gameEl = g_('game1220');
+  var fishScr = g_('gFish');
+  var shopScr = g_('gShop');
+  var bobber = g_('gBobber'), gCast = g_('gCast'), castLbl = g_('gCastLbl'), biteEl = g_('gBite');
+
+  var gToastT = null;
+  function gToast(msg) {
+    var t = g_('gToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(gToastT); gToastT = setTimeout(function () { t.classList.remove('on'); }, 1700);
+  }
+
+  function syncStars() {
+    var a = g_('gFishStars'), b = g_('gShopStars');
+    if (a) a.textContent = String(gs.stars);
+    if (b) b.textContent = String(gs.stars);
+    var fill = g_('gFishBarFill');
+    if (fill) { var m = gs.stars % 10; fill.style.width = (gs.stars > 0 && m === 0 ? 100 : m * 10) + '%'; }
+  }
+
+  /* ── 3단계: 부두 낚시 — 던지기 → 기다림 → 입질(!) → 낚아채기 → 물고기·별 ── */
+  var fState = 'idle';
+  var biteT0 = 0, castT = null, biteT = null, missT = null;
+  function clearFishTimers() { clearTimeout(castT); clearTimeout(biteT); clearTimeout(missT); castT = biteT = missT = null; }
+
+  function setCard(icon, name, desc, stars) {
+    var ic = g_('gCatchIcon'), nm = g_('gCatchName'), ds = g_('gCatchDesc'), row = g_('gStarRow');
+    if (ic) ic.src = icon;
+    if (nm) nm.textContent = name;
+    if (ds) ds.textContent = desc;
+    if (row) { var sp = row.querySelectorAll('span'); for (var i = 0; i < sp.length; i++) sp[i].className = i < (stars || 0) ? 'on' : ''; }
+  }
+  function fishReset() {
+    clearFishTimers(); fState = 'idle';
+    if (bobber) bobber.className = 'g-bobber';
+    if (biteEl) biteEl.classList.remove('on');
+    if (gCast) gCast.classList.remove('wait', 'bite');
+    if (castLbl) castLbl.textContent = '던지기';
+    setCard('assets/icon_fish_rod.png', '낚시를 해 볼까요?', '빨간 찌를 물속에 던져 보세요', 0);
+  }
+  function doCast() {
+    if (fState !== 'idle') return false;
+    fState = 'casting';
+    if (castLbl) castLbl.textContent = '…';
+    if (gCast) gCast.classList.add('wait');
+    if (bobber) { bobber.className = 'g-bobber'; void bobber.offsetWidth; bobber.className = 'g-bobber cast'; }
+    setCard('assets/icon_fish_rod.png', '찌를 던졌어요', '찌가 움직이면 ! 가 떠요', 0);
+    castT = setTimeout(function () {
+      if (fState !== 'casting') return;
+      fState = 'waiting';
+      if (castLbl) castLbl.textContent = '기다리는 중';
+      if (gCast) gCast.classList.remove('wait');
+      setCard('assets/icon_fish_rod.png', '찌를 지켜봐요…', '물고기가 물면 ! 가 번쩍해요', 0);
+      biteT = setTimeout(function () {
+        if (fState !== 'waiting') return;
+        fState = 'bite'; biteT0 = performance.now();
+        if (gCast) { gCast.classList.remove('wait'); gCast.classList.add('bite'); }
+        if (castLbl) castLbl.textContent = '낚아채기!';
+        if (bobber) bobber.classList.add('bite');
+        if (biteEl) biteEl.classList.add('on');
+        try { if (navigator.vibrate) navigator.vibrate(45); } catch (e) {}
+        setCard('assets/icon_fish_rod.png', '입질! 지금 눌러요!', '! 가 떠 있는 동안 낚아채세요', 0);
+        missT = setTimeout(function () {
+          if (fState !== 'bite') return;
+          fState = 'idle';
+          if (bobber) bobber.className = 'g-bobber';
+          if (biteEl) biteEl.classList.remove('on');
+          if (gCast) gCast.classList.remove('bite');
+          if (castLbl) castLbl.textContent = '다시 던지기';
+          setCard('assets/icon_fish_rod.png', '놓쳤어요…', '조금 늦었어요. 다시 던져 볼까요?', 0);
+        }, 1500);
+      }, 850 + Math.random() * 1250);
+    }, 780);
+    return true;
+  }
+  function doReel() {
+    if (fState === 'idle') return doCast();
+    if (fState === 'casting' || fState === 'waiting') {
+      setCard('assets/icon_fish_rod.png', '아직 조용해요…', '찌가 움직여 ! 가 뜰 때 눌러 주세요', 0);
+      return false;
+    }
+    if (fState === 'bite') {
+      var dt = performance.now() - biteT0;
+      clearTimeout(missT);
+      var stars = dt < 480 ? 3 : (dt < 1000 ? 2 : 1);
+      var gold = Math.random() < 0.66;
+      var id = gold ? 'fish1' : 'fish2';
+      var nm = gold ? '금빛 물고기' : '별빛 물고기';
+      var icon = gold ? 'assets/icon_fish1.png' : 'assets/icon_fish2.png';
+      gs.stars += stars; gs.plays++;
+      gs.caught[id] = (gs.caught[id] || 0) + 1;
+      if (stars > gs.best) gs.best = stars;
+      saveG(); syncStars();
+      fState = 'idle';
+      if (bobber) bobber.className = 'g-bobber';
+      if (biteEl) biteEl.classList.remove('on');
+      if (gCast) gCast.classList.remove('bite');
+      if (castLbl) castLbl.textContent = '다시 던지기';
+      setCard(icon, nm + ' 낚았어요!', '별 ' + stars + '개를 모았어요 · 별 상점에서 바꿔요', stars);
+      gToast('⭐ 별 ' + stars + '개를 모았어요');
+      return true;
+    }
+    return false;
+  }
+
+  /* ── 4단계: 별 상점 — 모은 별로 보상·아이템 교환 ── */
+  function itemOwned(id) { return gs.owned.indexOf(id) >= 0; }
+  function renderShop() {
+    var grid = g_('gShopGrid'); if (!grid) return;
+    var html = '';
+    for (var i = 0; i < SHOP_ITEMS.length; i++) {
+      var it = SHOP_ITEMS[i];
+      var owned = itemOwned(it.id);
+      html += '<button type="button" class="g-item' + (owned ? ' owned' : '') + '" data-shop="' + it.id + '">' +
+        '<span class="g-pic">' + (it.img ? '<img src="' + it.img + '" alt="">' : it.em) + '</span>' +
+        '<b>' + it.name + '</b>' +
+        '<span class="g-price">' + (owned ? '내 보물 ✓' : '<img src="assets/icon_star_reward.png" alt="">' + it.price) + '</span>' +
+        '</button>';
+    }
+    grid.innerHTML = html;
+  }
+  function setShopMsg(msg) { var m = g_('gShopMsg'); if (m) m.textContent = msg; }
+  function buyItem(id) {
+    var it = null;
+    for (var i = 0; i < SHOP_ITEMS.length; i++) if (SHOP_ITEMS[i].id === id) it = SHOP_ITEMS[i];
+    if (!it) return false;
+    if (itemOwned(id)) { setShopMsg('이미 내 보물함에 있어요 ✓'); return false; }
+    if (gs.stars < it.price) {
+      setShopMsg('별이 모자라요 — ' + it.name + '은(는) 별 ' + it.price + '개가 필요해요 (지금 ' + gs.stars + '개)');
+      var el = document.querySelector('[data-shop="' + id + '"]');
+      if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+      return false;
+    }
+    gs.stars -= it.price; gs.owned.push(id); saveG(); syncStars(); renderShop();
+    setShopMsg('🎉 ' + it.name + ' 샀어요! 내 보물함에 담았어요');
+    gToast('🎉 ' + it.name + ' 샀어요!');
+    return true;
+  }
+
+  function showScreen(which) {
+    if (!fishScr || !shopScr) return;
+    fishScr.hidden = which !== 'fish';
+    shopScr.hidden = which !== 'shop';
+    if (which === 'shop') { renderShop(); syncStars(); setShopMsg('모은 별로 마음에 드는 걸 골라 보세요'); }
+  }
+  function openFish() {
+    if (!gameEl) return;
+    closeDrawer();
+    gameEl.hidden = false; gameEl.classList.add('on');
+    showScreen('fish'); fishReset(); syncStars();
+  }
+  function openShop() {
+    if (!gameEl) return;
+    closeDrawer();
+    gameEl.hidden = false; gameEl.classList.add('on');
+    showScreen('shop');
+  }
+  function closeGame() {
+    if (!gameEl) return;
+    gameEl.classList.remove('on'); gameEl.hidden = true;
+    clearFishTimers(); fState = 'idle';
+  }
+
+  (function initGame() {
+    if (!gameEl) return;
+    var b1 = g_('gFishBack'); if (b1) b1.addEventListener('click', closeGame);
+    var b2 = g_('gShopBack'); if (b2) b2.addEventListener('click', function () { showScreen('fish'); });
+    var b3 = g_('gShopGo'); if (b3) b3.addEventListener('click', openShop);
+    var b4 = g_('gGoFish'); if (b4) b4.addEventListener('click', function () { showScreen('fish'); fishReset(); });
+    if (gCast) gCast.addEventListener('click', doReel);
+    var gsFish = g_('gsFishBtn'), gsShop = g_('gsShopBtn');
+    if (gsFish) gsFish.addEventListener('click', function () { clickHidden('#gameClose'); setTimeout(openFish, 160); });
+    if (gsShop) gsShop.addEventListener('click', function () { clickHidden('#gameClose'); setTimeout(openShop, 160); });
+    var grid = g_('gShopGrid');
+    if (grid) grid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-shop]') : null;
+      if (b) buyItem(b.getAttribute('data-shop'));
+    });
+    window.__islandFishOpen = function () { openFish(); };
+    window.__islandShopOpen = function () { openShop(); };
+    window.__islandGame1220 = {
+      openFish: openFish, openShop: openShop, close: closeGame, showScreen: showScreen,
+      state: function () { return { on: gameEl.classList.contains('on'), screen: (fishScr && !fishScr.hidden) ? 'fish' : 'shop', fstate: fState, stars: gs.stars, caught: gs.caught, owned: gs.owned.slice(), plays: gs.plays }; },
+      setStars: function (n) { gs.stars = Math.max(0, n | 0); saveG(); syncStars(); if (shopScr && !shopScr.hidden) renderShop(); return gs.stars; },
+      reset: function () { gs = { stars: 0, caught: {}, owned: [], plays: 0, best: 0 }; saveG(); syncStars(); renderShop(); return gs; },
+      cast: doCast, reel: doReel, buy: buyItem, items: function () { return SHOP_ITEMS.slice(); },
+      forceBite: function () {
+        if (fState !== 'waiting') return false;
+        clearTimeout(biteT);
+        fState = 'bite'; biteT0 = performance.now();
+        if (gCast) { gCast.classList.remove('wait'); gCast.classList.add('bite'); }
+        if (castLbl) castLbl.textContent = '낚아채기!';
+        if (bobber) bobber.classList.add('bite');
+        if (biteEl) biteEl.classList.add('on');
+        return true;
+      }
+    };
+  })();
+  syncMusic(); syncStars();
+})();
+</script>
+
 </body>
 </html>
