@@ -123,6 +123,26 @@
   "redtango": {
    "img": "m/img/card_redtango.jpg",
    "sub": "탱고가 흐르는 홀"
+  },
+  "segye": {
+   "img": "m/img/card_segye.jpg",
+   "sub": "쇼츠 바다"
+  },
+  "waenani": {
+   "img": "m/img/card_waenani.jpg",
+   "sub": "쇼츠 바다"
+  },
+  "yeonye": {
+   "img": "m/img/card_yeonye.jpg",
+   "sub": "쇼츠 바다"
+  },
+  "thisweek": {
+   "img": "m/img/card_thisweek.jpg",
+   "sub": "쇼츠 바다"
+  },
+  "joseon-drama": {
+   "img": "m/img/card_joseon-drama.jpg",
+   "sub": "곧 열려요"
   }
  },
  "channels": {
