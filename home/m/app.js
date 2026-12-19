@@ -50,7 +50,7 @@
   ML.route = route;
 
   function start() {
-    fetch(BASE + 'm/channels.json?v=1217', { cache: 'no-cache' })
+    fetch(BASE + 'm/channels.json?v=1220', { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         ML.data = d;

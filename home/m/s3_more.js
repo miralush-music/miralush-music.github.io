@@ -11,7 +11,17 @@
     book: svg('<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18"/>'),
     play: svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>')
   };
-  var MOODS = [['tired', '지친 날'], ['rain', '비 오는 날'], ['sleep', '잠 안 올 때'], ['drive', '운전'], ['work', '일할 때'], ['love', '설레는 날']];
+  /* 12/20 망고 — 펼친 안 칩마다 자기 특색 (형님 지시 5번): 기분 칩 아이콘(달·빗방울·별·차·커피·하트) */
+  var MOODS = [['tired', '지친 날', 'moon'], ['rain', '비 오는 날', 'drop'], ['sleep', '잠 안 올 때', 'star'], ['drive', '운전', 'car'], ['work', '일할 때', 'cup'], ['love', '설레는 날', 'heart']];
+  var MICO = {
+    moon: '<path d="M20 14.6A8.5 8.5 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/>',
+    drop: '<path d="M12 3.2s6.2 6.5 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3.2 12 3.2z"/>',
+    star: '<path d="M12 3.4l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>',
+    car: '<path d="M4 16.5v-3.2l2.1-4.8h11.8l2.1 4.8v3.2"/><path d="M4 13.3h16"/><circle cx="7.6" cy="16.6" r="1.5"/><circle cx="16.4" cy="16.6" r="1.5"/>',
+    cup: '<path d="M5 9h11v4.6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.2h1.4a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8.2 5.2c0-1 .8-1 .8-2M11.6 5.2c0-1 .8-1 .8-2"/>',
+    heart: '<path d="M12 19.6s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.3c0 4.9-7 9.3-7 9.3z"/>'
+  };
+  var YT_MARK = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 7.2v9.6l8-4.8z"/></svg>';
 
   /* 12/19 23:05 형님 선택 시안 more_mockup_CB-2 — 카드마다 색·아이콘 틀·오른쪽 단추 글자 그대로 */
   function card(id, ico, title, sub, inner, go, badge) {
@@ -22,12 +32,13 @@
 
   ML.screens.more = function () {
     var d = ML.data, L = d.links;
-    var seas = d.seas.map(function (s) { return '<a class="m-pill" href="#m/sea/' + s.id + '">' + ML.esc(s.name) + '</a>'; }).join('');
-    var moods = MOODS.map(function (m) { return '<button type="button" class="m-pill" data-mood-go="' + m[0] + '">' + m[1] + '</button>'; }).join('');
-    var out = '<a class="m-pill" href="' + L.youtube + '" target="_blank" rel="noopener">유튜브 ↗</a>' +
-      '<a class="m-pill" href="' + L.cafeNaver + '" target="_blank" rel="noopener">네이버 카페 ↗</a>' +
-      '<a class="m-pill" href="' + L.cafe + '" target="_blank" rel="noopener">다음 카페 ↗</a>' +
-      '<a class="m-pill" href="' + L.blog + '" target="_blank" rel="noopener">네이버 블로그 ↗</a>' +
+    var seas = d.seas.map(function (s) { return '<a class="m-pill m-hasico m-sea-' + s.id + '" href="#m/sea/' + s.id + '"><i class="m-ic m-sealogo" style="background-image:url(' + ML.url(s.img) + ')" aria-hidden="true"></i><span>' + ML.esc(s.name) + '</span></a>'; }).join('');
+    var moods = MOODS.map(function (m) { return '<button type="button" class="m-pill m-hasico m-md-' + m[0] + '" data-mood-go="' + m[0] + '"><i class="m-ic" aria-hidden="true">' + svg(MICO[m[2]]) + '</i><span>' + m[1] + '</span></button>'; }).join('');
+    /* 유튜브 → 네이버 카페 → 다음 카페 → 네이버 블로그 순서 그대로 (형님 지시 6번), 각 로고 색(망고 12/20) */
+    var out = '<a class="m-pill m-hasico m-out-yt" href="' + L.youtube + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">' + YT_MARK + '</i><span>유튜브 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-out-nc" href="' + L.cafeNaver + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">N</i><span>네이버 카페 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-out-dc" href="' + L.cafe + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">D</i><span>다음 카페 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>' +
       '<button type="button" class="m-pill" data-old="channels">다른 곳 모두 보기</button>';
     var a = ML.show('<div class="m-pg">' +
       '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h">더 보기</h1><div class="m-rule"></div>' +
@@ -62,7 +73,7 @@
   function loadBooks() {
     if (window.MiraBooks) { Array.prototype.forEach.call(document.querySelectorAll('#mApp [data-bookcards]:empty'), window.MiraBooks.paint); return; }
     if (document.getElementById('mBookJs')) return;
-    var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1217'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1220'; document.body.appendChild(s);
   }
   /* 예전 홈(플레이리스트·쇼츠·채널·게임) 그대로 보기 */
   function openOld(where) {
