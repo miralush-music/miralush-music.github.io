@@ -1,5 +1,5 @@
 /* 화면 3 — 더 보기 (폰) — 12/17 9번
-   섬 지도 · 기분 따라 듣기 · 다른 채널 · 책 · 유튜브·카페. 홈에 있던 것은 '예전 홈 전체 보기'로 그대로 남김. */
+   섬 지도 · 기분 따라 듣기 · 다른 채널 · 책 · 유튜브·카페. */
 (function () {
   'use strict';
   var ML = window.ML; if (!ML) return;
@@ -49,7 +49,7 @@
       card('book', I.book, '책', '시집 · 동화 · 소설을 한자리에', '<div data-bookcards></div>', '펼치기 ›') +
       card('out', I.play, '유튜브 · 카페', '미라러쉬 채널과 카페로 나갑니다', out, '열기 ↗') +
       '</div>' +
-      '<div class="m-foot">누르면 그 자리로 바로 갑니다<br><button type="button" class="m-small" data-old="top">예전 홈 전체 보기 (플레이리스트 · 쇼츠 · 게임)</button>' +
+      '<div class="m-foot">누르면 그 자리로 바로 갑니다' +
       '<span class="m-sig">— <br><br>MIRA LUSH · 미라러쉬</span></div></div>');
 
     a.onclick = function (e) {
@@ -75,7 +75,7 @@
     if (document.getElementById('mBookJs')) return;
     var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1220b'; document.body.appendChild(s);
   }
-  /* 예전 홈(플레이리스트·쇼츠·채널·게임) 그대로 보기 */
+  /* 홈의 채널 목록 섹션(#channels)으로 바로 가기 */
   function openOld(where) {
     ML.hide();
     history.replaceState(null, '', location.pathname + location.search + '#' + where);
