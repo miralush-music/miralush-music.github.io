@@ -414,6 +414,25 @@ body.more .entry .more-btn{display:none}
 
 <section class="entry" id="entry" aria-label="미라러쉬 입구">
   <picture class="pic"><source media="(max-width:700px)" srcset="m/img/entry_mug.jpg?v=1220b"><img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀"></picture>
+  <!-- 12/20 망고 — 입구 첫 화면(폰) 창밖 밤하늘 포인트: 별 4개가 번갈아 반짝이고 8.5초마다 별똥별 1개가 사르르 스침. viewBox는 390×844 기준 창밖 보이는 영역(55,0 597×1204), 장식 전용 pointer-events:none -->
+  <svg class="entry-sky" viewBox="55 0 597 1204" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="esHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/>
+        <stop offset=".28" stop-color="#eef3ff" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="esTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="70" y2="-54">
+        <stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g class="es-meteor"><line x1="0" y1="0" x2="70" y2="-54" stroke="url(#esTail)" stroke-width="2.6" stroke-linecap="round"/><circle r="2.4" fill="#fffdf4"/></g>
+    <g class="es-star es1" transform="translate(80 250)"><circle r="24" fill="url(#esHalo)"/><path d="M0 -7 L1 -1 L7 0 L1 1 L0 7 L-1 1 L-7 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
+    <g class="es-star es2" transform="translate(220 210)"><circle r="22" fill="url(#esHalo)"/><path d="M0 -6 L.9 -.9 L6 0 L.9 .9 L0 6 L-.9 .9 L-6 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
+    <g class="es-star es3" transform="translate(160 395)"><circle r="23" fill="url(#esHalo)"/><path d="M0 -6.5 L.95 -.95 L6.5 0 L.95 .95 L0 6.5 L-.95 .95 L-6.5 0 L-.95 -.95 Z" fill="#fffdf4" opacity=".85"/><circle r="1.7" fill="#fffef8"/></g>
+    <g class="es-star es4" transform="translate(390 300)"><circle r="21" fill="url(#esHalo)"/><path d="M0 -6 L.9 -.9 L6 0 L.9 .9 L0 6 L-.9 .9 L-6 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
+  </svg>
   <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
   <!-- 12/20 미드나잇 — 폰 첫 화면 단추 3개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴) ③ 섬으로 바로가기. 첫 화면 유튜브 임베드 없음 -->
   <button class="listen" type="button" id="entryPlay">홈페이지 열기</button>
@@ -446,7 +465,27 @@ body.more .entry .more-btn{display:none}
     <div class="mv-lp">
       <div class="lp-stage" role="button" tabindex="0" aria-label="미라러쉬 라디오 — 오늘의 선율 듣기">
         <span class="lp-vinyl" aria-hidden="true"><i></i></span>
-        <figure class="lp-sleeve"><img src="assets/entry_starnight.jpg" alt=""></figure>
+        <figure class="lp-sleeve"><img src="assets/entry_starnight.jpg" alt="">
+          <!-- 12/20 16:07 망고 — LP 슬리브(은하수 밤하늘) 위 별 4개 반짝임 + 가끔 별똥별 1개. 슬리브에 보이는 그림 영역(720×507, 좌우 반전) 기준 좌표, 장식 전용 pointer-events:none -->
+          <svg class="lp-sky" viewBox="0 0 720 507" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="lpStarHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/>
+                <stop offset=".3" stop-color="#eef3ff" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lpMeteorTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="75" y2="-50">
+                <stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="lp-meteor"><line x1="0" y1="0" x2="75" y2="-50" stroke="url(#lpMeteorTail)" stroke-width="4.4" stroke-linecap="round"/><circle r="4.2" fill="#fffdf4"/></g>
+            <g class="lp-star ls1" transform="translate(109 107)"><circle r="34" fill="url(#lpStarHalo)"/><path d="M0 -10 L1.3 -1.3 L10 0 L1.3 1.3 L0 10 L-1.3 1.3 L-10 0 L-1.3 -1.3 Z" fill="#fffdf4" opacity=".85"/><circle r="2.4" fill="#fffef8"/></g>
+            <g class="lp-star ls2" transform="translate(274 197)"><circle r="30" fill="url(#lpStarHalo)"/><path d="M0 -9 L1.2 -1.2 L9 0 L1.2 1.2 L0 9 L-1.2 1.2 L-9 0 L-1.2 -1.2 Z" fill="#fffdf4" opacity=".85"/><circle r="2.2" fill="#fffef8"/></g>
+            <g class="lp-star ls3" transform="translate(173 304)"><circle r="32" fill="url(#lpStarHalo)"/><path d="M0 -9.5 L1.25 -1.25 L9.5 0 L1.25 1.25 L0 9.5 L-1.25 1.25 L-9.5 0 L-1.25 -1.25 Z" fill="#fffdf4" opacity=".85"/><circle r="2.3" fill="#fffef8"/></g>
+            <g class="lp-star ls4" transform="translate(392 268)"><circle r="28" fill="url(#lpStarHalo)"/><path d="M0 -8.5 L1.1 -1.1 L8.5 0 L1.1 1.1 L0 8.5 L-1.1 1.1 L-8.5 0 L-1.1 -1.1 Z" fill="#fffdf4" opacity=".85"/><circle r="2" fill="#fffef8"/></g>
+          </svg>
+        </figure>
         <div class="lp-now">
           <span class="lp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span class="lp-t"><em>NOW PLAYING</em><b>미라러쉬 라디오 — 오늘의 선율</b></span>
@@ -497,6 +536,12 @@ body.more .entry .more-btn{display:none}
       <div class="sc-right">
         <!-- MOOD -->
         <article class="sc-card sc-mood" aria-labelledby="scMoodT">
+          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳(바람에 살랑 흔들림) + 하늘 쪽 작은 별 3개 반짝임 (좌표는 CSS, 장식 전용) -->
+          <i class="sc-glow sc-glow-mood1" aria-hidden="true"></i>
+          <i class="sc-glow sc-glow-mood2" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-m1" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-m2" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-m3" aria-hidden="true"></i>
           <span class="sc-k">MIRA LUSH · MOOD</span>
           <h3 id="scMoodT">기분 따라 고르는 음악</h3>
           <p class="sc-lead">기분을 고르면, 어울리는 선율을 바로 틀어 드려요.</p>
@@ -523,11 +568,17 @@ body.more .entry .more-btn{display:none}
                 <stop offset=".56" stop-color="#ffe1af" stop-opacity=".16"/>
                 <stop offset="1" stop-color="#ffe1af" stop-opacity="0"/>
               </radialGradient>
+              <linearGradient id="scMeteorTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="62" y2="-47">
+                <stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+              </linearGradient>
             </defs>
             <g class="st st1" transform="translate(180 27)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
             <g class="st st2" transform="translate(420 121)"><circle r="32" fill="url(#scStarHalo)"/><path d="M0 -11 L1.5 -1.5 L11 0 L1.5 1.5 L0 11 L-1.5 1.5 L-11 0 L-1.5 -1.5 Z" fill="#fffdf4" opacity=".68"/><circle r="2.4" fill="#fffef8"/></g>
             <g class="st st3" transform="translate(585 144)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
             <g class="st st4" transform="translate(544 227)"><circle r="30" fill="url(#scStarHalo)"/><path d="M0 -10 L1.4 -1.4 L10 0 L1.4 1.4 L0 10 L-1.4 1.4 L-10 0 L-1.4 -1.4 Z" fill="#fffdf4" opacity=".66"/><circle r="2.2" fill="#fffef8"/></g>
+            <!-- 12/20 망고 — 가끔 작은 별똥별 1개가 대각선으로 스쳐 지나감(8초 주기 중 ~0.8초) -->
+            <g class="sc-meteor"><line x1="0" y1="0" x2="62" y2="-47" stroke="url(#scMeteorTail)" stroke-width="2.8" stroke-linecap="round"/><circle r="2.6" fill="#fffdf4"/></g>
           </svg>
           <div class="sc-mini-top">
             <span class="sc-k">MIRA LUSH · STARS</span>
@@ -546,6 +597,12 @@ body.more .entry .more-btn{display:none}
 
         <!-- GAME -->
         <article class="sc-card sc-mini sc-game" aria-labelledby="scGameT">
+          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳(바람에 살랑 흔들림) + 하늘 쪽 작은 별 3개 반짝임 (좌표는 CSS, 장식 전용) -->
+          <i class="sc-glow sc-glow-game1" aria-hidden="true"></i>
+          <i class="sc-glow sc-glow-game2" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-g1" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-g2" aria-hidden="true"></i>
+          <i class="sc-tw sc-tw-g3" aria-hidden="true"></i>
           <div class="sc-mini-top">
             <span class="sc-k">MIRA LUSH · GAME</span>
             <span class="sc-beta">BETA</span>
@@ -1632,11 +1689,11 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-mood h3{max-width:calc(100% - var(--mw)*1.96 - 26px);margin:10px 0 8px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
 .sc-lead{margin:0 0 18px;font-size:13.5px;color:#b7c1d4;line-height:1.55;word-break:keep-all;max-width:30em}
 .sc-moods{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 12px;margin-top:auto;position:relative;z-index:2}
-.sc-moods .mood.mchip{position:relative;overflow:hidden;isolation:isolate;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:8px;width:auto!important;padding:10px 21px!important;border-radius:999px!important;
+.sc-moods .mood.mchip{position:relative;overflow:visible;isolation:isolate;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:8px;width:auto!important;padding:10px 21px!important;border-radius:999px!important;
   border:1px solid rgba(255,255,255,.4)!important;font-family:inherit!important;font-size:14px!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;text-align:center;
   box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important;transition:transform .15s ease,box-shadow .15s ease!important}
 .sc-moods .mchip i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;font-size:0}
-.sc-moods .mchip i svg{width:26px;height:26px;display:block}/* 12/20 형님 — 기분 칩 아이콘 26px(PC, 칩 높이 48px로 자연스럽게, 글씨 14px보다 확실히 크게) */
+.sc-moods .mchip i svg{width:29px;height:29px;display:block}/* 12/20 15:58 형님 — 기분 칩 아이콘 29px(PC, 26→29px, 칩 줄바꿈 없이 자연스럽게) */
 .sc-moods .md-tired{background:#eef3d6!important;color:#3c4f1c!important;border-color:#d5e2b4!important}
 .sc-moods .md-tired i{color:#7aa53a}
 .sc-moods .md-rain{background:#e2f0fc!important;color:#1c3e66!important;border-color:#bdd9f5!important}
@@ -1656,9 +1713,10 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
   background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* 12/20 형님(16:02 보완) — Mood 6칩은 밝은 파스텔 바탕이라 안쪽 은빛이 묻혀서, 칩 바깥(어두운 #0c1322 카드 배경)으로 뻗는 은빛 외곽 링·글로우가 자기 차례(1.5s)에 확실히 켜지도록 강화(::after box-shadow · 칩 overflow:visible) */
 .sc-moods .mood.mchip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:1;opacity:0;
-  background:linear-gradient(105deg,rgba(230,238,252,0) 34%,rgba(236,243,255,.34) 50%,rgba(230,238,252,0) 66%) no-repeat;background-size:240% 100%;background-position:150% 0;
-  box-shadow:0 0 0 1px rgba(232,240,255,.85),0 0 12px 2px rgba(226,236,255,.45),0 0 24px 6px rgba(226,236,255,.2),inset 0 0 10px rgba(226,236,255,.3)}
+  background:linear-gradient(105deg,rgba(230,238,252,0) 34%,rgba(240,246,255,.52) 50%,rgba(230,238,252,0) 66%) no-repeat;background-size:240% 100%;background-position:150% 0;
+  box-shadow:0 0 0 2px rgba(235,243,255,.95),0 0 16px 2px rgba(210,228,255,.72),0 0 30px 8px rgba(210,228,255,.32),inset 0 0 12px rgba(236,243,255,.45)}
 @media (prefers-reduced-motion:no-preference){
   .sc-moods .mood.mchip::before{animation:mchipRing 9s ease-in-out infinite}
   .sc-moods .mood.mchip::after{animation:mchipRelay 9s ease-in-out infinite}
@@ -1668,7 +1726,7 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
   .sc-moods .mood.mchip:nth-child(4)::before,.sc-moods .mood.mchip:nth-child(4)::after{animation-delay:-4.5s}
   .sc-moods .mood.mchip:nth-child(5)::before,.sc-moods .mood.mchip:nth-child(5)::after{animation-delay:-3s}
   .sc-moods .mood.mchip:nth-child(6)::before,.sc-moods .mood.mchip:nth-child(6)::after{animation-delay:-1.5s}
-  @keyframes mchipRelay{0%{opacity:0;background-position:150% 0}4%{opacity:.85}8%{opacity:1}11%{opacity:.85}15%{opacity:0;background-position:-50% 0}15.01%,100%{opacity:0;background-position:150% 0}}
+  @keyframes mchipRelay{0%{opacity:0;background-position:150% 0}4%{opacity:.9}8%{opacity:1}11%{opacity:.9}15%{opacity:0;background-position:-50% 0}15.01%,100%{opacity:0;background-position:150% 0}}
   @keyframes mchipRing{0%{opacity:0;--scA:-70deg}4%{opacity:.9}8%{opacity:1}15%{opacity:0;--scA:290deg}15.01%,100%{opacity:0;--scA:-70deg}}
 }
 /* 12/20 형님 — Mood 영문 글씨: 아래(재생 단추 위)에서 오른쪽 위 상단 여백으로 이동, 크기는 --mw */
@@ -1984,7 +2042,7 @@ footer .mail:hover{color:#ffe3bd}
 </style>
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
-<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220i">
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220j">
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {

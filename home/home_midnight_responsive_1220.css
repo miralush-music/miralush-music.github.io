@@ -6,8 +6,11 @@
    + 김훈 몫 <style id="midnightBody"> 는 이 파일보다 먼저(뒤쪽 아님) 로드된다.
 
    · 새 이미지·유료 API 없음. 기존 home/assets·home/m/img 그림만 쓴다.
-   · 상시 반짝임(animation … infinite)은 넣지 않는다 — NOW PLAYING 막대는
-     실제로 소리가 흐를 때(body.mlp-playing)만 움직인다.
+   · NOW PLAYING 막대는 실제로 소리가 흐를 때(body.mlp-playing)만 움직인다.
+   · 12/20 형님 지시 — 방마다 2~4개의 핵심 포인트만 은은하게 움직인다(5절):
+     입구 밤하늘 별·별똥별 / Island 등불 흔들림 / Mood·Game 호롱등 흔들림·작은 별 /
+     Stars 별똥별 + 금빛 주인공 단추 3곳의 은빛 아이콘 반짝임. 전부 pointer-events:none,
+     prefers-reduced-motion:no-preference에서만 animation 실행.
    · 기존 기능(기분 칩 → moodSheet, #entryMore → #m/more, 섬/별자리/게임/채널
      링크, ?ch= 채널 입구)는 건드리지 않고 모양·크기만 보강한다.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -88,7 +91,7 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
   /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
   .sc-moods .mood.mchip{min-height:44px;padding:11px 8px!important;gap:6px}
-  .sc-moods .mchip i svg{width:22px;height:22px}/* 12/20 형님 — 폰 기분 칩 아이콘 22px(칩 높이 46px로 자연스럽게, 줄바꿈 없음) */
+  .sc-moods .mchip i svg{width:24px;height:24px}/* 12/20 15:58 형님 — 폰 기분 칩 아이콘 24px(22→24px, 줄바꿈 없음) */
   .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
   .sc-chip.star{min-height:44px;padding:8px 15px;font-size:13px}
   .sc-chip.star i svg{width:22px;height:22px}/* 12/20 형님 — 폰 금빛 칩 '별자리 우주' 별 22px(390·360px 폭에서도 한 줄 유지) */
@@ -121,7 +124,7 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 /* 아주 좁은 폰(≤370px): 기분 칩 2열 글씨가 줄바꿈 없이 들어가게 */
 @media (max-width:370px){
   .sc-moods .mood.mchip{font-size:12.5px!important;padding:11px 6px!important;gap:5px}
-  .sc-moods .mchip i svg{width:21px;height:21px}/* 12/20 형님 — 360 이하 폰 기분 칩 아이콘 21px(2열 글씨 줄바꿈 없음) */
+  .sc-moods .mchip i svg{width:23px;height:23px}/* 12/20 15:58 형님 — 360 이하 폰 기분 칩 아이콘 23px(21→23px, 2열 글씨 줄바꿈 없음) */
   .sc-mood-word{font-size:44px}/* 12/20 형님 — 370 이하 폰 Mood 영문 글씨(상단 오른쪽, 'MIRA LUSH · MOOD' 글씨와 44px 간격) */
   .sc-chip{font-size:12px;padding:8px 11px}
   .sc-chip.star{font-size:12.5px;padding:8px 13px}
@@ -139,4 +142,133 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .sc-lamp-joseon{left:30.13%;top:45.47%}
   .sc-lamp-jazz{left:66.92%;top:22.79%}
   .sc-lamp-dawn{left:79.49%;top:66.60%}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. 12/20 형님 — 각 방 생동 포인트(별빛·별똥별·호롱등 흔들림) + 은빛 아이콘
+   방마다 2~4곳의 핵심 포인트만 은은하게 움직인다(화면 전체 번쩍임 없음).
+   전부 장식 전용(pointer-events:none) · prefers-reduced-motion:no-preference에서만 animation.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 5-1. 첫 화면 입구(#entry, 폰) — 창밖 밤하늘 별 4개 반짝임 + 가끔 별똥별 1개(8.5초 주기) */
+.entry > svg.entry-sky{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.entry-sky .es-star{opacity:.72}
+.entry-sky .es-meteor{opacity:0}
+@keyframes esTw{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes esMeteor{
+  0%,78%{transform:translate(245px,215px);opacity:0}
+  80%{opacity:.95}
+  89%{transform:translate(118px,312px);opacity:.9}
+  92%{transform:translate(95px,330px);opacity:0}
+  100%{transform:translate(95px,330px);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .entry-sky .es-star{animation:esTw 4.6s ease-in-out infinite}
+  .entry-sky .es2{animation-delay:-1.2s}
+  .entry-sky .es3{animation-delay:-2.4s}
+  .entry-sky .es4{animation-delay:-3.4s}
+  .entry-sky .es-meteor{animation:esMeteor 8.5s linear infinite}
+}
+
+/* 5-2. Island — 등불 3곳이 바람에 좌우로 살랑살랑(기존 .sc-lamp 불빛을 ::before로 옮겨 흔듦) */
+.sc-lamp{background:none}
+.sc-lamp::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;transform-origin:50% 96%;
+  background:radial-gradient(circle closest-side at 50% 50%,#fffbea 0 6%,#ffebb6 13%,rgba(var(--lc),.95) 23%,rgba(var(--lc),.56) 40%,rgba(var(--lc),.24) 60%,rgba(var(--lc),.08) 78%,rgba(var(--lc),0) 92%);will-change:transform,opacity}
+@keyframes scLampSway{0%,100%{transform:translateX(-4%) rotate(-3deg) scale(.97);opacity:.82}50%{transform:translateX(4%) rotate(3deg) scale(1.04);opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .sc-lamp::before{animation:scLampSway 6.2s ease-in-out infinite}
+  .sc-lamp-jazz::before{animation-delay:-2.1s}
+  .sc-lamp-dawn::before{animation-delay:-4.2s}
+}
+
+/* 5-3. Mood · Game — 한옥 처마 밑 호롱등 불빛 글로우(각 2곳) + 하늘 작은 별 3개 */
+.sc-glow{position:absolute;z-index:-1;width:24%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle closest-side at 50% 50%,#fffbea 0 5%,#ffe9b4 12%,rgba(255,186,96,.95) 24%,rgba(255,156,70,.55) 42%,rgba(255,140,60,.22) 62%,rgba(255,140,60,0) 88%)}
+.sc-glow::before{content:"";position:absolute;inset:-14%;border-radius:50%;pointer-events:none;transform-origin:50% 100%;
+  background:radial-gradient(circle closest-side at 50% 50%,rgba(255,232,170,.5) 0 18%,rgba(255,170,80,.26) 46%,rgba(255,150,70,0) 78%)}
+@keyframes scGlowSway{0%,100%{transform:translateX(-7%) rotate(-4deg);opacity:.5}50%{transform:translateX(7%) rotate(4deg);opacity:1}}
+.sc-tw{position:absolute;z-index:-1;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.7;
+  background:radial-gradient(circle closest-side,#fffef8 0 16%,rgba(255,250,232,.9) 30%,rgba(255,244,214,.38) 58%,rgba(255,244,214,0) 100%)}
+@keyframes scTw{0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.78)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.12)}}
+@media (prefers-reduced-motion:no-preference){
+  .sc-glow::before{animation:scGlowSway 5.4s ease-in-out infinite}
+  .sc-glow-mood2::before,.sc-glow-game2::before{animation-delay:-2.7s;animation-duration:6.2s}
+  .sc-tw{animation:scTw 4.8s ease-in-out infinite}
+  .sc-tw-m2,.sc-tw-g2{animation-delay:-1.6s}
+  .sc-tw-m3,.sc-tw-g3{animation-delay:-3.2s}
+}
+/* 좌표 — PC(>620px): sea_joseon.jpg 780×1084 + 각 카드 background-size/position 실측 */
+.sc-glow-mood1{left:90.7%;top:75.6%;width:26%}
+.sc-glow-mood2{left:63.3%;top:99%;width:14%}
+.sc-tw-m1{left:56%;top:9%}
+.sc-tw-m2{left:63%;top:15%}
+.sc-tw-m3{left:59%;top:26%}
+.sc-glow-game1{left:25.6%;top:51.8%;width:22%}
+.sc-glow-game2{left:87.4%;top:54.6%;width:22%}
+.sc-tw-g1{left:52%;top:17%}
+.sc-tw-g2{left:63%;top:25%}
+.sc-tw-g3{left:58%;top:33%}
+
+/* 5-4. Stars — 별 4개 반짝임은 기존 .sc-stars-glow / 가끔 작은 별똥별 1개(8초 주기) */
+.sc-stars-glow .sc-meteor{opacity:0}
+@keyframes scMeteor{
+  0%,84%{transform:translate(410px,180px);opacity:0}
+  85.5%{opacity:.95}
+  93%{transform:translate(290px,272px);opacity:.88}
+  96%{transform:translate(240px,310px);opacity:0}
+  100%{transform:translate(240px,310px);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sc-stars-glow .sc-meteor{animation:scMeteor 8s linear infinite}
+}
+
+/* 5-5. 금빛 주인공 단추 3곳(섬으로 걸어 들어가기 · 별자리 우주 · 게임 하러 가기) —
+   테두리·바탕 금빛은 그대로, 안쪽 은색 아이콘만 8초 리듬의 해당 카드 차례(Island 0~2s · Stars 4~6s · Game 6~8s)에
+   살짝 은빛으로 빛났다가 가라앉는다 */
+@keyframes scIcoSilver{
+  0%{filter:brightness(1.32) saturate(.55) drop-shadow(0 0 3px rgba(255,255,250,.95)) drop-shadow(0 0 9px rgba(196,216,255,.75))}
+  13%{filter:brightness(1.2) saturate(.7) drop-shadow(0 0 2px rgba(255,255,250,.7)) drop-shadow(0 0 6px rgba(196,216,255,.5))}
+  24%,100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0))}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sc-island .sc-btn.gold i.sc-ico svg,
+  .sc-stars .sc-chip.star i svg,
+  .sc-game .sc-btn.gold i.sc-ico svg{animation:scIcoSilver 8s ease-in-out infinite}
+  .sc-island .sc-btn.gold i.sc-ico svg{animation-delay:0s}
+  .sc-stars .sc-chip.star i svg{animation-delay:-4s}
+  .sc-game .sc-btn.gold i.sc-ico svg{animation-delay:-2s}
+}
+
+/* 5-6. 폰(≤620px, 카드 1열·세로 비율) 좌표 — 실측 */
+@media (max-width:620px){
+  .sc-glow-mood1{left:91.3%;top:84.8%;width:30%}
+  .sc-glow-mood2{left:85%;top:99%;width:18%}
+  .sc-tw-m1{left:54%;top:9.5%}
+  .sc-tw-m2{left:50%;top:4.5%}
+  .sc-tw-m3{left:62%;top:5.5%}
+  .sc-glow-game1{left:25.6%;top:54.5%;width:26%}
+  .sc-glow-game2{left:87.4%;top:58.1%;width:26%}
+  .sc-tw-g1{left:38%;top:16%}
+  .sc-tw-g2{left:50%;top:9%}
+  .sc-tw-g3{left:56%;top:30%}
+}
+
+/* 5-7. PC·폰 히어로 LP 슬리브(은하수 밤하늘) — 별 4개 반짝임 + 가끔 별똥별 1개(9.5초 주기) */
+.lp-sky{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.lp-sky .lp-star{opacity:.72}
+.lp-sky .lp-meteor{opacity:0}
+@keyframes lpTw{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes lpMeteor{
+  0%,80%{transform:translate(419px,63px);opacity:0}
+  81.5%{opacity:.95}
+  90%{transform:translate(190px,215px);opacity:.9}
+  93%{transform:translate(109px,268px);opacity:0}
+  100%{transform:translate(109px,268px);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .lp-sky .lp-star{animation:lpTw 4.4s ease-in-out infinite}
+  .lp-sky .ls2{animation-delay:-1.1s}
+  .lp-sky .ls3{animation-delay:-2.2s}
+  .lp-sky .ls4{animation-delay:-3.1s}
+  .lp-sky .lp-meteor{animation:lpMeteor 9.5s linear infinite}
 }
