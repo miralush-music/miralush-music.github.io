@@ -1536,9 +1536,9 @@ section.showcase{padding:30px 0 34px}
 .sc-art>.sc-k{position:absolute;left:26px;top:22px}
 /* 12/20 형님 — Island 카드 바다 칩 3곳(.is-hot): 어두운 지도 위에서 제각기 바다 고유 색으로 자체 발광(정적 box-shadow 후광 + 색 테두리 + 앞 점 • 발광 — animation 없음). 호버·터치(.r-hold/.r-press)·포커스 때 빛이 한 단계 더 환해지고 살짝 커짐(scale 1.04). 좌표는 지도 그림의 칩 테두리(142~310·558~609 / 482~650·426~477 / 388~636·674~725, map.jpg 780×1180)에 맞춤 */
 .is-hot{--sr:229,169,92;position:absolute;z-index:2;border-radius:999px;cursor:pointer;background:rgba(var(--sr),.07);box-shadow:0 0 0 1px rgba(var(--sr),.55),0 0 10px 1px rgba(var(--sr),.32),0 0 22px 3px rgba(var(--sr),.20),inset 0 0 10px rgba(var(--sr),.16);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
-.is-hot.is-joseon{--sr:88,212,186;left:18.21%;top:54.36%;width:21.54%;height:8.51%}/* 조선 바다 — 비취청록 */
-.is-hot.is-jazz{--sr:244,178,92;left:61.79%;top:32.33%;width:21.54%;height:8.51%}/* 재즈 바다 — 앰버골드 */
-.is-hot.is-dawn{--sr:164,158,255;left:49.74%;top:73.70%;width:31.79%;height:8.51%}/* 새벽·일본 바다 — 은은한 라벤더·청빛 */
+.is-hot.is-joseon{--sr:94,234,212;left:18.21%;top:54.36%;width:21.54%;height:8.51%}/* 조선 바다 — 비취청록 #5eead4 */
+.is-hot.is-jazz{--sr:247,201,126;left:61.79%;top:32.33%;width:21.54%;height:8.51%}/* 재즈 바다 — 앰버골드 #f7c97e */
+.is-hot.is-dawn{--sr:196,181,253;left:49.74%;top:73.70%;width:31.79%;height:8.51%}/* 새벽·일본 바다 — 연라벤더 달빛 #c4b5fd */
 /* 12/20 형님 — 앞의 단순 점(•) 대신 바다 성격의 작은 단색 선 아이콘(조선=사괘 없는 둥근 태극 곡선 · 재즈=음표 · 새벽·일본=초승달), 바다 고유 빛 색 + 발광. 그림 속 점 자리(지도 780폭 기준 170.8·510.8·416.4, 584.1·452.3·700.4)에 겹쳐 놓음 */
 .is-hot .sc-sea-ico{position:absolute;left:17.14%;top:51.5%;width:17px;height:17px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0e1c30 0 54%,rgba(14,28,48,0) 76%);pointer-events:none;font-style:normal;line-height:0}
 .is-hot .sc-sea-ico svg{width:13px;height:13px;display:block;color:rgb(var(--sr));filter:drop-shadow(0 0 2.5px rgba(var(--sr),.95)) drop-shadow(0 0 5px rgba(var(--sr),.6))}
