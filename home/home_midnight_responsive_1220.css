@@ -105,7 +105,7 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   /* 12/20 형님 — 폰 그림 속 칩(높이 ~23px) 안에서 글씨와 겹치지 않는 최대 크기: 콘트라베이스·호롱등 14px(어두운 원판은 그림 배율에 맞춰 점만 덮게, 아이콘만 왼쪽 −4px), 조선 태극기 폭 12~18px(화면 폭 따라, 칩 왼쪽 여백 1px에 붙여)·높이는 2:3 비율 */
   .is-hot .sc-sea-ico::before{width:clamp(9px,3.08vw - 1.3px,20px);height:auto;aspect-ratio:1/1}   /* 어두운 원판은 그림 배율에 맞춰(점 지름~글씨 앞), 아이콘은 14px */
   .is-hot .sc-sea-ico svg{left:-4px;width:14px;height:14px}
-  .is-hot.is-joseon .sc-sea-ico{left:0;top:51.2%;transform:translate(1px,-50%);width:clamp(12px,4.2vw - 1.5px,18px);height:auto;aspect-ratio:30/20;border-radius:2px;background:none}
+  .is-hot.is-joseon .sc-sea-ico{left:0;top:51.2%;transform:translate(1px,-50%);width:clamp(12px,5vw - 4.1px,18px);height:auto;aspect-ratio:30/20;border-radius:2px;background:none}
   .is-hot.is-joseon .sc-sea-ico svg{left:0;width:100%;height:100%;border-radius:2px}
   .is-hot.is-jazz .sc-sea-ico{left:17.14%;top:51.6%}
   .is-hot.is-dawn .sc-sea-ico{left:11.45%;top:51.8%}
