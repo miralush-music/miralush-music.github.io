@@ -88,12 +88,12 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
   /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
   .sc-moods .mood.mchip{min-height:44px;padding:11px 8px!important;gap:6px}
-  .sc-moods .mchip i svg{width:19px;height:19px}/* 12/20 형님 — 폰 기분 칩 아이콘 19px(칩 높이 44px 유지, 줄바꿈 없음) */
+  .sc-moods .mchip i svg{width:22px;height:22px}/* 12/20 형님 — 폰 기분 칩 아이콘 22px(칩 높이 46px로 자연스럽게, 줄바꿈 없음) */
   .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
   .sc-chip.star{min-height:44px;padding:8px 15px;font-size:13px}
-  .sc-chip.star i svg{width:19px;height:19px}/* 12/20 형님 — 폰 금빛 칩 '별자리 우주' 별 19px(360px 폭에서도 한 줄 유지) */
+  .sc-chip.star i svg{width:22px;height:22px}/* 12/20 형님 — 폰 금빛 칩 '별자리 우주' 별 22px(390·360px 폭에서도 한 줄 유지) */
   .sc-btn{min-height:46px;padding:12px 18px}
-  .sc-btn.gold i.sc-ico svg{width:19px;height:19px}/* 12/20 형님 — 폰 금빛 주인공 단추 아이콘 19px(줄바꿈 없음) */
+  .sc-btn.gold i.sc-ico svg{width:22px;height:22px}/* 12/20 형님 — 폰 금빛 주인공 단추 아이콘 22px(줄바꿈 없음) */
   .sc-mini .sc-btn{min-height:48px;padding:12px 16px}
   .sc-mood .mood.mplay{width:52px!important;height:52px!important}
   /* 12/20 — 바다 칩(.is-hot) 발광 테두리가 그림 속 칩에 딱 맞게: 폰 카드 비율(1.22/1)에 맞춘 좌표 + 상자 높이는 그림 칩 그대로, 손가락 닿는 면적(44px)만 투명 ::after 로 넓힘 */
@@ -120,9 +120,12 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
 /* 아주 좁은 폰(≤370px): 기분 칩 2열 글씨가 줄바꿈 없이 들어가게 */
 @media (max-width:370px){
-  .sc-moods .mood.mchip{font-size:12.5px!important;padding:11px 6px!important}
+  .sc-moods .mood.mchip{font-size:12.5px!important;padding:11px 6px!important;gap:5px}
+  .sc-moods .mchip i svg{width:21px;height:21px}/* 12/20 형님 — 360 이하 폰 기분 칩 아이콘 21px(2열 글씨 줄바꿈 없음) */
   .sc-chip{font-size:12px;padding:8px 11px}
   .sc-chip.star{font-size:12.5px;padding:8px 13px}
+  .sc-chip.star i svg{width:21px;height:21px}/* 12/20 형님 — 360 이하 폰 '별자리 우주' 별 21px(한 줄 유지) */
+  .sc-btn.gold i.sc-ico svg{width:21px;height:21px}/* 12/20 형님 — 360 이하 폰 금빛 주인공 단추 아이콘 21px */
 }
 /* 12/20 형님 — 아주 좁은 폰(≤340px, 320px 등): 그림 속 칩 아이콘을 한 단계 작게(글씨·칩 넘침 없음, 태극기 폭은 12px 바닥) */
 @media (max-width:340px){
