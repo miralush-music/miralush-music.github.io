@@ -23,7 +23,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234cb4df'/%3E%3Cpath d='M4 44q10-7 20 0t20 0 16 0v20H4z' fill='%230e6f9f'/%3E%3Cellipse cx='32' cy='43' rx='17' ry='5' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='40' rx='12' ry='4' fill='%237bc86b'/%3E%3Ccircle cx='48' cy='14' r='7' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Pretendard 실제 웹폰트 로드(Windows에서도 /home/과 같은 부드러운 고딕) -->
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
 :root{
   /* 밝은 낮 화면: 강제 다크모드가 색을 뒤집지 않도록 light 를 분명히 선언한다 */
@@ -37,8 +40,8 @@
   --sky:#4da5d8;
   --coral:#ef7f5f;
   --sun:#ffe9a8;
-  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
-  --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --serif:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif;
   --sea-grad:radial-gradient(120% 46% at 50% 0%,#e4f8ff 0%,rgba(228,248,255,0) 52%),
     linear-gradient(180deg,#a6e0f7 0%,#63c0e6 9%,#34a6d6 26%,#1d8ec2 48%,#1179ab 74%,#0c6d9d 100%);
 }
@@ -535,18 +538,18 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
 <style id="universeDynamic1220">
 /* 12/20 형님 — /universe/ 전체 지도: 부드러운 명조(Nanum Myeongjo 800/700) + 섬 이름 옆 상징 이모티콘 배지
    + 섬마다 위상 다른 부유(좌우·위아래·작은 원 궤도) + 3~4개씩 위→아래 무리 릴레이 빛 */
-:root{ --myeong:"Nanum Myeongjo","Noto Serif KR",Georgia,serif; }
-.brand b{ font-family:var(--myeong); font-weight:800; letter-spacing:.04em; }
-.eyebrow{ font-family:var(--myeong); font-weight:700; font-size:12.5px; letter-spacing:.24em; text-indent:.24em; }
-h1.island-title{ font-family:var(--myeong); font-weight:800; letter-spacing:.07em; text-indent:.07em; }
-h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; }
+:root{ --myeong:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif; }
+.brand b{ font-family:var(--myeong); font-weight:700; letter-spacing:.04em; }
+.eyebrow{ font-family:var(--myeong); font-weight:600; font-size:12.5px; letter-spacing:.24em; text-indent:.24em; }
+h1.island-title{ font-family:var(--myeong); font-weight:700; letter-spacing:.07em; text-indent:.07em; }
+h1.island-title span{ font-weight:700; letter-spacing:.26em; text-indent:.26em; }
 .tagline{ font-family:var(--myeong); font-weight:400; font-size:clamp(14px,1.8vw,18px); letter-spacing:.02em; }
-.sec-head h2{ font-family:var(--myeong); font-weight:800; letter-spacing:.01em; }
-.mhead h3{ font-family:var(--myeong); font-weight:800; }
-.set-sail .hint{ font-family:var(--myeong); font-weight:400; font-size:12.5px; letter-spacing:.01em; }
-.isle-tag b{ font-family:var(--myeong); font-weight:700; font-size:13px; letter-spacing:0; display:inline-flex; align-items:center; gap:5px; }
-.isle-tag small{ font-family:var(--sans); font-weight:500; }
-.isle.main .isle-tag b{ font-family:var(--myeong); font-weight:800; font-size:19px; letter-spacing:.02em; }
+.sec-head h2{ font-family:var(--myeong); font-weight:700; letter-spacing:.01em; }
+.mhead h3{ font-family:var(--myeong); font-weight:700; }
+.set-sail .hint{ font-family:var(--sans); font-weight:400; font-size:12.5px; letter-spacing:-.01em; }
+.isle-tag b{ font-family:var(--myeong); font-weight:700; font-size:13px; letter-spacing:-.01em; display:inline-flex; align-items:center; gap:5px; }
+.isle-tag small{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.isle.main .isle-tag b{ font-family:var(--myeong); font-weight:700; font-size:19px; letter-spacing:.02em; }
 /* 섬 이름 옆 상징 이모티콘 마크(배지) — home/의 바다·채널 아이콘과 같은 결 */
 .isle-mark{
   font-style:normal; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
@@ -624,83 +627,83 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
 /* ══ 12/20 형님 — /universe/ 전체 폰트 부드럽게 통일 + 제목·패널·섹션·모달 빛 물결(왼→오)
    + 좌우 패널·모달 목록 위→아래 차례 빛 릴레이 + 중앙 바다 윤슬(caustics)·스파클 ══ */
 
-/* 0) 서체 — /home/과 같은 결: 제목 Nanum Myeongjo, 영문 Cormorant Garamond, 본문 Gowun Batang, 작은 UI Gowun Dodum */
+/* 0) 서체 — /home/과 같은 결: 제목·브랜드·섬 이름은 Nanum Myeongjo(부드러운 명조), 본문·목록·버튼은 Pretendard */
 :root{
-  --myeong:"Nanum Myeongjo","Gowun Batang",Georgia,serif;
+  --myeong:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif;
   --corm:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
-  --batang:"Gowun Batang","Nanum Myeongjo",Georgia,serif;
-  --dodum:"Gowun Dodum","Gowun Batang","Nanum Myeongjo",sans-serif;
-  --sans:"Gowun Dodum","Gowun Batang","Nanum Myeongjo",sans-serif;
-  --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif;
 }
-body{ font-family:var(--batang); letter-spacing:.004em; }
-button{ font-family:var(--batang); }
+body{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; }
+button{ font-family:var(--sans); }
 
 /* 상단 바 */
-.brand b{ font-family:var(--corm); font-weight:600; font-size:22px; letter-spacing:.06em; }
-.brand small{ font-family:var(--dodum); font-weight:400; letter-spacing:.26em; color:#1e8dc4; }
-nav.mainnav a{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
-.nav-home{ font-family:var(--dodum); font-weight:400; }
+.brand b{ font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:.04em; }
+.brand small{ font-family:var(--sans); font-weight:400; letter-spacing:.26em; color:#1e8dc4; }
+nav.mainnav a{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+nav.mainnav a.on{ font-weight:500; }
+.nav-home{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
 
 /* 히어로 */
-.eyebrow{ font-family:var(--myeong); font-weight:700; letter-spacing:.22em; text-indent:.22em; }
-h1.island-title{ font-family:var(--myeong); font-weight:800; color:#f5fbff; }
-h1.island-title span{ font-family:var(--myeong); font-weight:800; }
-.tagline{ font-family:var(--batang); font-weight:400; letter-spacing:.02em; }
+.eyebrow{ font-family:var(--serif); font-weight:600; letter-spacing:.22em; text-indent:.22em; }
+h1.island-title{ font-family:var(--serif); font-weight:700; color:#f5fbff; }
+h1.island-title span{ font-family:var(--serif); font-weight:700; }
+.tagline{ font-family:var(--serif); font-weight:400; letter-spacing:.02em; }
 
 /* 버튼·칩·안내 */
-button.enter{ font-family:var(--batang); font-weight:700; letter-spacing:.04em; }
-.set-sail .hint{ font-family:var(--batang); font-weight:400; letter-spacing:.01em; }
-.chips span{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
-.chips b{ font-family:var(--batang); font-weight:700; }
+button.enter{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
+.set-sail .hint{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.chips span{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.chips b{ font-family:var(--sans); font-weight:500; }
 
 /* 섬 이름표 */
-.isle-tag b{ font-family:var(--myeong); font-weight:700; }
-.isle-tag small{ font-family:var(--dodum); font-weight:400; letter-spacing:.02em; color:#52768c; }
-.isle.main .isle-tag b{ font-family:var(--myeong); font-weight:800; }
+.isle-tag b{ font-family:var(--serif); font-weight:700; }
+.isle-tag small{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; color:#52768c; }
+.isle.main .isle-tag b{ font-family:var(--serif); font-weight:700; }
+.isle.main .isle-tag small{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
 
 /* 섹션 제목·문단·링크 */
 .sec-head .kick{ font-family:var(--corm); font-weight:600; font-size:10.5px; letter-spacing:.2em; }
-.sec-head h2{ font-family:var(--myeong); font-weight:800; letter-spacing:.015em; }
-.sec-head p{ font-family:var(--batang); font-weight:400; font-size:12.5px; letter-spacing:.01em; }
-.sec-link{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.sec-head h2{ font-family:var(--serif); font-weight:700; letter-spacing:.015em; }
+.sec-head p{ font-family:var(--sans); font-weight:400; font-size:12.5px; letter-spacing:-.01em; }
+.sec-link{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
 .panel .sec-head .kick{ font-size:9.5px; letter-spacing:.17em; }
-.panel .sec-link{ font-family:var(--dodum); }
+.panel .sec-link{ font-family:var(--sans); }
 
 /* 많이 들은 섬 · 이달의 플레이리스트 */
 ol.rank-grid .n{ font-family:var(--corm); font-weight:600; }
-ol.rank-grid .nm b{ font-family:var(--batang); font-weight:700; letter-spacing:.005em; }
-ol.rank-grid .nm small{ font-family:var(--dodum); font-weight:400; font-size:11px; letter-spacing:.01em; }
-ol.rank-grid .f{ font-family:var(--dodum); }
-.pl-card .cap b{ font-family:var(--batang); font-weight:700; letter-spacing:.005em; }
-.pl-card .cap small{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
-.pl-card .im .play{ font-family:var(--dodum); }
+ol.rank-grid .nm b{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
+ol.rank-grid .nm small{ font-family:var(--sans); font-weight:400; font-size:11px; letter-spacing:-.01em; }
+ol.rank-grid .f{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.pl-card .cap b{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
+.pl-card .cap small{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.pl-card .im .play{ font-family:var(--sans); }
 
 /* 푸터 */
-footer{ font-family:var(--dodum); font-weight:400; letter-spacing:.02em; }
-footer .c{ letter-spacing:.04em; }
+footer{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+footer .c{ letter-spacing:.02em; }
 
 /* 모달 */
 .mhead .kicker{ font-family:var(--corm); font-weight:600; font-size:10px; letter-spacing:.22em; }
-.mhead h3{ font-family:var(--myeong); font-weight:800; letter-spacing:.03em; }
-.mhead .mmeta{ font-family:var(--batang); font-weight:400; font-size:12px; color:#4f7288; letter-spacing:.01em; }
-.x{ font-family:var(--dodum); }
-.mactions .lnk{ font-family:var(--batang); font-weight:700; letter-spacing:.01em; }
-h4.msec{ font-family:var(--dodum); font-weight:400; letter-spacing:.2em; }
-.vt .cap{ font-family:var(--batang); font-weight:400; letter-spacing:.005em; }
-.vt .cap small{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
-.vt .ytout{ font-family:var(--batang); font-weight:700; }
-.booth-tx b{ font-family:var(--batang); font-weight:700; }
-.booth-tx small{ font-family:var(--dodum); font-weight:400; }
-.booth .dot{ font-family:var(--dodum); }
-.empty,.mnote{ font-family:var(--batang); font-weight:400; letter-spacing:.01em; }
+.mhead h3{ font-family:var(--serif); font-weight:700; letter-spacing:.03em; }
+.mhead .mmeta{ font-family:var(--sans); font-weight:400; font-size:12px; color:#4f7288; letter-spacing:-.01em; }
+.x{ font-family:var(--sans); }
+.mactions .lnk{ font-family:var(--sans); font-weight:500; letter-spacing:-.01em; }
+h4.msec{ font-family:var(--sans); font-weight:500; letter-spacing:.16em; }
+.vt .cap{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.vt .cap small{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
+.vt .ytout{ font-family:var(--sans); font-weight:500; }
+.booth-tx b{ font-family:var(--sans); font-weight:500; }
+.booth-tx small{ font-family:var(--sans); font-weight:400; }
+.booth .dot{ font-family:var(--sans); }
+.empty,.mnote{ font-family:var(--sans); font-weight:400; letter-spacing:-.01em; }
 .mnote{ font-size:11px; }
-.rank-table{ font-family:var(--batang); }
-.rank-table th{ font-family:var(--dodum); font-weight:400; letter-spacing:.16em; }
+.rank-table{ font-family:var(--sans); }
+.rank-table th{ font-family:var(--sans); font-weight:500; letter-spacing:.14em; }
 .rank-table td.n{ font-family:var(--corm); font-weight:600; }
-.rank-table .ch{ font-family:var(--batang); font-weight:700; }
-.rank-table .ch small{ font-family:var(--dodum); font-weight:400; }
-.rank-table td.f{ font-family:var(--dodum); }
+.rank-table .ch{ font-family:var(--sans); font-weight:500; }
+.rank-table .ch small{ font-family:var(--sans); font-weight:400; }
+.rank-table td.f{ font-family:var(--sans); font-weight:400; }
 
 /* 1) 빛 물결 — 글자를 그대로 복제한 ::after 레이어에 금빛·백금빛 띠를 씌워 왼쪽→오른쪽으로 지나가게
    (바탕 글자·이모티콘은 건드리지 않아 어떤 브라우저에서도 색이 깨지지 않는다) */
