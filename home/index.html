@@ -475,9 +475,9 @@ body.more .entry .more-btn{display:none}
           <span class="sc-k">MIRA LUSH · ISLAND</span>
           <span class="sc-stamp" aria-hidden="true"><small>MIRA LUSH</small><b>Island</b><span>밤섬 산책</span></span>
           <!-- 지도 그림 안의 바다 이름 칩(조선·재즈·새벽·일본) 위치를 그대로 누를 수 있게 — 폰은 #m/sea/<바다> 화면, PC는 그 바다 첫 섬으로 -->
-          <a class="is-hot" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로" style="left:17.5%;top:54%;width:22.5%;height:8.4%"></a>
-          <a class="is-hot" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로" style="left:61.5%;top:32.5%;width:22.4%;height:8.4%"></a>
-          <a class="is-hot" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로" style="left:50%;top:72%;width:32.5%;height:9.6%"></a>
+          <a class="is-hot is-joseon" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로"></a>
+          <a class="is-hot is-jazz" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로"></a>
+          <a class="is-hot is-dawn" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로"></a>
         </div>
         <div class="sc-body">
           <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
@@ -510,6 +510,21 @@ body.more .entry .more-btn{display:none}
 
         <!-- STARS -->
         <article class="sc-card sc-mini sc-stars" aria-labelledby="scStarsT">
+          <!-- 12/20 형님 — Stars 카드 배경 별자리 주요 별 4개를 은빛·연금빛 글로우로 살리고 은은하게 숨쉬듯 반짝임(sky.jpg와 같은 좌표계 780×1000, 바탕 그림과 똑같이 cover·상단 맞춤) -->
+          <svg class="sc-stars-glow" viewBox="0 0 780 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="scStarHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fffaf0" stop-opacity=".88"/>
+                <stop offset=".24" stop-color="#f4f1ea" stop-opacity=".5"/>
+                <stop offset=".56" stop-color="#ffe1af" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#ffe1af" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="st st1" transform="translate(180 27)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
+            <g class="st st2" transform="translate(420 121)"><circle r="32" fill="url(#scStarHalo)"/><path d="M0 -11 L1.5 -1.5 L11 0 L1.5 1.5 L0 11 L-1.5 1.5 L-11 0 L-1.5 -1.5 Z" fill="#fffdf4" opacity=".68"/><circle r="2.4" fill="#fffef8"/></g>
+            <g class="st st3" transform="translate(585 144)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
+            <g class="st st4" transform="translate(544 227)"><circle r="30" fill="url(#scStarHalo)"/><path d="M0 -10 L1.4 -1.4 L10 0 L1.4 1.4 L0 10 L-1.4 1.4 L-10 0 L-1.4 -1.4 Z" fill="#fffdf4" opacity=".66"/><circle r="2.2" fill="#fffef8"/></g>
+          </svg>
           <div class="sc-mini-top">
             <span class="sc-k">MIRA LUSH · STARS</span>
             <span class="serif-word sc-word sc-stars-word" aria-hidden="true">Stars</span>
@@ -1519,8 +1534,16 @@ section.showcase{padding:30px 0 34px}
 .sc-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,28,.6) 0%,rgba(8,13,28,0) 22%),linear-gradient(0deg,rgba(11,17,32,.9) 0%,rgba(11,17,32,0) 24%)}
 .sc-k{position:relative;z-index:2;display:block;font-size:11px;letter-spacing:.24em;color:#edc78f;font-weight:700}
 .sc-art>.sc-k{position:absolute;left:26px;top:22px}
-.is-hot{position:absolute;z-index:2;border-radius:999px;cursor:pointer;transition:box-shadow .18s ease,background-color .18s ease}
-.is-hot:hover,.is-hot:focus-visible{box-shadow:0 0 0 2px rgba(229,169,92,.9),0 0 0 6px rgba(229,169,92,.22),0 0 22px rgba(229,169,92,.5);background:rgba(229,169,92,.12);outline:none}
+/* 12/20 형님 — Island 카드 바다 칩 3곳(.is-hot): 어두운 지도 위에서 제각기 바다 고유 색으로 자체 발광(정적 box-shadow 후광 + 색 테두리 + 앞 점 • 발광 — animation 없음). 호버·터치(.r-hold/.r-press)·포커스 때 빛이 한 단계 더 환해지고 살짝 커짐(scale 1.04). 좌표는 지도 그림의 칩 테두리(142~310·558~609 / 482~650·426~477 / 388~636·674~725, map.jpg 780×1180)에 맞춤 */
+.is-hot{--sr:229,169,92;position:absolute;z-index:2;border-radius:999px;cursor:pointer;background:rgba(var(--sr),.07);box-shadow:0 0 0 1px rgba(var(--sr),.55),0 0 10px 1px rgba(var(--sr),.32),0 0 22px 3px rgba(var(--sr),.20),inset 0 0 10px rgba(var(--sr),.16);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.is-hot.is-joseon{--sr:88,212,186;left:18.21%;top:54.36%;width:21.54%;height:8.51%}/* 조선 바다 — 비취청록 */
+.is-hot.is-jazz{--sr:244,178,92;left:61.79%;top:32.33%;width:21.54%;height:8.51%}/* 재즈 바다 — 앰버골드 */
+.is-hot.is-dawn{--sr:164,158,255;left:49.74%;top:73.70%;width:31.79%;height:8.51%}/* 새벽·일본 바다 — 은은한 라벤더·청빛 */
+.is-hot::before{content:"";position:absolute;left:17.1%;top:51.5%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgb(var(--sr));box-shadow:0 0 5px 1px rgba(var(--sr),.9),0 0 12px 3px rgba(var(--sr),.5);pointer-events:none}
+.is-hot.is-dawn::before{left:11.45%}
+.is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt:hover,body a.is-hot.r-txt:focus-visible{transform:scale(1.04);background:rgba(var(--sr),.16);box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.25),0 0 28px 8px rgba(var(--sr),.6),inset 0 0 14px rgba(var(--sr),.25);outline:none}
+body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:scale(1.04)!important;background:rgba(var(--sr),.18)!important;box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.26),0 0 30px 9px rgba(var(--sr),.62),inset 0 0 14px rgba(var(--sr),.25)!important;color:inherit!important;text-shadow:none!important;border-radius:999px!important;transition-duration:.1s}
+@media (prefers-reduced-motion:reduce){.is-hot,.is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:none!important;transition:none}}
 .sc-stamp{position:absolute;z-index:2;right:20px;top:20px;width:98px;height:98px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;color:#2a1f12;
   background:#f5e7ca;border:1.5px dashed rgba(120,84,38,.55);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 4px rgba(253,245,227,.92);transform:rotate(8deg)}
 .sc-stamp small{font-size:8px;letter-spacing:.2em;font-weight:700;color:#8a642f}
@@ -1581,6 +1604,14 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-mini .sc-k{font-size:9.5px;letter-spacing:.2em;white-space:nowrap}
 .sc-mini-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:2}
 .sc-beta{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mv-ink);background:var(--mv-btn);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(229,169,92,.28)}
+/* 12/20 형님 — Stars 카드 별자리 주요 별 4개 글로우(은빛·연금빛) + 은은히 숨쉬는 반짝임(과하지 않게, 움직임 줄이기면 정지) */
+.sc-stars-glow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.sc-stars-glow .st{animation:scStarTw 5.6s ease-in-out infinite}
+.sc-stars-glow .st2{animation-delay:-1.4s}
+.sc-stars-glow .st3{animation-delay:-2.8s}
+.sc-stars-glow .st4{animation-delay:-4.2s}
+@keyframes scStarTw{0%,100%{opacity:.4}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sc-stars-glow .st{animation:none;opacity:.8}}
 .sc-stars-word{font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);margin-top:-4px}
 .sc-game-word{display:block;margin:24px 0 4px;font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;z-index:2}
 .sc-mini-body{margin-top:auto;position:relative;z-index:2;padding-top:12px}
@@ -1857,7 +1888,7 @@ footer .mail:hover{color:#ffe3bd}
 </style>
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
-<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220c">
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220d">
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {
