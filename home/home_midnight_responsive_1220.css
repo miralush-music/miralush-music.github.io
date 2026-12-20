@@ -87,11 +87,13 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .mv-isle-link{min-height:44px}
 
   /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
-  .sc-moods .mood.mchip{min-height:44px;gap:6px}
-  .sc-moods .mchip i svg{width:18px;height:18px}/* 12/20 — PC와 같은 18px, 칩 높이 44px 유지 */
+  .sc-moods .mood.mchip{min-height:44px;padding:11px 8px!important;gap:6px}
+  .sc-moods .mchip i svg{width:19px;height:19px}/* 12/20 형님 — 폰 기분 칩 아이콘 19px(칩 높이 44px 유지, 줄바꿈 없음) */
   .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
   .sc-chip.star{min-height:44px;padding:8px 15px;font-size:13px}
+  .sc-chip.star i svg{width:19px;height:19px}/* 12/20 형님 — 폰 금빛 칩 '별자리 우주' 별 19px(360px 폭에서도 한 줄 유지) */
   .sc-btn{min-height:46px;padding:12px 18px}
+  .sc-btn.gold i.sc-ico svg{width:19px;height:19px}/* 12/20 형님 — 폰 금빛 주인공 단추 아이콘 19px(줄바꿈 없음) */
   .sc-mini .sc-btn{min-height:48px;padding:12px 16px}
   .sc-mood .mood.mplay{width:52px!important;height:52px!important}
   /* 12/20 — 바다 칩(.is-hot) 발광 테두리가 그림 속 칩에 딱 맞게: 폰 카드 비율(1.22/1)에 맞춘 좌표 + 상자 높이는 그림 칩 그대로, 손가락 닿는 면적(44px)만 투명 ::after 로 넓힘 */
@@ -100,16 +102,14 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .is-hot.is-jazz{left:61.79%;top:32.79%;width:21.54%;height:7.98%}
   .is-hot.is-dawn{left:49.74%;top:71.62%;width:31.79%;height:7.95%}
   .is-hot::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
-  /* 폰은 그림 속 칩이 작아(높이 ~23px) 음표·달 11px·원판 14px, 조선 태극기 13×8.7px — 글씨와 겹치지 않게 중심을 살짝 왼쪽으로 */
-  .is-hot .sc-sea-ico{width:14px;height:14px}
-  .is-hot.is-dawn .sc-sea-ico{left:10.6%;width:16px;height:16px}
-  .is-hot .sc-sea-ico svg{width:11px;height:11px}
-  .is-hot.is-dawn .sc-sea-ico svg{width:12px;height:12px}/* 12/20 — 호롱등은 폰 12px */
-  .is-hot.is-joseon .sc-sea-ico{left:14.5%;width:13px;height:8.7px;background:none}
-  .is-hot.is-joseon .sc-sea-ico svg{width:13px;height:8.7px}
-  .is-hot.is-jazz .sc-sea-ico{left:16.3%;width:15px;height:15px}
-  .is-hot.is-jazz .sc-sea-ico svg{width:12px;height:12px}/* 12/20 — 콘트라베이스는 폰 12px */
-  .is-hot.is-dawn .sc-sea-ico{left:10.6%}
+  /* 12/20 형님 — 폰 그림 속 칩(높이 ~23px) 안에서 글씨와 겹치지 않는 최대 크기: 콘트라베이스·호롱등 14px(어두운 원판은 그림 배율에 맞춰 점만 덮게, 아이콘만 왼쪽 −4px), 조선 태극기 폭 12~18px(화면 폭 따라, 칩 왼쪽 여백 1px에 붙여)·높이는 2:3 비율 */
+  .is-hot .sc-sea-ico::before{width:clamp(9px,3.08vw - 1.3px,20px);height:auto;aspect-ratio:1/1}   /* 어두운 원판은 그림 배율에 맞춰(점 지름~글씨 앞), 아이콘은 14px */
+  .is-hot .sc-sea-ico svg{left:-4px;width:14px;height:14px}
+  .is-hot.is-joseon .sc-sea-ico{left:0;top:51.2%;transform:translate(1px,-50%);width:clamp(12px,4.2vw - 1.5px,18px);height:auto;aspect-ratio:30/20;border-radius:2px;background:none}
+  .is-hot.is-joseon .sc-sea-ico svg{left:0;width:100%;height:100%;border-radius:2px}
+  .is-hot.is-jazz .sc-sea-ico{left:17.14%;top:51.6%}
+  .is-hot.is-dawn .sc-sea-ico{left:11.45%;top:51.8%}
+  .is-hot.is-dawn .sc-sea-ico svg{left:-4px}
 
   /* 채널 '더 보기' 단추 */
   #chMore{display:block;width:100%;min-height:48px;margin-top:12px!important;padding:12px 18px!important}
@@ -120,9 +120,13 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
 /* 아주 좁은 폰(≤370px): 기분 칩 2열 글씨가 줄바꿈 없이 들어가게 */
 @media (max-width:370px){
-  .sc-moods .mood.mchip{font-size:12.5px!important;padding:12px 6px!important}
+  .sc-moods .mood.mchip{font-size:12.5px!important;padding:11px 6px!important}
   .sc-chip{font-size:12px;padding:8px 11px}
   .sc-chip.star{font-size:12.5px;padding:8px 13px}
+}
+/* 12/20 형님 — 아주 좁은 폰(≤340px, 320px 등): 그림 속 칩 아이콘을 한 단계 작게(글씨·칩 넘침 없음, 태극기 폭은 12px 바닥) */
+@media (max-width:340px){
+  .is-hot .sc-sea-ico svg{left:-3.6px;width:12px;height:12px}
 }
 
 /* 12/20 — Island 섬 입구 등불(.sc-lamp) 폰 좌표: 폰 카드 비율(1.22/1, index.html ≤620px) 커버 크롭 216~855행에 맞춘 위치 (PC 1.3/1 좌표는 index.html에 있음) */
