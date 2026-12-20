@@ -444,7 +444,7 @@ body.more .entry .more-btn{display:none}
       </div>
     </div>
     <div class="mv-lp">
-      <div class="lp-stage">
+      <div class="lp-stage" role="button" tabindex="0" aria-label="미라러쉬 라디오 — 오늘의 선율 듣기">
         <span class="lp-vinyl" aria-hidden="true"><i></i></span>
         <figure class="lp-sleeve"><img src="assets/entry_starnight.jpg" alt=""></figure>
         <div class="lp-now">
@@ -1051,6 +1051,20 @@ body.more .entry .more-btn{display:none}
   Array.prototype.forEach.call(document.querySelectorAll('.mood'), function (b) {
     b.addEventListener('click', function () { openMood(b.dataset.mood); });
   });
+  /* 12/20 형님 — 히어로 LP 카드(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)를 누르면 바로 음악 창이 열린다.
+     시간대 라디오 기준은 #homeBgm 과 같다: 밤·새벽=잠 안 올 때 / 아침=운전 / 낮=일할 때 / 저녁=지친 날. 자동 재생 없음(직접 누를 때만) */
+  var lpStage = document.querySelector('.lp-stage');
+  if (lpStage) {
+    var radioMood = function () {
+      var h = new Date().getHours();
+      return h >= 22 || h < 6 ? 'sleep' : h < 10 ? 'drive' : h < 18 ? 'work' : 'tired';
+    };
+    var openRadio = function () { openMood(radioMood()); };
+    lpStage.addEventListener('click', openRadio);
+    lpStage.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openRadio(); }
+    });
+  }
   ['moodX', 'moodClose'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('click', closeMood);
@@ -1182,6 +1196,7 @@ body.more .entry .more-btn{display:none}
     try { gtag('event', 'home_bgm', { pick: pick.t }); } catch (e) {}
   }
   function onFirst(e) {
+    if (e.target && e.target.closest && e.target.closest('.lp-stage')) return;   /* LP 카드는 기분 음악 창을 직접 연다 */
     var a = e.target && e.target.closest && e.target.closest('a[href]');
     if (a && !/^#/.test(a.getAttribute('href') || '')) return;   /* 다른 쪽으로 가는 링크를 누른 경우엔 켜지 않음 */
     setTimeout(start, 80);
@@ -1464,6 +1479,17 @@ header.mv-hero{padding:44px 0 26px;text-align:left}
 .lp-t{display:flex;flex-direction:column;line-height:1.25;text-align:left}
 .lp-t em{font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--mv-gold);font-weight:700}
 .lp-t b{font-size:12.5px;color:#f6efe4;font-weight:700;white-space:nowrap}
+/* 12/20 형님 — LP 카드(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)를 누르면 바로 음악 창이 열린다 */
+.lp-stage{cursor:pointer;border-radius:16px}
+.lp-sleeve{transition:transform .18s ease}
+.lp-stage .lp-now{transition:border-color .18s ease,box-shadow .18s ease}
+@media(hover:hover){
+  .lp-stage:hover .lp-now{border-color:rgba(246,213,162,.95);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(242,163,92,.42)}
+  .lp-stage:hover .lp-sleeve{transform:rotate(-1.6deg) translateY(-3px)}
+}
+.lp-stage:focus-visible{outline:2px solid #f4c98b;outline-offset:6px}
+.lp-stage:focus-visible .lp-now{border-color:rgba(246,213,162,.95);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(242,163,92,.42)}
+
 
 /* 3 무엇을 할까요? Play — 4개 쇼케이스 */
 section.showcase{padding:30px 0 34px}

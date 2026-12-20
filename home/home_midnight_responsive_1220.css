@@ -58,7 +58,7 @@ body.mlp-playing .lp-eq i:nth-child(5){animation-delay:.56s}
 body a.sc-chip.star.r-txt:hover{transform:translateY(-1px) scale(1.03);color:var(--mv-ink)!important;text-shadow:none!important;border-color:rgba(255,244,226,.95)!important}
 body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-press{transform:scale(1.04);color:var(--mv-ink)!important;text-shadow:none!important;border-color:rgba(255,244,226,.95)!important;box-shadow:0 0 0 2px rgba(255,225,176,.55),0 10px 24px rgba(229,169,92,.42)!important}
 @media(hover:none){body a.sc-chip.star.r-txt:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){.sc-chip.star{transition:none}body a.sc-chip.star.r-txt:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.sc-chip.star{transition:none}body a.sc-chip.star.r-txt:hover{transform:none}.lp-sleeve,.lp-stage .lp-now{transition:none}}
 
 /* ── 4. 폰(≤700px) 반응형 — 터치 영역 44px 이상 · 단추 1→2→3 규격 ────────── */
 @media (max-width:700px){
