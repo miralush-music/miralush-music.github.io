@@ -413,6 +413,8 @@ body.more .entry .more-btn{display:none}
   <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
   <button class="listen" type="button" id="entryPlay" aria-pressed="false">음악 듣기</button>
   <div class="eplayer" id="entryPlayer" hidden></div>
+  <!-- 12/20 — 폰 첫 화면 '섬으로 바로가기' 단추 (PC·채널 입구 ?ch=에서는 숨김, 상시 반짝임 없음) -->
+  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1">섬으로 바로가기</a>
   <button class="more-btn" type="button" id="entryMore">더 보기 ↓</button>
 </section>
 
@@ -1298,6 +1300,28 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 #moodSheet .ms-note{color:var(--ms-soft)!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 #moodSheet .ms-note b{color:#fff7ec}
 @media (prefers-reduced-motion:reduce){#moodSheet .ms-x,#moodSheet .ms-foot button{transition:none}}
+</style>
+
+<!-- 12/20 — 폰 첫 화면 '섬으로 바로가기' 단추: 음악 듣기(밝은 주황 단추)·더 보기(글씨) 사이의 유리질 테두리 단추. 애니메이션 없음(반짝 4곳 유지) -->
+<style id="entryIsle">
+.entry .entry-isle{display:none}
+@media (max-width:700px){
+  .entry .entry-isle{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:min(330px,100%);min-height:54px;margin-top:12px;padding:14px 20px;border-radius:999px;
+    border:1.5px solid rgba(234,178,126,.88);background:rgba(20,16,24,.58);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ffe6c7;
+    font:700 17px/1.2 var(--m-sans,"Pretendard","Noto Sans KR",system-ui,sans-serif);letter-spacing:.01em;
+    text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.55);
+    box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 18px rgba(242,163,92,.20),inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-tap-highlight-color:transparent;cursor:pointer}
+  .entry .entry-isle::after{content:"→";font-weight:600;color:#f2a35c}
+  .entry .entry-isle:focus-visible{outline:2px solid #f2a35c;outline-offset:3px}
+  body .entry a.entry-isle.r-hold.r-hold,body .entry a.entry-isle.r-press.r-press{
+    transform:scale(1.03)!important;border-radius:999px!important;color:#fff3e0!important;border-color:#f2a35c!important;
+    text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
+    box-shadow:0 0 0 1.5px rgba(242,163,92,.75),0 10px 26px rgba(242,163,92,.30),0 8px 22px rgba(0,0,0,.35)!important}
+  body.m-ch .entry .entry-isle{display:none!important}   /* 채널 입구(?ch=)는 자기 섬 링크(.m-isle)를 그대로 씀 */
+}
 </style>
 </body>
 </html>

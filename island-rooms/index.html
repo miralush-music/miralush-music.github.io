@@ -1372,6 +1372,8 @@ body.saju-mode #nowPlay{display:none!important}
 } }
 </script>
 
+<script src="assets/kid_basic_3d.js"></script><!-- 12/20 kid_basic 3D 입체 캐릭터 (실패 시 2D 스프라이트 유지) -->
+
 <script type="module">
 /* ══════════════════════════════════════════════════════════════════
    미라러쉬 아일랜드 · 방 세 개 (2단계 첫 시험판)
@@ -10693,6 +10695,14 @@ async function start(THREE) {
 
   const activePts = new Map();
   let pinchDist = 0, didPinch = false;
+  /* 12/20 (2번 몫): 줌 거리 범위·감도 — 5.5(캐릭터·집을 크게) ~ 42(섬 전체를 시원하게), 핀치 0.04 → 0.10 */
+  const CAM_DIST_MIN = 5.5, CAM_DIST_MAX = 42;
+  const PINCH_SENS = 0.10;               /* 핀치 거리 변화(px)당 camDist 변화 */
+  const WHEEL_ZOOM_STEP = 1.5;           /* 마우스 휠 한 칸당 camDist 변화 (0.8 → 1.5) */
+  const INTRO_CANCEL_DRAG_PX = 40;       /* 입장 연출 중 이 이상 끌면 '긴 드래그'로 보고 멈춘다 */
+  const INTRO_CANCEL_PINCH_PX = 26;      /* 두 손가락 거리 변화 누적이 이 이상이면 '확실한 핀치'로 보고 멈춘다 */
+  const INTRO_CANCEL_PINCH_RATIO = 0.12; /* 시작 거리 대비 이 비율 이상 벌어지거나 오므려져도 핀치로 본다 */
+  let pinchAccum = 0, pinchStart = 0;
   function getPinchDist() {
     const pts = [...activePts.values()];
     if (pts.length < 2) return 0;
@@ -10704,6 +10714,7 @@ async function start(THREE) {
     if (activePts.size >= 2) {
       dragging = false; pointerId = null; didPinch = true;
       pinchDist = getPinchDist();
+      pinchAccum = 0; pinchStart = pinchDist;
       return;
     }
     didPinch = false;
@@ -10719,9 +10730,21 @@ async function start(THREE) {
     if (activePts.size >= 2) {
       const d = getPinchDist();
       if (pinchDist > 0 && d > 0) {
-        if (phoneIntro) cancelPhoneIntro();   /* 12/20 폰: 손으로 당기면 입장 연출은 바로 멈추고 조작을 따라간다 */
+        const dd = d - pinchDist;
+        if (phoneIntro) {
+          /* 12/20 (2번 몫): 입장 연출 중에는 확실한 핀치(충분히 벌·오므림)일 때만 연출을 멈추고,
+             미세한 두 손가락 흔들림은 연출을 끊지 않는다 */
+          pinchAccum += Math.abs(dd);
+          const spread = pinchStart > 0 ? Math.abs(d - pinchStart) / pinchStart : 0;
+          if (pinchAccum < INTRO_CANCEL_PINCH_PX && spread < INTRO_CANCEL_PINCH_RATIO) { pinchDist = d; return; }
+          cancelPhoneIntro();
+          userZoom = true;
+          camDist = Math.max(CAM_DIST_MIN, Math.min(CAM_DIST_MAX, camDist - (d - pinchStart) * PINCH_SENS));
+          pinchDist = d;
+          return;
+        }
         userZoom = true;
-        camDist = Math.max(8, Math.min(30, camDist - (d - pinchDist) * 0.04));
+        camDist = Math.max(CAM_DIST_MIN, Math.min(CAM_DIST_MAX, camDist - dd * PINCH_SENS));
       }
       pinchDist = d;
       return;
@@ -10735,31 +10758,34 @@ async function start(THREE) {
     if (pointerMoved > 8) {
       player._wantYaw = undefined;
       try { unlockFocus = null; } catch (err) { /* 아직 준비 전이면 무시 */ }
-      if (phoneIntro) cancelPhoneIntro();
     }
+    /* 12/20 (2번 몫): 입장 연출 중에는 짧은 스침·미세 이동으로 끊지 않고, 긴 드래그(40px 이상)일 때만 멈춘다 */
+    if (phoneIntro && pointerMoved > INTRO_CANCEL_DRAG_PX) cancelPhoneIntro();
     /* 12/9 22:30 형님 폰 확인: 방 안(1인칭)은 지금 방향이 맞고, 바깥(섬을 뒤에서 보는 시점)은 반대로 느껴짐 → 폰 손가락은 방 안 +, 바깥 − (마우스는 그대로 −) */
     player.camYaw += (e.pointerType === 'touch' && player.firstPerson ? 1 : -1) * dx * 0.0055;
     player.camPitch = Math.max(-0.18, Math.min(0.68, player.camPitch + dy * 0.0032));
   });
   canvas.addEventListener('pointerup', (e) => {
     activePts.delete(e.pointerId);
-    if (activePts.size < 2) pinchDist = 0;
+    if (activePts.size < 2) { pinchDist = 0; pinchAccum = 0; pinchStart = 0; }
     if (e.pointerId !== pointerId) return;
     dragging = false; pointerId = null;
     /* 시점을 끌어 돌린 뒤에는 그 자리에서 걷기를 시작하지도, 카메라를 되돌리지도 않는다 */
     if (pointerMoved > 8) { player._wantYaw = undefined; return; }
+    /* 12/20 (2번 몫): 입장 연출 중 단순 탭은 연출을 끊지 않는다 (연출이 끝난 뒤 평소처럼 클릭 동작) */
+    if (phoneIntro) return;
     if (!didPinch && pointerMoved < 8) pick(e.clientX, e.clientY);
   });
   canvas.addEventListener('pointercancel', (e) => {
     activePts.delete(e.pointerId);
-    if (activePts.size < 2) pinchDist = 0;
+    if (activePts.size < 2) { pinchDist = 0; pinchAccum = 0; pinchStart = 0; }
     dragging = false; pointerId = null;
   });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (phoneIntro) cancelPhoneIntro();
     userZoom = true;
-    camDist = Math.max(8, Math.min(30, camDist + Math.sign(e.deltaY) * 0.8));
+    camDist = Math.max(CAM_DIST_MIN, Math.min(CAM_DIST_MAX, camDist + Math.sign(e.deltaY) * WHEEL_ZOOM_STEP));
   }, { passive: false });
 
   /* 클릭(탭)한 것이 방 문인지 쇼츠 섬인지 */
@@ -10960,12 +10986,13 @@ async function start(THREE) {
   /* 세로 화면은 세 방이 한눈에 들어오도록 조금 멀리·높이서 */
   function baseDist() { return isPhoneScreen() ? 14.5 : (isPortrait() ? 26 : 17); }
   function basePitch() { return isPhoneScreen() ? 0.42 : (isPortrait() ? 0.58 : 0.48); }
-  /* 12/20 — 폰 입장 1.5초 연출: 처음엔 섬 전체(줌아웃) → 1.35초 뒤 캐릭터·주변 환경으로 부드럽게 확대 */
-  const PHONE_INTRO = { startDist: 38, startPitch: 0.8, holdMs: 1350, zoomMs: 1050 };
+  /* 12/20 — 폰 입장 1.5초 연출: 처음엔 섬 전체(줌아웃) → 1.35초 뒤 캐릭터·주변 환경으로 부드럽게 확대
+     12/20 (2번 몫): prefers-reduced-motion 설정과 무관하게 연출을 실행한다 */
+  const PHONE_INTRO = { startDist: 42, startPitch: 0.8, holdMs: 1350, zoomMs: 1050 };
   let phoneIntro = null;         /* 진행 중이면 {t0} */
-  let phoneIntroDone = !!reduce; /* 이번 입장에서 연출을 마쳤는지 (모션 줄이기 설정이면 처음부터 끝난 것으로) */
+  let phoneIntroDone = false;    /* 이번 입장에서 연출을 마쳤는지 (모션 줄이기 설정에서도 연출을 보여 준다) */
   function startPhoneIntro(force) {
-    if (!isPhoneScreen() || reduce) return false;
+    if (!isPhoneScreen()) return false;
     if (phoneIntroDone && !force) return false;
     phoneIntro = { t0: performance.now() };
     phoneIntroDone = false;
@@ -10980,7 +11007,7 @@ async function start(THREE) {
   }
   let camDist = baseDist();
   player.camPitch = basePitch();
-  if (isPhoneScreen() && !reduce) { camDist = PHONE_INTRO.startDist; player.camPitch = PHONE_INTRO.startPitch; }
+  if (isPhoneScreen()) { camDist = PHONE_INTRO.startDist; player.camPitch = PHONE_INTRO.startPitch; }
   let auto = null;   // 자동 걷기 {x,z,cb}
   let hintHidden = false;
   function hideHint() {
@@ -12007,7 +12034,7 @@ async function start(THREE) {
         if (k >= 1) { phoneIntro = null; phoneIntroDone = true; camDist = baseDist(); player.camPitch = basePitch(); }
       }
       if (player.room || player.firstPerson || secret) cancelPhoneIntro();
-    } else if (isPhoneScreen() && !phoneIntroDone && !reduce && !entryLocked && !player.room && !secret && !player.firstPerson
+    } else if (isPhoneScreen() && !phoneIntroDone && !entryLocked && !player.room && !secret && !player.firstPerson
                && !$('#entry').classList.contains('on') && !document.getElementById('welcome').classList.contains('on')) {
       startPhoneIntro();
     }
@@ -14437,7 +14464,7 @@ async function start(THREE) {
     const w = window.innerWidth, h = window.innerHeight;
     camera.aspect = w / h;
     camera.fov = fovFor(w, h);
-    if (!userZoom) camDist = (isPhoneScreen() && !phoneIntroDone && !reduce) ? PHONE_INTRO.startDist : baseDist();   /* 12/20 폰 입장 연출 전엔 줌아웃 상태 유지 (모션 줄이기면 바로 기본 시점) */
+    if (!userZoom) camDist = (isPhoneScreen() && !phoneIntroDone) ? PHONE_INTRO.startDist : baseDist();   /* 12/20 폰 입장 연출 전엔 줌아웃 상태 유지 (모션 줄이기 설정과 무관하게 연출 실행) */
     if (typeof paintStars === 'function') paintStars();
     const k = (w / h < 0.85) ? 0.8 : 1;   // 세로 화면에서는 간판을 조금 작게
     Object.values(roomObjs).forEach(o => o.sign.scale.set((o.signW || 3.9) * k, (o.signH || 1.21) * k, 1));
@@ -15613,6 +15640,9 @@ async function start(THREE) {
   /* 12/20 — kid_basic 4방향(앞·뒤·왼·오른) 걷기: 기존 얼굴 그림 그대로, 뒤·옆은 같은 그림에서 이어 만든 시트를 쓴다 */
   let kid4On = false, kid4Smile = false, kid4Scale = 1.95, kid4Dir = 'front', kid4Shown = '';
   let kidIdleT = 0, kidLookT = 0, kidLookDir = 'front';
+  /* 12/20 kid_basic 3D 입체 모델 — window.KidBasic3D(assets/kid_basic_3d.js)가 있으면 스프라이트 대신 쓴다.
+     스크립트가 없거나 텍스처 준비에 실패하면 kid3dOn=false 로 남아 기존 2D 스프라이트가 그대로 보인다. */
+  let kid3d = null, kid3dOn = false;
   function applyKidDir(d) {
     if (!vizSprite || !kid4On) return;
     if (d === kid4Shown) return;
@@ -15669,6 +15699,8 @@ async function start(THREE) {
     const nm = $('#btnAvatarName'); if (nm) nm.textContent = avatarState.nickname;
   }
   function applyAvatar() {
+    if (kid3d) { try { kid3d.dispose(); } catch (e) {} kid3d = null; }
+    kid3dOn = false;
     while (playerViz.children.length) {
       const c = playerViz.children.pop();
       if (c.material && c.material.map && c.material.map.dispose) { try { c.material.map.dispose(); } catch (e) {} }
@@ -15698,6 +15730,27 @@ async function start(THREE) {
         const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.6), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false }));
         sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.02, 0.02); sh.userData.kidShadow = true;
         playerViz.add(sh);
+        /* 12/20 kid_basic: 3D 입체 모델 — 위 2D 스프라이트는 숨기고 입체 인형을 세운다(그림자 sh 는 함께 씀).
+           실패하면 숨긴 스프라이트를 되돌려 그대로 2D 로 걷는다. */
+        if (window.KidBasic3D) {
+          try {
+            if (vizSprite) vizSprite.visible = false;
+            kid3d = window.KidBasic3D.create({ THREE, basePath: 'assets/', expression: kid4Smile ? 'smile' : 'normal' });
+            kid3dOn = true;
+            playerViz.add(kid3d.group);
+            kid3d.ready.catch((err) => {
+              console.warn('[kid_basic_3d] 텍스처 준비 실패 — 2D 스프라이트로 되돌립니다', err);
+              if (kid3d) { try { kid3d.dispose(); } catch (e) {} kid3d = null; }
+              kid3dOn = false;
+              if (vizSprite) vizSprite.visible = true;
+            });
+          } catch (err) {
+            console.warn('[kid_basic_3d] 생성 실패 — 2D 스프라이트 유지', err);
+            if (kid3d) { try { kid3d.dispose(); } catch (e) {} kid3d = null; }
+            kid3dOn = false;
+            if (vizSprite) vizSprite.visible = true;
+          }
+        }
       }
       /* 웃는 그림을 못 불러오면(404·네트워크) 기본 그림으로 되돌린다 */
       if (smileOn) {
@@ -15871,12 +15924,17 @@ async function start(THREE) {
           vizSprite.scale.set(kid4Shown === 'right' ? -kid4Scale : kid4Scale, kid4Scale * (1 + sq), 1);
         }
       }
+      if (kid3dOn && kid3d) {
+        /* 3D: 모델은 진행 방향(player.yaw)을 보고, 카메라를 돌리면 그대로 입체가 돈다.
+           팔다리는 걸을 때만 교차로 흔든다(서 있으면 제자리). */
+        kid3d.setPose({ moving, walkPhase, t: performance.now() / 1000 });
+      }
       if (vizPet) {
         vizPet.root.position.y = 0;
         vizPet.root.rotation.z = Math.sin(walkPhase) * (moved > 0.004 ? 0.04 : 0.01);
         playerViz.rotation.y = player.yaw;
       } else {
-        playerViz.rotation.y = 0;
+        playerViz.rotation.y = kid3dOn ? player.yaw : 0;
       }
     }
     /* 이름표는 늘 카메라를 본다 */
@@ -18224,7 +18282,7 @@ async function start(THREE) {
     /* 시험용: 느린 시험 환경에서도 연출 중간 상태를 잡을 수 있게 시간을 바꿔 끼운다 (실제 화면에는 영향 없음) */
     setIntroTiming(hold, zoom) { if (hold !== undefined) PHONE_INTRO.holdMs = Math.max(0, +hold || 0); if (zoom !== undefined) PHONE_INTRO.zoomMs = Math.max(0, +zoom || 0); return { holdMs: PHONE_INTRO.holdMs, zoomMs: PHONE_INTRO.zoomMs }; },
     introSeek(k) { if (!phoneIntro) return false; phoneIntro.t0 = performance.now() - (PHONE_INTRO.holdMs + Math.max(0, Math.min(1, +k)) * PHONE_INTRO.zoomMs); return true; },
-    avatarDirInfo() { return { kid4: kid4On, dir: kid4Dir, shown: kid4Shown, yaw: +player.yaw.toFixed(2), camYaw: +player.camYaw.toFixed(2), smile: kid4Smile }; },
+    avatarDirInfo() { return { kid4: kid4On, kid3d: kid3dOn, dir: kid4Dir, shown: kid4Shown, yaw: +player.yaw.toFixed(2), camYaw: +player.camYaw.toFixed(2), smile: kid4Smile }; },
     openGuide: () => { openGuide(); return true; },
     openFishing() { if (typeof window.__islandFishOpen === 'function') { window.__islandFishOpen('api'); return true; } return false; },
     turn(d) { player.camYaw += d; },
