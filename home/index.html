@@ -1245,12 +1245,20 @@ footer{color:var(--muted)}
 #channels .links > .link:nth-child(n+5){display:none}         /* 채널은 4개만, 나머지는 '더 보기' */
 #channels.all .links > .link{display:flex}
 #chMore{display:block;margin:14px auto 0;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-#channels.all #chMore{display:none}
 </style>
 <script>
+/* 12/20 형님 "접었다 폈다" — 관련 SNS 13곳 더 보기 ↔ 관련 SNS 접기 ▲ 토글 */
 (function(){var c=document.getElementById('channels');if(!c)return;var w=c.querySelector('.links');if(!w)return;
 var n=w.querySelectorAll('.link').length;if(n<=2)return;var b=document.createElement('button');b.id='chMore';b.type='button';
-b.textContent='관련 SNS '+(n-2)+'곳 더 보기';b.onclick=function(){c.classList.add('all')};w.parentNode.appendChild(b);})();
+var more='관련 SNS '+(n-2)+'곳 더 보기',less='관련 SNS 접기 ▲';
+function label(open){b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?less:more;}
+label(false);
+b.onclick=function(){var open=!c.classList.contains('all');c.classList.toggle('all',open);label(open);
+if(!open){/* 접을 때 #channels 상단이 고정 메뉴 아래로 보이게 자연스럽게 되돌림 */
+var nav=document.querySelector('nav'),nh=nav?nav.offsetHeight:0,r=c.getBoundingClientRect();
+if(r.top<nh){var y=Math.max(0,r.top+window.pageYOffset-nh-12);var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{window.scrollTo({top:y,behavior:calm?'auto':'smooth'});}catch(e){window.scrollTo(0,y);}}}};
+w.parentNode.appendChild(b);})();
 </script>
 
 <!-- ══ 12/12 형님 "들어가면 집중되는 게 없어 · 글도 안 읽혀 · 유튜브 옆에 네이버 블로그" → 눈 갈 곳 하나, 글씨 진하게, 채널은 유튜브·블로그 먼저 ══ -->
