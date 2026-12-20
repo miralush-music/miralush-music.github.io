@@ -209,34 +209,56 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 .sc-tw-g2{left:63%;top:25%}
 .sc-tw-g3{left:58%;top:33%}
 
-/* 5-4. Stars — 별 4개 반짝임은 기존 .sc-stars-glow / 가끔 작은 별똥별 1개(8초 주기) */
+/* 5-4. Stars — 별 4개 반짝임은 기존 .sc-stars-glow / 가끔 작은 별똥별 1개(8초 주기)
+   12/20 16:20 형님 — 별똥별 방향 확정: 왼쪽 위 → 오른쪽 아래(↘). 꼬리(line x2=-62,y2=-47)는 진행 방향의 정반대(왼쪽 위)로 뻗는다 */
 .sc-stars-glow .sc-meteor{opacity:0}
 @keyframes scMeteor{
-  0%,84%{transform:translate(410px,180px);opacity:0}
+  0%,84%{transform:translate(370px,180px);opacity:0}
   85.5%{opacity:.95}
-  93%{transform:translate(290px,272px);opacity:.88}
-  96%{transform:translate(240px,310px);opacity:0}
-  100%{transform:translate(240px,310px);opacity:0}
+  93%{transform:translate(490px,272px);opacity:.88}
+  96%{transform:translate(540px,310px);opacity:0}
+  100%{transform:translate(540px,310px);opacity:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .sc-stars-glow .sc-meteor{animation:scMeteor 8s linear infinite}
 }
 
 /* 5-5. 금빛 주인공 단추 3곳(섬으로 걸어 들어가기 · 별자리 우주 · 게임 하러 가기) —
-   테두리·바탕 금빛은 그대로, 안쪽 은색 아이콘만 8초 리듬의 해당 카드 차례(Island 0~2s · Stars 4~6s · Game 6~8s)에
-   살짝 은빛으로 빛났다가 가라앉는다 */
-@keyframes scIcoSilver{
-  0%{filter:brightness(1.32) saturate(.55) drop-shadow(0 0 3px rgba(255,255,250,.95)) drop-shadow(0 0 9px rgba(196,216,255,.75))}
-  13%{filter:brightness(1.2) saturate(.7) drop-shadow(0 0 2px rgba(255,255,250,.7)) drop-shadow(0 0 6px rgba(196,216,255,.5))}
-  24%,100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0))}
+   12/20 16:28 형님 — 은색 아이콘 반짝임을 훨씬 환하고 또렷하게(순백 #fff · brightness 1.75 · saturate .3 ·
+   선명한 백금빛 drop-shadow 3겹 · scale 1.12) + 바다 3칩과 같은 8초 4박자:
+   1박 0~2s 나침반 → 2박 2~4s 별 → 3박 4~6s 게임기 → 4박 6~8s 셋 다 함께 환하게 → 다시 1박.
+   테두리·바탕 금빛은 그대로, 안쪽 은색 아이콘만 빛난다. 움직임 줄이기면 정지. */
+@keyframes scIcoSilver1{   /* 1박 0~2s + 4박 6~8s (나침반) */
+  0%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  8%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  15%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  24%,76%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  83%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  91%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+}
+@keyframes scIcoSilver2{   /* 2박 2~4s + 4박 6~8s (별) */
+  0%,24%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  33%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  40%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  50%,76%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  83%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  91%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+}
+@keyframes scIcoSilver3{   /* 3박 4~6s + 4박 6~8s (게임기) */
+  0%,50%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  58%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  65%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  74%,76%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
+  83%{filter:brightness(1.75) saturate(.3) drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 12px rgba(232,240,255,.98)) drop-shadow(0 0 24px rgba(190,214,255,.85));transform:scale(1.12)}
+  91%{filter:brightness(1.5) saturate(.4) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(232,240,255,.9)) drop-shadow(0 0 18px rgba(190,214,255,.65));transform:scale(1.09)}
+  100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,255,250,0));transform:scale(1)}
 }
 @media (prefers-reduced-motion:no-preference){
-  .sc-island .sc-btn.gold i.sc-ico svg,
-  .sc-stars .sc-chip.star i svg,
-  .sc-game .sc-btn.gold i.sc-ico svg{animation:scIcoSilver 8s ease-in-out infinite}
-  .sc-island .sc-btn.gold i.sc-ico svg{animation-delay:0s}
-  .sc-stars .sc-chip.star i svg{animation-delay:-4s}
-  .sc-game .sc-btn.gold i.sc-ico svg{animation-delay:-2s}
+  .sc-island .sc-btn.gold i.sc-ico svg{animation:scIcoSilver1 8s ease-in-out infinite}
+  .sc-stars .sc-chip.star i svg{animation:scIcoSilver2 8s ease-in-out infinite}
+  .sc-game .sc-btn.gold i.sc-ico svg{animation:scIcoSilver3 8s ease-in-out infinite}
 }
 
 /* 5-6. 폰(≤620px, 카드 1열·세로 비율) 좌표 — 실측 */
@@ -253,17 +275,18 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .sc-tw-g3{left:56%;top:30%}
 }
 
-/* 5-7. PC·폰 히어로 LP 슬리브(은하수 밤하늘) — 별 4개 반짝임 + 가끔 별똥별 1개(9.5초 주기) */
+/* 5-7. PC·폰 히어로 LP 슬리브(은하수 밤하늘) — 별 4개 반짝임 + 가끔 별똥별 1개(9.5초 주기)
+   12/20 16:20 형님 — 별똥별 방향 확정: 왼쪽 위 → 오른쪽 아래(↘). 꼬리(line x2=-75,y2=-50)는 진행 방향의 정반대(왼쪽 위)로 뻗는다 */
 .lp-sky{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
 .lp-sky .lp-star{opacity:.72}
 .lp-sky .lp-meteor{opacity:0}
 @keyframes lpTw{0%,100%{opacity:.22}50%{opacity:1}}
 @keyframes lpMeteor{
-  0%,80%{transform:translate(419px,63px);opacity:0}
+  0%,80%{transform:translate(301px,63px);opacity:0}
   81.5%{opacity:.95}
-  90%{transform:translate(190px,215px);opacity:.9}
-  93%{transform:translate(109px,268px);opacity:0}
-  100%{transform:translate(109px,268px);opacity:0}
+  90%{transform:translate(530px,215px);opacity:.9}
+  93%{transform:translate(611px,268px);opacity:0}
+  100%{transform:translate(611px,268px);opacity:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .lp-sky .lp-star{animation:lpTw 4.4s ease-in-out infinite}
@@ -286,9 +309,11 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   position:absolute;left:0;top:0;width:100%;height:100%;
   pointer-events:none;user-select:none;-webkit-user-select:none;
   color:transparent;-webkit-text-fill-color:transparent;text-fill-color:transparent;
-  background-image:linear-gradient(100deg,rgba(255,232,190,0) 40%,rgba(246,205,150,.55) 45%,rgba(255,248,232,.96) 50%,#ffffff 51%,rgba(255,248,232,.96) 52%,rgba(246,205,150,.55) 57%,rgba(255,232,190,0) 62%);
+  /* 12/20 16:20 형님 — 빛 물결이 너무 약해 안 보이던 것: 밝은 백금·금빛 하이라이트를 진하게(가운데 순백) + 선명한 drop-shadow 광채. 흐름은 왼쪽→오른쪽(background-position 100%→0%) */
+  background-image:linear-gradient(100deg,rgba(255,224,170,0) 39%,rgba(255,200,116,.92) 44%,rgba(255,244,220,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,244,220,.99) 53%,rgba(255,200,116,.92) 57%,rgba(255,224,170,0) 62%);
   background-repeat:no-repeat;background-size:300% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 5px rgba(255,246,224,.95)) drop-shadow(0 0 14px rgba(255,204,130,.9)) drop-shadow(0 0 28px rgba(255,176,88,.5));
   opacity:0;will-change:background-position,opacity}
 @keyframes heroTitleWave{
   0%{background-position:100% 0;opacity:1}
