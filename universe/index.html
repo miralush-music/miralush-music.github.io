@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234cb4df'/%3E%3Cpath d='M4 44q10-7 20 0t20 0 16 0v20H4z' fill='%230e6f9f'/%3E%3Cellipse cx='32' cy='43' rx='17' ry='5' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='40' rx='12' ry='4' fill='%237bc86b'/%3E%3Ccircle cx='48' cy='14' r='7' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* 밝은 낮 화면: 강제 다크모드가 색을 뒤집지 않도록 light 를 분명히 선언한다 */
@@ -557,6 +557,94 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
     2.6%{border-color:rgba(170,230,255,.8);box-shadow:0 0 0 1px rgba(160,225,255,.7),0 0 14px 2px rgba(140,220,255,.55),0 8px 18px rgba(5,50,80,.22);filter:brightness(1.03)}
     4%,100%{border-color:rgba(13,51,80,.12);box-shadow:0 8px 18px rgba(5,50,80,.22);filter:brightness(1)}
   }
+}
+</style>
+<style id="universeDynamic1220">
+/* 12/20 형님 — /universe/ 전체 지도: 부드러운 명조(Nanum Myeongjo 800/700) + 섬 이름 옆 상징 이모티콘 배지
+   + 섬마다 위상 다른 부유(좌우·위아래·작은 원 궤도) + 3~4개씩 위→아래 무리 릴레이 빛 */
+:root{ --myeong:"Nanum Myeongjo","Noto Serif KR",Georgia,serif; }
+.brand b{ font-family:var(--myeong); font-weight:800; letter-spacing:.04em; }
+.eyebrow{ font-family:var(--myeong); font-weight:700; font-size:12.5px; letter-spacing:.24em; text-indent:.24em; }
+h1.island-title{ font-family:var(--myeong); font-weight:800; letter-spacing:.07em; text-indent:.07em; }
+h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; }
+.tagline{ font-family:var(--myeong); font-weight:400; font-size:clamp(14px,1.8vw,18px); letter-spacing:.02em; }
+.sec-head h2{ font-family:var(--myeong); font-weight:800; letter-spacing:.01em; }
+.mhead h3{ font-family:var(--myeong); font-weight:800; }
+.set-sail .hint{ font-family:var(--myeong); font-weight:400; font-size:12.5px; letter-spacing:.01em; }
+.isle-tag b{ font-family:var(--myeong); font-weight:700; font-size:13px; letter-spacing:0; display:inline-flex; align-items:center; gap:5px; }
+.isle-tag small{ font-family:var(--sans); font-weight:500; }
+.isle.main .isle-tag b{ font-family:var(--myeong); font-weight:800; font-size:19px; letter-spacing:.02em; }
+/* 섬 이름 옆 상징 이모티콘 마크(배지) — home/의 바다·채널 아이콘과 같은 결 */
+.isle-mark{
+  font-style:normal; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  display:inline-grid; place-items:center; flex:0 0 auto;
+  width:1.56em; height:1.56em; font-size:1em; line-height:1; border-radius:50%;
+  background:#eef7fb; border:1px solid rgba(13,51,80,.14);
+  background:color-mix(in srgb,var(--ac,#4cb4df) 20%,#fff);
+  border-color:color-mix(in srgb,var(--ac,#4cb4df) 52%,#fff);
+  box-shadow:0 1px 5px color-mix(in srgb,var(--ac,#4cb4df) 34%,transparent);
+}
+.isle.main .isle-mark{ width:1.46em; height:1.46em; font-size:.9em; }
+@media(max-width:680px){
+  .isle-tag b{ font-size:11.5px; gap:4px; }
+  .isle-mark{ width:1.52em; height:1.52em; font-size:1em; }
+  .isle.main .isle-tag b{ font-size:16px; }
+  .tagline{ font-size:13.5px; }
+  .set-sail .hint{ font-size:11.5px; }
+}
+@media (prefers-reduced-motion:no-preference){
+  /* 섬마다 다른 위상(delay)·궤도: 가로 물결(A) · 세로 부유(B) · 작은 원 궤도(C) */
+  #isles .isle{
+    --rperiod:9s; --rdy:0s; --fi:0;
+    animation:isleFloatA var(--fdu,8.6s) ease-in-out calc(var(--fi) * -1.13s) infinite,
+              isleHaloGlow var(--rperiod) ease-in-out var(--rdy) infinite;
+    transition:transform .32s cubic-bezier(.2,.8,.2,1), scale .28s cubic-bezier(.2,.8,.2,1);
+  }
+  #isles .isle:nth-child(3n+1){ --fdu:8.6s; animation:isleFloatA var(--fdu) ease-in-out calc(var(--fi) * -1.13s) infinite, isleHaloGlow var(--rperiod) ease-in-out var(--rdy) infinite; }
+  #isles .isle:nth-child(3n+2){ --fdu:10.4s; animation:isleFloatB var(--fdu) ease-in-out calc(var(--fi) * -1.67s) infinite, isleHaloGlow var(--rperiod) ease-in-out var(--rdy) infinite; }
+  #isles .isle:nth-child(3n){ --fdu:9.5s; animation:isleFloatC var(--fdu) ease-in-out calc(var(--fi) * -0.91s) infinite, isleHaloGlow var(--rperiod) ease-in-out var(--rdy) infinite; }
+  @keyframes isleFloatA{
+    0%,100%{ transform:translate(calc(-50% + 0px), calc(-58% + 0px)); }
+    25%{ transform:translate(calc(-50% + 7px), calc(-58% - 3px)); }
+    50%{ transform:translate(calc(-50% + 0px), calc(-58% - 5px)); }
+    75%{ transform:translate(calc(-50% - 7px), calc(-58% - 3px)); }
+  }
+  @keyframes isleFloatB{
+    0%,100%{ transform:translate(calc(-50% - 3px), calc(-58% + 0px)); }
+    25%{ transform:translate(calc(-50% + 3px), calc(-58% - 6px)); }
+    50%{ transform:translate(calc(-50% + 5px), calc(-58% + 0px)); }
+    75%{ transform:translate(calc(-50% - 2px), calc(-58% + 6px)); }
+  }
+  @keyframes isleFloatC{
+    0%,100%{ transform:translate(calc(-50% + 6px), calc(-58% + 0px)); }
+    25%{ transform:translate(calc(-50% + 0px), calc(-58% - 6px)); }
+    50%{ transform:translate(calc(-50% - 6px), calc(-58% + 0px)); }
+    75%{ transform:translate(calc(-50% + 0px), calc(-58% + 6px)); }
+  }
+  /* 호버·포커스: 움직임 잠시 멈추고 살짝 커져 안정감 유지 */
+  #isles .isle:hover, #isles .isle:focus-visible{ animation-play-state:paused; scale:1.06; }
+  #isles .isle.main.direct:hover, #isles .isle.main.direct:focus-visible{ scale:1.035; }
+  #isles .isle:hover .isle-tag, #isles .isle:focus-visible .isle-tag{
+    box-shadow:0 0 0 2px #ffffff, 0 0 22px 5px rgba(150,225,255,.85), 0 10px 24px rgba(5,50,80,.28);
+  }
+  /* 3~4개씩 위→아래 무리로 1.5초씩 번갈아 환하게 빛났다 사라지는 릴레이 글로우 */
+  #isles .isle .isle-tag{ animation:isleGlowRelay var(--rperiod,9s) ease-in-out var(--rdy,0s) infinite; }
+  @keyframes isleGlowRelay{
+    0%{ border-color:#ffffff; box-shadow:0 0 0 2px #e9faff, 0 0 22px 4px rgba(150,225,255,.96), 0 0 46px 12px rgba(120,205,255,.55), 0 8px 18px rgba(5,50,80,.22); filter:brightness(1.09); }
+    5%{ border-color:rgba(180,234,255,.92); box-shadow:0 0 0 1.5px rgba(166,229,255,.84), 0 0 16px 3px rgba(140,220,255,.68), 0 8px 18px rgba(5,50,80,.22); filter:brightness(1.04); }
+    12%,100%{ border-color:rgba(13,51,80,.12); box-shadow:0 8px 18px rgba(5,50,80,.22); filter:brightness(1); }
+  }
+  @keyframes isleHaloGlow{
+    0%{ filter:drop-shadow(0 0 12px rgba(170,230,255,.95)) drop-shadow(0 0 26px rgba(120,205,255,.65)); }
+    6%{ filter:drop-shadow(0 0 8px rgba(165,226,255,.72)) drop-shadow(0 0 18px rgba(120,205,255,.42)); }
+    12%,100%{ filter:drop-shadow(0 0 0 rgba(170,230,255,0)) drop-shadow(0 0 0 rgba(120,205,255,0)); }
+  }
+  #isles .isle.entry-focus{ animation-play-state:paused; }
+  #isles .isle.entry-focus .isle-tag{ animation:none; box-shadow:0 0 0 3px rgba(255,199,92,.85), 0 10px 24px rgba(5,50,80,.3); border-color:rgba(255,199,92,.85); filter:none; }
+  #isles .isle.entry-focus .isle-art{ animation:isleEntry 1.2s ease-in-out 3; filter:drop-shadow(0 0 10px rgba(255,214,120,.95)) drop-shadow(0 0 34px rgba(255,196,80,.75)); }
+}
+@media (prefers-reduced-motion:reduce){
+  #isles .isle, #isles .isle .isle-tag, #isles .isle .isle-art{ animation:none !important; }
 }
 </style>
 </head>
@@ -1360,6 +1448,44 @@ const LAYOUT = {
   }
 };
 
+/* 12/20 — 섬 이름 옆 상징 이모티콘 마크 (home/의 바다·채널 성격과 통일) */
+const ISLE_MARK = {
+  MiraLush:'🏝️', golmokhouse:'🏡', JoseonMedley:'🥁', JoseonTrotGayo:'🎙️', YoakeRadioFM:'🏮',
+  RedJazzCorner:'🎹', soomiyaroom:'🌅', AfternoonParisJazz:'🥐', TokyoKissaLofi:'☕', PuddlePianoJazz:'🌧️',
+  SideBDiary:'💿', 'JoseonK-Gayo':'🎶', 'JoseonK-Pop':'💃', JoseonOST:'🎬', JageunSwimteo:'🕊️',
+  RedTangoLounge:'🌹', SummerDriveRadio:'🚗', JoseonReggaeHan:'🌴', JoseonFolkPop:'🎸', SupUcheguk:'✉️', Khhan:'🎤'
+};
+const ENTRY_MARK = { shortsIsle:'📱', saju:'🔮', ccm:'🙏' };
+const ENTRY_ACCENT = { shortsIsle:'#d9758f', saju:'#c2a06a', ccm:'#6fa8dc' };
+
+/* 3~4개씩 위→아래 무리로 1.5초씩 번갈아 빛나는 릴레이 — 섬 무대 위치(--y·--x) 순으로 줄을 묶는다 */
+function assignRelay(){
+  const isles = Array.prototype.slice.call(document.querySelectorAll('#isles .isle'));
+  if(!isles.length) return;
+  const sorted = isles.map(el => ({
+    el:el,
+    x:parseFloat(el.style.getPropertyValue('--x')) || 0,
+    y:parseFloat(el.style.getPropertyValue('--y')) || 0
+  })).sort((a,b) => (a.y - b.y) || (a.x - b.x));
+  const G = Math.max(1, Math.round(sorted.length / 4));   /* 22곳 → 6무리(4·4·4·4·3·3) */
+  const SLOT = 1.5;                                      /* 1.5초마다 다음 무리 */
+  const period = (G * SLOT).toFixed(1) + 's';
+  const base = Math.floor(sorted.length / G), rem = sorted.length % G;
+  let rank = 0;
+  for (let g = 0; g < G; g++) {
+    const size = base + (g < rem ? 1 : 0);
+    for (let sub = 0; sub < size; sub++, rank++) {
+      const el = sorted[rank].el;
+      el.style.setProperty('--rg', String(g));
+      el.style.setProperty('--rsub', (sub * 0.1).toFixed(2) + 's');
+      el.style.setProperty('--rperiod', period);
+      el.style.setProperty('--rslot', SLOT + 's');
+      el.style.setProperty('--rdy', 'calc(' + g + ' * ' + SLOT + 's + ' + (sub * 0.1).toFixed(2) + 's)');
+      el.style.setProperty('--rd', period);
+    }
+  }
+}
+
 function isMobile(){ return innerWidth <= 680; }
 /* PC 3단일 때는 섬 무대가 좁아지므로, 1180px 무대 기준 비율로 섬 폭을 함께 줄인다 */
 /* 무대 폭에 맞춰 섬 폭을 줄인다. (폰은 잡아 둔 px 그대로) */
@@ -1382,6 +1508,7 @@ function renderIslands(){
     b.style.setProperty('--w', Math.round(pos[2] * k) + 'px');
     b.style.setProperty('--z', String(2 + Math.round(pos[1] / 6)));
     b.style.setProperty('--d', (-i * 0.7).toFixed(1) + 's');
+    b.style.setProperty('--fi', String(i));
   }
 
   /* 음악 섬 */
@@ -1396,7 +1523,7 @@ function renderIslands(){
     b.setAttribute('data-key', c.key);
     b.setAttribute('aria-label', c.name + ' 섬, ' + c.genre + ' — 열기');
     b.innerHTML = '<svg class="isle-art" viewBox="' + vb + '" aria-hidden="true">' + art + '</svg>' +
-      '<span class="isle-tag"><b>' + esc(c.tag) + '</b><small>' + esc(c.tagSub) + '</small></span>';
+      '<span class="isle-tag"><b><em class="isle-mark" style="--ac:' + esc(c.accent || '#4cb4df') + '" aria-hidden="true">' + (ISLE_MARK[c.key] || '🎵') + '</em><span>' + esc(c.tag) + '</span></b><small>' + esc(c.tagSub) + '</small></span>';
     if (c.key === 'MiraLush') {
       /* 미라러쉬 섬은 팝업 없이 바로 섬 안으로 (호버·포커스 때 작은 이름표만) */
       b.setAttribute('aria-label', '미라러쉬 섬 — 바로 들어가기');
@@ -1418,7 +1545,7 @@ function renderIslands(){
     b.setAttribute('data-key', e.key);
     b.setAttribute('aria-label', e.aria);
     b.innerHTML = '<svg class="isle-art" viewBox="' + (e.key === 'shortsIsle' ? '0 0 112 100' : '0 0 240 170') + '" aria-hidden="true">' + e.art + '</svg>' +
-      '<span class="isle-tag"><b>' + esc(e.tag) + '</b><small>' + esc(e.sub) + '</small></span>';
+      '<span class="isle-tag"><b><em class="isle-mark" style="--ac:' + (ENTRY_ACCENT[e.key] || '#4cb4df') + '" aria-hidden="true">' + (ENTRY_MARK[e.key] || '🏝️') + '</em><span>' + esc(e.tag) + '</span></b><small>' + esc(e.sub) + '</small></span>';
     b.addEventListener('click', () => {
       if (e.key === 'shortsIsle') openShortsIsle();
       else if (e.key === 'saju') location.href = SAJU_ISLE_URL;
@@ -1431,6 +1558,7 @@ function renderIslands(){
   /* 쇼츠 채널 7곳은 지도에 따로 세우지 않는다 — 쇼츠 섬 안 부스로 들어간다 */
   box.innerHTML = '';
   box.appendChild(frag);
+  assignRelay();
 
   const boats = [];   /* 장식용 배는 섬이 늘어 자리를 비켜 둔다 */
   $('#boats').innerHTML = boats.map(b =>
@@ -1822,13 +1950,9 @@ addEventListener('resize', () => {
 }
 </style>
 <script>
-/* PC 아일랜드 섬 카드 릴레이 순번 — 섬 DOM 순서(왼쪽 위→오른쪽→아래)대로 1.5s 간격, 한 바퀴 = 섬 수 × 1.5s */
+/* PC 아일랜드 섬 카드 릴레이 — 한 번에 3~4개씩 위→아래 무리로 1.5초씩 번갈아 빛난다 (assignRelay) */
 (function () {
-  function mark() {
-    var isles = Array.prototype.slice.call(document.querySelectorAll('#isles .isle'));
-    var n = isles.length || 1, d = (n * 1.5).toFixed(1) + 's';
-    isles.forEach(function (el, i) { el.style.setProperty('--ri', i); el.style.setProperty('--rd', d); });
-  }
+  function mark() { if (typeof assignRelay === 'function') assignRelay(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
   window.addEventListener('load', mark);
   setTimeout(mark, 700);
