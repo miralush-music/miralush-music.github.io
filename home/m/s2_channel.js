@@ -5,6 +5,8 @@
 (function () {
   'use strict';
   var ML = window.ML; if (!ML) return;
+  /* 12/20 16:53 형님 — 단추에 아이콘(.entry-ico)이 들어가 textContent 로 덮으면 아이콘이 사라지므로 글씨 칸(.entry-lbl)만 바꾼다 */
+  function setLbl(el, t) { if (!el) return; var l = el.querySelector('.entry-lbl'); if (l) l.textContent = t; else el.textContent = t; }
 
   /* 더 보기 → 폰 더 보기 화면 (PC 손님은 원래 동작) */
   document.addEventListener('click', function (e) {
@@ -45,7 +47,7 @@
     var song = ch ? ch.song : '', yt = ch ? ch.youtube : '';
     if (!ch && !song) sea.chs.some(function (s) { var c = d.channels[s]; if (c && c.song) { song = c.song; yt = c.youtube; return true; } return false; });
     /* 12/20 망고 — 노래가 아직 없는 채널(조선 숏드라마)은 다른 채널 노래를 빌리지 않고 자기 유튜브 채널을 연다 */
-    if (ch && !song && yt) { var eb = document.getElementById('entryPlay'); if (eb) eb.textContent = '유튜브에서 보기 ↗'; }
+    if (ch && !song && yt) { var eb = document.getElementById('entryPlay'); if (eb) setLbl(eb, '유튜브에서 보기 ↗'); }
     var on = false;
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('#entryPlay');
@@ -53,9 +55,9 @@
       e.preventDefault(); e.stopPropagation();
       var p = document.getElementById('entryPlayer');
       if (!song) { if (yt) window.open(yt, '_blank', 'noopener'); return; }
-      if (on) { p.innerHTML = ''; p.hidden = true; on = false; b.classList.remove('playing'); b.textContent = '음악 듣기'; return; }
+      if (on) { p.innerHTML = ''; p.hidden = true; on = false; b.classList.remove('playing'); setLbl(b, '음악 듣기'); return; }
       p.innerHTML = '<iframe src="https://www.youtube.com/embed/' + song + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="' + ML.esc(ch ? ch.name : sea.name) + ' 음악" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      p.hidden = false; on = true; b.classList.add('playing'); b.textContent = '음악 끄기';
+      p.hidden = false; on = true; b.classList.add('playing'); setLbl(b, '음악 끄기');
       ML.ev('m_play', { ch: key });
     }, true);
     ML.ev('m_channel', { ch: key });

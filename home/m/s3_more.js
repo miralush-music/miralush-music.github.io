@@ -9,7 +9,10 @@
     head: svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
     dots: svg('<g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/></g>'),
     book: svg('<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18"/>'),
-    play: svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>')
+    play: svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>'),
+    /* 12/20 16:56 형님 — 아래 2칸 추가: 미라러쉬 섬(아일랜드) 입구 · 별자리 우주 입구 */
+    isle: svg('<path d="M3 18.4c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"/><path d="M6.4 15c1.6-3 3.4-4.5 5.6-4.5s4 1.5 5.6 4.5z"/><circle cx="17.2" cy="6.4" r="2.2"/>'),
+    star: svg('<path d="M12 3.2l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>')
   };
   /* 12/20 망고 — 펼친 안 칩마다 자기 특색 (형님 지시 5번): 기분 칩 아이콘(달·빗방울·별·차·커피·하트) */
   var MOODS = [['tired', '지친 날', 'moon'], ['rain', '비 오는 날', 'drop'], ['sleep', '잠 안 올 때', 'star'], ['drive', '운전', 'car'], ['work', '일할 때', 'cup'], ['love', '설레는 날', 'heart']];
@@ -30,36 +33,69 @@
       (inner ? '<div class="m-open-box">' + inner + '</div>' : '') + '</div>';
   }
 
+  /* 12/20 16:56 형님 — 바로 나가는 입구 2칸(섬 · 별자리 우주): 누르면 카드를 펼치지 않고 그 주소로 바로 이동 */
+  function linkCard(id, ico, href, title, sub, go) {
+    return '<a class="m-card mc-' + id + '" data-k="' + id + '" href="' + href + '"><div class="row"><span class="m-ico">' + ico + '</span>' +
+      '<span class="m-tx"><b>' + title + '</b><span>' + sub + '</span></span><span class="m-gobtn" aria-hidden="true">' + go + '</span></div></a>';
+  }
+
   ML.screens.more = function () {
     var d = ML.data, L = d.links;
     var seas = d.seas.map(function (s) { return '<a class="m-pill m-hasico m-sea-' + s.id + '" href="#m/sea/' + s.id + '"><i class="m-ic m-sealogo" style="background-image:url(' + ML.url(s.img) + ')" aria-hidden="true"></i><span>' + ML.esc(s.name) + '</span></a>'; }).join('');
-    var moods = MOODS.map(function (m) { return '<button type="button" class="m-pill m-hasico m-md-' + m[0] + '" data-mood-go="' + m[0] + '"><i class="m-ic" aria-hidden="true">' + svg(MICO[m[2]]) + '</i><span>' + m[1] + '</span></button>'; }).join('');
+    var moods = MOODS.map(function (m) { return '<button type="button" class="m-pill m-hasico m-mood-chip m-md-' + m[0] + '" data-mood-go="' + m[0] + '" aria-pressed="false"><i class="m-ic" aria-hidden="true">' + svg(MICO[m[2]]) + '</i><span>' + m[1] + '</span></button>'; }).join('');
     /* 유튜브 → 네이버 카페 → 다음 카페 → 네이버 블로그 순서 그대로 (형님 지시 6번), 각 로고 색(망고 12/20) */
-    var out = '<a class="m-pill m-hasico m-out-yt" href="' + L.youtube + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">' + YT_MARK + '</i><span>유튜브 ↗</span></a>' +
-      '<a class="m-pill m-hasico m-out-nc" href="' + L.cafeNaver + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">N</i><span>네이버 카페 ↗</span></a>' +
-      '<a class="m-pill m-hasico m-out-dc" href="' + L.cafe + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">D</i><span>다음 카페 ↗</span></a>' +
-      '<a class="m-pill m-hasico m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>';
+    var out = '<a class="m-pill m-hasico m-ch-chip m-out-yt" href="' + L.youtube + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">' + YT_MARK + '</i><span>유튜브 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-ch-chip m-out-nc" href="' + L.cafeNaver + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">N</i><span>네이버 카페 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-ch-chip m-out-dc" href="' + L.cafe + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">D</i><span>다음 카페 ↗</span></a>' +
+      '<a class="m-pill m-hasico m-ch-chip m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>';
     var a = ML.show('<div class="m-pg">' +
-      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h">한눈에 보기</h1><div class="m-rule"></div>' +
+      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h m-h-wave">한눈에 보기</h1><div class="m-rule"></div>' +
       '<div class="m-list">' +
       card('map', I.pin, '섬 지도로 가기', '다섯 바다가 있는 섬 지도로 갑니다', '', '들어가기 →', '추천 입구') +
       card('mood', I.head, '기분 따라 듣기', '지친 날 · 비 오는 날 · 잔잔한 오후', moods, '고르기 ›') +
       card('seas', I.dots, '다른 채널', '조선 · 재즈 · 새벽 · 쉼으로 갈아탑니다', seas, '갈아타기 ›') +
       card('book', I.book, '책', '시집 · 동화 · 소설을 한자리에', '<div data-bookcards></div>', '펼치기 ›') +
       card('out', I.play, '유튜브 · 카페', '미라러쉬 채널과 카페로 나갑니다', out, '열기 ↗') +
+      linkCard('island', I.isle, '../island-rooms/?tour=1', '미라러쉬 섬으로 가기', '등불 켜진 섬 아일랜드로 바로 들어갑니다', '들어가기 →') +
+      linkCard('stars', I.star, '../space/', '별자리 우주로 가기', '오늘의 별과 별자리 우주를 보러 갑니다', '보러 가기 →') +
       '</div>' +
       '<div class="m-foot">누르면 그 자리로 바로 갑니다' +
       '<span class="m-sig">— <br><br>MIRA LUSH · 미라러쉬</span></div></div>');
 
+    /* 12/20 17:01 형님 — 지금 재생/선택 중인 기분 칩(#moodSheet 열림 + data-mood)을 뚜렷하게 빛나게 */
+    function syncMoodActive() {
+      var sh = document.getElementById('moodSheet');
+      var key = (sh && sh.classList.contains('on')) ? (sh.getAttribute('data-mood') || '') : '';
+      Array.prototype.forEach.call(a.querySelectorAll('.m-pill.m-mood-chip'), function (p) {
+        var hit = !!key && p.classList.contains('m-md-' + key);
+        p.classList.toggle('is-active', hit);
+        p.setAttribute('aria-pressed', hit ? 'true' : 'false');
+      });
+    }
+    window.__mMoodSync = syncMoodActive;
+    var sh0 = document.getElementById('moodSheet');
+    if (sh0 && window.MutationObserver) {
+      if (window.__mMoodObs) { try { window.__mMoodObs.disconnect(); } catch (x) {} }
+      window.__mMoodObs = new MutationObserver(function () { if (window.__mMoodSync) window.__mMoodSync(); });
+      window.__mMoodObs.observe(sh0, { attributes: true, attributeFilter: ['class', 'data-mood'] });
+    }
+    syncMoodActive();
+
     a.onclick = function (e) {
       var t = e.target;
       var mg = t.closest('[data-mood-go]');
-      if (mg) { var b = document.querySelector('.mood[data-mood="' + mg.getAttribute('data-mood-go') + '"]'); if (b) b.click(); return; }
+      if (mg) { var bk = mg.getAttribute('data-mood-go'); var b = document.querySelector('.mood[data-mood="' + bk + '"]'); if (b) b.click(); syncMoodActive(); return; }
       if (t.closest('.m-open-box')) return;
       var c = t.closest('.m-card'); if (!c) return;
+      if (c.tagName === 'A') return;   /* 섬·별자리 우주 입구 2칸은 링크 그대로 이동 */
       var k = c.getAttribute('data-k');
       if (k === 'map') { ML.go('#m/map'); return; }
       var on = !c.classList.contains('on');
+      /* 12/20 17:06 형님 — single-open 아코디언: 새 카드를 펼치면 이미 펼쳐 있던 다른 카드는 자동으로 접힌다 */
+      if (on) Array.prototype.forEach.call(a.querySelectorAll('.m-list .m-card.on'), function (o) {
+        if (o === c) return;
+        o.classList.remove('on'); o.setAttribute('aria-expanded', 'false');
+      });
       c.classList.toggle('on', on); c.setAttribute('aria-expanded', on ? 'true' : 'false');
       if (on && k === 'book') loadBooks();
       ML.ev('m_more_open', { item: k });

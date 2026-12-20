@@ -150,17 +150,18 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
    전부 장식 전용(pointer-events:none) · prefers-reduced-motion:no-preference에서만 animation.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* 5-1. 첫 화면 입구(#entry, 폰) — 창밖 밤하늘 별 4개 반짝임 + 가끔 별똥별 1개(8.5초 주기) */
+/* 5-1. 첫 화면 입구(#entry, 폰) — 창밖 밤하늘 별 4개 반짝임 + 가끔 별똥별 1개(8.5초 주기, 왼쪽 위→오른쪽 아래) */
 .entry > svg.entry-sky{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
 .entry-sky .es-star{opacity:.72}
 .entry-sky .es-meteor{opacity:0}
 @keyframes esTw{0%,100%{opacity:.22}50%{opacity:1}}
+/* 12/20 16:53 형님 — 별똥별 방향 통일: 왼쪽 위 → 오른쪽 아래(↘). 꼬리(line x2=-64,y2=-49)는 진행 방향의 정반대(왼쪽 위)로 뻗는다 */
 @keyframes esMeteor{
-  0%,78%{transform:translate(245px,215px);opacity:0}
+  0%,78%{transform:translate(110px,175px);opacity:0}
   80%{opacity:.95}
-  89%{transform:translate(118px,312px);opacity:.9}
-  92%{transform:translate(95px,330px);opacity:0}
-  100%{transform:translate(95px,330px);opacity:0}
+  89%{transform:translate(290px,312px);opacity:.9}
+  92%{transform:translate(360px,365px);opacity:0}
+  100%{transform:translate(360px,365px);opacity:0}
 }
 @media (prefers-reduced-motion:no-preference){
   .entry-sky .es-star{animation:esTw 4.6s ease-in-out infinite}
@@ -322,4 +323,94 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 }
 @media (prefers-reduced-motion:no-preference){
   .mv-hero h1::after{animation:heroTitleWave 8s ease-in-out infinite}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   7. 12/20 16:53 형님 — 폰 첫 화면(#entry) 제목 빛 물결 + 단추 3개 아이콘·금빛 4박자
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 7-1. 제목 '그냥 틀어 놓기만 해도 좋은 음악' — PC 히어로(.mv-hero h1::after)와 같은
+   왼쪽→오른쪽 은은한 빛 물결(heroTitleWave 8s 재사용). 글자는 m/common.css 에서
+   Nanum Myeongjo 800(PC 히어로와 같은 명조)으로 바꿨고, 둘째 줄 '좋은 음악'은 PC처럼 금빛. */
+.entry .say{position:relative}
+.entry .say .say-hi{color:#f6c98c;text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 18px rgba(243,192,122,.32)}
+.entry .say::after{
+  content:"그냥 틀어 놓기만 해도\A좋은 음악";
+  white-space:pre;
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  text-shadow:none;
+  color:transparent;-webkit-text-fill-color:transparent;text-fill-color:transparent;
+  background-image:linear-gradient(100deg,rgba(255,224,170,0) 39%,rgba(255,200,116,.92) 44%,rgba(255,244,220,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,244,220,.99) 53%,rgba(255,200,116,.92) 57%,rgba(255,224,170,0) 62%);
+  background-repeat:no-repeat;background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 5px rgba(255,246,224,.95)) drop-shadow(0 0 14px rgba(255,204,130,.9)) drop-shadow(0 0 28px rgba(255,176,88,.5));
+  opacity:0;will-change:background-position,opacity}
+@media (prefers-reduced-motion:no-preference){
+  .entry .say::after{animation:heroTitleWave 8s ease-in-out infinite}
+}
+body.m-ch .entry .say::after{content:none;animation:none}   /* ?ch= 채널 입구는 제목이 바뀌므로 물결 레이어 숨김 */
+
+/* 7-2. 단추 3개 앞 아이콘 — ① 홈페이지 열기: 집(PC 금빛 단추처럼 아이보리) ② 한눈에 보기: 반짝 별 ③ 섬으로 바로가기: 나침반 */
+.entry .entry-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-style:normal;line-height:1}
+.entry .entry-ico svg{display:block;width:22px;height:22px}
+.entry .listen .entry-ico{color:#fffaf0;filter:drop-shadow(0 1px 2px rgba(43,26,14,.45))}
+.entry .listen .entry-ico svg{width:24px;height:24px}
+.entry .more-btn .entry-ico{color:#f3c07a}
+.entry-isle .entry-ico{color:#f3c07a}
+.entry-isle .entry-arr{color:#f2c07a;font-weight:700}
+
+/* 7-3. 금빛 4박자 순차 점등(8초):
+   1박 0~2s 홈페이지 열기 → 2박 2~4s 한눈에 보기 → 3박 4~6s 섬으로 바로가기 → 4박 6~8s 셋 다 환하게.
+   단추 바탕 규칙(box-shadow/border !important)을 못 건드리므로, 단추 안쪽에 금빛 링·광채 레이어(::before, z-index:-1)를
+   하나 두고 opacity 로 빛난다. 아이콘은 자기 색→#ffd89b 금빛 + 금빛 drop-shadow + 살짝 커짐.
+   prefers-reduced-motion:no-preference 에서만 animation 실행(움직임 줄이기면 정지). ?ch= 채널 입구(body.m-ch)는 제외. */
+.entry .listen,.entry .more-btn,.entry-isle{position:relative;isolation:isolate}
+.entry .listen::before,.entry .more-btn::before,.entry-isle::before{
+  content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:-1;opacity:0;
+  box-shadow:0 0 0 1.5px #ffd89b,0 0 0 3px rgba(243,192,122,.4),0 0 18px 2px rgba(243,192,122,.88),0 0 40px 8px rgba(243,192,122,.5),inset 0 0 16px rgba(255,226,170,.38)}
+@keyframes eGlow1{   /* 1박 0~2s + 4박 6~8s (홈페이지 열기) */
+  0%,20%,74%,94%,100%{opacity:0;filter:brightness(1)}
+  4%,12%{opacity:1;filter:brightness(1)}
+  79%,87%{opacity:1;filter:brightness(1.4)}
+}
+@keyframes eGlow2{   /* 2박 2~4s + 4박 6~8s (한눈에 보기) */
+  0%,22%,46%,74%,94%,100%{opacity:0;filter:brightness(1)}
+  29%,37%{opacity:1;filter:brightness(1)}
+  79%,87%{opacity:1;filter:brightness(1.4)}
+}
+@keyframes eGlow3{   /* 3박 4~6s + 4박 6~8s (섬으로 바로가기) */
+  0%,47%,70%,74%,97%,100%{opacity:0;filter:brightness(1)}
+  54%,62%{opacity:1;filter:brightness(1)}
+  79%,87%{opacity:1;filter:brightness(1.4)}
+}
+@keyframes eIcoGoldP1{   /* 홈페이지 열기 아이콘(아이보리) 1박 + 4박 */
+  0%,20%,74%,94%,100%{color:#fffaf0;filter:drop-shadow(0 1px 2px rgba(43,26,14,.45));transform:scale(1)}
+  4%,12%{color:#fff;filter:brightness(1.18) drop-shadow(0 1px 2px rgba(43,26,14,.35)) drop-shadow(0 0 4px #ffd89b) drop-shadow(0 0 11px rgba(243,192,122,.9));transform:scale(1.13)}
+  79%,87%{color:#fff;filter:brightness(1.3) drop-shadow(0 1px 2px rgba(43,26,14,.3)) drop-shadow(0 0 5px #ffe3ac) drop-shadow(0 0 14px rgba(255,205,130,.98)) drop-shadow(0 0 26px rgba(243,192,122,.65));transform:scale(1.2)}
+}
+@keyframes eIcoGold2{   /* 반짝 별 2박 + 4박 */
+  0%,22%,46%,74%,94%,100%{color:#f3c07a;filter:drop-shadow(0 0 0 rgba(255,216,155,0));transform:scale(1)}
+  29%,37%{color:#ffd89b;filter:brightness(1.3) drop-shadow(0 0 3px #ffd89b) drop-shadow(0 0 9px rgba(255,205,130,.95)) drop-shadow(0 0 18px rgba(243,192,122,.6));transform:scale(1.14)}
+  79%,87%{color:#ffe6b8;filter:brightness(1.45) drop-shadow(0 0 4px #ffe3ac) drop-shadow(0 0 11px rgba(255,214,150,.98)) drop-shadow(0 0 22px rgba(243,192,122,.72));transform:scale(1.2)}
+}
+@keyframes eIcoGold3{   /* 나침반 3박 + 4박 */
+  0%,47%,70%,74%,97%,100%{color:#f3c07a;filter:drop-shadow(0 0 0 rgba(255,216,155,0));transform:scale(1)}
+  54%,62%{color:#ffd89b;filter:brightness(1.3) drop-shadow(0 0 3px #ffd89b) drop-shadow(0 0 9px rgba(255,205,130,.95)) drop-shadow(0 0 18px rgba(243,192,122,.6));transform:scale(1.14)}
+  79%,87%{color:#ffe6b8;filter:brightness(1.45) drop-shadow(0 0 4px #ffe3ac) drop-shadow(0 0 11px rgba(255,214,150,.98)) drop-shadow(0 0 22px rgba(243,192,122,.72));transform:scale(1.2)}
+}
+@keyframes eFacePlay{   /* 홈페이지 열기 단추 — 숨 쉬듯 살짝 커지며 빛남(기존 rBreath 를 8초 4박자에 맞춤) */
+  0%,20%,74%,94%,100%{filter:brightness(1);transform:scale(1)}
+  4%,12%{filter:brightness(1.08);transform:scale(1.02)}
+  79%,87%{filter:brightness(1.16);transform:scale(1.035)}
+}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.m-ch) #entryPlay:not(.playing){animation:eFacePlay 8s ease-in-out infinite}
+  body:not(.m-ch) .entry .listen::before{animation:eGlow1 8s ease-in-out infinite}
+  body:not(.m-ch) .entry .more-btn::before{animation:eGlow2 8s ease-in-out infinite}
+  body:not(.m-ch) .entry-isle::before{animation:eGlow3 8s ease-in-out infinite}
+  body:not(.m-ch) .entry .listen .entry-ico{animation:eIcoGoldP1 8s ease-in-out infinite}
+  body:not(.m-ch) .entry .more-btn .entry-ico{animation:eIcoGold2 8s ease-in-out infinite}
+  body:not(.m-ch) .entry-isle .entry-ico{animation:eIcoGold3 8s ease-in-out infinite}
 }

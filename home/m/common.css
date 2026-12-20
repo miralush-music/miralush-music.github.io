@@ -8,7 +8,8 @@
 
   /* ── 1 첫 화면 · 2 채널 입구 (홈의 .entry 를 그대로 쓰고 모양만) ── */
   body:not(.m-ch) .entry img.pic{object-position:74% 30%!important}   /* 머그잔 소녀가 화면 안에 다 들어오게 */
-  .entry .say{font-family:var(--m-sans)!important;font-weight:800!important;font-size:25px!important;line-height:1.5!important;margin-bottom:18px!important}
+  /* 12/20 16:53 형님 — 폰 첫 화면 제목: 고딕 대신 PC 히어로와 같은 명조(Nanum Myeongjo 800)로 부드럽게 */
+  .entry .say{font-family:var(--m-serif)!important;font-weight:800!important;font-size:26px!important;line-height:1.46!important;letter-spacing:-.01em!important;margin-bottom:18px!important}
   .entry .listen{font-size:19px!important;font-weight:700!important;width:min(330px,100%)!important;padding:17px 20px!important}
   .entry .listen.playing{background:#f4ece4!important;color:#3a2210!important}
   .entry .more-btn{font-weight:500!important;font-size:15px!important;text-decoration-thickness:1px}
@@ -270,3 +271,140 @@
 .m-open-box .bk.r-t{cursor:pointer}
 .m-open-box .bk.r-hold.r-hold{transform:scale(1.04)!important}
 .m-open-box .bk.r-hold.r-hold .bk-cover,.m-open-box .bk.r-press.r-press .bk-cover{box-shadow:0 0 0 2px rgba(234,208,138,.9),0 0 22px rgba(234,208,138,.5),0 12px 26px rgba(0,0,0,.4)}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12/20 16:56·16:58 형님 — 한눈에 보기(#m/more)
+   ① 제목 '한눈에 보기' 왼쪽→오른쪽 은은한 빛 물결(heroTitleWave 8s 재사용, 움직임 줄이기면 정지)
+   ② 맨 위~아래 7칸(기존 5칸 + 새 섬 입구·별자리 우주 입구) 위→아래 고유 색 릴레이 빛남:
+      칸 테두리·광채와 왼쪽 아이콘이 그 칸 고유 색(--c-hi / --c-glow)으로 환하게 번쩍 → 다음 칸.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 제목 빛 물결 */
+.m-h.m-h-wave{position:relative;width:fit-content}
+.m-h.m-h-wave::after{
+  content:"한눈에 보기";
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  color:transparent;-webkit-text-fill-color:transparent;text-fill-color:transparent;
+  background-image:linear-gradient(100deg,rgba(255,224,170,0) 39%,rgba(255,200,116,.92) 44%,rgba(255,244,220,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,244,220,.99) 53%,rgba(255,200,116,.92) 57%,rgba(255,224,170,0) 62%);
+  background-repeat:no-repeat;background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 5px rgba(255,246,224,.95)) drop-shadow(0 0 14px rgba(255,204,130,.9)) drop-shadow(0 0 28px rgba(255,176,88,.5));
+  opacity:0;will-change:background-position,opacity}
+@media (prefers-reduced-motion:no-preference){
+  .m-h.m-h-wave::after{animation:heroTitleWave 8s ease-in-out infinite}
+}
+
+/* ② 칸 고유 색 (테두리·아이콘 빛) — 기존 mc-* 색 위에 빛 전용 값만 얹는다 */
+.mc-map{--c-glow:242,163,92;--c-hi:#ffb066}
+.mc-mood{--c-glow:143,168,240;--c-hi:#a8bfff}
+.mc-seas{--c-glow:95,196,176;--c-hi:#7fe6d0}
+.mc-book{--c-glow:232,200,138;--c-hi:#f5d896}
+.mc-out{--c-glow:239,154,150;--c-hi:#ffb0ac}
+/* 12/20 16:56 형님 — 새로 넣은 아래 2칸: 미라러쉬 섬(초록) · 별자리 우주(보라) */
+.mc-island{--c-bd:#3f9a6a;--c-bg1:#173226;--c-bg2:#1c3b2d;--c-ibd:#5ecb93;--c-ibg:#28543e;--c-ic:#c2f2d8;--c-btn:#7fd6a8;--c-glow:94,203,147;--c-hi:#7ee0aa;--c-img:url(img/sea_rest.jpg);--pb:rgba(94,203,147,.75);--pbg:rgba(94,203,147,.15);--pc:#dcf7e8;--pd:#5ecb93;--pg:rgba(94,203,147,.55)}
+.mc-stars{--c-bd:#7a63c8;--c-bg1:#211d3f;--c-bg2:#2a2550;--c-ibd:#b49cff;--c-ibg:#3d3272;--c-ic:#e0d6ff;--c-btn:#c3b0ff;--c-glow:180,156,255;--c-hi:#cdbbff;--c-img:url(img/sky.jpg);--pb:rgba(180,156,255,.75);--pbg:rgba(180,156,255,.15);--pc:#ece6ff;--pd:#b49cff;--pg:rgba(180,156,255,.55)}
+.mc-stars .m-ico{border-radius:12px}
+.mc-island .m-pill,.mc-stars .m-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 13px 9px 11px;border:1.5px solid var(--pb);background:var(--pbg);color:var(--pc);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.16)}
+
+/* 위→아래 릴레이(총 10.5초 = 7칸 × 1.5초). 한 키프레임을 각 칸이 1.5초씩 늦게 시작한다.
+   박자 안: 0.3초쯤 환하게 번쩍 → 0.8초쯤까지 잔광 → 1.5초에 원래대로 → 나머지 9초는 쉼. */
+@keyframes mRelayCard{
+  0%{border-color:var(--c-bd);box-shadow:0 0 12px rgba(var(--c-glow),.18),0 10px 26px rgba(0,0,0,.32)}
+  3%{border-color:var(--c-hi);box-shadow:0 0 0 1.5px var(--c-hi),0 0 22px 2px rgba(var(--c-glow),.85),0 0 44px 8px rgba(var(--c-glow),.45),0 10px 26px rgba(0,0,0,.32)}
+  8%{border-color:var(--c-hi);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 16px rgba(var(--c-glow),.55),0 0 30px rgba(var(--c-glow),.25),0 10px 26px rgba(0,0,0,.32)}
+  14.2857%,100%{border-color:var(--c-bd);box-shadow:0 0 12px rgba(var(--c-glow),.18),0 10px 26px rgba(0,0,0,.32)}
+}
+@keyframes mRelayIco{
+  0%{filter:drop-shadow(0 0 0 rgba(var(--c-glow),0));transform:scale(1);box-shadow:0 0 0 0 rgba(var(--c-glow),0)}
+  3%{filter:brightness(1.45) saturate(1.15) drop-shadow(0 0 6px rgba(var(--c-glow),.95)) drop-shadow(0 0 16px rgba(var(--c-glow),.7));transform:scale(1.14);box-shadow:0 0 0 1.5px var(--c-hi),0 0 18px 2px rgba(var(--c-glow),.8)}
+  8%{filter:brightness(1.25) saturate(1.05) drop-shadow(0 0 4px rgba(var(--c-glow),.8)) drop-shadow(0 0 10px rgba(var(--c-glow),.5));transform:scale(1.08);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 12px rgba(var(--c-glow),.55)}
+  14.2857%,100%{filter:drop-shadow(0 0 0 rgba(var(--c-glow),0));transform:scale(1);box-shadow:0 0 0 0 rgba(var(--c-glow),0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  #mApp .m-list .m-card{animation:mRelayCard 10.5s ease-in-out infinite}
+  #mApp .m-list .m-card .m-ico{animation:mRelayIco 10.5s ease-in-out infinite}
+  #mApp .m-list .m-card:nth-child(1),#mApp .m-list .m-card:nth-child(1) .m-ico{animation-delay:0s}
+  #mApp .m-list .m-card:nth-child(2),#mApp .m-list .m-card:nth-child(2) .m-ico{animation-delay:1.5s}
+  #mApp .m-list .m-card:nth-child(3),#mApp .m-list .m-card:nth-child(3) .m-ico{animation-delay:3s}
+  #mApp .m-list .m-card:nth-child(4),#mApp .m-list .m-card:nth-child(4) .m-ico{animation-delay:4.5s}
+  #mApp .m-list .m-card:nth-child(5),#mApp .m-list .m-card:nth-child(5) .m-ico{animation-delay:6s}
+  #mApp .m-list .m-card:nth-child(6),#mApp .m-list .m-card:nth-child(6) .m-ico{animation-delay:7.5s}
+  #mApp .m-list .m-card:nth-child(7),#mApp .m-list .m-card:nth-child(7) .m-ico{animation-delay:9s}
+}
+@media (prefers-reduced-motion:reduce){
+  #mApp .m-list .m-card,#mApp .m-list .m-card .m-ico{animation:none}
+  .m-h.m-h-wave::after{animation:none;opacity:0}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12/20 17:01·17:02·17:04 형님 — 한눈에 보기(#m/more) 카드 펼침 안 릴레이 빛남
+   ① 기분 칩 6개(.m-mood-chip) : PC Mood 6칩과 똑같은 은빛(백금빛 #e6eefc) 순차 릴레이(9s = 6칩 × 1.5s)
+                                  + 지금 재생/선택 중(.is-active, #moodSheet 열림)인 칩은 뚜렷한 은빛 강조
+   ② 책 카드 [data-bookcards] (.bk) : 시집 ↔ 그림책 두 카드가 번갈아 금빛으로 빛남(4s = 2장 × 2s)
+   ③ 유튜브·카페 칩(.m-ch-chip) : 유튜브 → 네이버 카페 → 다음 카페 → 네이버 블로그 차례로 각자 로고색으로(6s = 4칩 × 1.5s)
+   전부 prefers-reduced-motion:no-preference 에서만 animation 실행(움직임 줄이기면 정지)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 기분 칩 6개 — PC Mood 6칩과 같은 은빛 외곽 링 + 칩 테두리 따라 도는 은빛 호 + 흰빛 스윕 */
+.m-pill.m-mood-chip{position:relative;overflow:visible;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+.m-pill.m-mood-chip .m-ic{transition:filter .15s ease,transform .15s ease,color .15s ease}
+.m-pill.m-mood-chip::before{display:block;flex:none;content:"";position:absolute;inset:0;width:auto;height:auto;box-shadow:none;border-radius:999px;padding:1.5px;pointer-events:none;z-index:2;opacity:0;
+  background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.m-pill.m-mood-chip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(105deg,rgba(230,238,252,0) 34%,rgba(240,246,255,.52) 50%,rgba(230,238,252,0) 66%) no-repeat;background-size:240% 100%;background-position:150% 0;
+  box-shadow:0 0 0 2px rgba(235,243,255,.95),0 0 16px 2px rgba(210,228,255,.72),0 0 30px 8px rgba(210,228,255,.32),inset 0 0 12px rgba(236,243,255,.45)}
+@keyframes mSilverRing{0%{opacity:0;--scA:-70deg}4%{opacity:.9}8%{opacity:1}15%{opacity:0;--scA:290deg}15.01%,100%{opacity:0;--scA:-70deg}}
+@keyframes mSilverRelay{0%{opacity:0;background-position:150% 0}4%{opacity:.9}8%{opacity:1}11%{opacity:.9}15%{opacity:0;background-position:-50% 0}15.01%,100%{opacity:0;background-position:150% 0}}
+@media (prefers-reduced-motion:no-preference){
+  .m-pill.m-mood-chip::before{animation:mSilverRing 9s ease-in-out infinite}
+  .m-pill.m-mood-chip::after{animation:mSilverRelay 9s ease-in-out infinite}
+  .m-open-box .m-pill.m-mood-chip:nth-child(1)::before,.m-open-box .m-pill.m-mood-chip:nth-child(1)::after{animation-delay:0s}
+  .m-open-box .m-pill.m-mood-chip:nth-child(2)::before,.m-open-box .m-pill.m-mood-chip:nth-child(2)::after{animation-delay:-7.5s}
+  .m-open-box .m-pill.m-mood-chip:nth-child(3)::before,.m-open-box .m-pill.m-mood-chip:nth-child(3)::after{animation-delay:-6s}
+  .m-open-box .m-pill.m-mood-chip:nth-child(4)::before,.m-open-box .m-pill.m-mood-chip:nth-child(4)::after{animation-delay:-4.5s}
+  .m-open-box .m-pill.m-mood-chip:nth-child(5)::before,.m-open-box .m-pill.m-mood-chip:nth-child(5)::after{animation-delay:-3s}
+  .m-open-box .m-pill.m-mood-chip:nth-child(6)::before,.m-open-box .m-pill.m-mood-chip:nth-child(6)::after{animation-delay:-1.5s}
+}
+/* 지금 듣고 있거나 고른 기분 칩 — 릴레이를 멈추고 은빛으로 뚜렷하게 켜 둔다 */
+.m-pill.m-mood-chip.is-active{border-color:#eef4ff!important;background:linear-gradient(100deg,rgba(226,236,255,.3),rgba(190,214,255,.18))!important;color:#fff!important;
+  box-shadow:0 0 0 2px rgba(235,243,255,.95),0 0 18px 3px rgba(210,228,255,.85),0 0 36px 8px rgba(180,210,255,.45),inset 0 0 14px rgba(236,243,255,.4)!important}
+.m-pill.m-mood-chip.is-active .m-ic{color:#fff!important;filter:brightness(1.4) drop-shadow(0 0 6px rgba(226,236,255,.95)) drop-shadow(0 0 14px rgba(180,210,255,.75));transform:scale(1.14)}
+.m-pill.m-mood-chip.is-active::before{animation:none!important;opacity:1;--scA:30deg}
+.m-pill.m-mood-chip.is-active::after{animation:none!important;opacity:.95;background-position:50% 0}
+
+/* ② 책 카드 — 시집 ↔ 그림책 두 카드가 번갈아 금빛으로 빛난다(4s = 2장 × 2s) */
+@keyframes mBookCard{
+  0%,30%,100%{filter:drop-shadow(0 0 0 rgba(245,216,150,0))}
+  6%,18%{filter:brightness(1.07) drop-shadow(0 0 8px rgba(245,216,150,.9))}
+}
+@keyframes mBookCover{
+  0%,30%,100%{box-shadow:0 0 0 0 rgba(232,200,138,0),0 0 0 0 rgba(232,200,138,0),0 0 0 0 rgba(232,200,138,0),0 6px 16px rgba(60,40,20,.18),inset 4px 0 0 rgba(0,0,0,.08)}
+  6%,18%{box-shadow:0 0 0 2px #f5d896,0 0 20px 4px rgba(232,200,138,.85),0 0 40px 10px rgba(232,200,138,.45),0 6px 16px rgba(60,40,20,.18),inset 4px 0 0 rgba(0,0,0,.08)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .m-open-box .bk{animation:mBookCard 4s ease-in-out infinite}
+  .m-open-box .bk .bk-cover{animation:mBookCover 4s ease-in-out infinite}
+  .m-open-box .bk:nth-child(2),.m-open-box .bk:nth-child(2) .bk-cover{animation-delay:2s}
+}
+
+/* ③ 유튜브·카페 칩 — 유튜브(빨강) → 네이버 카페(초록) → 다음 카페(노랑) → 네이버 블로그(초록) 차례대로 자기 색으로(6s = 4칩 × 1.5s) */
+.m-pill.m-ch-chip{position:relative;overflow:visible;transition:border-color .15s ease,box-shadow .15s ease,filter .15s ease}
+.m-pill.m-ch-chip .m-ic{transition:filter .15s ease,transform .15s ease}
+.m-pill.m-ch-chip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 1.5px var(--pd,#f2a35c),0 0 14px 2px var(--pg,rgba(242,163,92,.5)),0 0 28px 6px var(--pg,rgba(242,163,92,.5)),inset 0 0 10px rgba(255,255,255,.25)}
+@keyframes mChChip{0%,25%,100%{opacity:0;filter:brightness(1)}5%{opacity:1;filter:brightness(1.18)}15%{opacity:1;filter:brightness(1)}25.01%{opacity:0}}
+@keyframes mChIco{0%,25%,100%{filter:none;transform:scale(1)}5%,15%{filter:brightness(1.45) drop-shadow(0 0 5px var(--pd,#f2a35c)) drop-shadow(0 0 10px var(--pg,rgba(242,163,92,.6)));transform:scale(1.16)}}
+@media (prefers-reduced-motion:no-preference){
+  .m-open-box .m-pill.m-ch-chip::after{animation:mChChip 6s ease-in-out infinite}
+  .m-open-box .m-pill.m-ch-chip .m-ic{animation:mChIco 6s ease-in-out infinite}
+  .m-open-box .m-pill.m-ch-chip:nth-child(1)::after,.m-open-box .m-pill.m-ch-chip:nth-child(1) .m-ic{animation-delay:0s}
+  .m-open-box .m-pill.m-ch-chip:nth-child(2)::after,.m-open-box .m-pill.m-ch-chip:nth-child(2) .m-ic{animation-delay:1.5s}
+  .m-open-box .m-pill.m-ch-chip:nth-child(3)::after,.m-open-box .m-pill.m-ch-chip:nth-child(3) .m-ic{animation-delay:3s}
+  .m-open-box .m-pill.m-ch-chip:nth-child(4)::after,.m-open-box .m-pill.m-ch-chip:nth-child(4) .m-ic{animation-delay:4.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  .m-pill.m-mood-chip::before,.m-pill.m-mood-chip::after,.m-open-box .bk,.m-open-box .bk .bk-cover,.m-pill.m-ch-chip::after,.m-pill.m-ch-chip .m-ic{animation:none}
+}

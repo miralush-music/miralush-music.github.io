@@ -422,22 +422,23 @@ body.more .entry .more-btn{display:none}
         <stop offset=".28" stop-color="#eef3ff" stop-opacity=".5"/>
         <stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="esTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="70" y2="-54">
+      <linearGradient id="esTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-64" y2="-49">
         <stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/>
         <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <g class="es-meteor"><line x1="0" y1="0" x2="70" y2="-54" stroke="url(#esTail)" stroke-width="2.6" stroke-linecap="round"/><circle r="2.4" fill="#fffdf4"/></g>
+    <g class="es-meteor"><line x1="0" y1="0" x2="-64" y2="-49" stroke="url(#esTail)" stroke-width="2.6" stroke-linecap="round"/><circle r="2.4" fill="#fffdf4"/></g>
     <g class="es-star es1" transform="translate(80 250)"><circle r="24" fill="url(#esHalo)"/><path d="M0 -7 L1 -1 L7 0 L1 1 L0 7 L-1 1 L-7 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
     <g class="es-star es2" transform="translate(220 210)"><circle r="22" fill="url(#esHalo)"/><path d="M0 -6 L.9 -.9 L6 0 L.9 .9 L0 6 L-.9 .9 L-6 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
     <g class="es-star es3" transform="translate(160 395)"><circle r="23" fill="url(#esHalo)"/><path d="M0 -6.5 L.95 -.95 L6.5 0 L.95 .95 L0 6.5 L-.95 .95 L-6.5 0 L-.95 -.95 Z" fill="#fffdf4" opacity=".85"/><circle r="1.7" fill="#fffef8"/></g>
     <g class="es-star es4" transform="translate(390 300)"><circle r="21" fill="url(#esHalo)"/><path d="M0 -6 L.9 -.9 L6 0 L.9 .9 L0 6 L-.9 .9 L-6 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
   </svg>
-  <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
-  <!-- 12/20 미드나잇 — 폰 첫 화면 단추 3개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴) ③ 섬으로 바로가기. 첫 화면 유튜브 임베드 없음 -->
-  <button class="listen" type="button" id="entryPlay">홈페이지 열기</button>
-  <button class="more-btn" type="button" id="entryMore">한눈에 보기</button>
-  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1">섬으로 바로가기 <span aria-hidden="true">→</span></a>
+  <p class="say">그냥 틀어 놓기만 해도<br><span class="say-hi">좋은 음악</span></p>
+  <!-- 12/20 미드나잇 — 폰 첫 화면 단추 3개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴) ③ 섬으로 바로가기. 첫 화면 유튜브 임베드 없음
+       12/20 16:53 형님 — 단추 앞 아이콘(집·반짝 별·나침반) + 금빛 4박자 순차 점등(8초: 0~2s ① → 2~4s ② → 4~6s ③ → 6~8s 셋 다 환하게) -->
+  <button class="listen" type="button" id="entryPlay"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.7 12 3.5l8.6 7.2"/><path d="M5.6 9.3V20h12.8V9.3"/><path d="M9.7 20v-5.2h4.6V20"/></svg></i><span class="entry-lbl">홈페이지 열기</span></button>
+  <button class="more-btn" type="button" id="entryMore"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 3.2c.4 3.7 1.9 5.2 5.6 5.6-3.7.4-5.2 1.9-5.6 5.6-.4-3.7-1.9-5.2-5.6-5.6 3.7-.4 5.2-1.9 5.6-5.6z"/><path d="M17.4 13.2c.26 2.3 1.2 3.24 3.5 3.5-2.3.26-3.24 1.2-3.5 3.5-.26-2.3-1.2-3.24-3.5-3.5 2.3-.26 3.24-1.2 3.5-3.5z"/></svg></i><span class="entry-lbl">한눈에 보기</span></button>
+  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="currentColor" stroke="none"/></svg></i><span class="entry-lbl">섬으로 바로가기</span> <span class="entry-arr" aria-hidden="true">→</span></a>
   <div class="eplayer" id="entryPlayer" hidden></div>
 </section>
 
@@ -1451,7 +1452,8 @@ w.parentNode.appendChild(b);})();
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'End' || e.key === 'Down') revealByScroll('key');
   });
   window.addEventListener('scroll', function () { if (window.pageYOffset > 4) revealByScroll('scroll'); }, { passive: true });
-  if (chMode) { btn.textContent = '음악 듣기'; return; }   /* ?ch= 채널 입구는 기존 s2_channel.js 가 그 채널 노래를 재생 */
+  function setLbl(el, t) { var l = el && el.querySelector('.entry-lbl'); if (l) l.textContent = t; else if (el) el.textContent = t; }
+  if (chMode) { setLbl(btn, '음악 듣기'); return; }   /* ?ch= 채널 입구는 기존 s2_channel.js 가 그 채널 노래를 재생 */
   btn.addEventListener('click', function () {
     openMore(); toHero(true);
     if (typeof gtag === 'function') { try { gtag('event', 'home_enter', { from: 'entry' }); } catch (x) {} }
@@ -1488,10 +1490,10 @@ w.parentNode.appendChild(b);})();
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
-<link rel="stylesheet" href="m/common.css?v=1220i">
+<link rel="stylesheet" href="m/common.css?v=1220m">
 <script src="m/app.js?v=1220b" defer></script>
-<script src="m/s2_channel.js?v=1220c" defer></script>
-<script src="m/s3_more.js?v=1220f" defer></script>
+<script src="m/s2_channel.js?v=1220m" defer></script>
+<script src="m/s3_more.js?v=1220m" defer></script>
 <script src="m/s4_map.js?v=1220i" defer></script>
 <script src="m/s5_sea.js?v=1220b" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
@@ -1898,12 +1900,10 @@ footer .mail{color:#f4eee4}
 .entry .more-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:min(330px,100%);margin:12px 0 0!important;padding:14px 18px!important;border-radius:999px!important;
   border:1.5px solid rgba(229,169,92,.82)!important;background:rgba(10,16,32,.6)!important;color:#ffe6c7!important;font-size:16.5px!important;font-weight:800!important;text-decoration:none!important;text-shadow:none!important;
   box-shadow:0 8px 22px rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.entry .more-btn::before{content:"";width:15px;height:15px;flex:0 0 15px;color:#f2c07a;
-  background:linear-gradient(currentColor,currentColor) 0 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/6px 6px no-repeat}
 .entry-isle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:min(330px,100%);min-height:50px;margin-top:12px;padding:13px 20px;border-radius:999px;
   border:1px solid rgba(255,255,255,.26);background:rgba(10,16,32,.45);color:#ece5d8;font-size:16px;font-weight:700;letter-spacing:-.01em;text-decoration:none;line-height:1.1;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.26)}
-.entry-isle span{color:#f2c07a;font-weight:700}
+.entry-isle .entry-arr{color:#f2c07a;font-weight:700}
 .entry-isle:hover,.entry-isle:focus-visible{border-color:rgba(229,169,92,.8);color:#fff;outline:none}
 body.m-ch .entry-isle{display:none!important}
 body.more .entry .more-btn{display:flex}   /* 홈피 안에 들어간 뒤 위로 올려 본 첫 화면에서도 '한눈에 보기'는 그대로 */
@@ -2124,7 +2124,7 @@ footer .mail:hover{color:#ffe3bd}
 </style>
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
-<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220l">
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220m">
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {
