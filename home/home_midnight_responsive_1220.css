@@ -100,12 +100,13 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .is-hot.is-jazz{left:61.79%;top:32.79%;width:21.54%;height:7.98%}
   .is-hot.is-dawn{left:49.74%;top:71.62%;width:31.79%;height:7.95%}
   .is-hot::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
-  /* 폰은 그림 속 칩이 작아(높이 ~23px) 아이콘 10px·원판 14px로 — 글씨와 겹치지 않게 점 자리 그대로 */
+  /* 폰은 그림 속 칩이 작아(높이 ~23px) 음표·달 11px·원판 14px, 조선 태극기 13×8.7px — 글씨와 겹치지 않게 중심을 살짝 왼쪽으로 */
   .is-hot .sc-sea-ico{width:14px;height:14px}
-  .is-hot .sc-sea-ico svg{width:10px;height:10px}
-  .is-hot.is-joseon .sc-sea-ico{left:17.14%}
-  .is-hot.is-jazz .sc-sea-ico{left:17.14%}
-  .is-hot.is-dawn .sc-sea-ico{left:11.45%}
+  .is-hot .sc-sea-ico svg{width:11px;height:11px}
+  .is-hot.is-joseon .sc-sea-ico{left:14.5%;width:13px;height:8.7px;background:none}
+  .is-hot.is-joseon .sc-sea-ico svg{width:13px;height:8.7px}
+  .is-hot.is-jazz .sc-sea-ico{left:16.3%}
+  .is-hot.is-dawn .sc-sea-ico{left:10.6%}
 
   /* 채널 '더 보기' 단추 */
   #chMore{display:block;width:100%;min-height:48px;margin-top:12px!important;padding:12px 18px!important}
