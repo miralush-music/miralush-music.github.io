@@ -475,9 +475,9 @@ body.more .entry .more-btn{display:none}
           <span class="sc-k">MIRA LUSH · ISLAND</span>
           <span class="sc-stamp" aria-hidden="true"><small>MIRA LUSH</small><b>Island</b><span>밤섬 산책</span></span>
           <!-- 지도 그림 안의 바다 이름 칩(조선·재즈·새벽·일본) 위치를 그대로 누를 수 있게 — 폰은 #m/sea/<바다> 화면, PC는 그 바다 첫 섬으로 -->
-          <a class="is-hot is-joseon" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로"></a>
-          <a class="is-hot is-jazz" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로"></a>
-          <a class="is-hot is-dawn" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로"></a>
+          <a class="is-hot is-joseon" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로"><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2.1"/><path d="M8 4.1h8"/><rect x="6" y="6.7" width="12" height="10.2" rx="4.4"/><path d="M8.6 16.9h6.8"/><path d="M12 16.9v3.3"/><path d="M10.2 20.2h3.6"/></svg></i></a>
+          <a class="is-hot is-jazz" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로"><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/></svg></i></a>
+          <a class="is-hot is-dawn" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로"><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true" focusable="false"><path d="M20.4 14.6A8.7 8.7 0 1 1 9.4 3.6a6.9 6.9 0 0 0 11 11z"/></svg></i></a>
         </div>
         <div class="sc-body">
           <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
@@ -1539,8 +1539,12 @@ section.showcase{padding:30px 0 34px}
 .is-hot.is-joseon{--sr:88,212,186;left:18.21%;top:54.36%;width:21.54%;height:8.51%}/* 조선 바다 — 비취청록 */
 .is-hot.is-jazz{--sr:244,178,92;left:61.79%;top:32.33%;width:21.54%;height:8.51%}/* 재즈 바다 — 앰버골드 */
 .is-hot.is-dawn{--sr:164,158,255;left:49.74%;top:73.70%;width:31.79%;height:8.51%}/* 새벽·일본 바다 — 은은한 라벤더·청빛 */
-.is-hot::before{content:"";position:absolute;left:17.1%;top:51.5%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgb(var(--sr));box-shadow:0 0 5px 1px rgba(var(--sr),.9),0 0 12px 3px rgba(var(--sr),.5);pointer-events:none}
-.is-hot.is-dawn::before{left:11.45%}
+/* 12/20 형님 — 앞의 단순 점(•) 대신 바다 성격의 작은 단색 선 아이콘(조선=초롱 · 재즈=음표 · 새벽·일본=초승달), 바다 고유 빛 색 + 발광. 그림 속 점 자리(지도 780폭 기준 170.8·510.8·416.4, 584.1·452.3·700.4)에 겹쳐 놓음 */
+.is-hot .sc-sea-ico{position:absolute;left:17.14%;top:51.5%;width:15px;height:15px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0e1c30 0 56%,rgba(14,28,48,0) 76%);pointer-events:none;font-style:normal;line-height:0}
+.is-hot .sc-sea-ico svg{width:10.5px;height:10.5px;display:block;color:rgb(var(--sr));filter:drop-shadow(0 0 2.5px rgba(var(--sr),.95)) drop-shadow(0 0 5px rgba(var(--sr),.6))}
+.is-hot.is-joseon .sc-sea-ico{left:17.14%;top:51.2%}
+.is-hot.is-jazz .sc-sea-ico{left:17.14%;top:51.6%}
+.is-hot.is-dawn .sc-sea-ico{left:11.45%;top:51.8%}
 .is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt:hover,body a.is-hot.r-txt:focus-visible{transform:scale(1.04);background:rgba(var(--sr),.16);box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.25),0 0 28px 8px rgba(var(--sr),.6),inset 0 0 14px rgba(var(--sr),.25);outline:none}
 body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:scale(1.04)!important;background:rgba(var(--sr),.18)!important;box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.26),0 0 30px 9px rgba(var(--sr),.62),inset 0 0 14px rgba(var(--sr),.25)!important;color:inherit!important;text-shadow:none!important;border-radius:999px!important;transition-duration:.1s}
 @media (prefers-reduced-motion:reduce){.is-hot,.is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:none!important;transition:none}}
