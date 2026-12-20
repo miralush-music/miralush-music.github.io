@@ -484,7 +484,7 @@ body.more .entry .more-btn{display:none}
           <h3 id="scIslandT">미라러쉬 섬으로</h3>
           <p>걸으며 음악 듣고 도감 모으기 — 다섯 바다가 있는 밤섬.</p>
           <div class="sc-btns">
-            <a class="sc-btn gold" href="../island-rooms/?tour=1">섬으로 걸어 들어가기 <span aria-hidden="true">→</span></a>
+            <a class="sc-btn gold" href="../island-rooms/?tour=1"><i class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#scIcoIvory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="scIcoIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="url(#scIcoIvory)" stroke="none"/></svg></i>섬으로 걸어 들어가기 <span aria-hidden="true">→</span></a>
             <a class="sc-btn ghost" href="../universe/">전체 지도 보기</a>
           </div>
         </div>
@@ -518,7 +518,7 @@ body.more .entry .more-btn{display:none}
             <h3 id="scStarsT">별자리 · 오늘 운세</h3>
             <p class="act-say" id="todayLine">“오늘도 잘 쉬어 가세요.”</p>
             <div class="sc-chips">
-              <a class="sc-chip star" href="../space/"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.5 6.3 6.8.5-5.2 4.4 1.7 6.6L12 16.9l-5.8 3.5 1.7-6.6-5.2-4.4 6.8-.5z"/></svg></i>별자리 우주</a>
+              <a class="sc-chip star" href="../space/"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#scStarIvory)" aria-hidden="true"><defs><linearGradient id="scStarIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><path d="M12 2.6l2.5 6.3 6.8.5-5.2 4.4 1.7 6.6L12 16.9l-5.8 3.5 1.7-6.6-5.2-4.4 6.8-.5z"/></svg></i>별자리 우주</a>
               <a class="sc-chip" href="../horoscope/">별자리 운세</a>
               <a class="sc-chip" href="../island-rooms/?island=saju">사주</a>
             </div>
@@ -536,7 +536,7 @@ body.more .entry .more-btn{display:none}
             <h3 id="scGameT">섬의 밤 게임 <small>(베타)</small></h3>
             <p>음표 모으기, 친구랑 같이 하는 섬의 밤</p>
             <div class="sc-btns">
-              <a class="sc-btn gold" href="../game/">게임 하러 가기 <span aria-hidden="true">→</span></a>
+              <a class="sc-btn gold" href="../game/"><i class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#scPadIvory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="scPadIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><path d="M17.3 5.5H6.7a4 4 0 0 0-3.98 3.6c-.01.05-.02.1-.02.15C2.6 9.9 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4a2 2 0 0 1 1.4-.6h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.1-.68-6.75a.6.6 0 0 0-.02-.15 4 4 0 0 0-4-3.6z"/><path d="M6.5 10.5h3M8 9v3"/><circle cx="14.8" cy="10.6" r=".9" fill="url(#scPadIvory)" stroke="none"/><circle cx="16.9" cy="12.7" r=".9" fill="url(#scPadIvory)" stroke="none"/></svg></i>게임 하러 가기 <span aria-hidden="true">→</span></a>
               <a class="sc-btn ghost" href="../game/party/">같이 하기</a>
             </div>
           </div>
@@ -1536,6 +1536,9 @@ section.showcase{padding:30px 0 34px}
 .sc-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
 .sc-btn.gold{background:var(--mv-btn);color:var(--mv-ink);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(229,169,92,.26),inset 0 1px 0 rgba(255,255,255,.35)}
 .sc-btn.gold:hover{background:#f5c18d;box-shadow:0 12px 28px rgba(229,169,92,.36)}
+/* 12/20 형님 — 금빛 주인공 단추 2곳(섬으로 걸어 들어가기·게임 하러 가기) 앞에 작은 아이콘(나침반·게임패드)을 넣어 '★ 별자리 우주'·기분 칩 6개와 통일 — 금빛 위에서 잘 띄게 아이콘은 은빛·아이보리 그라데이션 + 윤곽 그림자(#fffef8, 15px), 글씨는 잉크(#2b1a0e) 유지, 상시 반짝임 없음 */
+.sc-btn.gold i.sc-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fffef8;font-style:normal;line-height:1;vertical-align:-2px;filter:drop-shadow(0 1px 2px rgba(43,26,14,.45))}
+.sc-btn.gold i.sc-ico svg{width:15px;height:15px;display:block}
 .sc-btn.ghost{background:rgba(255,255,255,.05);color:#e9e4da;border:1px solid rgba(255,255,255,.26)}
 .sc-btn.ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(229,169,92,.6)}
 a.sc-btn.gold.r-txt,a.sc-btn.gold.r-txt:hover,a.sc-btn.gold.r-txt.r-hold.r-hold,a.sc-btn.gold.r-txt.r-press.r-press{color:var(--mv-ink)!important;text-shadow:none!important;border-radius:999px!important}
@@ -1593,7 +1596,7 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 body a.sc-chip.r-txt:hover,body a.sc-chip.r-txt.r-hold.r-hold{color:#fff!important;text-shadow:none!important;border-radius:999px!important}
 /* 12/20 형님 — 별자리 카드 첫 칩 '✦ 별자리 우주'만 주인공 금빛(섬으로 걸어 들어가기·게임 하러 가기와 같은 톤, 상시 반짝임 없음) */
 .sc-chip.star{padding:8px 14px;font-weight:800;background:linear-gradient(100deg,#f6c88a 0%,#eab27e 46%,#e39c5c 100%);color:var(--mv-ink);border-color:rgba(255,236,210,.7);box-shadow:0 8px 20px rgba(229,169,92,.30),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
-.sc-chip.star i{color:var(--mv-ink)}
+.sc-chip.star i{color:#fffef8;filter:drop-shadow(0 1px 2px rgba(43,26,14,.45))}/* 12/20 형님 — 별은 금빛 위에서 눈에 띄게 은빛·아이보리(글씨는 잉크 유지) */
 .sc-chip.star:hover,.sc-chip.star:focus-visible{background:linear-gradient(100deg,#ffd9a6 0%,#f5c18d 46%,#eaa76a 100%);color:var(--mv-ink);border-color:rgba(255,244,226,.95);box-shadow:0 12px 26px rgba(229,169,92,.42),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
 .sc-chip.star:focus-visible{outline:2px solid #ffe1b0;outline-offset:2px}
 body a.sc-chip.star.r-txt,body a.sc-chip.star.r-txt:hover,body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-press{color:var(--mv-ink)!important;text-shadow:none!important;border-radius:999px!important}
