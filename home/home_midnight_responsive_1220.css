@@ -272,3 +272,29 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .lp-sky .ls4{animation-delay:-3.1s}
   .lp-sky .lp-meteor{animation:lpMeteor 9.5s linear infinite}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6. 12/20 형님 — 상단 히어로 제목 '그냥 틀어 놓기만 해도 좋은 음악' 빛 물결
+   왼쪽 끝(그)부터 오른쪽 끝(악)까지 은은한 금빛·백금빛 빛줄기가 글자 타고 스르르
+   지나갔다 사라지는 무한 순환(8s). 제목 글자를 그대로 복제한 ::after 레이어에
+   그라데이션을 background-clip:text 로 씌워 기존 금빛 '좋은 음악' 위도 빛이 지나간다.
+   장식 전용(pointer-events:none) · 가독성 훼손 0 · 움직임 줄이기면 표시하지 않음(정적).
+   ═══════════════════════════════════════════════════════════════════════════ */
+.mv-hero h1{position:relative!important}
+.mv-hero h1::after{
+  content:"그냥 틀어 놓기만 해도 좋은 음악";
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  color:transparent;-webkit-text-fill-color:transparent;text-fill-color:transparent;
+  background-image:linear-gradient(100deg,rgba(255,232,190,0) 40%,rgba(246,205,150,.55) 45%,rgba(255,248,232,.96) 50%,#ffffff 51%,rgba(255,248,232,.96) 52%,rgba(246,205,150,.55) 57%,rgba(255,232,190,0) 62%);
+  background-repeat:no-repeat;background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  opacity:0;will-change:background-position,opacity}
+@keyframes heroTitleWave{
+  0%{background-position:100% 0;opacity:1}
+  40%{background-position:0% 0;opacity:1}
+  40.01%,100%{background-position:100% 0;opacity:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .mv-hero h1::after{animation:heroTitleWave 8s ease-in-out infinite}
+}
