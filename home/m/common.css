@@ -135,12 +135,12 @@
   .m-spot.me{border-color:rgba(var(--sr,242,163,92),.55);box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.55),0 0 26px rgba(var(--sr,242,163,92),.45);animation:mGlow 1.8s ease-in-out 3}
   @keyframes mGlow{50%{box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.25),0 0 10px rgba(var(--sr,242,163,92),.2)}}
   /* 12/20 형님(15:43 보완) — 바다 자리 테두리 선을 따라 도는 은빛 호(.m-spot::before): 같은 10s 주기로 조선(0s) → 재즈(-8s) → 새벽(-6s) → 쉼(-4s) → 쇼츠(-2s), 한 바퀴 돌아 제자리로 오며 사라짐. ::after 는 누를 때 이름 칩(그대로 둠) */
+  .m-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;opacity:0;
+    background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
   @media (prefers-reduced-motion:no-preference){
-    .m-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;opacity:0;
-      background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
-      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-      animation:mSpotRing 10s ease-in-out infinite}
+    .m-spot::before{animation:mSpotRing 10s ease-in-out infinite}
     .m-spot[data-sea="joseon"]::before{animation-delay:0s}
     .m-spot[data-sea="jazz"]::before{animation-delay:-8s}
     .m-spot[data-sea="dawn"]::before{animation-delay:-6s}

@@ -1584,17 +1584,17 @@ body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:
    ① ::before = 둥근 테두리 선을 따라 도는 은빛 호(conic-gradient + mask, --scA 회전 — 한 바퀴 돌아 제자리로 오며 사라짐) ② .sc-silver = 은빛 테두리 후광(box-shadow) + 스윕 하이라이트.
    ::after 는 폰에서 44px 터치 영역이라 쓰지 않음. 전부 pointer-events:none — 누름·호버 방해 없음 */
 @property --scA{syntax:"<angle>";inherits:false;initial-value:0deg}
+.is-hot::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1.5px;pointer-events:none;z-index:1;opacity:0;
+  background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.18) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.18) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.is-hot .sc-sea-ico{z-index:1}
+.is-hot .sc-silver{position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;
+  background:linear-gradient(100deg,rgba(230,238,252,0) 36%,rgba(236,243,255,.34) 50%,rgba(230,238,252,0) 64%) no-repeat;background-size:260% 100%;background-position:150% 0;
+  box-shadow:0 0 0 1.5px rgba(232,240,255,.92),0 0 14px 3px rgba(226,236,255,.55),0 0 30px 10px rgba(226,236,255,.24),inset 0 0 12px rgba(226,236,255,.34)}
 @media (prefers-reduced-motion:no-preference){
-  .is-hot::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1.5px;pointer-events:none;z-index:1;opacity:0;
-    background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.18) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.18) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-    animation:scSeaRing 8s ease-in-out infinite}
-  .is-hot .sc-sea-ico{z-index:1}
-  .is-hot .sc-silver{position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;
-    background:linear-gradient(100deg,rgba(230,238,252,0) 36%,rgba(236,243,255,.34) 50%,rgba(230,238,252,0) 64%) no-repeat;background-size:260% 100%;background-position:150% 0;
-    box-shadow:0 0 0 1.5px rgba(232,240,255,.92),0 0 14px 3px rgba(226,236,255,.55),0 0 30px 10px rgba(226,236,255,.24),inset 0 0 12px rgba(226,236,255,.34);
-    animation:scSeaSync 8s ease-in-out infinite}
+  .is-hot::before{animation:scSeaRing 8s ease-in-out infinite}
+  .is-hot .sc-silver{animation:scSeaSync 8s ease-in-out infinite}
   .is-hot.is-joseon::before,.is-hot.is-joseon .sc-silver{animation-delay:0s}
   .is-hot.is-jazz::before,.is-hot.is-jazz .sc-silver{animation-delay:-6s}
   .is-hot.is-dawn::before,.is-hot.is-dawn .sc-silver{animation-delay:-4s}
@@ -1652,16 +1652,16 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-moods .mood.mchip:hover,.sc-moods .mood.mchip:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,169,92,.3),inset 0 1px 0 rgba(255,255,255,.6)!important;outline:none}
 /* 12/20 형님(15:43 보완) — Mood 6개 칩 은은한 은빛 릴레이: 지친 날 → 비 오는 날 → 잠 안 올 때 → 운전 → 일할 때 → 설레는 날 순서대로 자기 차례에만 통일된 은빛(백금빛 #e6eefc)이 스르르 켜졌다가 원래 상태로 가라앉음(9s 주기 · 칩마다 1.5s 슬롯, 슬롯 안 0~15%만 빛).
    ① ::before = 칩 테두리 선을 따라 도는 은빛 호(conic-gradient + mask, --scA 회전 — 한 바퀴 돌아 제자리로 오며 사라짐) ② ::after = 은빛 테두리 후광 + 반투명 흰빛(0.34) 스윕. pointer-events:none — 누름·호버 방해 없음 */
+.sc-moods .mood.mchip::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1.5px;pointer-events:none;z-index:2;opacity:0;
+  background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.sc-moods .mood.mchip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(105deg,rgba(230,238,252,0) 34%,rgba(236,243,255,.34) 50%,rgba(230,238,252,0) 66%) no-repeat;background-size:240% 100%;background-position:150% 0;
+  box-shadow:0 0 0 1px rgba(232,240,255,.85),0 0 12px 2px rgba(226,236,255,.45),0 0 24px 6px rgba(226,236,255,.2),inset 0 0 10px rgba(226,236,255,.3)}
 @media (prefers-reduced-motion:no-preference){
-  .sc-moods .mood.mchip::before{content:"";position:absolute;inset:0;border-radius:999px;padding:1.5px;pointer-events:none;z-index:2;opacity:0;
-    background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-    animation:mchipRing 9s ease-in-out infinite}
-  .sc-moods .mood.mchip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:1;opacity:0;
-    background:linear-gradient(105deg,rgba(230,238,252,0) 34%,rgba(236,243,255,.34) 50%,rgba(230,238,252,0) 66%) no-repeat;background-size:240% 100%;background-position:150% 0;
-    box-shadow:0 0 0 1px rgba(232,240,255,.85),0 0 12px 2px rgba(226,236,255,.45),0 0 24px 6px rgba(226,236,255,.2),inset 0 0 10px rgba(226,236,255,.3);
-    animation:mchipRelay 9s ease-in-out infinite}
+  .sc-moods .mood.mchip::before{animation:mchipRing 9s ease-in-out infinite}
+  .sc-moods .mood.mchip::after{animation:mchipRelay 9s ease-in-out infinite}
   .sc-moods .mood.mchip:nth-child(1)::before,.sc-moods .mood.mchip:nth-child(1)::after{animation-delay:0s}
   .sc-moods .mood.mchip:nth-child(2)::before,.sc-moods .mood.mchip:nth-child(2)::after{animation-delay:-7.5s}
   .sc-moods .mood.mchip:nth-child(3)::before,.sc-moods .mood.mchip:nth-child(3)::after{animation-delay:-6s}
