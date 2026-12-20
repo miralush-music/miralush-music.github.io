@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234cb4df'/%3E%3Cpath d='M4 44q10-7 20 0t20 0 16 0v20H4z' fill='%230e6f9f'/%3E%3Cellipse cx='32' cy='43' rx='17' ry='5' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='40' rx='12' ry='4' fill='%237bc86b'/%3E%3Ccircle cx='48' cy='14' r='7' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* 밝은 낮 화면: 강제 다크모드가 색을 뒤집지 않도록 light 를 분명히 선언한다 */
@@ -532,33 +532,6 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   html{scroll-behavior:auto}
 }
 </style>
-<style id="pcSeaRelay1220">
-/* 12/20 17:30 형님 — PC 아일랜드 전체 지도(universe/)도 바다·채널 창과 같은 결: 제목 왼쪽→오른쪽 빛 물결 + 섬 그림 카드 차례대로 빛 릴레이 */
-@media (prefers-reduced-motion:no-preference){
-  h1.island-title{
-    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,226,170,.92) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,226,170,.92) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#ffffff,#ffffff);
-    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-    text-shadow:none;
-    filter:drop-shadow(0 2px 2px rgba(7,52,84,.38)) drop-shadow(0 5px 10px rgba(7,52,84,.24));
-    animation:pcTitleWaveU 8s ease-in-out infinite;
-  }
-  h1.island-title span{
-    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,226,170,.92) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,226,170,.92) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#ffffff,#ffffff);
-    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
-    animation:pcTitleWaveU 8s ease-in-out infinite;
-  }
-  @keyframes pcTitleWaveU{0%{background-position:100% 0,0 0}40%{background-position:0% 0,0 0}40.01%,100%{background-position:100% 0,0 0}}
-  .isles .isle .isle-tag{animation:pcIsleRelay var(--rd,24s) ease-in-out infinite;animation-delay:calc(var(--ri,0) * 1.5s)}
-  @keyframes pcIsleRelay{
-    0%,100%{border-color:rgba(13,51,80,.12);box-shadow:0 8px 18px rgba(5,50,80,.22);filter:brightness(1)}
-    1%{border-color:#ffffff;box-shadow:0 0 0 2px #e8f9ff,0 0 22px 4px rgba(140,220,255,.92),0 0 44px 12px rgba(120,205,255,.5),0 8px 18px rgba(5,50,80,.22);filter:brightness(1.08)}
-    2.6%{border-color:rgba(170,230,255,.8);box-shadow:0 0 0 1px rgba(160,225,255,.7),0 0 14px 2px rgba(140,220,255,.55),0 8px 18px rgba(5,50,80,.22);filter:brightness(1.03)}
-    4%,100%{border-color:rgba(13,51,80,.12);box-shadow:0 8px 18px rgba(5,50,80,.22);filter:brightness(1)}
-  }
-}
-</style>
 <style id="universeDynamic1220">
 /* 12/20 형님 — /universe/ 전체 지도: 부드러운 명조(Nanum Myeongjo 800/700) + 섬 이름 옆 상징 이모티콘 배지
    + 섬마다 위상 다른 부유(좌우·위아래·작은 원 궤도) + 3~4개씩 위→아래 무리 릴레이 빛 */
@@ -647,6 +620,249 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
   #isles .isle, #isles .isle .isle-tag, #isles .isle .isle-art{ animation:none !important; }
 }
 </style>
+<style id="universePolish1220">
+/* ══ 12/20 형님 — /universe/ 전체 폰트 부드럽게 통일 + 제목·패널·섹션·모달 빛 물결(왼→오)
+   + 좌우 패널·모달 목록 위→아래 차례 빛 릴레이 + 중앙 바다 윤슬(caustics)·스파클 ══ */
+
+/* 0) 서체 — /home/과 같은 결: 제목 Nanum Myeongjo, 영문 Cormorant Garamond, 본문 Gowun Batang, 작은 UI Gowun Dodum */
+:root{
+  --myeong:"Nanum Myeongjo","Gowun Batang",Georgia,serif;
+  --corm:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+  --batang:"Gowun Batang","Nanum Myeongjo",Georgia,serif;
+  --dodum:"Gowun Dodum","Gowun Batang","Nanum Myeongjo",sans-serif;
+  --sans:"Gowun Dodum","Gowun Batang","Nanum Myeongjo",sans-serif;
+  --serif:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;
+}
+body{ font-family:var(--batang); letter-spacing:.004em; }
+button{ font-family:var(--batang); }
+
+/* 상단 바 */
+.brand b{ font-family:var(--corm); font-weight:600; font-size:22px; letter-spacing:.06em; }
+.brand small{ font-family:var(--dodum); font-weight:400; letter-spacing:.26em; color:#1e8dc4; }
+nav.mainnav a{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.nav-home{ font-family:var(--dodum); font-weight:400; }
+
+/* 히어로 */
+.eyebrow{ font-family:var(--myeong); font-weight:700; letter-spacing:.22em; text-indent:.22em; }
+h1.island-title{ font-family:var(--myeong); font-weight:800; color:#f5fbff; }
+h1.island-title span{ font-family:var(--myeong); font-weight:800; }
+.tagline{ font-family:var(--batang); font-weight:400; letter-spacing:.02em; }
+
+/* 버튼·칩·안내 */
+button.enter{ font-family:var(--batang); font-weight:700; letter-spacing:.04em; }
+.set-sail .hint{ font-family:var(--batang); font-weight:400; letter-spacing:.01em; }
+.chips span{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.chips b{ font-family:var(--batang); font-weight:700; }
+
+/* 섬 이름표 */
+.isle-tag b{ font-family:var(--myeong); font-weight:700; }
+.isle-tag small{ font-family:var(--dodum); font-weight:400; letter-spacing:.02em; color:#52768c; }
+.isle.main .isle-tag b{ font-family:var(--myeong); font-weight:800; }
+
+/* 섹션 제목·문단·링크 */
+.sec-head .kick{ font-family:var(--corm); font-weight:600; font-size:10.5px; letter-spacing:.2em; }
+.sec-head h2{ font-family:var(--myeong); font-weight:800; letter-spacing:.015em; }
+.sec-head p{ font-family:var(--batang); font-weight:400; font-size:12.5px; letter-spacing:.01em; }
+.sec-link{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.panel .sec-head .kick{ font-size:9.5px; letter-spacing:.17em; }
+.panel .sec-link{ font-family:var(--dodum); }
+
+/* 많이 들은 섬 · 이달의 플레이리스트 */
+ol.rank-grid .n{ font-family:var(--corm); font-weight:600; }
+ol.rank-grid .nm b{ font-family:var(--batang); font-weight:700; letter-spacing:.005em; }
+ol.rank-grid .nm small{ font-family:var(--dodum); font-weight:400; font-size:11px; letter-spacing:.01em; }
+ol.rank-grid .f{ font-family:var(--dodum); }
+.pl-card .cap b{ font-family:var(--batang); font-weight:700; letter-spacing:.005em; }
+.pl-card .cap small{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.pl-card .im .play{ font-family:var(--dodum); }
+
+/* 푸터 */
+footer{ font-family:var(--dodum); font-weight:400; letter-spacing:.02em; }
+footer .c{ letter-spacing:.04em; }
+
+/* 모달 */
+.mhead .kicker{ font-family:var(--corm); font-weight:600; font-size:10px; letter-spacing:.22em; }
+.mhead h3{ font-family:var(--myeong); font-weight:800; letter-spacing:.03em; }
+.mhead .mmeta{ font-family:var(--batang); font-weight:400; font-size:12px; color:#4f7288; letter-spacing:.01em; }
+.x{ font-family:var(--dodum); }
+.mactions .lnk{ font-family:var(--batang); font-weight:700; letter-spacing:.01em; }
+h4.msec{ font-family:var(--dodum); font-weight:400; letter-spacing:.2em; }
+.vt .cap{ font-family:var(--batang); font-weight:400; letter-spacing:.005em; }
+.vt .cap small{ font-family:var(--dodum); font-weight:400; letter-spacing:.01em; }
+.vt .ytout{ font-family:var(--batang); font-weight:700; }
+.booth-tx b{ font-family:var(--batang); font-weight:700; }
+.booth-tx small{ font-family:var(--dodum); font-weight:400; }
+.booth .dot{ font-family:var(--dodum); }
+.empty,.mnote{ font-family:var(--batang); font-weight:400; letter-spacing:.01em; }
+.mnote{ font-size:11px; }
+.rank-table{ font-family:var(--batang); }
+.rank-table th{ font-family:var(--dodum); font-weight:400; letter-spacing:.16em; }
+.rank-table td.n{ font-family:var(--corm); font-weight:600; }
+.rank-table .ch{ font-family:var(--batang); font-weight:700; }
+.rank-table .ch small{ font-family:var(--dodum); font-weight:400; }
+.rank-table td.f{ font-family:var(--dodum); }
+
+/* 1) 빛 물결 — 글자를 그대로 복제한 ::after 레이어에 금빛·백금빛 띠를 씌워 왼쪽→오른쪽으로 지나가게
+   (바탕 글자·이모티콘은 건드리지 않아 어떤 브라우저에서도 색이 깨지지 않는다) */
+.eyebrow[data-wave],.tagline[data-wave],h1.island-title[data-wave],h1.island-title span[data-wave],
+.sec-head h2[data-wave],.sec-head .kick[data-wave],.mhead h3[data-wave],.mhead .kicker[data-wave],.msec .ms-t[data-wave]{ position:relative; }
+.eyebrow[data-wave]::after,.tagline[data-wave]::after,h1.island-title[data-wave]::after,h1.island-title span[data-wave]::after,
+.sec-head h2[data-wave]::after,.sec-head .kick[data-wave]::after,.mhead h3[data-wave]::after,.mhead .kicker[data-wave]::after,.msec .ms-t[data-wave]::after{
+  content:attr(data-wave);position:absolute;left:0;top:0;width:100%;height:auto;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  font:inherit;letter-spacing:inherit;text-indent:inherit;line-height:inherit;text-align:inherit;white-space:normal;
+  color:transparent;-webkit-text-fill-color:transparent;text-fill-color:transparent;text-shadow:none;
+  background-repeat:no-repeat;background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;
+  opacity:0;will-change:background-position,opacity;
+}
+/* 하늘 위 흰 글씨(히어로) — 금빛 가장자리 + 순백 가운데 */
+.eyebrow[data-wave]::after,.tagline[data-wave]::after,h1.island-title[data-wave]::after,h1.island-title span[data-wave]::after{
+  background-image:linear-gradient(100deg,rgba(255,214,150,0) 36%,rgba(255,198,112,.95) 43%,rgba(255,242,204,.99) 47%,#ffffff 50%,#ffffff 51%,rgba(255,242,204,.99) 53%,rgba(255,198,112,.95) 57%,rgba(255,214,150,0) 64%);
+  filter:drop-shadow(0 0 6px rgba(255,247,224,.95)) drop-shadow(0 0 15px rgba(255,208,140,.9)) drop-shadow(0 0 30px rgba(255,178,92,.5));
+}
+/* 밝은 패널·모달 위 짙은 글씨 — 금빛·백금빛 하이라이트가 글자를 타고 지나가며 환하게 */
+.sec-head h2[data-wave]::after,.sec-head .kick[data-wave]::after,.mhead h3[data-wave]::after,.mhead .kicker[data-wave]::after,.msec .ms-t[data-wave]::after{
+  background-image:linear-gradient(100deg,rgba(255,200,116,0) 34%,rgba(240,166,72,.95) 42%,rgba(255,232,188,.99) 47%,#fffaf0 50%,#fffaf0 51%,rgba(255,232,188,.99) 53%,rgba(240,166,72,.95) 58%,rgba(255,200,116,0) 66%);
+  filter:drop-shadow(0 0 4px rgba(255,240,204,.95)) drop-shadow(0 0 11px rgba(244,180,96,.8)) drop-shadow(0 0 22px rgba(238,160,70,.38));
+}
+@keyframes uWave{0%{background-position:100% 0;opacity:1}40%{background-position:0% 0;opacity:1}40.01%,100%{background-position:100% 0;opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .eyebrow[data-wave]::after{animation:uWave 8s ease-in-out .05s infinite}
+  h1.island-title[data-wave]::after,h1.island-title span[data-wave]::after{animation:uWave 8s ease-in-out infinite}
+  .tagline[data-wave]::after{animation:uWave 8s ease-in-out .22s infinite}
+  .sec-head .kick[data-wave]::after{animation:uWave 8s ease-in-out .4s infinite}
+  .sec-head h2[data-wave]::after{animation:uWave 8s ease-in-out .5s infinite}
+  .mhead .kicker[data-wave]::after{animation:uWave 8s ease-in-out .1s infinite}
+  .mhead h3[data-wave]::after{animation:uWave 8s ease-in-out .2s infinite}
+  .msec .ms-t[data-wave]::after{animation:uWave 8s ease-in-out .3s infinite}
+}
+
+/* 2) 목록 항목 위→아래 차례 빛 릴레이 (많이 들은 섬·이달의 플레이리스트·모달 카드·부스·랭킹표)
+   @property --lr 을 0→1→0 으로 오가는 키프레임은 JS가 목록 개수별로 만들어 준다(lrItemN) */
+@property --lr{ syntax:"<number>"; inherits:true; initial-value:0; }
+button.lr-item,.pl-card.lr-item,.vt.lr-item,.booth.lr-item{
+  position:relative;
+  box-shadow:0 0 calc(var(--lr,0) * 1.5px) rgba(255,255,255,calc(var(--lr,0) * .98)),
+             0 0 calc(var(--lr,0) * 20px) calc(var(--lr,0) * 3px) rgba(120,210,250,calc(var(--lr,0) * .68)),
+             0 0 calc(var(--lr,0) * 44px) calc(var(--lr,0) * 10px) rgba(96,190,240,calc(var(--lr,0) * .34));
+}
+ol.rank-grid button.lr-item::after,.pl-card.lr-item::after,.vt.lr-item::after,.booth.lr-item::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  opacity:var(--lr,0);
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(180,232,255,.28) 34%,rgba(255,248,224,.62) 50%,rgba(180,232,255,.28) 66%,rgba(255,255,255,0) 100%);
+}
+ol.rank-grid button.lr-item .nm b,.pl-card.lr-item .cap b,.vt.lr-item .cap .tt{
+  filter:brightness(calc(1 + var(--lr,0) * .45));
+  text-shadow:0 0 calc(var(--lr,0) * 8px) rgba(255,255,255,.95),0 0 calc(var(--lr,0) * 15px) rgba(150,220,255,.8);
+}
+ol.rank-grid button.lr-item .nm small,.pl-card.lr-item .cap small,.vt.lr-item .cap small{ filter:brightness(calc(1 + var(--lr,0) * .3)); }
+.pl-card.lr-item .im img,.vt.lr-item .im img{ filter:brightness(calc(1 + var(--lr,0) * .3)) saturate(calc(1 + var(--lr,0) * .16)); }
+.booth.lr-item .booth-tx b{ filter:brightness(calc(1 + var(--lr,0) * .4)); text-shadow:0 0 calc(var(--lr,0) * 7px) rgba(255,255,255,.95); }
+.rank-table tbody tr.lr-item td{ background:rgba(255,244,210,calc(var(--lr,0) * .88)); }
+.rank-table tbody tr.lr-item td:first-child{ box-shadow:inset 2px 0 0 rgba(255,206,120,calc(var(--lr,0) * .95)); }
+.rank-table tr.lr-item .ch{ filter:brightness(calc(1 + var(--lr,0) * .3)); text-shadow:0 0 calc(var(--lr,0) * 9px) rgba(255,214,140,.95); }
+@media (prefers-reduced-motion:reduce){
+  .lr-item{ animation:none !important; --lr:0 !important; }
+  .eyebrow[data-wave]::after,.tagline[data-wave]::after,h1.island-title[data-wave]::after,h1.island-title span[data-wave]::after,
+  .sec-head h2[data-wave]::after,.sec-head .kick[data-wave]::after,.mhead h3[data-wave]::after,.mhead .kicker[data-wave]::after,.msec .ms-t[data-wave]::after{ display:none !important; }
+}
+
+/* 3) 바다 윤슬 — 섬들 아래 물 레이어: 햇빛이 수면에 부딪혀 일렁이며 흐르는 빛무리(왼→오)와 스파클 */
+.caustics{ position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0; }
+.caustics .cl{
+  position:absolute;top:-6%;left:0;width:300%;height:112%;
+  background-repeat:repeat-x;background-size:33.3333% 100%;
+  mix-blend-mode:screen;pointer-events:none;will-change:transform;
+}
+.caustics .cl1{
+  opacity:.9;filter:blur(7px);
+  background-image:
+    radial-gradient(44% 7% at 16% 18%,rgba(255,255,255,.42),rgba(255,255,255,0) 70%),
+    radial-gradient(36% 5% at 62% 25%,rgba(210,245,255,.40),rgba(210,245,255,0) 70%),
+    radial-gradient(50% 8% at 38% 40%,rgba(255,252,232,.32),rgba(255,252,232,0) 72%),
+    radial-gradient(40% 6% at 82% 52%,rgba(206,242,255,.34),rgba(206,242,255,0) 70%),
+    radial-gradient(52% 9% at 12% 66%,rgba(255,255,255,.30),rgba(255,255,255,0) 72%),
+    radial-gradient(46% 7% at 56% 80%,rgba(198,240,255,.32),rgba(198,240,255,0) 72%);
+  animation:clSweep 34s linear infinite,clBob 9s ease-in-out infinite alternate;
+}
+.caustics .cl2{
+  opacity:.8;filter:blur(4px);
+  background-image:
+    radial-gradient(26% 3.2% at 24% 12%,rgba(255,255,255,.5),rgba(255,255,255,0) 72%),
+    radial-gradient(22% 2.6% at 58% 21%,rgba(220,248,255,.46),rgba(220,248,255,0) 70%),
+    radial-gradient(30% 3.4% at 80% 33%,rgba(255,250,226,.4),rgba(255,250,226,0) 72%),
+    radial-gradient(24% 2.8% at 34% 46%,rgba(214,246,255,.44),rgba(214,246,255,0) 70%),
+    radial-gradient(28% 3.2% at 68% 60%,rgba(255,255,255,.42),rgba(255,255,255,0) 72%),
+    radial-gradient(22% 2.6% at 14% 74%,rgba(206,242,255,.4),rgba(206,242,255,0) 70%),
+    radial-gradient(30% 3.4% at 48% 88%,rgba(255,250,228,.36),rgba(255,250,228,0) 72%);
+  animation:clSweep 48s linear -12s infinite,clBob 11s ease-in-out -3s infinite alternate-reverse;
+}
+.caustics .cl3{
+  opacity:.62;filter:blur(2.5px);
+  background-image:
+    radial-gradient(20% 2% at 30% 8%,rgba(255,255,255,.55),rgba(255,255,255,0) 74%),
+    radial-gradient(16% 1.6% at 70% 16%,rgba(255,252,230,.5),rgba(255,252,230,0) 72%),
+    radial-gradient(22% 2.2% at 12% 30%,rgba(220,248,255,.5),rgba(220,248,255,0) 72%),
+    radial-gradient(18% 1.8% at 50% 44%,rgba(255,255,255,.46),rgba(255,255,255,0) 74%),
+    radial-gradient(24% 2.2% at 86% 58%,rgba(255,250,228,.44),rgba(255,250,228,0) 72%),
+    radial-gradient(18% 1.8% at 26% 72%,rgba(216,246,255,.46),rgba(216,246,255,0) 72%),
+    radial-gradient(22% 2% at 62% 90%,rgba(255,255,255,.4),rgba(255,255,255,0) 74%);
+  animation:clSweep 27s linear -6s infinite,clBob 7.5s ease-in-out -1.5s infinite alternate;
+}
+@keyframes clSweep{ from{transform:translateX(-33.3333%)} to{transform:translateX(0)} }
+@keyframes clBob{ from{translate:0 -10px} to{translate:0 12px} }
+/* 물고기가 헤엄치듯 물결을 타고 흘러가는 길쭉한 반사 빛줄기 */
+.caustics .streak{
+  position:absolute;left:0;top:var(--t,40%);
+  width:var(--w,220px);height:var(--h,16px);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.85) 0%,rgba(255,250,228,.42) 34%,rgba(170,230,255,.16) 58%,rgba(170,230,255,0) 74%);
+  filter:blur(1.4px);mix-blend-mode:screen;opacity:0;pointer-events:none;
+  animation:streakSwim var(--d,26s) linear var(--dl,0s) infinite;
+}
+.caustics .st1{--t:13%;--w:190px;--h:13px;--d:24s;--dl:-4s;--r:-5deg;--dy:16px}
+.caustics .st2{--t:27%;--w:260px;--h:18px;--d:33s;--dl:-17s;--r:4deg;--dy:-14px}
+.caustics .st3{--t:43%;--w:150px;--h:11px;--d:21s;--dl:-9s;--r:-3deg;--dy:12px}
+.caustics .st4{--t:61%;--w:300px;--h:20px;--d:38s;--dl:-26s;--r:3deg;--dy:-16px}
+.caustics .st5{--t:76%;--w:180px;--h:12px;--d:27s;--dl:-13s;--r:-6deg;--dy:14px}
+@keyframes streakSwim{
+  0%{transform:translateX(-30vw) translateY(0) rotate(var(--r,-4deg));opacity:0}
+  10%{opacity:.9}
+  35%{transform:translateX(25vw) translateY(var(--dy,12px)) rotate(var(--r,-4deg));opacity:.8}
+  60%{transform:translateX(62vw) translateY(calc(var(--dy,12px) * -0.6)) rotate(var(--r,-4deg));opacity:.85}
+  85%{transform:translateX(98vw) translateY(var(--dy,12px)) rotate(var(--r,-4deg));opacity:.55}
+  100%{transform:translateX(130vw) translateY(0) rotate(var(--r,-4deg));opacity:0}
+}
+/* 유독 반짝이는 윤슬 스파클 포인트 */
+.caustics .sparkles{position:absolute;inset:0;pointer-events:none}
+.caustics .sp{
+  position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--s,8px);height:var(--s,8px);
+  margin:calc(var(--s,8px) * -.5) 0 0 calc(var(--s,8px) * -.5);
+  border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,#ffffff 0 26%,rgba(255,251,232,.95) 40%,rgba(255,238,190,.42) 62%,rgba(255,238,190,0) 78%);
+  filter:drop-shadow(0 0 5px rgba(255,252,236,.95)) drop-shadow(0 0 10px rgba(255,230,170,.7));
+  animation:spTwinkle var(--d,3.6s) ease-in-out var(--dl,0s) infinite;
+}
+.caustics .sp::before,.caustics .sp::after{
+  content:"";position:absolute;left:50%;top:50%;width:calc(var(--s,8px) * 3.6);height:1px;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95) 50%,rgba(255,255,255,0));
+}
+.caustics .sp::after{transform:translate(-50%,-50%) rotate(90deg)}
+.caustics .sp.big{--s:13px}
+@keyframes spTwinkle{
+  0%,58%,100%{opacity:.05;scale:.45}
+  66%{opacity:1;scale:1.25}
+  72%{opacity:.35;scale:.85}
+  79%{opacity:.95;scale:1.1}
+  88%{opacity:.1;scale:.5}
+}
+@media (prefers-reduced-motion:reduce){
+  .caustics .cl,.caustics .streak,.caustics .sp{ animation:none !important; }
+  .caustics .cl{ opacity:.55; }
+  .caustics .streak{ display:none; }
+}
+</style>
 </head>
 <body>
 
@@ -682,9 +898,9 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
         <svg viewBox="0 0 240 100"><g fill="#ffffff"><ellipse cx="70" cy="62" rx="50" ry="22"/><ellipse cx="122" cy="52" rx="36" ry="24"/><ellipse cx="168" cy="64" rx="40" ry="20"/><rect x="26" y="62" width="176" height="26" rx="13"/></g></svg>
       </div>
       <div class="hero-inner">
-        <p class="eyebrow">미라러쉬 아일랜드 (전체 보기)</p>
-        <h1 class="island-title" id="pageTitle">MIRA LUSH <span>ISLAND</span></h1>
-        <p class="tagline">파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요</p>
+        <p class="eyebrow" data-wave="미라러쉬 아일랜드 (전체 보기)">미라러쉬 아일랜드 (전체 보기)</p>
+        <h1 class="island-title" id="pageTitle" data-wave="MIRA LUSH">MIRA LUSH <span data-wave="ISLAND">ISLAND</span></h1>
+        <p class="tagline" data-wave="파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요">파도처럼 틀어 두는 음악, 섬마다 다른 노래가 흘러요</p>
       </div>
     </div>
 
@@ -718,6 +934,17 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
           </g>
         </svg>
 
+        <div class="caustics" aria-hidden="true">
+          <span class="cl cl1"></span>
+          <span class="cl cl2"></span>
+          <span class="cl cl3"></span>
+          <span class="streak st1"></span>
+          <span class="streak st2"></span>
+          <span class="streak st3"></span>
+          <span class="streak st4"></span>
+          <span class="streak st5"></span>
+          <span class="sparkles" id="seaSparkles"></span>
+        </div>
         <div class="sea-deck">
           <div class="isles" id="isles"></div>
           <div id="boats" aria-hidden="true"></div>
@@ -734,8 +961,8 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
         <section class="section shell" id="heard" aria-labelledby="heardTitle">
           <div class="sec-head">
             <div>
-              <span class="kick">MOST LISTENED</span>
-              <h2 id="heardTitle">많이 들은 섬</h2>
+              <span class="kick" data-wave="MOST LISTENED">MOST LISTENED</span>
+              <h2 id="heardTitle" data-wave="많이 들은 섬">많이 들은 섬</h2>
               <p id="heardSub">요즘 가장 많이 열린 섬 순서예요</p>
             </div>
             <button class="sec-link" type="button" data-open="ranking">전체 섬 보기 →</button>
@@ -748,8 +975,8 @@ h1.island-title span{ font-weight:800; letter-spacing:.26em; text-indent:.26em; 
         <section class="section shell" id="monthly" aria-labelledby="monthlyTitle">
           <div class="sec-head">
             <div>
-              <span class="kick">THIS MONTH PLAYLIST</span>
-              <h2 id="monthlyTitle">이달의 플레이리스트</h2>
+              <span class="kick" data-wave="THIS MONTH PLAYLIST">THIS MONTH PLAYLIST</span>
+              <h2 id="monthlyTitle" data-wave="이달의 플레이리스트">이달의 플레이리스트</h2>
               <p>섬마다 가장 최근에 올라온 노래 한 곡씩</p>
             </div>
             <button class="sec-link" type="button" data-open="playlist">전체 보기 →</button>
@@ -1592,6 +1819,71 @@ function renderLists(){
     '<span><i></i>음악 섬 <b>' + CHANNELS.length + '</b>곳</span>' +
     '<span><i></i>최근 업로드 <b id="latestUp">—</b></span>' +
     '<span><i></i>홈 피드 <b>매시간</b></span>';
+
+  /* 좌우 패널 목록: 위에서 아래로 하나씩 차례 빛 릴레이 */
+  setupListRelays();
+}
+
+/* ── 목록 순차 빛 릴레이 + 바다 윤슬 스파클 ── */
+const RELAY_KF = {};
+function ensureRelayKF(n){
+  if(RELAY_KF[n] || !n) return;
+  RELAY_KF[n] = true;
+  const p = 100 / n;
+  const css = '@keyframes lrItem' + n + '{' +
+    '0%{--lr:0}' +
+    (p * 0.20).toFixed(3) + '%{--lr:1}' +
+    (p * 0.55).toFixed(3) + '%{--lr:.72}' +
+    (p * 0.86).toFixed(3) + '%{--lr:.18}' +
+    (p * 0.98).toFixed(3) + '%,100%{--lr:0}}';
+  const st = document.createElement('style');
+  st.id = 'lrKF' + n;
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+function assignItemRelay(box, sel, slot){
+  if(!box) return;
+  const items = Array.prototype.slice.call(box.querySelectorAll(sel)).filter(el => el.offsetParent !== null);
+  const n = items.length;
+  if(!n) return;
+  ensureRelayKF(n);
+  const S = slot || 1.3;
+  items.forEach((el, i) => {
+    el.classList.add('lr-item');
+    el.style.animation = 'lrItem' + n + ' ' + (n * S).toFixed(2) + 's ease-in-out ' + (i * S).toFixed(2) + 's infinite';
+  });
+}
+function setupListRelays(){
+  assignItemRelay($('#rankGrid'), 'button', 1.3);
+  assignItemRelay($('#plGrid'), '.pl-card', 1.3);
+}
+function setupModalRelays(){
+  if(!modal.classList.contains('open')) return;
+  sheet.querySelectorAll('.vgrid, .sgrid, .booths').forEach(box => {
+    assignItemRelay(box, box.classList.contains('booths') ? '.booth' : '.vt', 1.0);
+  });
+  const tb = sheet.querySelector('.rank-table tbody');
+  if(tb) assignItemRelay(tb, 'tr', 0.9);
+}
+function buildSparkles(){
+  const box = document.getElementById('seaSparkles');
+  if(!box) return;
+  let seed = 20261220;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const frag = document.createDocumentFragment();
+  for(let i = 0; i < 34; i++){
+    const s = document.createElement('i');
+    const big = i % 5 === 0;
+    s.className = 'sp' + (big ? ' big' : '');
+    const x = 3 + rnd() * 94;
+    const y = 2 + rnd() * 92;
+    const sz = big ? 11 + rnd() * 5 : 5 + rnd() * 5;
+    const dur = (2.8 + rnd() * 3.6).toFixed(2);
+    const dl = (-(rnd() * 7)).toFixed(2);
+    s.style.cssText = '--x:' + x.toFixed(1) + '%;--y:' + y.toFixed(1) + '%;--s:' + sz.toFixed(1) + 'px;--d:' + dur + 's;--dl:' + dl + 's';
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
 }
 
 /* ── 모달 ── */
@@ -1601,8 +1893,13 @@ let lastFocus = null;
 function openModal(html){
   lastFocus = document.activeElement;
   sheet.innerHTML = html;
+  /* 모달 제목·소제목에도 왼쪽→오른쪽 빛 물결(제목 글자를 그대로 복제) */
+  sheet.querySelectorAll('#modalLabel, .mhead .kicker, .msec .ms-t').forEach(el => {
+    if(!el.hasAttribute('data-wave')) el.setAttribute('data-wave', (el.textContent || '').trim());
+  });
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  setupModalRelays();
   const x = sheet.querySelector('[data-close]');
   if(x) x.focus({preventScroll:true});
 }
@@ -1638,13 +1935,13 @@ function openChannel(c){
 
   let body = '';
   if(vids.length){
-    body += '<h4 class="msec">최신 영상</h4><div class="vgrid">' +
+    body += '<h4 class="msec"><span class="ms-t">최신 영상</span></h4><div class="vgrid">' +
       vids.slice(0, isCore ? 6 : 4).map(v => videoTile(v, null, false)).join('') + '</div>';
   }else{
     body += '<p class="empty">아직 이 섬에는 롱폼 음악이 없어요. 첫 곡이 올라오면 이 자리에서 바로 들려 드릴게요.</p>';
   }
   if(shorts.length){
-    body += '<h4 class="msec">쇼츠</h4><div class="sgrid">' +
+    body += '<h4 class="msec"><span class="ms-t">쇼츠</span></h4><div class="sgrid">' +
       shorts.slice(0, 4).map(v => videoTile(v, null, true)).join('') + '</div>';
   }
   if(!c.url) body += '<p class="mnote">' + (c.key === 'SupUcheguk'
@@ -1671,7 +1968,7 @@ function openShortsIsle(focusKey){
       '<p class="mmeta">부스 7개 — 심리·게임, 먹거리, 숏 드라마, 세계 한 컷, 오늘의 이슈, 연예 한 줄, 이번 주 볼 거리</p></div>' + closeBtn() + '</div>' +
     '<div class="mactions"><a class="lnk plaza-go" href="../shorts-plaza/">쇼츠 섬 광장 들어가기 →</a></div>';
   /* 부스 7개: 부스를 누르면 그 채널의 쇼츠 부스가 열린다 */
-  let body = '<h4 class="msec">부스 7개</h4><div class="booths">' +
+  let body = '<h4 class="msec"><span class="ms-t">부스 7개</span></h4><div class="booths">' +
     SHORTS_CHANNELS.map(c =>
       '<button class="booth" type="button" id="booth-' + esc(c.key) + '" data-shorts-slug="' + esc(shortSlug(c.key)) + '">' +
         '<span class="booth-im" aria-hidden="true"><svg viewBox="0 0 240 170">' + artShortsMini(c.accent) + '</svg></span>' +
@@ -1680,7 +1977,7 @@ function openShortsIsle(focusKey){
       '</button>').join('') + '</div>';
   const withShorts = SHORTS_CHANNELS.filter(c => c.shorts.length);
   if(withShorts.length){
-    body += '<h4 class="msec">오늘의 쇼츠</h4>';
+    body += '<h4 class="msec"><span class="ms-t">오늘의 쇼츠</span></h4>';
     withShorts.forEach(c => {
       body += '<p class="mmeta" style="margin:0 0 8px;font-size:11.5px;color:#5f8094">' +
         '<b style="color:#123a52">' + esc(c.name) + '</b> · ' + esc(c.genre) + '</p>' +
@@ -1708,7 +2005,7 @@ function openShortsChannel(c){
       '<button class="lnk" type="button" data-shorts-isle>쇼츠 섬 전체 보기</button></div>';
   let body = '';
   if(c.shorts.length){
-    body = '<h4 class="msec">최신 쇼츠</h4><div class="sgrid">' +
+    body = '<h4 class="msec"><span class="ms-t">최신 쇼츠</span></h4><div class="sgrid">' +
       c.shorts.slice(0, 6).map(v => videoTile(v, null, true)).join('') + '</div>';
   }else{
     body = '<p class="empty">새 쇼츠가 올라오면 이 섬에서 모아 보여 드려요.</p>';
@@ -1859,6 +2156,7 @@ function snapshotLatest(){
 /* ── 시작 ── */
 renderIslands();
 renderLists();
+buildSparkles();
 setLatest(snapshotLatest());
 
 /* ── 채널 바로가기 주소 (?island=<slug>&from=<slug>) ───────────────────
@@ -1909,7 +2207,7 @@ setLatest(snapshotLatest());
 let rt = null;
 addEventListener('resize', () => {
   clearTimeout(rt);
-  rt = setTimeout(renderIslands, 180);
+  rt = setTimeout(() => { renderIslands(); setupListRelays(); }, 180);
 }, {passive:true});
 
 /* 메인 섬 피드는 홈페이지의 매시간 갱신 파일을 그대로 사용 (실패해도 스냅샷 유지) */
