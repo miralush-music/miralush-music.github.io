@@ -11,29 +11,422 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0b2f47">
-<title>미라러쉬 아일랜드 · 섬 도감 친구 찾기 | MIRA LUSH ISLAND FRIENDS</title>
-<meta name="description" content="미라러쉬 아일랜드의 마당·선착장·야외극장에 숨어 있는 도감 친구들을 찾아보세요. 낮·노을·밤으로 바뀌는 섬 그림 속 숨은그림찾기.">
-<meta property="og:title" content="MIRA LUSH · 섬 도감 친구 찾기">
-<meta property="og:description" content="섬 구석구석 숨어 있는 도감 친구를 찾는 작은 숨은그림찾기.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1120">
+<title>미라러쉬 아일랜드 · 게임 놀이터 | MIRA LUSH ISLAND GAMES</title>
+<meta name="description" content="미라러쉬 아일랜드의 세 가지 작은 게임 — 음표 정원, 섬의 밤 4인 파티, 숨은 친구 찾기. 설치 없이 폰에서 바로 즐겨요.">
+<meta property="og:title" content="MIRA LUSH · 아일랜드 게임 놀이터">
+<meta property="og:description" content="음표 정원 · 섬의 밤 4인 파티 · 숨은 친구 찾기 — 미라러쉬 섬에서 노는 세 가지 게임.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miralush-music.github.io/game/">
 <meta property="og:image" content="https://miralush-music.github.io/home/assets/PBrPG1ZKKCM.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2f47'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23f5cd72' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23f5cd72' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23f4c98b' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23f4c98b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="hidden.css">
+<style id="midnightTone">
+/* ══════════════════════════════════════════════════════════════
+   미라러쉬 게임 — 미드나잇 밤바다 톤 + 게임 첫 화면(허브)
+   2026-12-20 추가 · 기존 hidden.css / js/hidden.js 는 건드리지 않음
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#0b1120; --card:#101a30; --ink:#f4efe6; --ink2:#cdd5e6; --muted:#aab4ca;
+  --line:rgba(229,169,92,.24); --gold:#e5a95c; --navy:#0b1120;
+  --mn-bg:#0b1120; --mn-bg2:#131d35; --mn-bg3:#111b34;
+  --mn-gold:#e5a95c; --mn-gold-hi:#f4c98b; --mn-gold-dk:#c88a45;
+  --mn-silver:#c9d2e3; --mn-silver-hi:#eef3fc;
+  --mn-ink:#f4efe6; --mn-muted:#aab4ca; --mn-faint:#8792aa;
+  --mn-line:rgba(229,169,92,.24); --mn-line-soft:rgba(255,255,255,.09);
+  --mn-card:linear-gradient(160deg,rgba(24,36,64,.74),rgba(13,20,40,.90));
+}
+html{background:#0b1120}
+body{
+  background:
+    radial-gradient(90% 58% at 50% 0%, #16223f 0%, rgba(19,29,53,0) 62%),
+    radial-gradient(72% 46% at 50% 102%, rgba(229,169,92,.11) 0%, rgba(11,17,32,0) 70%),
+    linear-gradient(180deg,#0b1120 0%, #111b34 48%, #0b1120 100%);
+  background-attachment:fixed; color:var(--mn-ink);
+}
+:focus-visible{outline:2px solid var(--mn-gold-hi);outline-offset:2px}
+
+/* ── 상단 바 ─────────────────────────────────────────── */
+.topbar{
+  background:linear-gradient(180deg,rgba(19,29,53,.96),rgba(11,17,32,.92));
+  color:var(--mn-ink); border-bottom:1px solid rgba(229,169,92,.22);
+  box-shadow:0 6px 22px rgba(0,0,0,.35);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.back{border:1px solid rgba(229,169,92,.34);color:var(--mn-gold-hi);background:rgba(229,169,92,.08);text-decoration:none}
+.back:hover{background:rgba(229,169,92,.16);color:#fff}
+.brand b{color:var(--mn-ink)}
+.brand small{color:var(--mn-gold);opacity:.82}
+.mode{border:1px solid rgba(255,255,255,.14);color:var(--mn-silver);background:rgba(255,255,255,.04);text-decoration:none}
+.mode:hover{background:rgba(229,169,92,.14);color:#fff;border-color:rgba(229,169,92,.4)}
+.mode.on{background:linear-gradient(180deg,#f4c98b,#e5a95c);border-color:#f4c98b;color:#1a1206;box-shadow:0 3px 12px rgba(229,169,92,.38)}
+.scorebox{background:rgba(255,255,255,.06);border:1px solid rgba(229,169,92,.28);color:var(--mn-gold-hi)}
+.scorebox b{color:#fff}
+.icon-btn{background:rgba(255,255,255,.06);border:1px solid rgba(229,169,92,.28);color:var(--mn-gold-hi)}
+.icon-btn:hover{background:rgba(229,169,92,.16)}
+
+/* ── 본문 배치 ───────────────────────────────────────── */
+.layout{max-width:1240px;width:100%;margin:0 auto}
+.stab{background:var(--mn-card);border:1px solid rgba(229,169,92,.2);color:var(--mn-silver);box-shadow:none}
+.stab:hover{border-color:rgba(229,169,92,.55);color:#fff}
+.stab .no{background:rgba(255,255,255,.12);color:var(--mn-silver-hi)}
+.stab .rec{color:var(--mn-gold-hi)}
+.stab.on{background:linear-gradient(180deg,#f4c98b,#e5a95c);border-color:#f4c98b;color:#1a1206;box-shadow:0 4px 14px rgba(229,169,92,.3)}
+.stab.on .no{background:#13213c;color:var(--mn-gold-hi)}
+.stab.on .rec{color:#4a2c0a}
+
+/* ── 무대 ─────────────────────────────────────────────── */
+.scene{
+  background:#0d1830;
+  box-shadow:0 18px 42px rgba(0,0,0,.45), 0 0 0 1px rgba(229,169,92,.28), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.friend.found::before{background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206;box-shadow:0 2px 8px rgba(229,169,92,.45)}
+.friend.hinted::after{border-color:rgba(244,201,139,.95);box-shadow:0 0 22px 10px rgba(244,201,139,.5)}
+.bubble{background:#101a30;border:2px solid #e5a95c;color:#f4efe6;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.bubble::after{background:#101a30;border-right:2px solid #e5a95c;border-bottom:2px solid #e5a95c}
+@keyframes miss-shake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  15%{transform:translate(-7px,1px) rotate(-.4deg)}
+  30%{transform:translate(6px,-1px) rotate(.35deg)}
+  45%{transform:translate(-5px,1px) rotate(-.25deg)}
+  60%{transform:translate(4px,0) rotate(.2deg)}
+  75%{transform:translate(-2px,0) rotate(-.1deg)}
+}
+.tod-switch{background:rgba(11,17,32,.58);border:1px solid rgba(229,169,92,.3)}
+.tod-switch button{color:var(--mn-silver-hi)}
+.tod-switch button:hover{background:rgba(229,169,92,.18)}
+.tod-switch button.on{background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206}
+.clock{background:rgba(11,17,32,.58);border:1px solid rgba(229,169,92,.3);color:var(--mn-gold-hi)}
+.scene-note{background:rgba(11,17,32,.74);color:var(--mn-ink);border:1px solid rgba(229,169,92,.36);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* ── 무대 아래 조작 ───────────────────────────────────── */
+.scene-foot{background:var(--mn-card);border:1px solid rgba(229,169,92,.22);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.progress{color:var(--mn-silver)}
+.progress b{color:var(--mn-gold-hi)}
+.progress small{color:var(--mn-muted)}
+.bar{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.bar i{background:linear-gradient(90deg,#e5a95c,#f4c98b);box-shadow:0 0 10px rgba(244,201,139,.45)}
+.btn{background:rgba(255,255,255,.05);border:1px solid rgba(229,169,92,.28);color:var(--mn-silver-hi)}
+.btn:hover{border-color:var(--mn-gold-hi);color:#fff;box-shadow:0 3px 12px rgba(229,169,92,.18)}
+.btn.primary{background:linear-gradient(180deg,#f4c98b,#e5a95c);border-color:#f4c98b;color:#1a1206;box-shadow:0 4px 14px rgba(229,169,92,.3)}
+.btn.primary:hover{color:#1a1206;filter:brightness(1.05)}
+.remain-pill{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:0;color:var(--mn-gold-hi);background:rgba(229,169,92,.12);
+  border:1px solid rgba(229,169,92,.32);white-space:nowrap;vertical-align:1px}
+.remain-pill.last{background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206;border-color:#f4c98b}
+
+/* ── 오른쪽 목록 ──────────────────────────────────────── */
+.listpane{background:var(--mn-card);border:1px solid rgba(229,169,92,.22);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.listpane h2{color:var(--mn-ink)}
+.listpane h2 .cnt{color:#1a1206;background:linear-gradient(180deg,#f4c98b,#e5a95c);border-radius:999px}
+.lead{color:var(--mn-muted)}
+.flist li{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);color:var(--mn-silver)}
+.flist li .ico{background:linear-gradient(160deg,rgba(24,36,64,.9),rgba(13,20,40,.9));box-shadow:inset 0 0 0 1px rgba(229,169,92,.22)}
+.flist li .nm{color:var(--mn-silver-hi)}
+.flist li .nm small{color:var(--mn-muted)}
+.flist li .tick{border-color:rgba(201,210,227,.5);color:transparent}
+.flist li.on{background:linear-gradient(160deg,rgba(229,169,92,.22),rgba(229,169,92,.08));border-color:rgba(229,169,92,.5)}
+.flist li.on .nm{color:#f4c98b}
+.flist li.on .tick{border:0;background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206}
+.flist li.pulse{animation:li-pulse-mid .9s ease}
+@keyframes li-pulse-mid{0%,100%{background:rgba(255,255,255,.045)}30%{background:rgba(229,169,92,.28)}}
+.record{border-top:1px dashed rgba(255,255,255,.14);color:var(--mn-muted)}
+.record .hd{color:var(--mn-faint)}
+.record .rt{color:var(--mn-silver)}
+.record .rt .stars{color:var(--mn-gold-hi)}
+.record .rt .none{color:rgba(201,210,227,.4)}
+.record .rt b{color:var(--mn-gold-hi) !important}
+.tips{background:rgba(255,255,255,.04);border:1px dashed rgba(229,169,92,.28);color:var(--mn-muted)}
+.tips b{color:var(--mn-gold-hi)}
+
+/* ── 완료 창 ──────────────────────────────────────────── */
+.modal{background:rgba(4,8,18,.72)}
+.modal .card{background:linear-gradient(165deg,#16223f 0%,#0e172c 100%);border:1px solid rgba(229,169,92,.4);
+  box-shadow:0 26px 70px rgba(0,0,0,.65)}
+.card h3{color:var(--mn-ink)}
+.card .sub{color:var(--mn-muted)}
+.stars-row span{color:rgba(201,210,227,.28)}
+.stars-row span.on{color:#f4c98b;text-shadow:0 3px 12px rgba(244,201,139,.55)}
+.stat div{color:var(--mn-muted)}
+.stat b{color:var(--mn-ink)}
+.newrec{color:var(--mn-gold-hi)}
+.combo-total{margin:6px 0 0;font-size:11px;font-weight:800;color:var(--mn-gold-hi);letter-spacing:.01em}
+.combo-total:empty{display:none}
+.modal:not([hidden]) .card{box-shadow:0 26px 70px rgba(0,0,0,.65),0 0 0 1px rgba(229,169,92,.5),0 0 46px rgba(229,169,92,.22)}
+.modal:not([hidden]) .badge{animation:badge-pop .6s cubic-bezier(.2,1.4,.5,1) both,badge-glow 1.6s ease-in-out .5s infinite alternate}
+@keyframes badge-glow{
+  from{box-shadow:0 10px 24px rgba(210,150,40,.4),inset 0 0 0 4px rgba(255,255,255,.55)}
+  to{box-shadow:0 10px 36px rgba(244,201,139,.78),inset 0 0 0 4px rgba(255,255,255,.72)}
+}
+
+/* ── 탭 리플 · 콤보 · 완료 연출 (2026-12-20 보강) ───────── */
+.tap-ripple{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(244,201,139,.92);box-shadow:0 0 14px rgba(244,201,139,.5),inset 0 0 8px rgba(244,201,139,.25);
+  animation:tap-ripple .55s ease-out forwards;z-index:7}
+.tap-ripple.miss{border-color:rgba(239,142,142,.95);box-shadow:0 0 12px rgba(239,142,142,.45)}
+.tap-ripple.hit{border-color:rgba(244,201,139,1);box-shadow:0 0 20px rgba(244,201,139,.7)}
+@keyframes tap-ripple{0%{opacity:.95;transform:scale(.35)}100%{opacity:0;transform:scale(3.4)}}
+.combo-pill{position:absolute;left:50%;top:2px;transform:translateX(-50%) translateY(-5px) scale(.96);
+  padding:4px 11px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206;box-shadow:0 4px 16px rgba(229,169,92,.5);
+  opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none;z-index:6}
+.combo-pill.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.combo-pill.pop{animation:combo-pop .36s cubic-bezier(.2,1.4,.4,1)}
+@keyframes combo-pop{0%{transform:translateX(-50%) scale(.55)}60%{transform:translateX(-50%) scale(1.16)}100%{transform:translateX(-50%) scale(1)}}
+.spark.big{width:13px;height:13px;box-shadow:0 0 14px 5px rgba(244,201,139,.75)}
+.spark.silver{background:radial-gradient(circle,#fff 0%,#cfd9ee 55%,rgba(201,210,227,0) 72%);box-shadow:0 0 12px 4px rgba(201,210,227,.7)}
+.win-fx{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.win-fx i{position:absolute;width:8px;height:8px;border-radius:2px;background:var(--c,#f4c98b);opacity:0;
+  animation:confetti 1.9s cubic-bezier(.15,.6,.3,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes confetti{
+  0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(.6)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1)}
+}
+
+/* ── 게임 첫 화면 (허브) ──────────────────────────────── */
+.hub{position:fixed;inset:0;z-index:200;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;color:var(--mn-ink);
+  background:
+    radial-gradient(74% 42% at 50% -6%, rgba(244,201,139,.16) 0%, rgba(244,201,139,0) 62%),
+    radial-gradient(92% 46% at 50% 108%, rgba(229,169,92,.18) 0%, rgba(11,17,32,0) 70%),
+    linear-gradient(180deg,#0b1120 0%, #111b34 46%, #131d35 66%, #0b1120 100%);
+}
+.hub.is-hidden{display:none}
+.hub-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hub-sky::before{content:"";position:absolute;inset:0;opacity:.85;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 14%, rgba(255,255,255,.85), transparent),
+    radial-gradient(1px 1px at 18% 32%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.4px 1.4px at 27% 9%, rgba(244,249,255,.8), transparent),
+    radial-gradient(1px 1px at 36% 24%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.2px 1.2px at 44% 7%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 55% 18%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.6px 1.6px at 63% 6%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 72% 27%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.4px 1.4px at 81% 12%, rgba(244,249,255,.8), transparent),
+    radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.2px 1.2px at 95% 8%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 13% 48%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1px 1px at 86% 46%, rgba(255,255,255,.35), transparent);
+  animation:hub-twinkle 6s ease-in-out infinite alternate}
+@keyframes hub-twinkle{from{opacity:.55}to{opacity:1}}
+.hub-sky::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-16%;height:46%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(244,201,139,.16) 0%, rgba(201,210,227,.06) 42%, rgba(11,17,32,0) 72%);
+  border-radius:50% 50% 0 0}
+.hub-wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;flex:1 0 auto;
+  display:flex;flex-direction:column;gap:clamp(12px,2.4vh,24px);
+  padding:clamp(12px,2vh,22px) clamp(16px,4vw,32px) 18px}
+.hub-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.hub-pill{display:inline-flex;align-items:center;gap:5px;justify-self:start;text-decoration:none;white-space:nowrap;
+  font-size:12px;font-weight:800;padding:8px 13px;border-radius:999px;min-height:36px;
+  color:var(--mn-gold-hi);background:rgba(229,169,92,.08);border:1px solid rgba(229,169,92,.34);transition:.16s}
+.hub-pill:last-child{justify-self:end;color:var(--mn-silver);border-color:rgba(201,210,227,.28);background:rgba(255,255,255,.04)}
+.hub-pill:hover{background:rgba(229,169,92,.18);color:#fff;border-color:rgba(244,201,139,.7)}
+.hub-brand{display:flex;flex-direction:column;align-items:center;line-height:1.1;text-align:center}
+.hub-brand b{font-size:12.5px;font-weight:800;letter-spacing:.34em;color:var(--mn-gold-hi);padding-left:.34em}
+.hub-brand small{font-size:8px;font-weight:800;letter-spacing:.3em;color:var(--mn-muted);padding-left:.3em;margin-top:2px}
+.hub-head{text-align:center;margin-top:auto}
+.hub-kicker{margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.3em;color:var(--mn-gold);padding-left:.3em}
+.hub-head h1{margin:0 0 8px;font-size:clamp(24px,4.4vw,42px);line-height:1.2;font-weight:800;letter-spacing:-.025em;color:#fff;word-break:keep-all;text-wrap:balance}
+.hub-head h1 em{font-style:normal;color:var(--mn-gold-hi)}
+.hub-sub{margin:0;font-size:clamp(12px,1.5vw,14.5px);font-weight:600;color:var(--mn-muted);word-break:keep-all}
+.hub-cards{display:grid;grid-template-columns:1fr;gap:10px}
+.hub-card{position:relative;display:flex;align-items:center;gap:13px;text-align:left;text-decoration:none;width:100%;
+  min-height:104px;padding:14px 15px;border-radius:20px;color:inherit;font:inherit;cursor:pointer;
+  background:linear-gradient(160deg,rgba(24,36,64,.80),rgba(13,20,40,.92));
+  border:1px solid rgba(229,169,92,.26);
+  box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hub-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 100% at 100% 0%, var(--acc,rgba(229,169,92,.20)) 0%, transparent 58%);opacity:.55;transition:opacity .16s}
+.hub-card:hover{border-color:rgba(244,201,139,.8);transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 26px rgba(229,169,92,.16)}
+.hub-card:hover::before{opacity:.9}
+.hub-card:active{transform:scale(.985)}
+.hub-card:focus-visible{outline:2px solid var(--mn-gold-hi);outline-offset:3px}
+.hub-card[data-game="night"]{border-color:rgba(201,210,227,.28);--acc:rgba(201,210,227,.16)}
+.hub-card[data-game="night"]:hover{border-color:rgba(230,238,252,.8);box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 26px rgba(201,210,227,.16)}
+.hub-card--hidden[data-game="find"]{--acc:rgba(244,201,139,.24)}
+.card-ico{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;position:relative;z-index:1;
+  background:radial-gradient(circle at 32% 26%, rgba(244,201,139,.26), rgba(229,169,92,.10) 60%, rgba(13,20,40,.65) 100%);
+  border:1px solid rgba(229,169,92,.36);color:var(--mn-gold-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.hub-card[data-game="night"] .card-ico{background:radial-gradient(circle at 32% 26%, rgba(230,238,252,.24), rgba(201,210,227,.09) 60%, rgba(13,20,40,.65) 100%);border-color:rgba(201,210,227,.4);color:var(--mn-silver-hi)}
+.card-ico svg{width:31px;height:31px;display:block}
+.card-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}
+.card-tag{font-size:9.5px;font-weight:800;letter-spacing:.13em;color:var(--mn-gold);line-height:1.2}
+.hub-card[data-game="night"] .card-tag{color:var(--mn-silver)}
+.card-title{font-size:18px;font-weight:800;letter-spacing:-.015em;line-height:1.22;color:var(--mn-silver-hi)}
+.card-desc{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mn-muted);word-break:keep-all}
+.card-go{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+  border:1px solid rgba(229,169,92,.4);background:rgba(229,169,92,.08);color:var(--mn-gold-hi);font-size:15px;font-weight:800;transition:.16s}
+.hub-card:hover .card-go{background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206;border-color:#f4c98b}
+.hub-foot{margin:0;margin-top:auto;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--mn-faint)}
+.card-cta{display:none}
+
+/* ── 좁은 화면 보정 ───────────────────────────────────── */
+@media (max-width:430px){
+  .hub-pill{font-size:11px;padding:7px 10px;min-height:34px}
+  .hub-brand b{font-size:11px;letter-spacing:.28em}
+  .hub-brand small{font-size:7px}
+  .hub-card{min-height:108px;padding:13px 13px;gap:11px;border-radius:18px}
+  .card-ico{width:48px;height:48px;border-radius:14px}
+  .card-ico svg{width:27px;height:27px}
+  .card-title{font-size:17px}
+  .card-desc{font-size:11px;line-height:1.45}
+  .card-go{width:30px;height:30px;font-size:13px}
+  .combo-pill{font-size:10px;padding:3px 8px;top:38px}
+  .remain-pill{margin-left:4px;padding:1px 6px;font-size:9.5px}
+}
+@media (max-width:900px){
+  .combo-pill{top:38px}
+  .topbar{height:50px}
+  .topbar .back{padding:7px 10px;min-height:36px}
+  .topbar .mode{padding:7px 11px;min-height:36px}
+  .icon-btn{width:36px;height:36px}
+}
+@media (min-width:820px){
+  .hub-cards{grid-template-columns:repeat(3,1fr);gap:18px}
+  .hub-card{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:270px;padding:24px 24px 22px;gap:14px;border-radius:24px}
+  .card-ico{width:66px;height:66px;border-radius:19px}
+  .card-ico svg{width:37px;height:37px}
+  .card-txt{flex:0 0 auto;gap:5px}
+  .card-tag{font-size:10.5px}
+  .card-title{font-size:23px}
+  .card-desc{font-size:13.5px;line-height:1.55}
+  .card-go{position:absolute;right:20px;top:24px;width:38px;height:38px;font-size:16px}
+  .hub-card .card-desc{margin-top:2px}
+  .card-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:9px 15px;border-radius:999px;
+    border:1px solid rgba(229,169,92,.42);background:rgba(229,169,92,.08);color:var(--mn-gold-hi);
+    font-size:12px;font-weight:800;letter-spacing:.01em;transition:.16s}
+  .hub-card[data-game="night"] .card-cta{border-color:rgba(201,210,227,.4);color:var(--mn-silver-hi);background:rgba(201,210,227,.07)}
+  .hub-card:hover .card-cta{background:linear-gradient(180deg,#f4c98b,#e5a95c);color:#1a1206;border-color:#f4c98b}
+  .hub-card[data-game="night"]:hover .card-cta{background:linear-gradient(180deg,#eef3fc,#c9d2e3);color:#131d35;border-color:#eef3fc}
+}
+@media (max-height:640px) and (max-width:819px){
+  .hub-card{min-height:84px;padding:10px 13px}
+  .card-ico{width:42px;height:42px}
+  .hub-head h1{font-size:21px;margin-bottom:4px}
+  .hub-kicker{margin-bottom:4px}
+}
+
+/* ── 섬 낚시 부두 연결 카드 (기존 3종 아래 슬림 링크) ───── */
+.hub-fish{min-height:56px;padding:10px 14px;gap:12px;border-radius:18px;
+  border-color:rgba(111,211,196,.30);--acc:rgba(111,211,196,.20);
+  background:linear-gradient(160deg,rgba(16,42,58,.82),rgba(10,22,38,.94))}
+.hub-fish:hover{border-color:rgba(150,235,222,.82);box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 24px rgba(111,211,196,.18)}
+.hub-fish .card-ico{width:40px;height:40px;border-radius:12px;color:#9be9dc;
+  background:radial-gradient(circle at 32% 26%, rgba(150,235,222,.26), rgba(111,211,196,.10) 60%, rgba(10,22,38,.7) 100%);
+  border-color:rgba(111,211,196,.42)}
+.hub-fish .card-ico svg{width:24px;height:24px}
+.hub-fish .card-tag{color:#7fdccd}
+.hub-fish .card-title{font-size:16.5px}
+.hub-fish .card-desc{font-size:11px;line-height:1.4}
+.hub-fish .card-go{width:28px;height:28px;font-size:12px;border-color:rgba(111,211,196,.42);background:rgba(111,211,196,.09);color:#9be9dc}
+.hub-fish:hover .card-go{background:linear-gradient(180deg,#b9f3e9,#6fd3c4);color:#062320;border-color:#b9f3e9}
+.hub-fish .card-cta{display:none}
+@media (min-width:820px){
+  .hub-fish{grid-column:1/-1;min-height:70px;padding:12px 22px;gap:14px;border-radius:20px;flex-direction:row;align-items:center}
+  .hub-fish .card-ico{width:46px;height:46px;border-radius:14px}
+  .hub-fish .card-ico svg{width:28px;height:28px}
+  .hub-fish .card-txt{flex:1 1 auto;gap:2px}
+  .hub-fish .card-title{font-size:18px}
+  .hub-fish .card-desc{font-size:12px;margin-top:0}
+  .hub-fish .card-go{position:static;width:32px;height:32px;font-size:14px}
+}
+@media (max-width:430px){
+  .hub-fish{min-height:52px;padding:8px 12px;gap:10px;border-radius:16px}
+  .hub-fish .card-ico{width:36px;height:36px;border-radius:11px}
+  .hub-fish .card-ico svg{width:21px;height:21px}
+  .hub-fish .card-title{font-size:15px}
+  .hub-fish .card-desc{font-size:10.5px}
+  .hub-fish .card-go{width:26px;height:26px;font-size:11px}
+}
+@media (max-height:640px) and (max-width:819px){
+  .hub-fish{min-height:46px;padding:7px 11px}
+  .hub-fish .card-ico{width:32px;height:32px}
+}
+</style>
 </head>
 <body>
 
+<!-- 2026-12-20 · 게임 첫 화면(허브) — 3종 게임을 폰 첫 화면에서 한눈에 -->
+<section class="hub" id="hub" aria-label="미라러쉬 게임 첫 화면">
+  <div class="hub-sky" aria-hidden="true"></div>
+  <div class="hub-wrap">
+    <header class="hub-top">
+      <a class="hub-pill" href="../island-rooms/">🏝️ <span>섬으로</span></a>
+      <span class="hub-brand"><b>MIRA LUSH</b><small>ISLAND GAMES</small></span>
+      <a class="hub-pill" href="../home/">🏠 <span>홈으로</span></a>
+    </header>
+    <div class="hub-head">
+      <p class="hub-kicker">MIRA LUSH · ISLAND GAMES</p>
+      <h1>오늘 밤, <em>어떤 놀이</em>를 할까요?</h1>
+      <p class="hub-sub">미라러쉬 섬에서 놀 수 있는 세 가지 작은 게임</p>
+    </div>
+    <nav class="hub-cards" aria-label="게임 고르기">
+      <a class="hub-card" href="note.html" data-game="note">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 22.5V8.5l12-2.2v13"/><circle cx="9.2" cy="22.8" r="3.3"/><circle cx="21.2" cy="19.8" r="3.3"/><path d="M12.5 12l12-2.2"/></svg>
+        </span>
+        <span class="card-txt">
+          <span class="card-tag">MUSIC WALK · 음악 산책</span>
+          <strong class="card-title">음표 정원</strong>
+          <span class="card-desc">섬을 걸으며 음표를 모으고, 모은 곡을 도감에서 바로 들어요</span>
+        </span>
+        <span class="card-go" aria-hidden="true">→</span>
+        <span class="card-cta">바로 시작하기</span>
+      </a>
+      <a class="hub-card" href="party/" data-game="night">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 5.5a10.8 10.8 0 1 0 4.6 18.2A9.2 9.2 0 0 1 21.5 5.5Z"/><path d="M25.2 8.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z" fill="currentColor" stroke="none"/><path d="M6 27.5c2.6-1.8 5.2-1.8 7.8 0s5.2 1.8 7.8 0" opacity=".7"/></svg>
+        </span>
+        <span class="card-txt">
+          <span class="card-tag">SILENT NOTES · 협력 파티</span>
+          <strong class="card-title">섬의 밤 4인 파티</strong>
+          <span class="card-desc">친구와 말 없이 눈치로 음표를 내려놓아 등대 불을 켜요</span>
+        </span>
+        <span class="card-go" aria-hidden="true">→</span>
+        <span class="card-cta">파티 입장하기</span>
+      </a>
+      <button class="hub-card hub-card--hidden" id="openHidden" type="button" data-game="find">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.6"/><path d="M19.8 19.8l6.2 6.2"/><path d="M14 10.2l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="card-txt">
+          <span class="card-tag">HIDDEN FRIENDS · 숨은그림찾기</span>
+          <strong class="card-title">숨은 친구 찾기</strong>
+          <span class="card-desc">섬 그림 속에 숨은 도감 친구를 찾아요 · 3개 스테이지</span>
+        </span>
+        <span class="card-go" aria-hidden="true">→</span>
+        <span class="card-cta">바로 하기</span>
+      </button>
+      <a class="hub-card hub-fish" href="../island-rooms/?tour=1" aria-label="🎣 밤바다 낚시 — 섬 낚시 부두로 바로 가기">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.2c2.4-4.6 7-6.6 11.8-5 2 .7 3.8 2 5 3.9-1.2 2-3 3.3-5 4.1-4.8 1.6-9.4-.4-11.8-3"/><path d="M21.3 17.1 26.7 13.7V21.3Z"/><circle cx="9.8" cy="16.6" r="1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="8" r="1.3" opacity=".75"/><circle cx="15.8" cy="5.2" r=".9" opacity=".75"/></svg>
+        </span>
+        <span class="card-txt">
+          <span class="card-tag">NIGHT SEA · 섬 낚시 부두</span>
+          <strong class="card-title">🎣 밤바다 낚시</strong>
+          <span class="card-desc">섬 남쪽 낚시 부두로 바로 내려가 물고기를 낚고 별을 모아요</span>
+        </span>
+        <span class="card-go" aria-hidden="true">→</span>
+        <span class="card-cta">낚시 부두로 →</span>
+      </a>
+    </nav>
+    <p class="hub-foot">설치 없이 바로 · 폰에 맞춘 터치 게임 · 모두 무료</p>
+  </div>
+</section>
+
 <div class="hf">
   <header class="topbar">
-    <a class="back" href="../island-rooms/" title="미라러쉬 섬으로 돌아가기">🏝️ <span>섬으로</span></a>
+    <a class="back" href="./" title="게임 목록으로 돌아가기">🎮 <span>게임 목록</span></a>
     <div class="brand">
       <b>섬 도감 친구 찾기</b>
       <small>FIND THE ISLAND FRIENDS</small>
     </div>
     <nav class="modes" aria-label="게임 모드">
-      <a class="mode on" href="./" aria-current="page">🔍 <span>친구 찾기</span></a>
+      <a class="mode on" href="./#hidden" aria-current="page">🔍 <span>친구 찾기</span></a>
       <a class="mode" href="note.html">🎵 <span>음표 정원</span></a>
       <a class="mode" href="party/">🌙 <span>섬의 밤(같이)</span></a>
     </nav>
@@ -57,6 +450,7 @@
               <button type="button" data-tod="dusk">🌅 노을</button>
               <button type="button" data-tod="night">🌙 밤</button>
             </div>
+            <span class="combo-pill" id="comboPill" aria-live="polite"></span>
             <div class="clock"><span aria-hidden="true">⏱</span> <span id="timer">00:00</span></div>
           </div>
 
@@ -64,7 +458,7 @@
         </div>
 
         <div class="scene-foot">
-          <div class="progress"><b id="foundNum">0</b>/<span id="totalNum">6</span> <small id="stageName">마당 공원</small></div>
+          <div class="progress"><b id="foundNum">0</b>/<span id="totalNum">6</span> <small id="stageName">마당 공원</small><span class="remain-pill" id="remainPill" aria-live="polite">남은 친구 6마리</span></div>
           <div class="bar" aria-hidden="true"><i id="bar"></i></div>
           <div class="foot-btns">
             <button class="btn" id="hintBtn" type="button">💡 힌트</button>
@@ -102,6 +496,7 @@
       <div>점수<b id="mScore">0</b></div>
     </div>
     <p class="sub" id="mBest"></p>
+    <p class="combo-total" id="mCombo"></p>
     <div class="acts">
       <button class="btn" id="modalRetry" type="button">↺ 다시 하기</button>
       <button class="btn primary" id="modalNext" type="button">다음 스테이지 →</button>
@@ -111,6 +506,276 @@
   </div>
 </div>
 
+<div class="win-fx" id="winFx" aria-hidden="true"></div>
+
 <script type="module" src="js/hidden.js"></script>
+<script type="module">
+/* ══════════════════════════════════════════════════════════════
+   2026-12-20 · 게임 첫 화면(허브) 전환 + 숨은 친구 찾기 터치·재미 보강
+   (기존 js/hidden.js 는 그대로 두고 그 위에 얹는 보강 스크립트)
+   ══════════════════════════════════════════════════════════════ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const hub = $('#hub');
+const scene = $('#scene');
+const layer = $('#friendLayer');
+const fxl = $('#fxLayer');
+const noteBox = $('#sceneNote');
+const soundBtn = $('#soundBtn');
+const modal = $('#modal');
+const foundNum = $('#foundNum');
+const totalNum = $('#totalNum');
+const stageNameEl = $('#stageName');
+const comboPill = $('#comboPill');
+const remainPill = $('#remainPill');
+const hintBtn = $('#hintBtn');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let lastRipple = null;
+
+/* ── 1) 사운드: 기존 효과음에 콤보·힌트·완료 음을 살짝 더함 (WebAudio 합성만) ── */
+let myAc = null;
+function soundAllowed() { return soundBtn.getAttribute('aria-pressed') === 'true'; }
+function tone(freq, dur = .12, type = 'sine', vol = .05, when = 0) {
+  if (!soundAllowed()) return;
+  try {
+    if (!myAc) myAc = new (window.AudioContext || window.webkitAudioContext)();
+    if (myAc.state === 'suspended') myAc.resume();
+    const t = myAc.currentTime + when;
+    const o = myAc.createOscillator(), g = myAc.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    o.connect(g); g.connect(myAc.destination);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o.stop(t + dur + .04);
+  } catch (e) {}
+}
+
+/* ── 2) 첫 화면 ↔ 게임 전환 (주소 해시 #hidden) ── */
+function showGame() {
+  const hubWasVisible = !hub.classList.contains('is-hidden');
+  hub.classList.add('is-hidden');
+  document.body.classList.add('in-game');
+  if (hubWasVisible) {
+    const retry = $('#retryBtn');
+    if (retry) retry.click();          // 판·타이머를 새로 시작
+    resetCombo();
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+      const tab = $('#stageTabs .stab.on');
+      if (tab) tab.focus({ preventScroll: true });
+    });
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+  }
+}
+function showHub() {
+  hub.classList.remove('is-hidden');
+  document.body.classList.remove('in-game');
+  window.dispatchEvent(new Event('resize'));
+}
+function syncFromHash() { (location.hash === '#hidden' ? showGame : showHub)(); }
+$('#openHidden').addEventListener('click', () => {
+  if (location.hash !== '#hidden') history.pushState(null, '', '#hidden');
+  showGame();
+});
+window.addEventListener('hashchange', syncFromHash);
+window.addEventListener('popstate', syncFromHash);
+
+/* ── 3) 콤보 · 남은 친구 안내 · 완료 연출 ── */
+let prevFound = parseInt(foundNum.textContent, 10) || 0;
+let prevTotal = parseInt(totalNum.textContent, 10) || 0;
+let prevStage = stageNameEl.textContent;
+let combo = 0, maxCombo = 0, bonus = 0, lastFoundAt = 0;
+
+function resetCombo() {
+  combo = 0; maxCombo = 0; bonus = 0; lastFoundAt = 0;
+  comboPill.classList.remove('show', 'pop');
+  comboPill.textContent = '';
+  prevFound = parseInt(foundNum.textContent, 10) || 0;
+  prevTotal = parseInt(totalNum.textContent, 10) || 0;
+  prevStage = stageNameEl.textContent;
+  updateRemain();
+}
+function updateRemain() {
+  const total = parseInt(totalNum.textContent, 10) || 0;
+  const f = parseInt(foundNum.textContent, 10) || 0;
+  const left = Math.max(0, total - f);
+  remainPill.textContent = left > 0 ? (left === 1 ? '마지막 한 마리!' : '남은 친구 ' + left + '마리') : '모두 찾았어요!';
+  remainPill.classList.toggle('last', left === 1);
+  hintBtn.title = left > 0 ? '남은 친구 ' + left + '마리 중 하나를 반짝여 알려줘요 (점수 -3)' : '모두 찾았어요';
+}
+function extraSparkle(x, y, n) {
+  if (reduceMotion.matches) return;
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + Math.random() * .4;
+    const d = 30 + Math.random() * 42;
+    const s = document.createElement('div');
+    s.className = 'spark' + (i % 3 === 1 ? ' silver' : (i % 4 === 0 ? ' big' : ''));
+    s.style.left = (x / 10) + '%';
+    s.style.top = (y / 7) + '%';
+    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * d - 14).toFixed(1) + 'px');
+    s.style.animationDelay = (i * 16) + 'ms';
+    fxl.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+function onFound() {
+  const now = performance.now();
+  combo = (now - lastFoundAt < 7000) ? combo + 1 : 1;
+  lastFoundAt = now;
+  maxCombo = Math.max(maxCombo, combo);
+  const gained = combo >= 2 ? (combo - 1) * 5 : 0;
+  bonus += gained;
+  const fresh = $$('.friend.found:not([data-fx])', layer);
+  const b = fresh[fresh.length - 1];
+  fresh.forEach(el => { el.dataset.fx = '1'; });
+  if (b) {
+    if (combo >= 2) extraSparkle(parseFloat(b.style.left) * 10, parseFloat(b.style.top) * 7, 6 + Math.min(combo, 5) * 2);
+    if (lastRipple) lastRipple.classList.add('hit');
+  }
+  if (combo >= 2) {
+    comboPill.textContent = '🔥 콤보 ×' + combo + (gained ? ' · 보너스 +' + gained : '');
+    comboPill.classList.add('show');
+    comboPill.classList.remove('pop'); void comboPill.offsetWidth; comboPill.classList.add('pop');
+    clearTimeout(comboPill._t);
+    comboPill._t = setTimeout(() => comboPill.classList.remove('show'), 2600);
+    const base = 1174 + Math.min(combo, 6) * 110;
+    tone(base, .09, 'triangle', .045, 0);
+    tone(base * 1.25, .11, 'triangle', .04, .075);
+  }
+  if (navigator.vibrate) { try { navigator.vibrate(combo >= 2 ? [10, 26, 12] : 16); } catch (e) {} }
+}
+
+const progressObs = new MutationObserver(() => {
+  const cur = parseInt(foundNum.textContent, 10) || 0;
+  const total = parseInt(totalNum.textContent, 10) || 0;
+  const stageName = stageNameEl.textContent;
+  if (stageName !== prevStage || total !== prevTotal) {
+    prevStage = stageName; prevTotal = total; prevFound = cur;
+    combo = 0; maxCombo = 0; bonus = 0; lastFoundAt = 0;
+    comboPill.classList.remove('show', 'pop'); comboPill.textContent = '';
+    updateRemain();
+    return;
+  }
+  if (cur > prevFound) {
+    for (let i = 0; i < cur - prevFound; i++) onFound();
+  } else if (cur < prevFound) {
+    combo = 0; maxCombo = 0; bonus = 0; lastFoundAt = 0;
+    comboPill.classList.remove('show', 'pop'); comboPill.textContent = '';
+  }
+  prevFound = cur;
+  updateRemain();
+});
+progressObs.observe(foundNum, { childList: true, characterData: true, subtree: true });
+progressObs.observe(totalNum, { childList: true, characterData: true, subtree: true });
+progressObs.observe(stageNameEl, { childList: true, characterData: true, subtree: true });
+
+function onWin() {
+  const comboLine = $('#mCombo');
+  if (comboLine) comboLine.textContent = bonus > 0 ? '🔥 콤보 보너스 +' + bonus + '점 · 최고 ' + maxCombo + '콤보' : (maxCombo >= 2 ? '최고 ' + maxCombo + '콤보' : '');
+  if (!reduceMotion.matches) {
+    const host = $('#winFx');
+    host.innerHTML = '';
+    const cols = ['#f4c98b', '#e5a95c', '#ffffff', '#c9d2e3', '#9fb6dc'];
+    for (let i = 0; i < 44; i++) {
+      const s = document.createElement('i');
+      const ang = Math.random() * Math.PI * 2, dist = 110 + Math.random() * 260;
+      s.style.setProperty('--x', (Math.cos(ang) * dist).toFixed(0) + 'px');
+      s.style.setProperty('--y', (Math.sin(ang) * dist + 90).toFixed(0) + 'px');
+      s.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      s.style.setProperty('--c', cols[i % cols.length]);
+      s.style.setProperty('--d', (Math.random() * 160).toFixed(0) + 'ms');
+      s.style.left = (50 + (Math.random() * 8 - 4)) + '%';
+      s.style.top = (38 + (Math.random() * 8 - 4)) + '%';
+      if (i % 3 === 0) { s.style.width = '6px'; s.style.height = '12px'; s.style.borderRadius = '1px'; }
+      host.appendChild(s);
+    }
+    setTimeout(() => { host.innerHTML = ''; }, 2300);
+  }
+  [1318, 1568, 1760, 2093, 2637].forEach((f, i) => tone(f, .16, 'triangle', .04, .35 + i * .09));
+}
+const winObs = new MutationObserver(() => { if (!modal.hidden) onWin(); });
+winObs.observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+
+/* ── 4) 탭 리플 · 관대한 히트 판정 · 오답 흔들림 피드백 ── */
+function svgPoint(ev) {
+  const r = scene.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * 1000, y: (ev.clientY - r.top) / r.height * 700, r };
+}
+scene.addEventListener('pointerdown', (ev) => {
+  if (!hub.classList.contains('is-hidden')) return;
+  const t = ev.target;
+  if (t instanceof Element && t.closest('.tod-switch,.clock')) return;
+  const p = svgPoint(ev);
+  if (!p.r.width) return;
+  const rip = document.createElement('div');
+  rip.className = 'tap-ripple';
+  rip.style.left = (p.x / 10) + '%';
+  rip.style.top = (p.y / 7) + '%';
+  fxl.appendChild(rip);
+  lastRipple = rip;
+  setTimeout(() => rip.remove(), 600);
+}, { passive: true });
+function nearestFriend(ev, pad) {
+  if (!ev || typeof ev.clientX !== 'number') return null;
+  const r = scene.getBoundingClientRect();
+  if (!r.width) return null;
+  let best = null, bestD = Infinity;
+  $$('.friend:not(.found):not([data-decoy])', layer).forEach(b => {
+    const cx = parseFloat(b.style.left) / 100 * r.width + r.left;
+    const cy = parseFloat(b.style.top) / 100 * r.height + r.top;
+    const wPx = parseFloat(b.style.width) / 100 * r.width;
+    const d = Math.hypot(ev.clientX - cx, ev.clientY - cy) - wPx * .45;
+    if (d < bestD) { bestD = d; best = b; }
+  });
+  return (best && bestD <= pad) ? { b: best, d: bestD } : null;
+}
+/* 친구 바로 옆을 눌러도 그 친구로 인정 (손가락 터치 관대 판정) */
+document.addEventListener('click', (ev) => {
+  if (!hub.classList.contains('is-hidden')) return;
+  if (!modal.hidden) return;
+  const t = ev.target;
+  if (!(t instanceof Element) || !scene.contains(t)) return;
+  if (t.closest('.friend, .tod-switch, .clock')) return;
+  const coarse = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
+  const near = nearestFriend(ev, coarse ? 24 : 14);
+  if (near) {
+    ev.preventDefault(); ev.stopPropagation();
+    near.b.click();
+  }
+}, true);
+function pokeNote(msg, ms = 1400) {
+  clearTimeout(noteBox._t);
+  noteBox.textContent = msg;
+  noteBox.classList.add('show');
+  noteBox._t = setTimeout(() => noteBox.classList.remove('show'), ms);
+}
+/* 빗나갔을 때: 붉은 리플 + 진동, 그리고 가까우면 "아까워요" 안내 */
+scene.addEventListener('click', (ev) => {
+  const t = ev.target;
+  if (!(t instanceof Element)) return;
+  if (t.closest('.friend, .tod-switch, .clock')) return;
+  if (lastRipple) lastRipple.classList.add('miss');
+  if (navigator.vibrate) { try { navigator.vibrate(28); } catch (e) {} }
+  const coarse = matchMedia('(pointer: coarse)').matches || innerWidth <= 900;
+  const near = nearestFriend(ev, coarse ? 52 : 38);
+  if (near) pokeNote('아까워요! 아주 가까워요 ✨', 1300);
+});
+
+/* ── 5) 힌트 반짝임 보강 ── */
+hintBtn.addEventListener('click', () => {
+  const b = layer.querySelector('.friend.hinted');
+  if (b) {
+    extraSparkle(parseFloat(b.style.left) * 10, parseFloat(b.style.top) * 7, 7);
+    tone(1568, .14, 'sine', .035, .05);
+  }
+});
+
+/* ── 6) 시작 상태 ── */
+soundBtn.setAttribute('aria-pressed', String(soundBtn.textContent.trim() === '🔊'));
+updateRemain();
+if (location.hash === '#hidden') showGame();
+</script>
 </body>
 </html>

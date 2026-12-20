@@ -27,6 +27,13 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 header a.back{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
 header h1{margin:0;font-size:19px;letter-spacing:-.02em;flex:1}
 header h1 small{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--muted);font-weight:400}
+header a.back{white-space:nowrap}
+@media (max-width:520px){
+  header{gap:6px}
+  header a.back{font-size:12.5px;padding:6px 8px}
+  header h1{font-size:17px;min-width:0}
+  header h1 small{font-size:9.5px;letter-spacing:.16em}
+}
 .panel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
 .btn{appearance:none;border:0;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;color:#1b1206;background:var(--amber)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
@@ -73,8 +80,9 @@ if (window.top !== window && /[?&]room=/.test(location.search)) document.documen
 <div class="sky" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <a class="back" href="../../island-rooms/">🏝️ 섬으로</a>
+    <a class="back" href="../">← 게임 목록</a>
     <h1>섬의 밤 <small>SILENT NOTES · BETA</small></h1>
+    <a class="back isle" href="../../island-rooms/">🏝️ 섬으로</a>
   </header>
 
   <!-- 1) 입장 -->
@@ -140,7 +148,81 @@ function readName() {
   try { localStorage.setItem('mlName', myName); } catch (e) {}
 }
 
-/* ── 전송 (Trystero P2P / 로컬 시험) ── */
+/* ── 전송 (무료 공개 MQTT over WSS · 여러 브로커 동시 연결 자동 폴백 / 로컬 시험) ──
+   서버 비용 0원: 계정·열쇠 없이 누구나 쓰는 무료 공개 MQTT 브로커에 브라우저 기본 WebSocket(wss)으로 붙는다.
+   P2P(WebRTC)처럼 NAT·방화벽에 막히지 않고, 아래 브로커들에 동시에 붙어 먼저 이어지는 곳에서 바로 시작하며
+   뒤의 브로커도 함께 이어 두어 한 곳이 막혀도 서로 공통으로 닿는 브로커로 만난다. (같은 메시지 ID는 한 번만 처리) */
+const BROKERS = [
+  { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+  { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
+  { name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt', timeout: 6000 },
+  { name: 'TBMQ', url: 'wss://demo.tbmq.io/mqtt', user: 'demo' },
+];
+const SITE = APP + '-mqtt-v2';
+const _enc = new TextEncoder(), _dec = new TextDecoder();
+const fnv8 = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
+const _ms = (s) => { const b = _enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+const _rem = (n) => { const o = []; do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; o.push(d); } while (n > 0); return o; };
+const _pkt = (head, body) => new Uint8Array([head, ..._rem(body.length), ...body]);
+
+/* 작은 MQTT 3.1.1 over WebSocket(QoS 0) 클라이언트 — 외부 라이브러리 없이 브라우저 WebSocket만 사용 */
+function mqttOpen(broker, topic, cb) {
+  let ws;
+  try { ws = new WebSocket(broker.url, 'mqtt'); } catch (e) { setTimeout(() => cb.onDead && cb.onDead('open'), 0); return { pub() {}, bye() {}, kill() {}, live: false }; }
+  ws.binaryType = 'arraybuffer';
+  let buf = new Uint8Array(0), ready = false, ended = false;
+  const cid = 'mlp-' + selfId + '-' + Math.random().toString(36).slice(2, 6);
+  const to = setTimeout(() => end('timeout'), broker.timeout || 5000);
+  const api = {
+    live: false,
+    pub: (raw) => { if (ready && !ended && ws.readyState === 1) { try { ws.send(_pkt(0x30, [..._ms(topic), ..._enc.encode(raw)])); } catch (e) {} } },
+    bye: (raw) => { try { if (ws.readyState === 1) { ws.send(_pkt(0x30, [..._ms(topic), ..._enc.encode(raw)])); ws.send(new Uint8Array([0xE0, 0])); } } catch (e) {} setTimeout(() => { try { ws.close(); } catch (e) {} }, 60); },
+    kill: () => { ended = true; clearTimeout(to); try { ws.close(); } catch (e) {} },
+  };
+  function end(why) {
+    if (ended) return; ended = true; clearTimeout(to);
+    try { ws.close(); } catch (e) {}
+    if (cb.onDead) cb.onDead(why);
+  }
+  ws.onopen = () => {
+    const flag = 0x02 | (broker.user ? 0x80 : 0);
+    const payload = [..._ms(cid), ...(broker.user ? _ms(broker.user) : [])];
+    ws.send(_pkt(0x10, [..._ms('MQTT'), 4, flag, 0, 30, ...payload]));
+  };
+  ws.onerror = () => end('error');
+  ws.onclose = () => end('close');
+  ws.onmessage = (ev) => {
+    if (ended) return;
+    const chunk = new Uint8Array(ev.data);
+    const next = new Uint8Array(buf.length + chunk.length); next.set(buf); next.set(chunk, buf.length); buf = next;
+    for (;;) {
+      if (buf.length < 2) break;
+      let mult = 1, len = 0, i = 1, complete = false;
+      while (i < buf.length) {
+        const b = buf[i++]; len += (b & 127) * mult; mult *= 128;
+        if (!(b & 128)) { complete = true; break; }
+        if (i > 4) break;
+      }
+      if (!complete || buf.length < i + len) break;
+      const head = buf[0], body = buf.subarray(i, i + len);
+      buf = buf.slice(i + len);
+      const type = head >> 4;
+      if (type === 2) {                                  // CONNACK
+        if (body[1] !== 0) { end('refused ' + body[1]); return; }
+        try { ws.send(_pkt(0x82, [0, 1, ..._ms(topic), 0])); } catch (e) { end('sub'); }
+      } else if (type === 9) {                           // SUBACK — 구독 완료
+        if (!ready) { ready = true; api.live = true; clearTimeout(to); if (cb.onReady) cb.onReady(); }
+      } else if (type === 3) {                           // PUBLISH
+        const tl = (body[0] << 8) | body[1];
+        let off = 2 + tl;
+        if (((head >> 1) & 3) > 0) off += 2;
+        if (cb.onPub) cb.onPub(_dec.decode(body.subarray(off)));
+      }
+    }
+  };
+  return api;
+}
+
 let selfId = Math.random().toString(36).slice(2, 10);
 let send = () => {}, onMsg = () => {}, peers = new Set(), leaveRoom = () => {};
 async function connect(code) {
@@ -156,18 +238,94 @@ async function connect(code) {
     $('#net').textContent = '시험 모드(같은 브라우저)';
     return;
   }
-  const mod = await import('https://esm.run/trystero@0.22.0');
-  selfId = mod.selfId;
-  const room = mod.joinRoom({ appId: APP, password: 'ml-' + code }, code);
-  const [sendAct, getAct] = room.makeAction('m');
-  send = (m) => sendAct(m);
-  getAct((m, from) => onMsg(m, from));
-  room.onPeerJoin((id) => { peers.add(id); onPeers(); if (isHost()) broadcast(); });
-  room.onPeerLeave((id) => { peers.delete(id); onPeers(); });
-  leaveRoom = () => room.leave();
+  const topic = 'miralush/party/v2/' + code + '/' + fnv8(SITE + '|' + code);
+  const conns = new Set(), seen = new Map(), lastSeen = new Map();
+  let outSeq = 0, stopped = false, firstReady = false;
+
+  function publishAll(m) {
+    if (!conns.size) return;
+    m.from = selfId; m.id = selfId + ':' + (++outSeq);
+    const raw = JSON.stringify(m);
+    for (const c of conns) c.pub(raw);
+  }
+  send = publishAll;
+
+  function incoming(raw) {
+    let m; try { m = JSON.parse(raw); } catch (e) { return; }
+    if (!m || !m.from || m.from === selfId) return;
+    if (m.id) {
+      if (seen.has(m.id)) return;
+      seen.set(m.id, Date.now());
+      if (seen.size > 800) { const cut = Date.now() - 20000; for (const [k, t] of seen) if (t < cut) seen.delete(k); }
+    }
+    const fresh = !peers.has(m.from);
+    lastSeen.set(m.from, Date.now());
+    if (fresh) {
+      peers.add(m.from);
+      if (m.t === 'hello') publishAll({ t: 'hello' });
+      onPeers();
+    }
+    if (m.t === 'hb' || m.t === 'hello') return;
+    if (m.t === 'bye') { peers.delete(m.from); lastSeen.delete(m.from); onPeers(); return; }
+    onMsg(m, m.from);
+  }
+
+  const slots = BROKERS.map((b) => ({ b, conn: null, fails: 0, timer: 0 }));
+  function dial(slot) {
+    if (stopped || slot.conn) return;
+    slot.timer = 0;
+    const h = mqttOpen(slot.b, topic, {
+      onPub: incoming,
+      onReady: () => {
+        if (stopped) { h.kill(); return; }
+        slot.fails = 0;
+        conns.add(h);
+        console.info('[party] 연결됨:', slot.b.name);
+        publishAll({ t: 'hello' });
+        if (!firstReady) { firstReady = true; resolveConnect(); }
+      },
+      onDead: (why) => {
+        conns.delete(h);
+        if (slot.conn === h) slot.conn = null;
+        if (stopped) return;
+        slot.fails++;
+        const wait = Math.min(30000, 1000 * Math.pow(1.8, slot.fails - 1));
+        slot.timer = setTimeout(() => dial(slot), wait);
+        if (!firstReady) console.info('[party] ' + slot.b.name + ' 연결 실패(' + why + ') → 다시 시도');
+      },
+    });
+    slot.conn = h;
+  }
+
+  let resolveConnect = () => {}, rejectConnect = () => {};
+  const connected = new Promise((res, rej) => {
+    let done = false;
+    resolveConnect = () => { if (!done) { done = true; clearTimeout(guard); res(); } };
+    rejectConnect = () => { if (!done) { done = true; clearTimeout(guard); rej(new Error('연결할 수 있는 무료 브로커가 없어요')); } };
+    const guard = setTimeout(() => rejectConnect(), 12000);
+  });
+  slots.forEach((s) => dial(s));
+  try { await connected; } catch (e) { stopped = true; slots.forEach((s) => { clearTimeout(s.timer); if (s.conn) s.conn.kill(); }); conns.clear(); throw e; }
+
+  const hbTimer = setInterval(() => { if (!stopped && conns.size) publishAll({ t: 'hb' }); }, 1800);
+  const expTimer = setInterval(() => {
+    if (stopped) return;
+    const now = Date.now(); let changed = false;
+    for (const [id, t] of lastSeen) if (now - t > 8000) { lastSeen.delete(id); peers.delete(id); changed = true; }
+    if (changed) onPeers();
+  }, 1000);
+  leaveRoom = () => {
+    if (stopped) return; stopped = true;
+    clearInterval(hbTimer); clearInterval(expTimer);
+    slots.forEach((s) => clearTimeout(s.timer));
+    const raw = JSON.stringify({ t: 'bye', from: selfId, id: selfId + ':' + (++outSeq) });
+    for (const c of conns) c.bye(raw);
+    conns.clear();
+  };
   $('#net').textContent = '친구를 기다리는 중… (같은 링크로 들어오면 자동으로 이어져요)';
 }
 window.addEventListener('beforeunload', () => { try { leaveRoom(); } catch (e) {} });
+window.addEventListener('pagehide', () => { try { leaveRoom(); } catch (e) {} });
 
 /* ── 상태: 방장(아이디가 가장 작은 사람)이 들고 있고 모두에게 나눠 줌 ── */
 const allIds = () => [selfId, ...peers].sort();
@@ -227,7 +385,7 @@ function hostAction(a, from) {
 }
 
 onMsg = (m, from) => {
-  if (m.t === 'state') { if (!isHost() && m.S && m.S.seq >= (S.seq || 0) - 1000) { S = m.S; render(); } return; }
+  if (m.t === 'state') { if (!isHost() && m.S && m.S.seq > (S.seq || 0)) { S = m.S; render(); } return; }
   if (m.t === 'ping') { pings[from] = m.e; render(); setTimeout(() => { if (pings[from] === m.e) { delete pings[from]; render(); } }, 2200); return; }
   if (isHost()) hostAction(m, from);
 };

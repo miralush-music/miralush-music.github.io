@@ -23,7 +23,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234cb4df'/%3E%3Cellipse cx='32' cy='47' rx='21' ry='8' fill='%23f7e6b8'/%3E%3Cellipse cx='32' cy='42' rx='15' ry='8' fill='%238fd07a'/%3E%3Cpath d='M40 16v16a6 6 0 1 1-4-5.7V19l-9 2v14a6 6 0 1 1-4-5.7V17z' fill='%23fff6d8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<!-- 글꼴 교체(swap) 때마다 글자가 밀려 레이아웃이 출렁이지 않도록 optional 로 받는다 -->
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
   /* 게임 모드 전환 띠 — 이 페이지(음표 정원)는 둘째 모드입니다 */
@@ -42,13 +43,178 @@
     .modestrip a{padding:4px 7px}
   }
 </style>
+<style id="note-upgrade-css">
+  /* ════════════════════════════════════════════════════════════════
+     음표 정원 업그레이드 (1220)
+       1) 화면 출렁임 제거 — 끝없이 흔들리던 장식 애니메이션 정지,
+          레이아웃 시프트(CLS) 원인 제거, 모바일 주소창 높이 변화 고정
+       2) 클릭 이동 · 소품 자유 배치 · 정원 꾸미기
+       3) PC/모바일 터치 조작감 (44px 터치 영역 · touch-action)
+     ════════════════════════════════════════════════════════════════ */
+
+  /* ── 1) 출렁임 제거 ─────────────────────────────────────────── */
+  /* 끝없이 돌던 장식 애니메이션: 별 반짝임 · 구름 · 파도 · 음표 흔들림 ·
+     캐릭터 걷기 상하 흔들림 · 불꽃/후광/전구 · 턴테이블 회전 · 팝 */
+  .stars, .cloud, .sea-art i,
+  .note-item, .note-item::before, .note-item svg,
+  .hero.walking .hero-svg, .hero.walking .leg, .hero.walking .arm,
+  .hero.hop .hero-svg, .slot.pop,
+  .flames .flame, .halo, .bulbs circle, .windmill .spin,
+  .mini.spin::after, .mini.spin span { animation: none !important; }
+
+  /* 하늘/해/섬 필터가 0.8초씩 미끄러지며 바뀌던 전환은 즉시 반영 */
+  .stage, .sun, .island-svg { transition: none; }
+  .stars { animation: none; }
+
+  /* 나타났다 사라지는 음표·반짝임·이동 표시는 짧은 페이드만 (바운스·팽창 없음) */
+  .note-item { opacity: 1; }
+  .note-item::before { opacity: .7; }
+  .note-item.taken { opacity: 0; transition: opacity .18s ease; }
+  .note-item.fade  { opacity: 0; transition: opacity .18s ease; }
+  .tapring {
+    width: 22px; height: 22px; animation: none !important; opacity: 1;
+    transition: opacity .35s ease .45s;
+  }
+  .tapring.out { opacity: 0; }
+  .spark {
+    animation: none !important; opacity: 1;
+    transition: opacity .4s ease .25s, translate .4s ease .25s;
+  }
+  .spark.out { opacity: 0; translate: 0 -24px; }
+
+  /* 호버할 때 위로 튀거나 커지는 움직임 제거 */
+  .shop li, .shop li:hover { transform: none; }
+  .play:hover { transform: none; box-shadow: 0 8px 20px rgba(11,84,120,.28); }
+  .joy-knob { transition: none; }   /* 손가락을 정확히 따라오게 */
+
+  /* 스크롤바가 생기고 질 때 패널 폭이 흔들리지 않게 자리를 늘 비워 둔다 */
+  .pane { scrollbar-gutter: stable; }
+
+  /* HUD 숫자/버튼 폭이 바뀌어도 옆 요소가 밀리지 않도록 폭을 미리 잡아 둔다 */
+  #noteCount { display: inline-block; min-width: 3.3em; text-align: right; font-variant-numeric: tabular-nums; }
+  #rateLine  { display: inline-block; min-width: 92px; text-align: right; white-space: nowrap; }
+  .act { min-width: 72px; text-align: center; }
+
+  /* 패널 안쪽 내용을 다시 그려도 스크롤 위치가 튀지 않게 */
+  .shop { min-height: 60px; }
+
+  /* ── 2) 자유 배치 · 정원 꾸미기 ─────────────────────────────── */
+  /* 놓아 둔 소품: 자유 좌표(left/top %)에 서고, 끌어서 옮긴다 */
+  .slot {
+    touch-action: none; cursor: grab; transition: none;
+    -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+  }
+  .slot .art { pointer-events: auto; }
+  .slot:hover .art { filter: brightness(1.04); }
+  .slot:active { cursor: grabbing; }
+  .slot.dragging {
+    cursor: grabbing; z-index: 1800 !important;
+    filter: drop-shadow(0 12px 16px rgba(6,45,70,.35));
+  }
+  .slot.dragging .art { filter: none; }
+  .slot.selected::after {
+    content: ""; position: absolute; inset: 6%; border-radius: 18px; pointer-events: none;
+    border: 2px dashed rgba(255,255,255,.95); box-shadow: 0 0 0 3px rgba(30,141,196,.35);
+  }
+  .slot.ghost {
+    opacity: .62; pointer-events: none !important; z-index: 1700 !important;
+    filter: drop-shadow(0 8px 12px rgba(6,45,70,.25));
+  }
+  .slot.ghost .art { pointer-events: none !important; }
+  .slot.ghost[hidden] { display: none; }
+
+  /* 놓을 수 있는 풀밭 범위 안내 (배치/이동/끌기 중에만 보임) */
+  .decor-guide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: 0; transition: opacity .15s linear;
+  }
+  .decor-guide ellipse {
+    fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.9); stroke-width: 4;
+    stroke-dasharray: 14 12; vector-effect: non-scaling-stroke;
+  }
+  .island.placing .decor-guide, .island.moving .decor-guide, .island.dragging .decor-guide { opacity: 1; }
+  .island.placing, .island.moving { cursor: crosshair; }
+  .island.dragging { cursor: grabbing; }
+
+  /* 캐릭터는 left/top(매 프레임 레이아웃) 대신 transform 합성으로 움직인다 */
+  .hero { left: 0; top: 0; will-change: transform; }
+
+  /* 정원 소품 관리 바 · 배치 바 */
+  .gardenbar, .placebar {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    z-index: 970; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+    padding: 6px; border-radius: 18px; max-width: calc(100% - 24px);
+    background: rgba(255,255,255,.94); border: 1px solid rgba(30,141,196,.22);
+    box-shadow: 0 10px 26px rgba(6,36,58,.22); color: #08405f;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .gardenbar[hidden], .placebar[hidden] { display: none; }
+  .gardenbar-name { display: flex; flex-direction: column; line-height: 1.25; padding: 0 8px; min-width: 84px; }
+  .gardenbar-name b { font-size: 12.5px; white-space: nowrap; }
+  .gardenbar-name small { font-size: 10.5px; color: #2c5a78; white-space: nowrap; }
+  .gbtn {
+    min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid rgba(30,141,196,.32); background: #fff; color: #0e6f9f;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .gbtn:hover { background: #e9f7fd; border-color: rgba(30,141,196,.6); }
+  .gbtn:active { background: #d9f0fb; }
+  .gbtn.danger { color: #b0472f; border-color: rgba(200,96,72,.35); }
+  .gbtn.danger:hover { background: #fff0eb; }
+  .gbtn[hidden] { display: none; }
+  .gbtn.icon { padding: 0; font-size: 14px; }
+  .placebar-text { font-size: 12px; font-weight: 700; padding: 0 10px; white-space: nowrap; }
+  /* 소품 관리 바가 떠 있을 때는 알림이 그 위를 가리지 않게 조금 더 위에 띄운다 */
+  @media (min-width: 941px) {
+    .app:has(.gardenbar:not([hidden])) .toast,
+    .app:has(.placebar:not([hidden])) .toast { bottom: calc(var(--player-h) + 98px); }
+  }
+
+  /* ── 3) 터치 조작감 ─────────────────────────────────────────── */
+  .stage { touch-action: manipulation; }
+  .slot   { -webkit-tap-highlight-color: transparent; }
+  .gbtn, .pill, .tab, .act, .play, .track, .modestrip a { -webkit-tap-highlight-color: transparent; }
+  body.dragging-art, body.dragging-art * { cursor: grabbing !important; user-select: none; }
+
+  @media (max-width: 940px) {
+    /* 주소창이 접히고 펴질 때(dvh) 섬 높이가 출렁이던 문제 → 가장 작은 뷰포트(svh)로 고정 */
+    .app { min-height: 100vh; min-height: 100svh; }
+    .stage { height: min(58vh, 470px); height: min(58svh, 470px); }
+    /* 좁은 화면에서는 요금 문구를 숨긴다(원판과 같음) — ID 선택자의 표시 규칙이 숨김을 덮지 않게 */
+    #rateLine { display: none; }
+    #noteCount { min-width: 1.6em; }
+    .brand b { white-space: nowrap; }
+    .gardenbar { left: 10px; right: 10px; top: 48px; bottom: auto; transform: none; max-width: none; flex-wrap: nowrap; justify-content: flex-start; }
+    .gardenbar-name { flex: 1 1 auto; min-width: 0; max-width: none; padding: 0 4px 0 6px; }
+    .gardenbar-name b { overflow: hidden; text-overflow: ellipsis; }
+    .gardenbar .gbtn { flex: 0 0 auto; padding: 0 9px; }
+    .placebar { left: 10px; right: 10px; transform: none; max-width: calc(100% - 20px); flex-wrap: nowrap; justify-content: space-between; }
+    .placebar-text { white-space: normal; font-size: 11.5px; line-height: 1.3; }
+  }
+
+  /* 손가락으로 쓰는 화면: 누를 수 있는 것은 모두 44×44px 이상 */
+  @media (max-width: 940px), (pointer: coarse) {
+    .modestrip { height: 44px; }
+    .modestrip a { min-height: 44px; min-width: 44px; padding: 0 10px; box-sizing: border-box; }
+    .pill { min-height: 44px; min-width: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+    .tab { min-height: 44px; }
+    .act { min-height: 44px; padding: 0 12px; }
+    .play { width: 44px; height: 44px; }
+    .track { min-height: 56px; }
+    .yt { min-height: 44px; display: inline-flex; align-items: center; margin: -12px 0; }
+    .vol { min-height: 44px; margin: -12px 0; }
+    .vol input { height: 44px; margin: 0; }
+  }
+</style>
 </head>
 <body>
 
 <div class="app">
   <nav class="modestrip" aria-label="게임 모드">
     <span class="lbl">게임 모드</span>
-    <a href="./">🔍 친구 찾기</a>
+    <a href="./">← 게임 목록</a>
+    <a href="./#hidden">🔍 친구 찾기</a>
     <a class="on" href="note.html" aria-current="page">🎵 음표 정원</a>
     <a class="isl" href="../island-rooms/">🏝️ 섬으로</a>
   </nav>
@@ -116,7 +282,14 @@
             <circle cx="330" cy="452" r="3"/><circle cx="520" cy="486" r="3.2"/>
           </g>
         </svg>
+
+        <!-- 소품을 놓을 수 있는 풀밭 범위 (자유 배치 안내) -->
+        <svg class="decor-guide" id="decorGuide" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="427" rx="290" ry="119"/>
+        </svg>
+
         <div class="slots" id="slots"></div>
+        <div class="slot ghost" id="placeGhost" hidden aria-hidden="true"></div>
         <div class="notes" id="notes"></div>
 
         <div class="hero" id="hero" role="img" aria-label="헤드폰을 쓴 섬 캐릭터">
@@ -165,6 +338,21 @@
         <div class="joy-knob" id="joyKnob" aria-hidden="true"></div>
         <span class="joy-label" aria-hidden="true">이동</span>
       </div>
+
+      <!-- 고른 소품 관리 바 (끌기·옮기기·불 켜기·치우기) -->
+      <div class="gardenbar" id="gardenBar" role="toolbar" aria-label="놓은 소품 관리" hidden>
+        <span class="gardenbar-name"><b id="gardenBarName">소품</b><small id="gardenBarMeta"></small></span>
+        <button class="gbtn" id="barMoveBtn" type="button">옮기기</button>
+        <button class="gbtn" id="barLightBtn" type="button">끄기</button>
+        <button class="gbtn danger" id="barRemoveBtn" type="button">치우기</button>
+        <button class="gbtn icon" id="barCloseBtn" type="button" aria-label="선택 닫기">✕</button>
+      </div>
+
+      <!-- 배치/이동 중 안내 바 -->
+      <div class="placebar" id="placeBar" role="toolbar" aria-label="소품 놓기" hidden>
+        <span class="placebar-text" id="placeBarText">놓을 곳을 눌러 주세요</span>
+        <button class="gbtn" id="placeCancelBtn" type="button">취소</button>
+      </div>
     </section>
 
     <aside class="panel" id="panel">
@@ -174,7 +362,7 @@
       </nav>
 
       <div class="pane on" id="paneShop" role="tabpanel" aria-labelledby="tabShop">
-        <p class="pane-lead">음표로 소품을 사서 섬에 놓아 보세요.<br>놓아 둔 소품은 음표를 저절로 모아 주고, 섬에 음표가 더 자주 내려오게 해요.</p>
+        <p class="pane-lead">음표로 소품을 사서 섬에 놓아 보세요.<br>소품은 섬의 원하는 자리에 자유롭게 놓고, 끌어서 옮기고, 눌러서 치울 수 있어요.</p>
         <ul class="shop" id="shop"></ul>
       </div>
 
@@ -203,6 +391,1558 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script type="module" src="js/game.js"></script>
+<script type="module">
+/* note.html 업그레이드 (1220) — 게임 흐름 전체를 이 파일 안에 담았다.
+   기존 js/game.js 와 같은 저장 키(miralush.island.garden.v1)를 쓰고,
+   예전 고정 12자리(slots) 저장은 자유 배치(placements)로 옮겨 온다.
+   곡 목록·소품·오디오는 라이브의 ./js/*.js 모듈을 그대로 가져다 쓴다. */
+
+import { TRACKS, trackById } from './js/tracks.js';
+import { ITEMS, itemById, TIERS } from './js/items.js';
+import { createAudioAdapter } from './js/audio-adapter.js';
+
+const SAVE_KEY = 'miralush.island.garden.v1';
+const BASE_RATE = 30;         // 음악을 틀어 두면 1분에 30개 (저절로 모이는 몫)
+const NIGHT_BONUS = 1.5;      // 밤에는 불 켜 둔 소품이 1.5배
+const TICK_MS = 250;
+const NOTE_LIFETIME = 42000;  // 섬에 내려온 음표가 사라지기까지
+const NOTES_MAX = 9;          // 섬에 동시에 머무는 음표 수
+const NOTE_PICK_R = 30;       // 이 거리(px) 안으로 걸어가면 자동으로 담긴다
+const SPEED_PX = 150;         // 걷는 속도 하한 (px/초) — 섬이 넓으면 조금 더 빠르게
+const MOVE_TOLERANCE = 8;     // 이보다 적게 움직인 누름은 '누르기', 넘으면 '끌기'
+
+/* 예전 판(고정 12자리) 저장을 옮겨 올 때만 쓰는 자리표 */
+const SLOTS = [
+  { x: 33, y: 48, s: 0.84 }, { x: 43, y: 46, s: 0.84 }, { x: 53, y: 46, s: 0.84 }, { x: 63, y: 48, s: 0.84 },
+  { x: 25, y: 60, s: 0.96 }, { x: 37, y: 59, s: 0.96 }, { x: 49, y: 58, s: 0.96 }, { x: 61, y: 59, s: 0.96 }, { x: 73, y: 60, s: 0.96 },
+  { x: 32, y: 71, s: 1.1 }, { x: 45, y: 70, s: 1.1 }, { x: 58, y: 71, s: 1.1 }
+];
+
+/* 캐릭터가 걸을 수 있는 풀밭 — 섬 그림 기준 타원 */
+const WALK = { cx: 50, cy: 64.5, rx: 31, ry: 21.5 };
+/* 소품을 자유롭게 놓을 수 있는 풀밭 — 섬 그림 기준 타원 (섬 밖으로 나가지 않게) */
+const DECOR = { cx: 50, cy: 61, rx: 29, ry: 17 };
+const HERO_START = { x: 50, y: 73 };
+
+const PHASES = [
+  { id: 'day', label: '☀ 낮', cls: 'is-day' },
+  { id: 'sunset', label: '🌇 노을', cls: 'is-sunset' },
+  { id: 'night', label: '🌙 밤', cls: 'is-night' }
+];
+
+/* ── 저장 ── */
+const freshState = () => ({
+  notes: 0,
+  total: 0,
+  placements: [],                               // 자유 배치 [{ id, item, x, y, on }]
+  slots: new Array(SLOTS.length).fill(null),   // 예전 판 호환용 거울(길이 12)
+  owned: {},                                    // 구매한 소품
+  tracks: ['t01', 't02'],
+  current: 't01',
+  volume: 70,
+  phase: 'day',
+  nightSeen: false,
+  clicks: 0,
+  hero: { x: HERO_START.x, y: HERO_START.y }
+});
+
+function clampToWalk(p) {
+  const nx = (p.x - WALK.cx) / WALK.rx;
+  const ny = (p.y - WALK.cy) / WALK.ry;
+  const d = Math.hypot(nx, ny);
+  if (d > 1) {
+    p.x = WALK.cx + (nx / d) * WALK.rx;
+    p.y = WALK.cy + (ny / d) * WALK.ry;
+  }
+  return p;
+}
+
+function clampToDecor(p) {
+  const nx = (p.x - DECOR.cx) / DECOR.rx;
+  const ny = (p.y - DECOR.cy) / DECOR.ry;
+  const d = Math.hypot(nx, ny);
+  if (d > 1) {
+    p.x = DECOR.cx + (nx / d) * DECOR.rx;
+    p.y = DECOR.cy + (ny / d) * DECOR.ry;
+  }
+  return p;
+}
+
+/* 저장본의 소품 자리를 검사한다 — 아는 소품만, 한 소품에 하나만, 섬 안으로 */
+function sanitizePlacements(list) {
+  const out = [];
+  const seenItem = new Set();
+  const seenPid = new Set();
+  if (!Array.isArray(list)) return out;
+  list.forEach((raw, i) => {
+    if (!raw || typeof raw !== 'object') return;
+    const item = itemById(raw.item);
+    if (!item || seenItem.has(raw.item)) return;
+    const x = Number(raw.x);
+    const y = Number(raw.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const p = clampToDecor({ x, y });
+    let pid = (typeof raw.id === 'string' && raw.id) ? raw.id.slice(0, 24) : ('p' + (i + 1));
+    while (seenPid.has(pid)) pid += '_';
+    seenPid.add(pid);
+    seenItem.add(raw.item);
+    out.push({
+      id: pid,
+      item: raw.item,
+      x: Math.round(p.x * 100) / 100,
+      y: Math.round(p.y * 100) / 100,
+      on: raw.on !== false
+    });
+  });
+  return out;
+}
+
+function legacySlotsFrom(placements) {
+  const legacy = new Array(SLOTS.length).fill(null);
+  placements.forEach((p, i) => {
+    if (i < legacy.length) legacy[i] = { item: p.item, on: p.on !== false };
+  });
+  return legacy;
+}
+
+function loadState() {
+  const fresh = freshState();
+  let raw = null;
+  try { raw = localStorage.getItem(SAVE_KEY); } catch (_) { return fresh; }
+  if (!raw) return fresh;
+  try {
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object') return fresh;
+    const merged = Object.assign({}, fresh, saved);
+
+    // 소품 자리 — 새 자유 배치(placements)를 먼저 읽고,
+    // 예전 판의 고정 12자리(slots) 저장은 그 자리 그대로 자유 배치로 옮겨 온다.
+    let placements;
+    if (Array.isArray(saved.placements)) {
+      placements = sanitizePlacements(saved.placements);
+    } else if (Array.isArray(saved.slots) && saved.slots.length === SLOTS.length) {
+      const migrated = [];
+      saved.slots.forEach((s, i) => {
+        if (s && typeof s === 'object' && itemById(s.item)) {
+          migrated.push({ id: 'm' + i, item: s.item, x: SLOTS[i].x, y: SLOTS[i].y, on: s.on !== false });
+        }
+      });
+      placements = sanitizePlacements(migrated);
+    } else {
+      placements = [];
+    }
+    merged.placements = placements;
+    merged.owned = (merged.owned && typeof merged.owned === 'object') ? merged.owned : {};
+    placements.forEach((p) => { merged.owned[p.item] = true; });
+    merged.slots = legacySlotsFrom(placements);
+
+    merged.notes = Math.max(0, Number(merged.notes) || 0);
+    merged.total = Math.max(0, Number(merged.total) || 0);
+    merged.clicks = Math.max(0, Number(merged.clicks) || 0);
+    const vol = Number(merged.volume);
+    merged.volume = Number.isFinite(vol) ? Math.max(0, Math.min(100, Math.round(vol))) : fresh.volume;
+    if (!PHASES.some((p) => p.id === merged.phase)) merged.phase = 'day';
+
+    const known = Array.isArray(merged.tracks) ? merged.tracks.filter((id) => trackById(id)) : [];
+    merged.tracks = known.length ? Array.from(new Set(known)) : fresh.tracks.slice();
+    if (!trackById(merged.current) || !merged.tracks.includes(merged.current)) merged.current = 't01';
+
+    const h = merged.hero;
+    if (h && Number.isFinite(Number(h.x)) && Number.isFinite(Number(h.y))) {
+      merged.hero = clampToWalk({ x: Number(h.x), y: Number(h.y) });
+    } else {
+      merged.hero = { x: HERO_START.x, y: HERO_START.y };
+    }
+    return merged;
+  } catch (_) {
+    return fresh;
+  }
+}
+
+const state = loadState();
+let saveTimer = null;
+function save(now) {
+  const write = () => {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
+  };
+  if (now) { clearTimeout(saveTimer); saveTimer = null; write(); return; }
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => { saveTimer = null; write(); }, 600);
+}
+function syncLegacySlots() { state.slots = legacySlotsFrom(state.placements); }
+
+/* ── 화면 요소 ── */
+const $ = (id) => document.getElementById(id);
+const el = {
+  stage: $('stage'), island: $('island'), slots: $('slots'), notes: $('notes'), hero: $('hero'),
+  placeGhost: $('placeGhost'), decorGuide: $('decorGuide'),
+  gardenBar: $('gardenBar'), gardenBarName: $('gardenBarName'), gardenBarMeta: $('gardenBarMeta'),
+  barMoveBtn: $('barMoveBtn'), barLightBtn: $('barLightBtn'), barRemoveBtn: $('barRemoveBtn'), barCloseBtn: $('barCloseBtn'),
+  placeBar: $('placeBar'), placeBarText: $('placeBarText'), placeCancelBtn: $('placeCancelBtn'),
+  joy: $('joy'), joyKnob: $('joyKnob'), moveHint: $('moveHint'), tip: $('stageTip'),
+  noteCount: $('noteCount'), rateLine: $('rateLine'), phaseBtn: $('phaseBtn'), resetBtn: $('resetBtn'),
+  tabShop: $('tabShop'), tabTracks: $('tabTracks'), paneShop: $('paneShop'), paneTracks: $('paneTracks'),
+  trackBadge: $('trackBadge'), shop: $('shop'), tracks: $('tracks'),
+  miniCover: $('miniCover'), nowTitle: $('nowTitle'), nowSub: $('nowSub'), playBtn: $('playBtn'),
+  vol: $('vol'), ytLink: $('ytLink'), ytHost: $('ytHost'), toast: $('toast')
+};
+
+/* ── 음악 어댑터 ── */
+const audio = createAudioAdapter({
+  mode: 'youtube',
+  host: el.ytHost,
+  volume: state.volume
+});
+
+/* ── 계산 ── */
+const phaseBonus = () => (state.phase === 'night' ? NIGHT_BONUS : 1);
+const fmt = (n) => Math.floor(n).toLocaleString('ko-KR');
+
+function placementRate(p) {
+  if (!p || !p.item) return 0;
+  const item = itemById(p.item);
+  if (!item) return 0;
+  if (item.light && p.on === false) return 0;
+  const mul = item.light ? phaseBonus() : 1;
+  return item.rate * mul;
+}
+function ratePerMin() {
+  return state.placements.reduce((sum, p) => sum + placementRate(p), 0) + BASE_RATE;
+}
+const placementById = (pid) => state.placements.find((p) => p.id === pid) || null;
+const nextPid = () => 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+
+/* ── 섬 좌표 ↔ 화면 좌표 ── */
+let islandBox = null;
+function islandRect() {
+  if (!islandBox || !islandBox.width) islandBox = el.island.getBoundingClientRect();
+  return islandBox;
+}
+function invalidateBox() { islandBox = null; }
+window.addEventListener('resize', invalidateBox);
+window.addEventListener('orientationchange', invalidateBox);
+document.addEventListener('scroll', invalidateBox, { passive: true });
+window.addEventListener('scroll', invalidateBox, { passive: true });
+if (window.ResizeObserver) new ResizeObserver(invalidateBox).observe(el.island);
+
+/* ── 소품 그리기 (자유 배치) ── */
+let placingItem = null;   // 상점에서 '놓기'를 눌러 배치 중인 소품 id
+let movingPid = null;     // '옮기기'를 눌러 새 자리를 기다리는 소품 자리 id
+let selectedPid = null;   // 지금 고른 소품 자리 id
+let dragState = null;     // 놓아 둔 소품을 끌고 있는 상태
+
+function renderSlots() {
+  if (selectedPid && !placementById(selectedPid)) selectedPid = null;
+  const frag = document.createDocumentFragment();
+  state.placements.forEach((p) => {
+    const item = itemById(p.item);
+    if (!item) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot filled'
+      + (p.on === false ? ' off' : '')
+      + (item.light ? ' light' : '')
+      + (selectedPid === p.id ? ' selected' : '')
+      + (dragState && dragState.moved && dragState.pid === p.id ? ' dragging' : '');
+    btn.style.left = p.x.toFixed(2) + '%';
+    btn.style.top = p.y.toFixed(2) + '%';
+    btn.style.zIndex = String(Math.round(p.y * 10));
+    btn.dataset.pid = p.id;
+    btn.dataset.item = p.item;
+    btn.innerHTML = item.art;
+    btn.setAttribute('aria-label', item.name + (p.on === false ? ' (꺼짐)' : '') + ' — 끌어서 옮기기, 눌러서 관리');
+    btn.setAttribute('aria-pressed', String(selectedPid === p.id));
+    frag.appendChild(btn);
+  });
+  el.slots.replaceChildren(frag);
+  updateGardenBar();
+}
+
+function updateGardenBar() {
+  const p = selectedPid ? placementById(selectedPid) : null;
+  const item = p ? itemById(p.item) : null;
+  if (!p || !item || placingItem || movingPid) {
+    el.gardenBar.hidden = true;
+    return;
+  }
+  el.gardenBar.hidden = false;
+  el.gardenBarName.textContent = item.name;
+  el.gardenBarMeta.textContent = `+${Math.round(placementRate(p))}/분` + (item.light ? (p.on === false ? ' · 꺼짐' : ' · 켜짐') : '');
+  el.barLightBtn.hidden = !item.light;
+  el.barLightBtn.textContent = p.on === false ? '켜기' : '끄기';
+}
+
+/* ── 미리보기(고스트) ── */
+function pointerPct(clientX, clientY) {
+  const rect = islandRect();
+  if (!rect.width || !rect.height) return null;
+  return {
+    x: ((clientX - rect.left) / rect.width) * 100,
+    y: ((clientY - rect.top) / rect.height) * 100,
+    rect
+  };
+}
+function showGhost(itemId, clientX, clientY) {
+  const item = itemById(itemId);
+  if (!item) { hideGhost(); return; }
+  const pt = pointerPct(clientX, clientY);
+  if (!pt) return;
+  const p = clampToDecor({ x: pt.x, y: pt.y });
+  if (el.placeGhost.dataset.item !== itemId) {
+    el.placeGhost.dataset.item = itemId;
+    el.placeGhost.innerHTML = item.art;
+  }
+  el.placeGhost.hidden = false;
+  el.placeGhost.style.left = p.x.toFixed(2) + '%';
+  el.placeGhost.style.top = p.y.toFixed(2) + '%';
+  el.placeGhost.style.zIndex = String(Math.round(p.y * 10) + 2);
+}
+function hideGhost() {
+  el.placeGhost.hidden = true;
+  el.placeGhost.dataset.item = '';
+}
+
+/* ── 지갑 · 속도 ── */
+function renderWallet() {
+  const n = fmt(state.notes);
+  if (el.noteCount.textContent !== n) el.noteCount.textContent = n;
+  const playing = audio.getState().playing;
+  const rate = Math.round(ratePerMin());
+  const line = playing ? `+${rate}/분` : `정지 중 · +${rate}/분`;
+  if (el.rateLine.textContent !== line) el.rateLine.textContent = line;
+}
+
+/* ── 소품 단계 — 한 번 열린 단계는 소품을 치워도 닫히지 않는다 ── */
+const placedCount = () => state.placements.length;
+function tierOpen(t) {
+  if (!t || t <= 1) return true;
+  if (!state.tierOpen || typeof state.tierOpen !== 'object') state.tierOpen = {};
+  if (state.tierOpen[t]) return true;
+  const c = TIERS[t];
+  return !!c && placedCount() >= c.placed && state.tracks.length >= c.tracks;
+}
+function checkTiers(quiet) {
+  if (!state.tierOpen || typeof state.tierOpen !== 'object') state.tierOpen = {};
+  let opened = null;
+  Object.keys(TIERS).map(Number).filter((t) => t > 1).forEach((t) => {
+    if (!state.tierOpen[t] && tierOpen(t)) { state.tierOpen[t] = true; opened = t; }
+  });
+  if (opened) {
+    renderShop();
+    if (!quiet) { toast(`🎉 ${TIERS[opened].label} 소품이 열렸어요! 섬 꾸미기에서 확인해 보세요`); try { chime(783.99); } catch (_) {} }
+    save();
+  }
+}
+function tierHint(t) {
+  const c = TIERS[t];
+  return `🔒 소품 ${c.placed}개를 섬에 놓고, 곡 ${c.tracks}개를 모으면 열려요 (지금 소품 ${placedCount()} · 곡 ${state.tracks.length})`;
+}
+
+/* ── 소품 목록 ── */
+function renderShop() {
+  const scrollTop = el.paneShop.scrollTop;
+  const frag = document.createDocumentFragment();
+  let lastTier = 0;
+  ITEMS.forEach((item) => {
+    const tier = item.tier || 1;
+    const open = tierOpen(tier);
+    if (tier !== lastTier) {
+      lastTier = tier;
+      const h = document.createElement('li');
+      h.className = 'tierhead' + (open ? '' : ' locked');
+      h.innerHTML = `<b>${TIERS[tier] ? TIERS[tier].label : ''}</b>` + (open ? '' : `<small>${tierHint(tier)}</small>`);
+      frag.appendChild(h);
+    }
+    const owned = !!state.owned[item.id];
+    const placed = state.placements.some((p) => p.item === item.id);
+    const affordable = state.notes >= item.cost;
+
+    const li = document.createElement('li');
+    li.dataset.item = item.id;
+    if (placingItem === item.id) li.classList.add('placing');
+
+    const thumb = document.createElement('span');
+    thumb.className = 'thumb';
+    thumb.innerHTML = item.art;
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const name = document.createElement('b');
+    name.textContent = item.name;
+    const small = document.createElement('small');
+    small.innerHTML = `+${item.rate}/분` + (item.light ? ' · 밤 1.5배' : '') + (owned ? '' : ` · ♪ ${item.cost}`);
+    meta.append(name, small);
+
+    const act = document.createElement('button');
+    act.type = 'button';
+    act.className = 'act';
+    if (placed) {
+      act.textContent = '치우기';
+      act.classList.add('on');
+      act.dataset.action = 'remove';
+      act.setAttribute('aria-label', item.name + ' 치우기');
+    } else if (owned) {
+      act.textContent = placingItem === item.id ? '취소' : '놓기';
+      act.dataset.action = 'place';
+      act.setAttribute('aria-label', item.name + (placingItem === item.id ? ' 놓기 취소' : ' 놓기'));
+    } else if (!open) {
+      li.classList.add('locked');
+      act.textContent = '🔒';
+      act.disabled = true;
+      act.title = tierHint(tier);
+    } else {
+      act.textContent = affordable ? '사기' : `♪ ${item.cost}`;
+      act.dataset.action = 'buy';
+      act.disabled = !affordable;
+      if (!affordable) act.title = '음표가 조금 더 모이면 살 수 있어요';
+    }
+
+    li.append(thumb, meta, act);
+    frag.appendChild(li);
+  });
+  el.shop.replaceChildren(frag);
+  el.paneShop.scrollTop = scrollTop;
+}
+
+/* ── 곡 도감 ── */
+function unlockHint(track) {
+  const u = track.unlock;
+  if (u.type === 'notes') return `누적 음표 ${u.value.toLocaleString('ko-KR')}개를 모으면 열려요 (지금 ${fmt(state.total)}개)`;
+  if (u.type === 'item') {
+    const item = itemById(u.value);
+    return `‘${item ? item.name : u.value}’ 소품을 섬에 놓으면 열려요`;
+  }
+  if (u.type === 'phase') return '밤 하늘을 한 번 보면 열려요';
+  return '조건이 맞으면 열려요';
+}
+
+function renderTracks() {
+  const frag = document.createDocumentFragment();
+  TRACKS.forEach((track) => {
+    const unlocked = state.tracks.includes(track.id);
+    const playingNow = audio.getState().playing && audio.getState().track && audio.getState().track.id === track.id;
+
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'track' + (unlocked ? '' : ' locked') + (playingNow ? ' playing' : '');
+    btn.dataset.track = track.id;
+    if (!unlocked) btn.setAttribute('aria-disabled', 'true');
+
+    const cover = document.createElement('span');
+    cover.className = 'cover';
+    cover.style.setProperty('--h', track.hue);
+    cover.innerHTML = '<span class="disc"></span>';
+
+    const tk = document.createElement('span');
+    tk.className = 'tk';
+    const b = document.createElement('b');
+    b.textContent = unlocked ? track.title : '아직 모르는 곡';
+    const s = document.createElement('small');
+    s.textContent = unlocked ? `${track.artist || 'Mira Lush'} · ${track.mood}` : unlockHint(track);
+    tk.append(b, s);
+
+    const st = document.createElement('span');
+    st.className = 'st';
+    st.textContent = !unlocked ? '🔒' : (playingNow ? '재생 중' : '듣기');
+
+    btn.append(cover, tk, st);
+    li.appendChild(btn);
+    frag.appendChild(li);
+  });
+  el.tracks.replaceChildren(frag);
+  el.trackBadge.textContent = `${state.tracks.length}/${TRACKS.length}`;
+}
+
+/* ── 해금 확인 ── */
+function checkUnlocks(quiet) {
+  const newly = [];
+  TRACKS.forEach((track) => {
+    if (state.tracks.includes(track.id)) return;
+    const u = track.unlock;
+    const ok = u.type === 'free'
+      || (u.type === 'notes' && state.total >= u.value)
+      || (u.type === 'item' && state.placements.some((p) => p.item === u.value))
+      || (u.type === 'phase' && state.nightSeen);
+    if (ok) { state.tracks.push(track.id); newly.push(track); }
+  });
+  if (newly.length) {
+    renderTracks();
+    if (!quiet) toast(`새 곡이 도감에 들어왔어요 — ${newly[0].title}${newly.length > 1 ? ` 외 ${newly.length - 1}곡` : ''}`);
+    save();
+  }
+  checkTiers(quiet);
+  return newly;
+}
+
+/* ── 캐릭터 ── */
+const heroPos = { x: state.hero.x, y: state.hero.y };
+const DEFAULTS = { up: false, down: false, left: false, right: false };
+const held = Object.assign({}, DEFAULTS);
+let moveTarget = null;
+let facing = 1;
+let heroWalking = false;
+let heroLastSave = 0;
+let joyVec = { x: 0, y: 0 };
+let moveMarker = null;
+
+/* 캐릭터 위치는 left/top(%) 대신 transform(px)으로 — 매 프레임 레이아웃을 다시 계산하지 않는다 */
+function placeHeroEl() {
+  const rect = islandRect();
+  if (!rect.width || !rect.height) return rect;
+  const px = (heroPos.x / 100) * rect.width;
+  const py = (heroPos.y / 100) * rect.height;
+  const tf = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
+  if (el.hero.style.transform !== tf) el.hero.style.transform = tf;
+  const z = String(Math.round(heroPos.y * 10) + 1);
+  if (el.hero.style.zIndex !== z) el.hero.style.zIndex = z;
+  const isLeft = facing < 0;
+  if (el.hero.classList.contains('left') !== isLeft) el.hero.classList.toggle('left', isLeft);
+  if (el.hero.classList.contains('walking') !== heroWalking) el.hero.classList.toggle('walking', heroWalking);
+  return rect;
+}
+
+function rememberHero() {
+  state.hero = { x: Math.round(heroPos.x * 10) / 10, y: Math.round(heroPos.y * 10) / 10 };
+}
+
+function setFacing(pxDx) {
+  if (pxDx < -0.4) facing = -1;
+  else if (pxDx > 0.4) facing = 1;
+}
+
+function updateHero(dt) {
+  const rect = islandRect();
+  if (!rect.width || !rect.height) return;
+  const walkSpeed = Math.min(260, Math.max(SPEED_PX, rect.width * 0.19));
+
+  let vx = joyVec.x;
+  let vy = joyVec.y;
+  if (held.left) vx -= 1;
+  if (held.right) vx += 1;
+  if (held.up) vy -= 1;
+  if (held.down) vy += 1;
+  const manual = vx !== 0 || vy !== 0;
+  if (manual) { moveTarget = null; if (moveMarker) { moveMarker.remove(); moveMarker = null; } }
+
+  let dirX = 0, dirY = 0, speed = SPEED_PX;
+
+  if (manual) {
+    const mag = Math.hypot(vx, vy);
+    if (mag > 0.001) {
+      dirX = vx / mag;
+      dirY = vy / mag;
+      speed = walkSpeed * Math.min(1, Math.max(0.35, mag));
+    }
+  } else if (moveTarget) {
+    const dxPx = ((moveTarget.x - heroPos.x) / 100) * rect.width;
+    const dyPx = ((moveTarget.y - heroPos.y) / 100) * rect.height;
+    const dist = Math.hypot(dxPx, dyPx);
+    const step = walkSpeed * dt;
+    if (dist <= Math.max(2.5, step)) {
+      heroPos.x = moveTarget.x;
+      heroPos.y = moveTarget.y;
+      moveTarget = null;
+      setFacing(dxPx);
+      if (moveMarker) { moveMarker.remove(); moveMarker = null; }
+    } else {
+      dirX = dxPx / dist;
+      dirY = dyPx / dist;
+      speed = walkSpeed;
+    }
+  }
+
+  const moving = dirX !== 0 || dirY !== 0;
+  if (moving) {
+    const dxPx = dirX * speed * dt;
+    const dyPx = dirY * speed * dt;
+    heroPos.x += (dxPx / rect.width) * 100;
+    heroPos.y += (dyPx / rect.height) * 100;
+    clampToWalk(heroPos);
+    setFacing(dxPx);
+  }
+
+  heroWalking = moving;
+  placeHeroEl();
+
+  if (moving) {
+    const now = performance.now();
+    if (now - heroLastSave > 2500) {
+      heroLastSave = now;
+      rememberHero();
+      save();
+    }
+  }
+}
+
+/* ── 음표 ── */
+const NOTE_WHITE = '#fff8e6';
+const NOTE_GOLD = '#ffd35e';
+function noteSvg(color) {
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">
+    <g fill="${color}" stroke="rgba(13,51,80,.26)" stroke-width="1.1" stroke-linejoin="round">
+      <ellipse cx="13.5" cy="30" rx="7" ry="5.2" transform="rotate(-22 13.5 30)"/>
+      <rect x="18.6" y="7" width="3.2" height="23" rx="1.6"/>
+      <path d="M21.8 7c6.4 1.4 9.6 5.2 8.2 11.4-1.4-4.4-4.2-6.6-8.2-7.6z"/>
+    </g>
+  </svg>`;
+}
+
+const notes = [];   // { id, x, y, value, node, until }
+let noteSeq = 0;
+
+function randomSpot() {
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random()) * 0.9;
+  return { x: WALK.cx + Math.cos(a) * WALK.rx * r, y: WALK.cy + Math.sin(a) * WALK.ry * r };
+}
+
+function spawnNoteAt(x, y, value) {
+  const spot = clampToWalk({ x, y });
+  const val = value || 1;
+  const gold = val > 1;
+  const node = document.createElement('div');
+  node.className = 'note-item' + (gold ? ' gold' : '');
+  node.style.left = spot.x.toFixed(2) + '%';
+  node.style.top = spot.y.toFixed(2) + '%';
+  node.style.zIndex = String(Math.round(spot.y * 10));
+  node.innerHTML = noteSvg(gold ? NOTE_GOLD : NOTE_WHITE);
+  node.setAttribute('aria-hidden', 'true');
+  el.notes.appendChild(node);
+
+  const id = ++noteSeq;
+  const entry = { id, x: spot.x, y: spot.y, value: val, node, until: performance.now() + NOTE_LIFETIME };
+  notes.push(entry);
+  return entry;
+}
+
+function spawnNote() {
+  const gold = Math.random() < 0.09;
+  const spot = randomSpot();
+  return spawnNoteAt(spot.x, spot.y, gold ? 5 : 1);
+}
+
+function removeNote(entry, collected) {
+  const i = notes.indexOf(entry);
+  if (i >= 0) notes.splice(i, 1);
+  if (entry.node) {
+    const node = entry.node;
+    entry.node = null;
+    node.classList.add(collected ? 'taken' : 'fade');
+    setTimeout(() => node.remove(), collected ? 320 : 480);
+  }
+}
+
+function pickNote(entry) {
+  if (!notes.includes(entry)) return;
+  const rect = islandRect();
+  const px = (entry.x / 100) * rect.width;
+  const py = (entry.y / 100) * rect.height;
+  addNotes(entry.value);
+  state.clicks += 1;
+  spark(px, py, '+' + entry.value);
+  removeNote(entry, true);
+  chime(entry.value > 1 ? 880 : 0);
+}
+
+function updateNotes() {
+  if (!notes.length) return;
+  const rect = islandRect();
+  if (!rect.width) return;
+  const now = performance.now();
+  const hx = (heroPos.x / 100) * rect.width;
+  const hy = (heroPos.y / 100) * rect.height;
+
+  for (let i = notes.length - 1; i >= 0; i--) {
+    const n = notes[i];
+    if (now > n.until) { removeNote(n, false); continue; }
+    const dx = (n.x / 100) * rect.width - hx;
+    const dy = (n.y / 100) * rect.height - hy;
+    if (Math.hypot(dx, dy) <= NOTE_PICK_R) pickNote(n);
+  }
+}
+
+let noteTimer = null;
+function nextSpawnDelay() {
+  const perMin = Math.max(6, ratePerMin() * 0.45);
+  const base = 60000 / perMin;
+  return Math.max(850, base * (0.7 + Math.random() * 0.6));
+}
+function startNoteFlow() {
+  if (noteTimer) return;
+  const step = () => {
+    noteTimer = null;
+    if (!audio.getState().playing) return;
+    if (notes.length < NOTES_MAX) spawnNote();
+    noteTimer = setTimeout(step, nextSpawnDelay());
+  };
+  noteTimer = setTimeout(step, 600);
+}
+function stopNoteFlow() {
+  if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+}
+function clearNotes() {
+  notes.splice(0, notes.length).forEach((n) => { if (n.node) n.node.remove(); n.node = null; });
+}
+
+/* ── 음표 더하기 ── */
+function addNotes(value) {
+  state.notes += value;
+  state.total += value;
+  renderWallet();
+  checkUnlocks();
+  save();
+}
+
+function spark(x, y, text) {
+  const s = document.createElement('span');
+  s.className = 'spark';
+  s.textContent = text;
+  s.style.left = x + 'px';
+  s.style.top = y + 'px';
+  el.island.appendChild(s);
+  requestAnimationFrame(() => s.classList.add('out'));
+  setTimeout(() => s.remove(), 900);
+}
+
+/* ── 소리 (직접 만든 짧은 차임) ── */
+let actx = null;
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880];
+function chime(forceFreq) {
+  if (!state.volume) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = actx || new AC();
+    if (actx.state === 'suspended') actx.resume();
+    const osc = actx.createOscillator();
+    const gain = actx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = forceFreq || PENTA[Math.floor(Math.random() * PENTA.length)];
+    const t = actx.currentTime;
+    const peak = 0.045 * (state.volume / 100);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    osc.connect(gain).connect(actx.destination);
+    osc.start(t);
+    osc.stop(t + 0.42);
+  } catch (_) { /* 소리는 없어도 게임은 돈다 */ }
+}
+
+/* ── 소품 사기 · 자유 배치 · 옮기기 · 치우기 ── */
+function setPlacing(id) {
+  movingPid = null;
+  selectedPid = null;
+  placingItem = id;
+  el.island.classList.toggle('placing', !!id);
+  el.island.classList.remove('moving');
+  if (id) {
+    const item = itemById(id);
+    el.placeBarText.textContent = `‘${item.name}’ 놓을 곳을 눌러 주세요`;
+    el.placeBar.hidden = false;
+    showTip(`섬에서 ‘${item.name}’을(를) 놓을 자리를 눌러 보세요`);
+    // 좁은 화면에서는 상점이 섬 아래에 있다 — 놓을 자리를 고르러 섬으로 올라가 준다
+    if (window.matchMedia && window.matchMedia('(max-width: 940px)').matches) {
+      try { el.stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+    }
+  } else {
+    el.placeBar.hidden = true;
+    hideGhost();
+    defaultTip();
+  }
+  renderShop();
+  renderSlots();
+}
+
+function setMoving(pid) {
+  const p = placementById(pid);
+  if (!p) return;
+  const item = itemById(p.item);
+  placingItem = null;
+  movingPid = pid;
+  selectedPid = null;
+  el.island.classList.remove('placing');
+  el.island.classList.add('moving');
+  el.placeBarText.textContent = `‘${item.name}’ 옮길 새 자리를 눌러 주세요`;
+  el.placeBar.hidden = false;
+  showTip(`‘${item.name}’ 옮길 새 자리를 눌러 보세요`);
+  renderShop();
+  renderSlots();
+  if (window.matchMedia && window.matchMedia('(max-width: 940px)').matches) {
+    try { el.stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+  }
+}
+
+function cancelModes() {
+  placingItem = null;
+  movingPid = null;
+  el.island.classList.remove('placing', 'moving');
+  el.placeBar.hidden = true;
+  hideGhost();
+  renderShop();
+  renderSlots();
+  defaultTip();
+}
+
+function buyItem(id) {
+  const item = itemById(id);
+  if (!item || state.owned[id] || state.notes < item.cost || !tierOpen(item.tier || 1)) return;
+  state.notes -= item.cost;
+  state.owned[id] = true;
+  renderWallet();
+  chime(659.25);
+  setPlacing(id);
+  toast(`‘${item.name}’을(를) 샀어요. 섬에서 놓을 자리를 눌러 주세요.`);
+  save();
+}
+
+function placeItemAt(itemId, x, y) {
+  const item = itemById(itemId);
+  if (!item) return null;
+  if (state.placements.some((p) => p.item === itemId)) return null;
+  const pt = clampToDecor({ x, y });
+  const p = {
+    id: nextPid(),
+    item: itemId,
+    x: Math.round(pt.x * 100) / 100,
+    y: Math.round(pt.y * 100) / 100,
+    on: true
+  };
+  state.placements.push(p);
+  state.owned[itemId] = true;
+  syncLegacySlots();
+  return p;
+}
+
+function finishPlacementAt(x, y) {
+  const pt = clampToDecor({ x, y });
+
+  if (movingPid) {
+    const p = placementById(movingPid);
+    if (!p) { cancelModes(); return; }
+    const item = itemById(p.item);
+    p.x = Math.round(pt.x * 100) / 100;
+    p.y = Math.round(pt.y * 100) / 100;
+    movingPid = null;
+    el.island.classList.remove('moving');
+    el.placeBar.hidden = true;
+    hideGhost();
+    syncLegacySlots();
+    renderSlots();
+    renderWallet();
+    toast(`‘${item.name}’을(를) 옮겼어요`);
+    defaultTip();
+    save(true);
+    return;
+  }
+
+  if (placingItem) {
+    const id = placingItem;
+    const p = placeItemAt(id, pt.x, pt.y);
+    if (!p) return;
+    const item = itemById(id);
+    placingItem = null;
+    el.island.classList.remove('placing');
+    el.placeBar.hidden = true;
+    hideGhost();
+    renderSlots();
+    renderShop();
+    renderWallet();
+    defaultTip();
+    toast(`‘${item.name}’을(를) 놓았어요 · +${item.rate}/분`);
+    checkUnlocks();
+    save(true);
+  }
+}
+
+function removePlacement(pid) {
+  const i = state.placements.findIndex((p) => p.id === pid);
+  if (i < 0) return;
+  const p = state.placements[i];
+  const item = itemById(p.item);
+  state.placements.splice(i, 1);
+  if (selectedPid === pid) selectedPid = null;
+  if (movingPid === pid) movingPid = null;
+  if (placingItem === p.item) placingItem = null;
+  el.island.classList.remove('moving', 'placing');
+  el.placeBar.hidden = true;
+  hideGhost();
+  syncLegacySlots();
+  checkUnlocks(true);
+  renderSlots();
+  renderShop();
+  renderWallet();
+  toast(`‘${item.name}’을(를) 다시 담았어요`);
+  defaultTip();
+  save(true);
+}
+
+function togglePlacementLight(pid) {
+  const p = placementById(pid);
+  if (!p) return;
+  const item = itemById(p.item);
+  if (!item || !item.light) return;
+  p.on = p.on === false;
+  syncLegacySlots();
+  renderSlots();
+  renderShop();
+  renderWallet();
+  toast(p.on ? `‘${item.name}’ 불을 켰어요` : `‘${item.name}’ 불을 껐어요`);
+  save();
+}
+
+function selectPlacement(pid) {
+  if (selectedPid === pid) return;
+  selectedPid = pid;
+  renderSlots();
+}
+function clearSelection() {
+  if (selectedPid === null) return;
+  selectedPid = null;
+  renderSlots();
+}
+
+/* ── 하늘 ── */
+function applyPhase() {
+  const phase = PHASES.find((p) => p.id === state.phase) || PHASES[0];
+  PHASES.forEach((p) => el.stage.classList.remove(p.cls));
+  el.stage.classList.add(phase.cls);
+  el.phaseBtn.textContent = phase.label;
+}
+function cyclePhase() {
+  const i = PHASES.findIndex((p) => p.id === state.phase);
+  state.phase = PHASES[(i + 1) % PHASES.length].id;
+  applyPhase();
+  if (state.phase === 'night' && !state.nightSeen) {
+    state.nightSeen = true;
+    checkUnlocks();
+  }
+  renderWallet();
+  renderShop();
+  save();
+}
+
+/* ── 곡 재생 ── */
+function playTrackById(id) {
+  const track = trackById(id);
+  if (!track) return;
+  if (!state.tracks.includes(track.id)) return;
+  state.current = track.id;
+  audio.playTrack(track);
+  renderTracks();
+  save();
+}
+
+function renderPlayer() {
+  const s = audio.getState();
+  const track = s.track || trackById(state.current);
+  el.nowTitle.textContent = track ? track.title : '아직 고른 곡이 없어요';
+  let sub = '곡 도감에서 첫 곡을 골라 보세요';
+  if (track) {
+    if (s.playing && s.fallback) sub = '영상 연결이 느려 음표는 계속 내려와요';
+    else if (s.playing) sub = `${track.artist || 'Mira Lush'} · ${track.mood}`;
+    else sub = '멈춤 · 재생을 누르면 음표가 다시 내려와요';
+  }
+  el.nowSub.textContent = sub;
+  el.playBtn.textContent = s.playing ? '❚❚' : '▶';
+  el.playBtn.setAttribute('aria-label', s.playing ? '일시정지' : '재생');
+  el.miniCover.classList.toggle('spin', s.playing);
+  el.ytHost.classList.toggle('playing', !!s.playing);
+  el.ytLink.hidden = !track;
+  if (track) el.ytLink.href = `https://www.youtube.com/watch?v=${track.youtubeId}`;
+  renderWallet();
+}
+
+/* ── 안내 문구 · 알림 ── */
+let tipTimer = null;
+function showTip(text, autoHide) {
+  if (text) {
+    el.tip.textContent = text;
+    el.tip.classList.remove('hide');
+    clearTimeout(tipTimer);
+    if (autoHide) tipTimer = setTimeout(() => el.tip.classList.add('hide'), 4000);
+  } else {
+    el.tip.classList.remove('hide');
+    defaultTip();
+  }
+}
+function defaultTip() {
+  const s = audio.getState();
+  el.tip.textContent = s.playing
+    ? '음표 가까이 걸어가면 저절로 담겨요'
+    : '음악을 틀면 음표가 섬에 내려와요';
+  el.tip.classList.remove('hide');
+}
+
+let toastTimer = null;
+function toast(message) {
+  el.toast.textContent = message;
+  el.toast.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('on'), 3200);
+}
+
+/* ── 탭 ── */
+function switchTab(which) {
+  const shop = which === 'shop';
+  el.tabShop.classList.toggle('on', shop);
+  el.tabTracks.classList.toggle('on', !shop);
+  el.tabShop.setAttribute('aria-selected', String(shop));
+  el.tabTracks.setAttribute('aria-selected', String(!shop));
+  el.paneShop.classList.toggle('on', shop);
+  el.paneTracks.classList.toggle('on', !shop);
+}
+
+/* ── 처음부터 ── */
+function resetGame() {
+  const ok = window.confirm('처음부터 시작할까요?\n모은 음표와 섬에 놓은 소품, 도감이 모두 사라져요.');
+  if (!ok) return;
+  Object.assign(state, freshState());
+  audio.pause();
+  placingItem = null;
+  movingPid = null;
+  selectedPid = null;
+  dragState = null;
+  shopDrag = null;
+  el.island.classList.remove('placing', 'moving', 'dragging');
+  el.placeBar.hidden = true;
+  el.gardenBar.hidden = true;
+  el.placeGhost.hidden = true;
+  hideGhost();
+  clearNotes();
+  stopNoteFlow();
+  heroPos.x = HERO_START.x;
+  heroPos.y = HERO_START.y;
+  moveTarget = null;
+  facing = 1;
+  if (moveMarker) { moveMarker.remove(); moveMarker = null; }
+  placeHeroEl();
+  try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+  save(true);
+  applyPhase();
+  renderSlots();
+  renderShop();
+  renderTracks();
+  renderWallet();
+  defaultTip();
+  toast('섬을 처음 상태로 되돌렸어요');
+}
+
+/* ── 소품 가격 표시만 갱신 (음표가 모이는 동안 버튼을 다시 그리지 않도록) ── */
+function refreshShopPrices() {
+  el.shop.querySelectorAll('li').forEach((li) => {
+    const id = li.dataset.item;
+    const item = itemById(id);
+    if (!item || state.owned[id] || !tierOpen(item.tier || 1)) return;
+    const btn = li.querySelector('button.act');
+    if (!btn || btn.dataset.action !== 'buy') return;
+    const affordable = state.notes >= item.cost;
+    if (btn.disabled === affordable) {
+      btn.disabled = !affordable;
+      btn.textContent = affordable ? '사기' : `♪ ${item.cost}`;
+      btn.title = affordable ? '' : '음표가 조금 더 모이면 살 수 있어요';
+    }
+  });
+}
+
+/* ── 입력: 키보드 ── */
+const KEYMAP = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+  KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right'
+};
+function isTypingTarget(node) {
+  if (!node || node.nodeType !== 1) return false;
+  const tag = node.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || node.isContentEditable;
+}
+window.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (isTypingTarget(e.target)) return;
+  if (e.code === 'Escape') {
+    if (placingItem || movingPid) { cancelModes(); return; }
+    if (selectedPid) { clearSelection(); return; }
+  }
+  const dir = KEYMAP[e.code];
+  if (!dir) return;
+  e.preventDefault();
+  if (!held[dir]) held[dir] = true;
+  moveTarget = null;
+  if (moveMarker) { moveMarker.remove(); moveMarker = null; }
+}, { passive: false });
+window.addEventListener('keyup', (e) => {
+  const dir = KEYMAP[e.code];
+  if (!dir) return;
+  held[dir] = false;
+});
+function releaseKeys() { Object.keys(held).forEach((k) => { held[k] = false; }); }
+window.addEventListener('blur', releaseKeys);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseKeys(); });
+
+/* ── 입력: 섬 누르기 — 클릭 이동 / 자유 배치 / 옮기기 ── */
+function tapRipple(x, y) {
+  if (moveMarker) { moveMarker.remove(); moveMarker = null; }
+  const r = document.createElement('span');
+  r.className = 'tapring';
+  r.style.left = x + 'px';
+  r.style.top = y + 'px';
+  el.island.appendChild(r);
+  moveMarker = r;
+  requestAnimationFrame(() => r.classList.add('out'));
+  setTimeout(() => { r.remove(); if (moveMarker === r) moveMarker = null; }, 900);
+}
+
+function handleStagePress(clientX, clientY) {
+  const pt = pointerPct(clientX, clientY);
+  if (!pt) return;
+
+  // 배치/이동 중이면 그 자리에 놓는다
+  if (placingItem || movingPid) {
+    finishPlacementAt(pt.x, pt.y);
+    return;
+  }
+
+  // 고른 소품이 있으면 선택만 닫는다
+  if (selectedPid) { clearSelection(); return; }
+
+  // 빈 풀밭을 누르면 그곳으로 걸어간다 (풀밭 밖은 가장자리로)
+  const p = clampToWalk({ x: pt.x, y: pt.y });
+  moveTarget = { x: p.x, y: p.y };
+  releaseKeys();
+  tapRipple((p.x / 100) * pt.rect.width, (p.y / 100) * pt.rect.height);
+}
+
+const INTERACTIVE_SEL = '.slot, .joy, .movehint, .tip, .gardenbar, .placebar, button, a, input, label';
+let stageTap = null;   // 손가락/펜: 스크롤과 구분하려고 손을 뗄 때 판정
+
+el.stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== undefined && e.button > 0) return;
+  const t = e.target;
+  if (t.closest(INTERACTIVE_SEL)) return;
+
+  if (e.pointerType === 'mouse') {
+    handleStagePress(e.clientX, e.clientY);
+    return;
+  }
+  stageTap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+});
+
+el.stage.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse') {
+    // PC: 배치/이동 중이면 미리보기가 마우스를 따라온다
+    if (dragState && dragState.active) return;
+    const modeItem = placingItem || (movingPid ? (placementById(movingPid) || {}).item : null);
+    if (!modeItem) { return; }
+    const t = e.target;
+    if (t.closest('.joy, .gardenbar, .placebar, .movehint, .tip')) { hideGhost(); return; }
+    showGhost(modeItem, e.clientX, e.clientY);
+    return;
+  }
+  if (stageTap && e.pointerId === stageTap.id && Math.hypot(e.clientX - stageTap.x, e.clientY - stageTap.y) > 12) {
+    stageTap = null;   // 스크롤로 판정 — 이동시키지 않는다
+  }
+});
+
+el.stage.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'mouse') return;
+  if (!stageTap || e.pointerId !== stageTap.id) return;
+  const s = stageTap;
+  stageTap = null;
+  if (Math.hypot(e.clientX - s.x, e.clientY - s.y) <= 12 && performance.now() - s.t <= 700) {
+    handleStagePress(e.clientX, e.clientY);
+  }
+});
+el.stage.addEventListener('pointercancel', (e) => {
+  if (stageTap && e.pointerId === stageTap.id) stageTap = null;
+});
+el.stage.addEventListener('pointerleave', () => {
+  if ((!dragState || !dragState.active) && !shopDrag) hideGhost();
+});
+
+/* ── 입력: 놓아 둔 소품 — 끌어서 옮기기 / 눌러서 고르기 ── */
+el.slots.addEventListener('pointerdown', (e) => {
+  if (e.button !== undefined && e.button > 0) return;
+  const btn = e.target.closest('.slot');
+  if (!btn || btn.classList.contains('ghost')) return;
+  e.stopPropagation();
+  const pid = btn.dataset.pid;
+  const p = placementById(pid);
+  if (!p) return;
+  if (placingItem) { showTip('놓을 빈 곳을 눌러 주세요'); return; }
+  const pt = pointerPct(e.clientX, e.clientY);
+  if (!pt) return;
+
+  dragState = {
+    pid, pointerId: e.pointerId, el: btn,
+    startX: e.clientX, startY: e.clientY,
+    offX: p.x - pt.x, offY: p.y - pt.y,
+    originX: p.x, originY: p.y,
+    active: false, moved: false
+  };
+  try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+  e.preventDefault();
+});
+
+el.slots.addEventListener('pointermove', (e) => {
+  if (!dragState || e.pointerId !== dragState.pointerId) return;
+  if (!dragState.active) {
+    if (Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) < MOVE_TOLERANCE) return;
+    dragState.active = true;
+    dragState.moved = true;
+    dragState.el.classList.add('dragging');
+    el.island.classList.add('dragging');
+    selectedPid = null;
+    el.gardenBar.hidden = true;
+    e.preventDefault();
+  }
+  const pt = pointerPct(e.clientX, e.clientY);
+  if (!pt) return;
+  const p = placementById(dragState.pid);
+  if (!p) return;
+  const c = clampToDecor({ x: pt.x + dragState.offX, y: pt.y + dragState.offY });
+  p.x = Math.round(c.x * 100) / 100;
+  p.y = Math.round(c.y * 100) / 100;
+  dragState.el.style.left = p.x.toFixed(2) + '%';
+  dragState.el.style.top = p.y.toFixed(2) + '%';
+  dragState.el.style.zIndex = String(Math.round(p.y * 10));
+});
+
+function endSlotDrag(e, cancelled) {
+  if (!dragState || e.pointerId !== dragState.pointerId) return;
+  const d = dragState;
+  dragState = null;
+  try {
+    if (d.el.hasPointerCapture && d.el.hasPointerCapture(e.pointerId)) d.el.releasePointerCapture(e.pointerId);
+  } catch (_) {}
+  el.island.classList.remove('dragging');
+  const p = placementById(d.pid);
+  if (!p) { renderSlots(); return; }
+
+  if (d.moved) {
+    if (cancelled) {
+      p.x = d.originX;
+      p.y = d.originY;
+      renderSlots();
+      return;
+    }
+    syncLegacySlots();
+    renderSlots();
+    toast(`‘${itemById(p.item).name}’을(를) 옮겼어요`);
+    save(true);
+    return;
+  }
+
+  // 단순 누르기: 소품 고르기 (+ 불 소품은 원래처럼 켜기/끄기, 아니면 분당 보너스 표시)
+  if (cancelled) return;
+  selectedPid = d.pid;
+  renderSlots();
+  const item = itemById(p.item);
+  if (item && item.light) {
+    togglePlacementLight(p.id);
+  } else if (item) {
+    const node = el.slots.querySelector(`.slot[data-pid="${p.id}"]`);
+    if (node) {
+      const r = node.getBoundingClientRect();
+      const base = el.island.getBoundingClientRect();
+      spark(r.left - base.left + r.width / 2, r.top - base.top, `+${Math.round(placementRate(p))}/분`);
+    }
+  }
+}
+el.slots.addEventListener('pointerup', (e) => endSlotDrag(e, false));
+el.slots.addEventListener('pointercancel', (e) => endSlotDrag(e, true));
+
+/* 키보드(Enter/Space)로 버튼을 눌렀을 때도 같은 동작 */
+el.slots.addEventListener('click', (e) => {
+  if (e.detail !== 0) return;   // 포인터 클릭은 위 pointer 이벤트가 처리
+  const btn = e.target.closest('.slot');
+  if (!btn || btn.classList.contains('ghost')) return;
+  const pid = btn.dataset.pid;
+  const p = placementById(pid);
+  if (!p) return;
+  if (placingItem) { showTip('놓을 빈 곳을 눌러 주세요'); return; }
+  selectedPid = pid;
+  renderSlots();
+  const item = itemById(p.item);
+  if (item && item.light) togglePlacementLight(pid);
+});
+
+/* ── 입력: 상점에서 소품을 섬으로 끌어다 놓기 (PC 마우스) ── */
+let shopDrag = null;
+let suppressShopClick = false;
+
+el.shop.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  const li = e.target.closest('li');
+  if (!li) return;
+  const id = li.dataset.item;
+  const item = itemById(id);
+  if (!item || !state.owned[id] || state.placements.some((p) => p.item === id) || !tierOpen(item.tier || 1)) return;
+  const act = li.querySelector('button.act');
+  if (act && act.disabled) return;
+  shopDrag = { id, startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId };
+});
+
+window.addEventListener('pointermove', (e) => {
+  if (!shopDrag || e.pointerId !== shopDrag.pointerId) return;
+  if (!shopDrag.active) {
+    if (Math.hypot(e.clientX - shopDrag.startX, e.clientY - shopDrag.startY) < 8) return;
+    shopDrag.active = true;
+    document.body.classList.add('dragging-art');
+    placingItem = null;
+    movingPid = null;
+    selectedPid = null;
+    el.island.classList.add('placing');
+    el.placeBarText.textContent = `‘${itemById(shopDrag.id).name}’ 놓을 곳에 떨어뜨려 주세요`;
+    el.placeBar.hidden = false;
+    renderShop();
+  }
+  const rect = el.stage.getBoundingClientRect();
+  const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+  if (inside) showGhost(shopDrag.id, e.clientX, e.clientY);
+  else hideGhost();
+});
+
+window.addEventListener('pointerup', (e) => {
+  if (!shopDrag || e.pointerId !== shopDrag.pointerId) return;
+  const sd = shopDrag;
+  shopDrag = null;
+  if (!sd.active) return;
+  suppressShopClick = true;
+  setTimeout(() => { suppressShopClick = false; }, 0);
+  document.body.classList.remove('dragging-art');
+  el.island.classList.remove('placing');
+  el.placeBar.hidden = true;
+  hideGhost();
+  const rect = el.stage.getBoundingClientRect();
+  const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+  if (!inside) { renderShop(); defaultTip(); return; }
+  const pt = pointerPct(e.clientX, e.clientY);
+  if (!pt) return;
+  const p = placeItemAt(sd.id, pt.x, pt.y);
+  if (!p) return;
+  const item = itemById(sd.id);
+  selectedPid = p.id;
+  renderSlots();
+  renderShop();
+  renderWallet();
+  toast(`‘${item.name}’을(를) 놓았어요 · +${item.rate}/분`);
+  checkUnlocks();
+  save(true);
+});
+
+/* ── 입력: 모바일 조이스틱 ── */
+const joy = { id: null, cx: 0, cy: 0, r: 36 };
+function setKnob(dx, dy) {
+  el.joyKnob.style.setProperty('--jx', dx.toFixed(1) + 'px');
+  el.joyKnob.style.setProperty('--jy', dy.toFixed(1) + 'px');
+}
+function joyStart(e) {
+  if (joy.id !== null) return;
+  joy.id = e.pointerId;
+  const rect = el.joy.getBoundingClientRect();
+  joy.cx = rect.left + rect.width / 2;
+  joy.cy = rect.top + rect.height / 2;
+  joy.r = rect.width * 0.34;
+  try { el.joy.setPointerCapture(e.pointerId); } catch (_) {}
+  el.joy.classList.add('active');
+  joyMove(e);
+  e.preventDefault();
+}
+function joyMove(e) {
+  if (e.pointerId !== joy.id) return;
+  const dx = e.clientX - joy.cx;
+  const dy = e.clientY - joy.cy;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 0.001) { joyVec.x = 0; joyVec.y = 0; setKnob(0, 0); return; }
+  const k = Math.min(1, dist / joy.r);
+  const ux = dx / dist;
+  const uy = dy / dist;
+  const dead = 0.12;
+  const mag = k <= dead ? 0 : (k - dead) / (1 - dead);
+  joyVec.x = ux * mag;
+  joyVec.y = uy * mag;
+  setKnob(ux * joy.r * k, uy * joy.r * k);
+  moveTarget = null;
+  if (moveMarker) { moveMarker.remove(); moveMarker = null; }
+  e.preventDefault();
+}
+function joyEnd(e) {
+  if (e.pointerId !== joy.id) return;
+  joy.id = null;
+  joyVec.x = 0; joyVec.y = 0;
+  setKnob(0, 0);
+  el.joy.classList.remove('active');
+}
+el.joy.addEventListener('pointerdown', joyStart);
+el.joy.addEventListener('pointermove', joyMove);
+el.joy.addEventListener('pointerup', joyEnd);
+el.joy.addEventListener('pointercancel', joyEnd);
+el.joy.addEventListener('lostpointercapture', joyEnd);
+
+/* ── 이벤트 연결 ── */
+el.shop.addEventListener('click', (e) => {
+  if (suppressShopClick) return;
+  const btn = e.target.closest('button.act');
+  if (!btn) return;
+  const id = btn.closest('li').dataset.item;
+  const action = btn.dataset.action;
+  if (action === 'buy') buyItem(id);
+  else if (action === 'place') setPlacing(placingItem === id ? null : id);
+  else if (action === 'remove') {
+    const p = state.placements.find((q) => q.item === id);
+    if (p) removePlacement(p.id);
+  }
+});
+
+el.barMoveBtn.addEventListener('click', () => {
+  if (!selectedPid) return;
+  const pid = selectedPid;
+  selectedPid = null;
+  setMoving(pid);
+});
+el.barLightBtn.addEventListener('click', () => {
+  if (selectedPid) togglePlacementLight(selectedPid);
+});
+el.barRemoveBtn.addEventListener('click', () => {
+  if (selectedPid) removePlacement(selectedPid);
+});
+el.barCloseBtn.addEventListener('click', () => clearSelection());
+el.placeCancelBtn.addEventListener('click', () => {
+  selectedPid = null;
+  cancelModes();
+});
+
+el.tracks.addEventListener('click', (e) => {
+  const btn = e.target.closest('.track');
+  if (!btn) return;
+  const id = btn.dataset.track;
+  const track = trackById(id);
+  if (!state.tracks.includes(id)) { toast(unlockHint(track)); return; }
+  if (audio.getState().track && audio.getState().track.id === id) { audio.toggle(); return; }
+  playTrackById(id);
+});
+
+el.tabShop.addEventListener('click', () => switchTab('shop'));
+el.tabTracks.addEventListener('click', () => switchTab('tracks'));
+el.phaseBtn.addEventListener('click', cyclePhase);
+el.resetBtn.addEventListener('click', resetGame);
+
+el.playBtn.addEventListener('click', () => {
+  if (audio.getState().playing) { audio.pause(); return; }
+  if (audio.getState().track) { audio.resume(); return; }
+  playTrackById(state.current || 't01');
+});
+
+el.vol.value = String(state.volume);
+el.vol.addEventListener('input', () => {
+  state.volume = Number(el.vol.value);
+  audio.setVolume(state.volume);
+  save();
+});
+
+audio.onStateChange(() => {
+  renderPlayer();
+  renderTracks();
+  if (!placingItem && !movingPid) defaultTip();
+  if (audio.getState().playing) {
+    startNoteFlow();
+    if (!notes.length) spawnNote();   // 재생을 누르면 첫 음표는 바로
+  } else {
+    stopNoteFlow();
+  }
+});
+
+/* ── 시간이 흐르면 음표가 쌓인다 (소품이 저절로 모아 주는 몫) ── */
+let affordTick = 0;
+setInterval(() => {
+  const s = audio.getState();
+  if (!s.playing) { renderWallet(); return; }
+  const gain = (ratePerMin() / 60) * (TICK_MS / 1000);
+  state.notes += gain;
+  state.total += gain;
+  renderWallet();
+  if (Math.floor(state.total) !== Math.floor(state.total - gain)) checkUnlocks();
+  if (++affordTick % 4 === 0) refreshShopPrices();
+  save();
+}, TICK_MS);
+
+/* ── 걷기 · 줍기 루프 ── */
+let lastFrame = 0;
+function frame(t) {
+  if (!lastFrame) lastFrame = t;
+  const dt = Math.min(0.05, Math.max(0, (t - lastFrame) / 1000));
+  lastFrame = t;
+  updateHero(dt);
+  updateNotes();
+  requestAnimationFrame(frame);
+}
+
+/* ── 시작 ── */
+applyPhase();
+renderSlots();
+renderShop();
+renderTracks();
+audio.setVolume(state.volume);
+placeHeroEl();
+renderPlayer();
+defaultTip();
+checkUnlocks(true);
+requestAnimationFrame(frame);
+
+/* 개발/점검용 손잡이 — 콘솔과 자동 검증에서 쓴다 */
+window.__mlGame = {
+  audio,
+  state,
+  hero: {
+    pos: () => ({ x: heroPos.x, y: heroPos.y, moving: heroWalking, facing }),
+    setPos: (x, y) => { const p = clampToWalk({ x, y }); heroPos.x = p.x; heroPos.y = p.y; moveTarget = null; placeHeroEl(); },
+    keys: held,
+    walkArea: WALK
+  },
+  notes: () => notes.map((n) => ({ x: n.x, y: n.y, value: n.value })),
+  spawnNoteAt: (x, y, v) => spawnNoteAt(x, y, v),
+  clearNotes,
+  decor: DECOR,
+  placements: () => state.placements.map((p) => ({ ...p })),
+  placeAt: (itemId, x, y) => {
+    const p = placeItemAt(itemId, x, y);
+    if (!p) return null;
+    syncLegacySlots();
+    renderSlots();
+    renderShop();
+    renderWallet();
+    save(true);
+    return { ...p };
+  },
+  setPlacing,
+  select: (pid) => { selectedPid = pid; renderSlots(); },
+  movePlacement: (pid, x, y) => {
+    const p = placementById(pid);
+    if (!p) return null;
+    const c = clampToDecor({ x, y });
+    p.x = Math.round(c.x * 100) / 100;
+    p.y = Math.round(c.y * 100) / 100;
+    syncLegacySlots();
+    renderSlots();
+    save(true);
+    return { ...p };
+  },
+  removePlacement,
+  togglePlacementLight,
+  clampToDecor,
+  clampToWalk,
+  save: (now) => save(now),
+  ui: {
+    placing: () => placingItem,
+    moving: () => movingPid,
+    selected: () => selectedPid
+  }
+};
+
+window.addEventListener('pagehide', () => { rememberHero(); save(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { rememberHero(); save(true); }
+});
+</script>
 </body>
 </html>
