@@ -32,7 +32,12 @@
     var chip = document.createElement('span'); chip.className = 'm-chip';
     chip.textContent = ch ? ch.name : sea.chip; en.appendChild(chip);
     var say = en.querySelector('.say');
-    if (say) say.innerHTML = ML.esc(sea.title).replace(/\n/g, '<br>');
+    if (say) { say.setAttribute('data-wave', sea.title); say.innerHTML = ML.esc(sea.title).replace(/\n/g, '<br>'); }
+    /* 12/20 17:30 형님 — 채널 입구 제목 빛 물결 + 버튼 릴레이 색을 그 바다 고유 색으로 */
+    var SEA_RGB = { joseon: '111,214,184', jazz: '242,163,92', dawn: '127,157,240', rest: '243,226,196', shorts: '255,133,119' };
+    var SEA_HI = { joseon: '#e4fff8', jazz: '#ffe6c6', dawn: '#e4ebff', rest: '#fffaf0', shorts: '#ffe4e0' };
+    document.body.style.setProperty('--ch-rgb', SEA_RGB[sea.id] || '226,236,255');
+    document.body.style.setProperty('--ch-hi', SEA_HI[sea.id] || '#eef4ff');
     var sub = document.createElement('p'); sub.className = 'm-sub'; sub.textContent = sea.sub;
     if (say) say.parentNode.insertBefore(sub, say.nextSibling);
     if (ch) {

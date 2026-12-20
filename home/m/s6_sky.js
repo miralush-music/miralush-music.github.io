@@ -11,7 +11,7 @@
     var back = /from=island/.test(location.search) ? '../island-rooms/' : '../island-rooms/?tour=1';
     var a = ML.show('<div class="m-pg"><div class="m-sky" style="background-image:url(' + ML.url('m/img/sky.jpg') + ')">' +
       '<p class="m-k">MIRA LUSH  CONSTELLATION</p>' +
-      '<div class="m-panel"><p class="t">오늘의 한 줄 · 위로 별자리</p><q>' + ML.esc(line) + '</q>' +
+      '<div class="m-panel"><p class="t m-title-wave" data-wave="오늘의 한 줄 · 위로 별자리">오늘의 한 줄 · 위로 별자리</p><q>' + ML.esc(line) + '</q>' +
       '<button type="button" class="m-go" id="mSkyPlay">이 기분 노래 듣기</button><div id="mSkyBox"></div>' +
       '<a class="m-back" href="' + back + '">← 섬으로 돌아가기</a><br>' +
       '<button type="button" class="m-small" id="mSkyAll">별자리 지도 전체 보기</button></div></div></div>');

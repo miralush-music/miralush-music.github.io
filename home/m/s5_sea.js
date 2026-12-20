@@ -8,18 +8,18 @@
   ML.screens.sea = function (id) {
     var d = ML.data, sea = ML.sea(id);
     if (!sea) { ML.go('#m/map'); return; }
-    var cards = sea.chs.map(function (slug) {
-      var c = d.channels[slug]; if (!c) return '';
-      var k = d.cards[slug] || {};
+    var list = sea.chs.filter(function (s) { return d.channels[s]; });
+    var cards = list.map(function (slug) {
+      var c = d.channels[slug], k = d.cards[slug] || {};
       var img = k.img ? ML.url(k.img) : (c.song ? 'https://i.ytimg.com/vi/' + c.song + '/hqdefault.jpg' : ML.url(sea.img));
       return '<a class="m-alb" href="' + ML.base + '?ch=' + encodeURIComponent(slug) + '"><img loading="lazy" src="' + img + '" alt="">' +
         '<span class="cap"><b>' + ML.esc(k.name || c.name) + '</b><small>' + ML.esc(k.sub || sea.name) + '</small></span></a>';
     }).join('');
-    var n = sea.chs.filter(function (s) { return d.channels[s]; }).length;
-    ML.show('<div class="m-pg">' +
-      '<p class="m-k">' + ML.esc(sea.en) + ' · 섬 선택</p><h1 class="m-h">' + ML.esc(sea.name) + '</h1>' +
+    var n = list.length;
+    ML.show('<div class="m-pg" data-sea="' + ML.esc(sea.id) + '">' +
+      '<p class="m-k">' + ML.esc(sea.en) + ' · 섬 선택</p><h1 class="m-h m-h-wave" data-wave="' + ML.esc(sea.name) + '">' + ML.esc(sea.name) + '</h1>' +
       '<p class="m-q">어느 섬으로 갈까요?</p><p class="m-p" style="margin:0;color:#e2e6f0">누르면 그 섬으로 가서 그 섬을 들려줍니다</p>' +
-      '<div class="m-grid">' + cards + '</div>' +
+      '<div class="m-grid" data-n="' + n + '" style="--n:' + n + '">' + cards + '</div>' +
       '<div class="m-foot">' + (NUM[n] || n) + ' 섬 모두 미라러쉬 안에 있습니다<br><a class="m-back" href="#m/map">← 섬 지도로 돌아가기</a></div></div>');
   };
 })();

@@ -51,7 +51,7 @@
       '<a class="m-pill m-hasico m-ch-chip m-out-dc" href="' + L.cafe + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">D</i><span>다음 카페 ↗</span></a>' +
       '<a class="m-pill m-hasico m-ch-chip m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>';
     var a = ML.show('<div class="m-pg">' +
-      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h m-h-wave">한눈에 보기</h1><div class="m-rule"></div>' +
+      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h m-h-wave" data-wave="한눈에 보기">한눈에 보기</h1><div class="m-rule"></div>' +
       '<div class="m-list">' +
       card('map', I.pin, '섬 지도로 가기', '다섯 바다가 있는 섬 지도로 갑니다', '', '들어가기 →', '추천 입구') +
       card('mood', I.head, '기분 따라 듣기', '지친 날 · 비 오는 날 · 잔잔한 오후', moods, '고르기 ›') +

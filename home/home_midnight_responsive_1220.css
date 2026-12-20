@@ -350,7 +350,14 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 @media (prefers-reduced-motion:no-preference){
   .entry .say::after{animation:heroTitleWave 8s ease-in-out infinite}
 }
-body.m-ch .entry .say::after{content:none;animation:none}   /* ?ch= 채널 입구는 제목이 바뀌므로 물결 레이어 숨김 */
+/* 12/20 17:30 형님 — ?ch= 채널 입구도 그 바다 제목(예: 불 켜진 창가, 느린 재즈 한 잔)에 왼쪽→오른쪽 빛 물결 */
+body.m-ch .entry .say::after{content:attr(data-wave);animation:none;white-space:pre}
+@media (prefers-reduced-motion:no-preference){
+  body.m-ch .entry .say::after{animation:mTitleWave 8s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  body.m-ch .entry .say::after{content:none;animation:none;opacity:0}
+}
 
 /* 7-2. 단추 3개 앞 아이콘 — ① 홈페이지 열기: 집(PC 금빛 단추처럼 아이보리) ② 한눈에 보기: 반짝 별 ③ 섬으로 바로가기: 나침반 */
 .entry .entry-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-style:normal;line-height:1}
@@ -413,4 +420,39 @@ body.m-ch .entry .say::after{content:none;animation:none}   /* ?ch= 채널 입�
   body:not(.m-ch) .entry .listen .entry-ico{animation:eIcoGoldP1 8s ease-in-out infinite}
   body:not(.m-ch) .entry .more-btn .entry-ico{animation:eIcoGold2 8s ease-in-out infinite}
   body:not(.m-ch) .entry-isle .entry-ico{animation:eIcoGold3 8s ease-in-out infinite}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   8. 12/20 17:30 형님 — 채널 입구(?ch=, body.m-ch) 버튼 차례대로 빛 릴레이
+   맨 위 바다 이름표(0s) → 음악 듣기(1.5s) → 한눈에 보기(3s) → 섬 안으로 들어가기(4.5s), 6s 루프.
+   그 바다 고유 색(--ch-rgb / --ch-hi, s2_channel.js 가 body 에 넣음) 테두리·후광.
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.m-ch .entry{--ch-rgb:242,163,92;--ch-hi:#ffe6c6}
+body.m-ch .entry .m-chip{animation:none}
+body.m-ch .entry #entryPlay::before,body.m-ch .entry #entryMore::before,body.m-ch .entry .m-isle::before{
+  content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 2px var(--ch-hi),0 0 18px 3px rgba(var(--ch-rgb),.88),0 0 38px 8px rgba(var(--ch-rgb),.42),inset 0 0 14px rgba(255,255,255,.25)}
+}
+body.m-ch .entry .m-isle{position:relative;isolation:isolate;padding:10px 16px;border-radius:999px}
+@keyframes mChEntryRelay{
+  0%,25%,100%{opacity:0;transform:scale(1)}
+  4%{opacity:1;transform:scale(1.04)}
+  12%{opacity:.9;transform:scale(1.03)}
+  18%{opacity:.55;transform:scale(1.01)}
+}
+@keyframes mChChipRelay{
+  0%,25%,100%{box-shadow:none}
+  4%{box-shadow:0 0 0 2px var(--ch-hi),0 0 18px 3px rgba(var(--ch-rgb),.88),0 0 36px 8px rgba(var(--ch-rgb),.42)}
+  12%{box-shadow:0 0 0 1.5px rgba(var(--ch-rgb),.85),0 0 14px 2px rgba(var(--ch-rgb),.6)}
+  18%{box-shadow:0 0 10px 1px rgba(var(--ch-rgb),.35)}
+}
+@media (prefers-reduced-motion:no-preference){
+  body.m-ch .entry .m-chip{animation:mChChipRelay 6s ease-in-out infinite;animation-delay:0s}
+  body.m-ch .entry #entryPlay::before{animation:mChEntryRelay 6s ease-in-out infinite;animation-delay:1.5s}
+  body.m-ch .entry #entryMore::before{animation:mChEntryRelay 6s ease-in-out infinite;animation-delay:3s}
+  body.m-ch .entry .m-isle::before{animation:mChEntryRelay 6s ease-in-out infinite;animation-delay:4.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  body.m-ch .entry .m-chip{animation:none}
+  body.m-ch .entry #entryPlay::before,body.m-ch .entry #entryMore::before,body.m-ch .entry .m-isle::before{animation:none;opacity:0}
 }

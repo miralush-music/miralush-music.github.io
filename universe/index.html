@@ -532,6 +532,33 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   html{scroll-behavior:auto}
 }
 </style>
+<style id="pcSeaRelay1220">
+/* 12/20 17:30 형님 — PC 아일랜드 전체 지도(universe/)도 바다·채널 창과 같은 결: 제목 왼쪽→오른쪽 빛 물결 + 섬 그림 카드 차례대로 빛 릴레이 */
+@media (prefers-reduced-motion:no-preference){
+  h1.island-title{
+    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,226,170,.92) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,226,170,.92) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#ffffff,#ffffff);
+    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 2px 2px rgba(7,52,84,.38)) drop-shadow(0 5px 10px rgba(7,52,84,.24));
+    animation:pcTitleWaveU 8s ease-in-out infinite;
+  }
+  h1.island-title span{
+    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,226,170,.92) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,226,170,.92) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#ffffff,#ffffff);
+    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
+    animation:pcTitleWaveU 8s ease-in-out infinite;
+  }
+  @keyframes pcTitleWaveU{0%{background-position:100% 0,0 0}40%{background-position:0% 0,0 0}40.01%,100%{background-position:100% 0,0 0}}
+  .isles .isle .isle-tag{animation:pcIsleRelay var(--rd,24s) ease-in-out infinite;animation-delay:calc(var(--ri,0) * 1.5s)}
+  @keyframes pcIsleRelay{
+    0%,100%{border-color:rgba(13,51,80,.12);box-shadow:0 8px 18px rgba(5,50,80,.22);filter:brightness(1)}
+    1%{border-color:#ffffff;box-shadow:0 0 0 2px #e8f9ff,0 0 22px 4px rgba(140,220,255,.92),0 0 44px 12px rgba(120,205,255,.5),0 8px 18px rgba(5,50,80,.22);filter:brightness(1.08)}
+    2.6%{border-color:rgba(170,230,255,.8);box-shadow:0 0 0 1px rgba(160,225,255,.7),0 0 14px 2px rgba(140,220,255,.55),0 8px 18px rgba(5,50,80,.22);filter:brightness(1.03)}
+    4%,100%{border-color:rgba(13,51,80,.12);box-shadow:0 8px 18px rgba(5,50,80,.22);filter:brightness(1)}
+  }
+}
+</style>
 </head>
 <body>
 
@@ -1794,5 +1821,18 @@ addEventListener('resize', () => {
   .nav-home{font-size:12px!important;padding:6px 10px!important}
 }
 </style>
+<script>
+/* PC 아일랜드 섬 카드 릴레이 순번 — 섬 DOM 순서(왼쪽 위→오른쪽→아래)대로 1.5s 간격, 한 바퀴 = 섬 수 × 1.5s */
+(function () {
+  function mark() {
+    var isles = Array.prototype.slice.call(document.querySelectorAll('#isles .isle'));
+    var n = isles.length || 1, d = (n * 1.5).toFixed(1) + 's';
+    isles.forEach(function (el, i) { el.style.setProperty('--ri', i); el.style.setProperty('--rd', d); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+  window.addEventListener('load', mark);
+  setTimeout(mark, 700);
+})();
+</script>
 </body>
 </html>

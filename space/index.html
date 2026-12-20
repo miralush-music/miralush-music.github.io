@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e20'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23f4cf92'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%236fe3d3'/%3E%3Ccircle cx='17' cy='45' r='2' fill='%23b79cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* 밤하늘: 강제 다크모드가 색을 뒤집지 않도록 dark 를 분명히 선언한다 */
@@ -659,6 +659,46 @@ h4.msec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgb
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
   .aurora,.meteors{display:none}
+}
+</style>
+<style id="pcSeaRelay1220">
+/* 12/20 17:30 형님 — PC 별자리 창(space/)도 폰 #m/sea·#m/sky 와 같은 결: 제목 왼쪽→오른쪽 빛 물결 + 별·칩 버튼 차례대로 빛 릴레이 */
+@media (min-width:701px) and (prefers-reduced-motion:no-preference){
+  h1.wordmark{
+    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,220,160,.9) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,220,160,.9) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#fff8ea,#fff8ea);
+    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:0 0 18px rgba(244,207,146,.26),0 0 46px rgba(244,207,146,.15);
+    animation:pcTitleWave 8s ease-in-out infinite;
+  }
+  h1.wordmark span{
+    background-image:linear-gradient(100deg,rgba(255,246,220,0) 39%,rgba(255,220,160,.9) 44%,rgba(255,250,236,.99) 48%,#ffffff 50%,#ffffff 51%,rgba(255,250,236,.99) 53%,rgba(255,220,160,.9) 57%,rgba(255,246,220,0) 62%),linear-gradient(90deg,#cfe7e2,#cfe7e2);
+    background-repeat:no-repeat;background-size:300% 100%,100% 100%;background-position:100% 0,0 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    animation:pcTitleWave 8s ease-in-out infinite;
+  }
+  @keyframes pcTitleWave{0%{background-position:100% 0,0 0}40%{background-position:0% 0,0 0}40.01%,100%{background-position:100% 0,0 0}}
+  /* 위쪽 범례 칩·많이 들은 채널 칩 = 차례대로 자기 색 테두리·후광 */
+  .legend .lg,.rail .chip{position:relative;overflow:visible}
+  .legend .lg::after,.rail .chip::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
+    box-shadow:0 0 0 2px #fff,0 0 16px 3px var(--c,#f4cf92),0 0 32px 8px var(--c,#f4cf92);
+    animation:pcChipRelay 15s ease-in-out infinite}
+  .legend .lg:nth-child(1)::after,.rail .chip:nth-child(1)::after{animation-delay:0s}
+  .legend .lg:nth-child(2)::after,.rail .chip:nth-child(2)::after{animation-delay:1.5s}
+  .legend .lg:nth-child(3)::after,.rail .chip:nth-child(3)::after{animation-delay:3s}
+  .legend .lg:nth-child(4)::after,.rail .chip:nth-child(4)::after{animation-delay:4.5s}
+  .legend .lg:nth-child(5)::after,.rail .chip:nth-child(5)::after{animation-delay:6s}
+  .legend .lg:nth-child(6)::after,.rail .chip:nth-child(6)::after{animation-delay:7.5s}
+  .legend .lg:nth-child(7)::after,.rail .chip:nth-child(7)::after{animation-delay:9s}
+  .legend .lg:nth-child(8)::after,.rail .chip:nth-child(8)::after{animation-delay:10.5s}
+  .legend .lg:nth-child(9)::after,.rail .chip:nth-child(9)::after{animation-delay:12s}
+  .legend .lg:nth-child(10)::after,.rail .chip:nth-child(10)::after{animation-delay:13.5s}
+  @keyframes pcChipRelay{0%,10%,100%{opacity:0}2%{opacity:.95}5%{opacity:.8}8%{opacity:.3}}
+  /* 별 버튼 = 별자리 별(하나씩 차례대로 은은한 후광 고리) */
+  .star::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--d) + 20px);height:calc(var(--d) + 20px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;
+    box-shadow:0 0 0 2px #fff,0 0 18px 5px var(--c),0 0 38px 12px var(--soft);
+    animation:pcStarRelay var(--rd,24s) ease-in-out infinite;animation-delay:calc(var(--ri,0) * 1.5s)}
+  @keyframes pcStarRelay{0%,100%{opacity:0}1%{opacity:1}2.6%{opacity:.7}4%{opacity:0}}
 }
 </style>
 </head>
@@ -1549,8 +1589,21 @@ body{background:#16285a!important;background-image:radial-gradient(90% 60% at 50
 <a id="backIsland" href="../island-rooms/">섬으로 돌아가기</a>
 <style>#backIsland{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:800 16px/1 "Pretendard","Noto Sans KR",sans-serif;color:#3a2210;background:linear-gradient(100deg,#f3bd7c,#e3894d);box-shadow:0 8px 24px rgba(0,0,0,.4);text-decoration:none;white-space:nowrap}</style>
 <!-- 12/17 형님 02:11 — 폰만 피클 시안 '별자리' 판(오늘의 한 줄·이 기분 노래 듣기·섬으로 돌아가기). PC는 그대로 -->
-<link rel="stylesheet" href="../home/m/common.css?v=1220">
+<link rel="stylesheet" href="../home/m/common.css?v=1220o">
 <script src="../home/m/app.js?v=1220" defer></script>
-<script src="../home/m/s6_sky.js?v=1220" defer></script>
+<script src="../home/m/s6_sky.js?v=1220o" defer></script>
+<script>
+/* PC 별자리 별 릴레이 순번 — 별 DOM 순서대로 1.5s 간격, 한 바퀴 = 별 수 × 1.5s */
+(function () {
+  function mark() {
+    var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+    var n = stars.length || 1, d = (n * 1.5).toFixed(1) + 's';
+    stars.forEach(function (el, i) { el.style.setProperty('--ri', i); el.style.setProperty('--rd', d); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+  window.addEventListener('load', mark);
+  setTimeout(mark, 700);
+})();
+</script>
 </body>
 </html>

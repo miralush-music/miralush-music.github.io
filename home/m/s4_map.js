@@ -48,7 +48,7 @@
         ';--dx:' + sdx + 'px;--dy:' + sdy + 'px;--d:' + sd + 's;--dl:' + sdl + 's;--tw:' + stw + 's"></i>';
     }
     var a = ML.show('<div class="m-pg">' +
-      '<div class="m-map-top"><p class="m-k">MIRA LUSH ISLAND</p><h1 class="m-h">섬 지도</h1><p class="m-p" style="color:#fff">다섯 바다, 다섯 섬</p>' +
+      '<div class="m-map-top"><p class="m-k">MIRA LUSH ISLAND</p><h1 class="m-h m-h-wave" data-wave="섬 지도">섬 지도</h1><p class="m-p" style="color:#fff">다섯 바다, 다섯 섬</p>' +
       '<a class="m-moon" href="../island-rooms/?tour=1" aria-label="미라러쉬 섬 안으로 들어가기">미라러쉬</a></div>' +
       '<div class="m-map"><img src="' + ML.url('m/img/map.jpg') + '" alt="밤바다 위 다섯 섬: 재즈 바다, 조선 바다, 새벽·일본 바다, 쉼 바다, 쇼츠 바다" draggable="false">' + spots +
       '<div class="m-glow" aria-hidden="true">' + glow + '</div><div class="m-sparks" aria-hidden="true">' + sparks + '</div></div>' +
