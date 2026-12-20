@@ -1603,10 +1603,11 @@ a.sc-btn.gold.r-txt,a.sc-btn.gold.r-txt:hover,a.sc-btn.gold.r-txt.r-hold.r-hold,
 a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-hold,a.sc-btn.ghost.r-txt.r-press.r-press{color:#f6f1e8!important;text-shadow:none!important;border-radius:999px!important}
 
 /* MOOD */
-.sc-mood{grid-column:1/-1;min-height:300px;padding:26px 28px 24px;display:flex;flex-direction:column;
+.sc-mood{--mw:clamp(60px,7vw,96px);grid-column:1/-1;min-height:300px;padding:26px 28px 24px;display:flex;flex-direction:column;
   background:linear-gradient(90deg,#0b1226 0%,rgba(11,18,38,.95) 26%,rgba(11,18,38,.55) 52%,rgba(11,18,38,.06) 100%),url("m/img/sea_joseon.jpg") 100% 32%/74% auto no-repeat,#0c1326}
 .sc-mood>.sc-k{color:#edc78f}
-.sc-mood h3{margin:10px 0 8px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
+/* 12/20 형님 — Mood 영문 글씨를 오른쪽 위(Stars의 Stars 자리처럼)로 올려 '잠 안 올 때' 등 칩·제목과 겹치지 않게. 제목 줄은 오른쪽 글씨 폭만큼 비워 둔다(--mw: 글씨 크기) */
+.sc-mood h3{max-width:calc(100% - var(--mw)*1.96 - 26px);margin:10px 0 8px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
 .sc-lead{margin:0 0 18px;font-size:13.5px;color:#b7c1d4;line-height:1.55;word-break:keep-all;max-width:30em}
 .sc-moods{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 12px;margin-top:auto;position:relative;z-index:2}
 .sc-moods .mood.mchip{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:8px;width:auto!important;padding:10px 21px!important;border-radius:999px!important;
@@ -1627,7 +1628,8 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-moods .md-love{background:#fde3ee!important;color:#7a2249!important;border-color:#f5c3d8!important}
 .sc-moods .md-love i{color:#de4f86}
 .sc-moods .mood.mchip:hover,.sc-moods .mood.mchip:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,169,92,.3),inset 0 1px 0 rgba(255,255,255,.6)!important;outline:none}
-.sc-mood-word{position:absolute;right:56px;bottom:82px;z-index:1;font-size:clamp(64px,8.2vw,108px);line-height:.8;color:#f6efe2;opacity:.97;text-shadow:0 10px 30px rgba(0,0,0,.45)}
+/* 12/20 형님 — Mood 영문 글씨: 아래(재생 단추 위)에서 오른쪽 위 상단 여백으로 이동, 크기는 --mw */
+.sc-mood-word{position:absolute;top:18px;right:28px;bottom:auto;z-index:1;font-size:var(--mw);line-height:.8;color:#f6efe2;opacity:.97;text-shadow:0 10px 30px rgba(0,0,0,.45)}
 .sc-mood .mood.mplay{position:absolute;right:24px;bottom:20px;z-index:2;width:58px!important;height:58px!important;min-height:0;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:var(--mv-btn)!important;color:var(--mv-ink)!important;border:0!important;font-size:18px!important;box-shadow:0 12px 28px rgba(229,169,92,.4),inset 0 2px 0 rgba(255,255,255,.4)!important;cursor:pointer}
 .sc-mood .mood.mplay span{padding-left:3px;line-height:1}
 .sc-mood .mood.mplay:hover{background:#f5c18d!important}
@@ -1649,6 +1651,15 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 @media (prefers-reduced-motion:reduce){.sc-stars-glow .st{animation:none;opacity:.8}}
 .sc-stars-word{font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);margin-top:-4px}
 .sc-game-word{display:block;margin:24px 0 4px;font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;z-index:2}
+/* 12/20 형님 — 4개 쇼케이스 영문 워드마크 순차 릴레이 빛 스윕(Island → Mood → Stars → Game → 반복, 8s 주기, 각 2s 중 1.52s 스윕) — 왼쪽 끝에서 오른쪽 끝으로 금빛·백금빛 빛줄기가 스쳐 지나간다. 평소엔 기존 색(Island 금빛 그라데이션 · Mood/Stars/Game 흰빛). 레이아웃·클릭에 영향 없음(pointer-events:none 유지). 움직임 줄이기면 정지 */
+@keyframes scShimmerGold{0%{background-position:90% 0,0 0}19%{background-position:10% 0,0 0}19.01%,100%{background-position:100% 0,0 0}}
+@keyframes scShimmerOne{0%{background-position:90% 0}19%{background-position:10% 0}19.01%,100%{background-position:100% 0}}
+.sc-island-word{background-image:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,252,238,.96) 46%,#ffffff 50%,rgba(255,252,238,.96) 54%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#fff6e6 0%,#f1c98d 45%,#d6954a 100%)!important;background-size:300% 100%,100% 100%!important;background-position:100% 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-fill-color:transparent!important;animation:scShimmerGold 8s ease-in-out infinite;animation-delay:0s}
+.sc-mood-word,.sc-stars-word,.sc-game-word{background-color:#f6efe2;background-image:linear-gradient(100deg,rgba(255,196,100,0) 38%,rgba(255,198,104,.92) 44%,rgba(255,255,252,1) 50%,rgba(255,198,104,.92) 56%,rgba(255,196,100,0) 62%);background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));animation:scShimmerOne 8s ease-in-out infinite}
+.sc-mood-word{animation-delay:-6s}
+.sc-stars-word{animation-delay:-4s}
+.sc-game-word{animation-delay:-2s}
+@media(prefers-reduced-motion:reduce){.sc-island-word,.sc-mood-word,.sc-stars-word,.sc-game-word{animation:none}.sc-island-word{background-position:100% 0,0 0}.sc-mood-word,.sc-stars-word,.sc-game-word{background-position:100% 0}}
 .sc-mini-body{margin-top:auto;position:relative;z-index:2;padding-top:12px}
 .sc-mini-body h3{margin:0 0 6px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.3}
 .sc-mini-body h3 small{font-size:.62em;font-weight:700;color:#c9a978;letter-spacing:0}
@@ -1767,7 +1778,8 @@ body a.entry-isle.r-txt.r-hold.r-hold,body a.entry-isle.r-txt.r-press.r-press{bo
   .sc-mood h3{font-size:24px}
   .sc-moods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
   .sc-moods .mood.mchip{padding:12px 8px!important;font-size:14px!important;width:100%!important}
-  .sc-mood-word{right:86px;bottom:14px;font-size:62px}
+  .sc-mood-word{top:12px;right:20px;bottom:auto;font-size:46px}
+  .sc-mood h3{max-width:none}
   .sc-mood .mood.mplay{right:20px;bottom:17px;width:52px!important;height:52px!important}
   .sc-mini{min-height:270px;padding:18px}
   .sc-stars-word,.sc-game-word{font-size:46px}
@@ -1929,7 +1941,7 @@ footer .mail:hover{color:#ffe3bd}
 </style>
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
-<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220g">
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220h">
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {
