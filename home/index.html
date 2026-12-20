@@ -1557,6 +1557,12 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-chip i svg{width:11px;height:11px;display:block}
 .sc-chip:hover,.sc-chip:focus-visible{border-color:rgba(229,169,92,.8);background:rgba(229,169,92,.12);outline:none}
 body a.sc-chip.r-txt:hover,body a.sc-chip.r-txt.r-hold.r-hold{color:#fff!important;text-shadow:none!important;border-radius:999px!important}
+/* 12/20 형님 — 별자리 카드 첫 칩 '✦ 별자리 우주'만 주인공 금빛(섬으로 걸어 들어가기·게임 하러 가기와 같은 톤, 상시 반짝임 없음) */
+.sc-chip.star{padding:8px 14px;font-weight:800;background:linear-gradient(100deg,#f6c88a 0%,#eab27e 46%,#e39c5c 100%);color:var(--mv-ink);border-color:rgba(255,236,210,.7);box-shadow:0 8px 20px rgba(229,169,92,.30),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.sc-chip.star i{color:var(--mv-ink)}
+.sc-chip.star:hover,.sc-chip.star:focus-visible{background:linear-gradient(100deg,#ffd9a6 0%,#f5c18d 46%,#eaa76a 100%);color:var(--mv-ink);border-color:rgba(255,244,226,.95);box-shadow:0 12px 26px rgba(229,169,92,.42),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
+.sc-chip.star:focus-visible{outline:2px solid #ffe1b0;outline-offset:2px}
+body a.sc-chip.star.r-txt,body a.sc-chip.star.r-txt:hover,body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-press{color:var(--mv-ink)!important;text-shadow:none!important;border-radius:999px!important}
 .sc-mini .sc-btns{margin-top:2px}
 .sc-mini .sc-btn{padding:10px 18px;font-size:13.5px}
 
@@ -1814,7 +1820,7 @@ footer .mail:hover{color:#ffe3bd}
 </style>
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
-<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220">
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220b">
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {
