@@ -372,8 +372,11 @@ input,select,textarea{font-size:16px!important}
 .reveal{opacity:1!important;transform:none!important;transition:none!important}
 @media(hover:none){a:hover,button:hover,.card:hover,.btn:hover,.link:hover,.mood:hover,.act-go:hover,.enter-isle:hover,.enter-card:hover,.card:hover .thumb img{transform:none!important}}
 #welcome,#hello,#showWelcome{display:none!important}
-body:not(.more) > :not(nav):not(.entry):not(script):not(style){display:none!important}
-body:not(.more) nav .universe-link,body:not(.more) nav ul{display:none!important}
+/* 12/20 미드나잇 — 첫 화면 관문은 폰(≤700px)에서만. PC는 히어로부터 본문까지 한 몸으로 바로 보인다 */
+@media(max-width:700px){
+  body:not(.more) > :not(nav):not(.entry):not(script):not(style){display:none!important}
+  body:not(.more) nav .universe-link,body:not(.more) nav ul{display:none!important}
+}
 .entry{position:relative;min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
   padding:0 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden;text-align:center}
 .entry .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;z-index:0}
@@ -391,16 +394,17 @@ body.more .entry .more-btn{display:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b1120">
 </head>
 <body>
 
-<nav>
+<nav class="mv-nav">
   <div class="wrap">
     <a class="brand" href="#top">Mira Lush<small>미라러쉬</small></a>
     <ul>
-      <li><a href="#playlist">플레이리스트</a></li>
-      <li><a href="../universe/">아일랜드 (전체 보기)</a></li>
+      <li class="nav-on"><a href="#playlist">플레이리스트</a></li>
+      <li><a class="universe-link" href="../universe/">아일랜드 (전체 보기)</a></li>
       <li><a href="../space/">별자리</a></li>
       <li class="nav-game"><a href="../game/">게임</a></li>
       <li><a href="#channels">채널</a></li>
@@ -411,87 +415,133 @@ body.more .entry .more-btn{display:none}
 <section class="entry" id="entry" aria-label="미라러쉬 입구">
   <picture class="pic"><source media="(max-width:700px)" srcset="m/img/entry_mug.jpg?v=1220b"><img class="pic" src="assets/entry_starnight.jpg?v=1216c" alt="밤 창가에 앉아 헤드폰으로 음악을 듣는 미라러쉬 소녀"></picture>
   <p class="say">그냥 틀어 놓기만 해도<br>좋은 음악</p>
-  <button class="listen" type="button" id="entryPlay" aria-pressed="false">음악 듣기</button>
+  <!-- 12/20 미드나잇 — 폰 첫 화면 단추 3개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴) ③ 섬으로 바로가기. 첫 화면 유튜브 임베드 없음 -->
+  <button class="listen" type="button" id="entryPlay">홈페이지 열기</button>
+  <button class="more-btn" type="button" id="entryMore">한눈에 보기</button>
+  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1">섬으로 바로가기 <span aria-hidden="true">→</span></a>
   <div class="eplayer" id="entryPlayer" hidden></div>
-  <!-- 12/20 — 폰 첫 화면 '섬으로 바로가기' 단추 (PC·채널 입구 ?ch=에서는 숨김, 상시 반짝임 없음) -->
-  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1">섬으로 바로가기</a>
-  <button class="more-btn" type="button" id="entryMore">더 보기 ↓</button>
 </section>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="tag">SINCE 2025 · SEOUL</div>
-    <h1>그냥 틀어 놓기만 해도 <br><span>좋은 음악</span></h1>
-    <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
-    <div class="cta">
-      <a class="btn primary" href="#acts">지금 바로 듣기</a>
-      <a class="btn" href="../island-rooms/?tour=1">미라러쉬 섬으로 들어가기</a>
+<!-- 12/20 미드나잇 LP 쇼케이스 히어로 — 좌: 문구·단추·최근 플레이리스트 / 우: 슬리브 + LP + NOW PLAYING 배지. 첫 화면 유튜브 임베드 없음 -->
+<header class="hero mv-hero" id="top">
+  <div class="wrap mv-hero-grid">
+    <div class="mv-copy">
+      <div class="mv-eyebrow">MIRA LUSH — SINCE 2025 · SEOUL</div>
+      <h1>그냥 틀어 놓기만 해도 <span>좋은 음악</span></h1>
+      <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
+      <div class="cta mv-cta">
+        <a class="btn primary mv-gold" id="heroHome" href="#showcase">홈페이지 들어가기</a>
+        <a class="mv-isle-link" id="heroIsle" href="../island-rooms/?tour=1">미라러쉬 섬으로 바로가기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="mv-thumbs" role="list" aria-label="최근 플레이리스트">
+        <a class="mv-th" href="https://www.youtube.com/watch?v=PBrPG1ZKKCM" target="_blank" rel="noopener" aria-label="아무 일 없어도 마음이 좋은 음악"><img src="assets/PBrPG1ZKKCM.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=LBoxgXOE1q4" target="_blank" rel="noopener" aria-label="시원해지는 음악"><img src="assets/LBoxgXOE1q4.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=Gz2LRSH2Nt4" target="_blank" rel="noopener" aria-label="오늘이 괜찮아지는 음악"><img src="assets/Gz2LRSH2Nt4.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=xGPZEDxVOA" target="_blank" rel="noopener" aria-label="하루가 부드러워지는 음악"><img src="assets/xGPZEDxVOA.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=wp8MBs5_178" target="_blank" rel="noopener" aria-label="말 대신 흐르는 음악"><img src="assets/wp8MBs5_178.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=aQUog6f4PQw" target="_blank" rel="noopener" aria-label="숨을 쉬게 하는 음악"><img src="assets/aQUog6f4PQw.jpg" alt="" loading="lazy"></a>
+        <a class="mv-th" href="https://www.youtube.com/watch?v=L_1hMfJp_CVwM" target="_blank" rel="noopener" aria-label="하루가 포근하게 감싸지는 음악"><img src="assets/L_1hMfJp_CVwM.jpg" alt="" loading="lazy"></a>
+      </div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="strip">
-      <img src="assets/PBrPG1ZKKCM.jpg" alt="">
-      <img src="assets/LBoxgXOE1q4.jpg" alt="">
-      <img src="assets/Gz2LRSH2Nt4.jpg" alt="">
-      <img src="assets/xGPZEDxVOA.jpg" alt="">
-      <img src="assets/wp8MBs5_178.jpg" alt="">
-      <img src="assets/aQUog6f4PQw.jpg" alt="">
-      <img src="assets/L_1hMfJp_CVwM.jpg" alt="">
+    <div class="mv-lp">
+      <div class="lp-stage">
+        <span class="lp-vinyl" aria-hidden="true"><i></i></span>
+        <figure class="lp-sleeve"><img src="assets/entry_starnight.jpg" alt=""></figure>
+        <div class="lp-now">
+          <span class="lp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lp-t"><em>NOW PLAYING</em><b>미라러쉬 라디오 — 오늘의 선율</b></span>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<section class="acts" id="acts" aria-label="여기서 할 수 있는 것 네 가지">
+<!-- 12/20 미드나잇 — 무엇을 할까요? Play · 4개 쇼케이스 (Island · Mood · Stars · Game) -->
+<section class="acts showcase" id="acts" aria-label="무엇을 할까요? 네 갈래 쇼케이스">
+  <span id="showcase" class="sc-anchor" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="acts-head">
-      <h2>무엇을 할까요?</h2>
+    <div class="sc-head">
+      <div class="sc-hgroup">
+        <p class="sc-eyebrow"><i aria-hidden="true"></i>MIRA LUSH · SHOWCASE</p>
+        <h2 class="sc-title">무엇을 할까요? <em class="serif-word sc-play">Play</em></h2>
+      </div>
+      <p class="sc-sub">네 갈래 문, 오늘 마음 가는 곳으로.<br>음악은 틀어 두기만 해도 좋아요.</p>
     </div>
-    <div class="acts-grid">
 
-      <div class="act-card">
-        <div class="k">01 · MOOD</div>
-        <h3>기분 골라 듣기</h3>
-        <div class="moods" id="moods" role="group" aria-label="기분 고르기">
-          <button class="mood" type="button" data-mood="tired">지친 날</button>
-          <button class="mood" type="button" data-mood="rain">비 오는 날</button>
-          <button class="mood" type="button" data-mood="sleep">잠 안 올 때</button>
-          <button class="mood" type="button" data-mood="drive">운전</button>
-          <button class="mood" type="button" data-mood="work">일할 때</button>
-          <button class="mood" type="button" data-mood="love">설레는 날</button>
+    <div class="sc-grid">
+      <!-- ISLAND -->
+      <article class="sc-card sc-island" aria-labelledby="scIslandT">
+        <div class="sc-art">
+          <span class="sc-k">MIRA LUSH · ISLAND</span>
+          <span class="sc-stamp" aria-hidden="true"><small>MIRA LUSH</small><b>Island</b><span>밤섬 산책</span></span>
+          <!-- 지도 그림 안의 바다 이름 칩(조선·재즈·새벽·일본) 위치를 그대로 누를 수 있게 — 폰은 #m/sea/<바다> 화면, PC는 그 바다 첫 섬으로 -->
+          <a class="is-hot" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로" style="left:17.5%;top:54%;width:22.5%;height:8.4%"></a>
+          <a class="is-hot" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로" style="left:61.5%;top:32.5%;width:22.4%;height:8.4%"></a>
+          <a class="is-hot" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로" style="left:50%;top:72%;width:32.5%;height:9.6%"></a>
         </div>
-      </div>
-
-      <div class="act-card">
-        <div class="k">02 · ISLAND</div>
-        <h3>섬에서 놀기</h3>
-        <p>걸으며 음악 듣고 도감 모으기</p>
-        <a class="act-go" href="../island-rooms/?tour=1">미라러쉬 섬으로 들어가기 →</a>
-        <div class="act-links">
-          <a href="../universe/">아일랜드 (전체 보기)</a>
+        <div class="sc-body">
+          <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
+          <h3 id="scIslandT">미라러쉬 섬으로</h3>
+          <p>걸으며 음악 듣고 도감 모으기 — 다섯 바다가 있는 밤섬.</p>
+          <div class="sc-btns">
+            <a class="sc-btn gold" href="../island-rooms/?tour=1">섬으로 걸어 들어가기 <span aria-hidden="true">→</span></a>
+            <a class="sc-btn ghost" href="../universe/">전체 지도 보기</a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="act-card">
-        <div class="k">03 · STARS</div>
-        <h3>별자리 · 오늘 운세</h3>
-        <p class="act-say" id="todayLine">오늘도 잘 쉬어 가세요.</p>
-        <div class="act-links">
-          <a href="../space/">별자리 우주</a>
-          <a href="../horoscope/">별자리 운세</a>
-          <a href="../island-rooms/?island=saju">사주</a>
-        </div>
-      </div>
+      <div class="sc-right">
+        <!-- MOOD -->
+        <article class="sc-card sc-mood" aria-labelledby="scMoodT">
+          <span class="sc-k">MIRA LUSH · MOOD</span>
+          <h3 id="scMoodT">기분 따라 고르는 음악</h3>
+          <p class="sc-lead">기분을 고르면, 어울리는 선율을 바로 틀어 드려요.</p>
+          <div class="sc-moods" id="moods" role="group" aria-label="기분 고르기">
+            <button class="mood mchip md-tired" type="button" data-mood="tired"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4C10 4 5 9 5 16c0 1.5.4 2.8 1 3.9C8 15 11 12.6 15 11c-3.3 2-6 5-8 9 1 .6 2 1 3.3 1C17 21 20 14 19 4z"/></svg></i>지친 날</button>
+            <button class="mood mchip md-rain" type="button" data-mood="rain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-4.6 0-8.4 3.6-8.6 8h17.2c-.2-4.4-4-8-8.6-8z"/><path d="M12 11.6V18a2.2 2.2 0 0 0 4.4 0"/><path d="M12 3.6V2.2"/></svg></i>비 오는 날</button>
+            <button class="mood mchip md-sleep" type="button" data-mood="sleep"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg></i>잠 안 올 때</button>
+            <button class="mood mchip md-drive" type="button" data-mood="drive"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5v-3.2l2.1-4.8h11.8l2.1 4.8v3.2"/><path d="M4 13.3h16"/><circle cx="7.6" cy="16.6" r="1.5"/><circle cx="16.4" cy="16.6" r="1.5"/></svg></i>운전</button>
+            <button class="mood mchip md-work" type="button" data-mood="work"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v4.6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.2h1.4a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8.2 5.2c0-1 .8-1 .8-2M11.6 5.2c0-1 .8-1 .8-2"/></svg></i>일할 때</button>
+            <button class="mood mchip md-love" type="button" data-mood="love"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19.6s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.3c0 4.9-7 9.3-7 9.3z"/></svg></i>설레는 날</button>
+          </div>
+          <span class="serif-word sc-word sc-mood-word" aria-hidden="true">Mood</span>
+          <button class="mood mplay" type="button" data-mood="tired" aria-label="지친 날 음악 듣기"><span aria-hidden="true">▶</span></button>
+        </article>
 
-      <div class="act-card">
-        <div class="k">04 · GAME</div>
-        <h3>게임 (베타)</h3>
-        <p>음표 모으기, 친구랑 같이 하는 섬의 밤</p>
-        <a class="act-go" href="../game/">게임 하러 가기 →</a>
-        <div class="act-links">
-          <a href="../game/party/">섬의 밤 (같이 하기)</a>
-        </div>
-      </div>
+        <!-- STARS -->
+        <article class="sc-card sc-mini sc-stars" aria-labelledby="scStarsT">
+          <div class="sc-mini-top">
+            <span class="sc-k">MIRA LUSH · STARS</span>
+            <span class="serif-word sc-word sc-stars-word" aria-hidden="true">Stars</span>
+          </div>
+          <div class="sc-mini-body">
+            <h3 id="scStarsT">별자리 · 오늘 운세</h3>
+            <p class="act-say" id="todayLine">“오늘도 잘 쉬어 가세요.”</p>
+            <div class="sc-chips">
+              <a class="sc-chip star" href="../space/"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.5 6.3 6.8.5-5.2 4.4 1.7 6.6L12 16.9l-5.8 3.5 1.7-6.6-5.2-4.4 6.8-.5z"/></svg></i>별자리 우주</a>
+              <a class="sc-chip" href="../horoscope/">별자리 운세</a>
+              <a class="sc-chip" href="../island-rooms/?island=saju">사주</a>
+            </div>
+          </div>
+        </article>
 
+        <!-- GAME -->
+        <article class="sc-card sc-mini sc-game" aria-labelledby="scGameT">
+          <div class="sc-mini-top">
+            <span class="sc-k">MIRA LUSH · GAME</span>
+            <span class="sc-beta">BETA</span>
+          </div>
+          <span class="serif-word sc-word sc-game-word" aria-hidden="true">Game</span>
+          <div class="sc-mini-body">
+            <h3 id="scGameT">섬의 밤 게임 <small>(베타)</small></h3>
+            <p>음표 모으기, 친구랑 같이 하는 섬의 밤</p>
+            <div class="sc-btns">
+              <a class="sc-btn gold" href="../game/">게임 하러 가기 <span aria-hidden="true">→</span></a>
+              <a class="sc-btn ghost" href="../game/party/">같이 하기</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -541,7 +591,7 @@ body.more .entry .more-btn{display:none}
 <section id="playlist">
   <div class="wrap">
     <div class="head">
-      <h2>많이 들으신 플레이리스트</h2>
+      <h2 data-kicker="MIRA LUSH · PLAYLIST">많이 들으신 플레이리스트</h2>
       <p>유튜브 채널 @MiraLush</p>
     </div>
     <div class="grid">
@@ -577,7 +627,7 @@ body.more .entry .more-btn{display:none}
 <section id="new">
   <div class="wrap">
     <div class="head">
-      <h2>이번 주 새 음악</h2>
+      <h2 data-kicker="MIRA LUSH · NEW">이번 주 새 음악</h2>
       <p>유튜브 채널 @MiraLush · 최신 3곡 <span class="fresh" id="feed-time"></span></p>
     </div>
     <div class="grid" id="new-grid">
@@ -613,7 +663,7 @@ body.more .entry .more-btn{display:none}
 <section id="shorts">
   <div class="wrap">
     <div class="head">
-      <h2>새로 올라온 쇼츠</h2>
+      <h2 data-kicker="MIRA LUSH · SHORTS">새로 올라온 쇼츠</h2>
       <p>유튜브 채널 @MiraLush</p>
     </div>
     <div class="grid shorts" id="shorts-grid">
@@ -671,7 +721,7 @@ body.more .entry .more-btn{display:none}
 <section id="channels">
   <div class="wrap">
     <div class="head">
-      <h2>미라러쉬의 채널</h2>
+      <h2 data-kicker="MIRA LUSH · CHANNELS">미라러쉬의 채널</h2>
       <p>어디서든 이어서 들으세요</p>
     </div>
     <div class="links">
@@ -1219,34 +1269,79 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 }
 </style>
 <script>
-/* 12/16 입구: '음악 듣기' = 그 자리에서 인기 플레이리스트 재생(홈에 이미 걸린 4개), '더 보기' = 나머지 펼치기. 혼자 스크롤·움직임 없음 */
+/* 12/20 미드나잇 입구 — 폰 첫 화면: ① 홈페이지 열기(#entryPlay) = 본문 펼쳐 히어로부터 보여 주기(유튜브 임베드 없음)
+   ② 한눈에 보기(#entryMore) = 폰 전체 메뉴 화면은 s2_channel.js 가 #m/more 로 연결 ③ 섬으로 바로가기(#entryIsle) = 링크 */
 (function () {
-  var btn = document.getElementById('entryPlay'), box = document.getElementById('entryPlayer'), more = document.getElementById('entryMore');
-  if (!btn || !box) return;
-  var LIST = ['Gz2LRSH2Nt4', 'LBoxgXOE1q4', 'PBrPG1ZKKCM', '0dwwnyLvkK0'];
-  var d = new Date(), pick = LIST[(d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % LIST.length];
-  var on = false;
-  btn.addEventListener('click', function () {
-    if (on) { box.innerHTML = ''; box.hidden = true; on = false; btn.classList.remove('playing'); btn.setAttribute('aria-pressed', 'false'); btn.textContent = '음악 듣기'; return; }
-    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + pick + '?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="미라러쉬 음악" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    box.hidden = false; on = true; btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '음악 끄기';
-    if (typeof gtag === 'function') { try { gtag('event', 'home_play', { v: pick, from: 'entry' }); } catch (x) {} }
-  });
+  var btn = document.getElementById('entryPlay'), more = document.getElementById('entryMore');
+  if (!btn) return;
+  var chMode = /[?&]ch=/.test(location.search);
+  function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches); }
   function openMore() { document.body.classList.add('more'); }
-  if (more) more.addEventListener('click', function () {
-    openMore();
-    var t = document.getElementById('top'), n = document.querySelector('nav');   /* 손님이 누른 뒤 한 번만, 미끄러짐 없이 */
-    if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - (n ? n.offsetHeight : 0)));
+  function toHero(smooth) {
+    var t = document.getElementById('top'), n = document.querySelector('nav');
+    var y = t ? Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - (n ? n.offsetHeight : 0)) : 0;
+    try { window.scrollTo({ top: y, behavior: (smooth && !calm()) ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, y); }
+  }
+  /* 12/20 — 폰 첫 화면(관문)에서 '홈페이지 열기'를 누르지 않고 손으로 아래로 스크롤만 해도 본문 펼침.
+     관문(body:not(.more))은 폰(≤700px)에서만 본문이 숨겨져 있어, 그때 아래 방향 휠·손가락 쓸어올리기·아래 키를 받으면 연다. */
+  function gated() { return !document.body.classList.contains('more') && !!(window.matchMedia && window.matchMedia('(max-width:700px)').matches); }
+  function revealByScroll(from) {
+    if (!gated()) return;
+    openMore(); toHero(false);
+    if (typeof gtag === 'function') { try { gtag('event', 'home_enter', { from: from }); } catch (x) {} }
+  }
+  window.addEventListener('wheel', function (e) { if (e.deltaY > 0) revealByScroll('wheel'); }, { passive: true });
+  var ty = null;
+  window.addEventListener('touchstart', function (e) { ty = (gated() && e.touches && e.touches.length === 1) ? e.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (ty == null || !gated()) return;
+    if (ty - (e.touches && e.touches[0] ? e.touches[0].clientY : ty) > 18) { ty = null; revealByScroll('swipe'); }
+  }, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'End' || e.key === 'Down') revealByScroll('key');
+  });
+  window.addEventListener('scroll', function () { if (window.pageYOffset > 4) revealByScroll('scroll'); }, { passive: true });
+  if (chMode) { btn.textContent = '음악 듣기'; return; }   /* ?ch= 채널 입구는 기존 s2_channel.js 가 그 채널 노래를 재생 */
+  btn.addEventListener('click', function () {
+    openMore(); toHero(true);
+    if (typeof gtag === 'function') { try { gtag('event', 'home_enter', { from: 'entry' }); } catch (x) {} }
+  });
+  if (more) more.addEventListener('click', function () {   /* s2_channel.js 데이터가 늦거나 없을 때의 대비책: 본문 펼치기 */
+    openMore(); toHero(false);
     if (typeof gtag === 'function') { try { gtag('event', 'home_more'); } catch (x) {} }
   });
   if (location.hash && location.hash !== '#top' && location.hash !== '#entry' && !/^#m\//.test(location.hash)) openMore();   /* #playlist 같은 바로가기 주소는 바로 펼침 (#m/… 는 폰 화면) */
+})();
+</script>
+<script>
+/* 12/20 미드나잇 히어로 '홈페이지 들어가기' — 아래 쇼케이스(#showcase)로 부드럽게 */
+(function () {
+  var b = document.getElementById('heroHome');
+  if (!b) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.is-hot'), function (a) {
+    a.addEventListener('click', function (e) {
+      var phone = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+      if (phone && window.ML && window.ML.data) return;   /* 폰: #m/sea/<바다> 화면(app.js)으로 */
+      e.preventDefault(); location.href = a.getAttribute('data-isle');
+    });
+  });
+  b.addEventListener('click', function (e) {
+    var t = document.getElementById('showcase');
+    if (!t) return;
+    e.preventDefault();
+    var n = document.querySelector('nav'), off = n ? n.offsetHeight : 0;
+    var y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - off - 4);
+    var c = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+    try { window.scrollTo({ top: y, behavior: c ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, y); }
+    if (typeof gtag === 'function') { try { gtag('event', 'home_enter', { from: 'hero' }); } catch (x) {} }
+  });
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
 <link rel="stylesheet" href="m/common.css?v=1220d">
 <script src="m/app.js?v=1220b" defer></script>
 <script src="m/s2_channel.js?v=1220c" defer></script>
-<script src="m/s3_more.js?v=1220e" defer></script>
+<script src="m/s3_more.js?v=1220f" defer></script>
 <script src="m/s4_map.js?v=1220d" defer></script>
 <script src="m/s5_sea.js?v=1220b" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
@@ -1302,26 +1397,436 @@ b.textContent='다른 채널 '+(n-2)+'개 더 보기';b.onclick=function(){c.cla
 @media (prefers-reduced-motion:reduce){#moodSheet .ms-x,#moodSheet .ms-foot button{transition:none}}
 </style>
 
-<!-- 12/20 — 폰 첫 화면 '섬으로 바로가기' 단추: 음악 듣기(밝은 주황 단추)·더 보기(글씨) 사이의 유리질 테두리 단추. 애니메이션 없음(반짝 4곳 유지) -->
-<style id="entryIsle">
-.entry .entry-isle{display:none}
-@media (max-width:700px){
-  .entry .entry-isle{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    width:min(330px,100%);min-height:54px;margin-top:12px;padding:14px 20px;border-radius:999px;
-    border:1.5px solid rgba(234,178,126,.88);background:rgba(20,16,24,.58);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ffe6c7;
-    font:700 17px/1.2 var(--m-sans,"Pretendard","Noto Sans KR",system-ui,sans-serif);letter-spacing:.01em;
-    text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.55);
-    box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 18px rgba(242,163,92,.20),inset 0 1px 0 rgba(255,255,255,.16);
-    -webkit-tap-highlight-color:transparent;cursor:pointer}
-  .entry .entry-isle::after{content:"→";font-weight:600;color:#f2a35c}
-  .entry .entry-isle:focus-visible{outline:2px solid #f2a35c;outline-offset:3px}
-  body .entry a.entry-isle.r-hold.r-hold,body .entry a.entry-isle.r-press.r-press{
-    transform:scale(1.03)!important;border-radius:999px!important;color:#fff3e0!important;border-color:#f2a35c!important;
-    text-shadow:0 1px 6px rgba(0,0,0,.55)!important;
-    box-shadow:0 0 0 1.5px rgba(242,163,92,.75),0 10px 26px rgba(242,163,92,.30),0 8px 22px rgba(0,0,0,.35)!important}
-  body.m-ch .entry .entry-isle{display:none!important}   /* 채널 입구(?ch=)는 자기 섬 링크(.m-isle)를 그대로 씀 */
+<style id="midnight1220">
+/* ══ 12/20 미드나잇 LP 쇼케이스 — 남청(#0b1120~#131d35) + 골드(#e5a95c) + 세리프 포인트 영문(Play/Island/Mood/Stars/Game)
+   · home/index.html 한 파일 안. 상시 반짝임·호흡 움직임 0개(기존 4곳 그대로, 새 애니메이션 없음).
+   · 첫 화면 유튜브 임베드 없음. 단추는 단색(그라데이션 없음). */
+:root{--ink:#f4eee4!important;--muted:#a9b4c9!important;--bg:#0b1120!important;--amber:#e5a95c!important;--rose:#e6a0a0!important;--card:rgba(255,255,255,.045)!important;--line:rgba(255,255,255,.09)!important;
+  --mv-0:#0b1120;--mv-1:#101a30;--mv-2:#131d35;--mv-gold:#e5a95c;--mv-gold2:#f2c07a;--mv-btn:#eab27e;--mv-ink:#2b1a0e;--mv-text:#f4eee4;--mv-soft:#a9b4c9}
+html{background:#0b1120}
+body{background:#0b1120!important;color:var(--ink)!important}
+body::before{background:
+  radial-gradient(46% 34% at 10% 0%,rgba(229,169,92,.12),transparent 70%),
+  radial-gradient(52% 40% at 92% 2%,rgba(86,112,200,.22),transparent 70%),
+  radial-gradient(70% 50% at 50% 100%,rgba(70,92,160,.12),transparent 70%)!important}
+.wrap{max-width:1240px;padding:0 28px}
+
+/* 1 상단 헤더 */
+nav.mv-nav{background:rgba(11,17,32,.86)!important;border-bottom:1px solid rgba(255,255,255,.07)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.mv-nav .wrap{height:64px}
+nav.mv-nav .brand{display:inline-flex;align-items:baseline;gap:10px;font-family:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;font-weight:600;font-size:26px;line-height:1;color:#f7f1e6;letter-spacing:.01em}
+nav.mv-nav .brand small{font-family:"Nanum Myeongjo",Georgia,serif;font-size:11.5px;margin-left:0;letter-spacing:.22em;color:#9aa6bd}
+nav.mv-nav ul{gap:28px;font-size:14.5px;color:#c2cadb;align-items:center}
+nav.mv-nav ul li{display:flex;align-items:center}
+nav.mv-nav ul a{position:relative;padding:8px 2px;white-space:nowrap;transition:color .2s}
+nav.mv-nav ul .nav-on a{color:var(--mv-gold2);font-weight:600}
+nav.mv-nav ul .nav-on a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--mv-gold)}
+nav.mv-nav .universe-link{padding:9px 18px!important;border-radius:999px!important;border:1px solid rgba(229,169,92,.42)!important;background:rgba(229,169,92,.08)!important;color:#f3e3c8!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}
+nav.mv-nav .universe-link:hover,nav.mv-nav .universe-link:focus-visible{background:rgba(229,169,92,.16)!important;border-color:rgba(229,169,92,.85)!important;color:#fff6e8!important;box-shadow:0 8px 22px rgba(229,169,92,.18)!important;outline:none}
+
+/* 2 히어로 — LP 쇼케이스 */
+@media(min-width:701px){.entry{display:none!important}}
+header.mv-hero{padding:44px 0 26px;text-align:left}
+.mv-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:36px;align-items:center}
+.mv-copy,.mv-lp{min-width:0}
+.mv-eyebrow{font-size:11.5px;letter-spacing:.26em;color:var(--mv-gold);font-weight:600;margin:0 0 14px}
+.mv-hero h1{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important;
+  font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(34px,3.9vw,54px);line-height:1.18;letter-spacing:-.02em;color:#f7f1e6;margin:0 0 10px;word-break:keep-all}
+.mv-hero h1 span{background:none!important;-webkit-text-fill-color:var(--mv-gold)!important;color:var(--mv-gold)!important}
+.mv-hero .lead{color:#b8c2d6!important;font-size:clamp(14.5px,1.5vw,17px)!important;margin:0 0 22px;max-width:34em}
+.mv-hero .cta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap;gap:14px 22px}
+.mv-hero .btn.primary,.mv-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px!important;border-radius:999px!important;border:0!important;
+  background:var(--mv-btn)!important;color:var(--mv-ink)!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(229,169,92,.26),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.mv-hero .btn.primary:hover{background:#f4bf8c!important}
+.mv-isle-link{display:inline-flex!important;align-items:center;gap:6px;padding:6px 2px;font-size:14.5px;font-weight:600;color:#e9dfd0;text-decoration:underline;text-decoration-color:rgba(229,169,92,.55);text-underline-offset:5px}
+.mv-isle-link span{color:var(--mv-gold)}
+.mv-thumbs{display:flex;gap:10px;margin-top:26px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mv-thumbs::-webkit-scrollbar{display:none}
+.mv-th{flex:0 0 auto;width:84px;aspect-ratio:16/9.4;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0c1526;box-shadow:0 8px 20px rgba(0,0,0,.32);opacity:.92;transition:border-color .2s,opacity .2s}
+.mv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.mv-th:hover,.mv-th:focus-visible{opacity:1;border-color:rgba(229,169,92,.85);outline:none}
+.mv-lp{display:flex;justify-content:flex-end;min-width:0}
+.lp-stage{position:relative;width:min(100%,340px);aspect-ratio:1.82/1}
+.lp-sleeve{position:absolute;left:0;top:4%;width:57%;margin:0;aspect-ratio:1.42/1;border-radius:9px;overflow:hidden;z-index:2;transform:rotate(-1.6deg);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 5px rgba(9,14,28,.85)}
+.lp-sleeve img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;transform:scaleX(-1)}
+.lp-vinyl{position:absolute;right:0;top:0;width:52%;aspect-ratio:1/1;border-radius:50%;z-index:1;
+  background:repeating-radial-gradient(circle at 50% 50%,#090b10 0 1.5px,#171a22 1.5px 3px),radial-gradient(circle at 50% 50%,#1b1e27 0 28%,#0f1116 29% 100%);
+  box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.05)}
+.lp-vinyl::before{content:"";position:absolute;inset:19%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 7px)}
+.lp-vinyl i{position:absolute;left:50%;top:50%;width:31%;aspect-ratio:1/1;margin:-15.5% 0 0 -15.5%;border-radius:50%;background:#1a1208 url("m/img/sea_jazz.jpg") center/cover no-repeat;box-shadow:0 0 0 4px rgba(229,169,92,.78),0 0 0 5px rgba(0,0,0,.5)}
+.lp-now{position:absolute;left:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 13px;border-radius:999px;
+  background:rgba(10,16,32,.92);border:1px solid rgba(229,169,92,.5);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 22px rgba(229,169,92,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lp-eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:18px}
+.lp-eq i{display:block;width:3px;border-radius:2px;background:var(--mv-gold)}
+.lp-eq i:nth-child(1){height:7px}.lp-eq i:nth-child(2){height:15px}.lp-eq i:nth-child(3){height:10px}.lp-eq i:nth-child(4){height:17px}.lp-eq i:nth-child(5){height:9px}
+.lp-t{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.lp-t em{font-style:normal;font-size:9.5px;letter-spacing:.22em;color:var(--mv-gold);font-weight:700}
+.lp-t b{font-size:12.5px;color:#f6efe4;font-weight:700;white-space:nowrap}
+
+/* 3 무엇을 할까요? Play — 4개 쇼케이스 */
+section.showcase{padding:30px 0 34px}
+.sc-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:84px}
+.sc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 22px}
+.sc-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:11.5px;letter-spacing:.26em;color:var(--mv-gold);font-weight:600}
+.sc-eyebrow i{display:inline-block;width:26px;height:1px;background:var(--mv-gold);opacity:.85}
+.sc-title{margin:0;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(28px,3.5vw,44px);line-height:1.08;letter-spacing:-.02em;color:#f7f1e6}
+.serif-word{font-family:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em}
+.sc-play{font-size:1.36em;line-height:.8;margin-left:8px;color:var(--mv-gold)}
+.sc-sub{margin:0 0 4px;text-align:right;color:#a9b4c9;font-size:13.5px;line-height:1.7;white-space:nowrap}
+.sc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.sc-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-content:stretch;min-width:0}
+.sc-card{position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#101a30 0%,#0c1326 100%);overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.34);isolation:isolate}
+
+/* ISLAND */
+.sc-island{display:flex;flex-direction:column}
+.sc-art{position:relative;aspect-ratio:1.3/1;border-radius:22px;overflow:hidden;background:#0c1526 url("m/img/map.jpg") 50% 40%/cover no-repeat}
+.sc-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,28,.6) 0%,rgba(8,13,28,0) 22%),linear-gradient(0deg,rgba(11,17,32,.9) 0%,rgba(11,17,32,0) 24%)}
+.sc-k{position:relative;z-index:2;display:block;font-size:11px;letter-spacing:.24em;color:#edc78f;font-weight:700}
+.sc-art>.sc-k{position:absolute;left:26px;top:22px}
+.is-hot{position:absolute;z-index:2;border-radius:999px;cursor:pointer;transition:box-shadow .18s ease,background-color .18s ease}
+.is-hot:hover,.is-hot:focus-visible{box-shadow:0 0 0 2px rgba(229,169,92,.9),0 0 0 6px rgba(229,169,92,.22),0 0 22px rgba(229,169,92,.5);background:rgba(229,169,92,.12);outline:none}
+.sc-stamp{position:absolute;z-index:2;right:20px;top:20px;width:98px;height:98px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;color:#2a1f12;
+  background:#f5e7ca;border:1.5px dashed rgba(120,84,38,.55);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 4px rgba(253,245,227,.92);transform:rotate(8deg)}
+.sc-stamp small{font-size:8px;letter-spacing:.2em;font-weight:700;color:#8a642f}
+.sc-stamp b{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:30px;line-height:.95}
+.sc-stamp span{font-size:10px;letter-spacing:.12em;color:#5f4520;font-weight:700}
+.sc-word{user-select:none;-webkit-user-select:none;pointer-events:none}
+.sc-body{position:relative;padding:40px 30px 30px;display:flex;flex-direction:column;flex:1 1 auto}
+.sc-island-word{position:absolute;left:30px;bottom:100%;margin-bottom:-12px;font-size:clamp(56px,6.8vw,92px);line-height:.85;
+  background:linear-gradient(180deg,#fff6e6 0%,#f1c98d 45%,#d6954a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-fill-color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.sc-body h3{margin:0 0 8px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(23px,2.3vw,30px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
+.sc-body p{margin:0 0 18px;color:#a9b4c9;font-size:14px;line-height:1.6;word-break:keep-all}
+.sc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.sc-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.sc-btn.gold{background:var(--mv-btn);color:var(--mv-ink);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(229,169,92,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.sc-btn.gold:hover{background:#f5c18d;box-shadow:0 12px 28px rgba(229,169,92,.36)}
+.sc-btn.ghost{background:rgba(255,255,255,.05);color:#e9e4da;border:1px solid rgba(255,255,255,.26)}
+.sc-btn.ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(229,169,92,.6)}
+a.sc-btn.gold.r-txt,a.sc-btn.gold.r-txt:hover,a.sc-btn.gold.r-txt.r-hold.r-hold,a.sc-btn.gold.r-txt.r-press.r-press{color:var(--mv-ink)!important;text-shadow:none!important;border-radius:999px!important}
+a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-hold,a.sc-btn.ghost.r-txt.r-press.r-press{color:#f6f1e8!important;text-shadow:none!important;border-radius:999px!important}
+
+/* MOOD */
+.sc-mood{grid-column:1/-1;min-height:300px;padding:26px 28px 24px;display:flex;flex-direction:column;
+  background:linear-gradient(90deg,#0b1226 0%,rgba(11,18,38,.95) 26%,rgba(11,18,38,.55) 52%,rgba(11,18,38,.06) 100%),url("m/img/sea_joseon.jpg") 100% 32%/74% auto no-repeat,#0c1326}
+.sc-mood>.sc-k{color:#edc78f}
+.sc-mood h3{margin:10px 0 8px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(23px,2.4vw,31px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
+.sc-lead{margin:0 0 18px;font-size:13.5px;color:#b7c1d4;line-height:1.55;word-break:keep-all;max-width:30em}
+.sc-moods{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 12px;margin-top:auto;position:relative;z-index:2}
+.sc-moods .mood.mchip{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:7px;width:auto!important;padding:11px 22px!important;border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.4)!important;font-family:inherit!important;font-size:14px!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;text-align:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important;transition:transform .15s ease,box-shadow .15s ease!important}
+.sc-moods .mchip i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;font-size:0}
+.sc-moods .mchip i svg{width:15px;height:15px;display:block}
+.sc-moods .md-tired{background:#eef3d6!important;color:#3c4f1c!important;border-color:#d5e2b4!important}
+.sc-moods .md-tired i{color:#7aa53a}
+.sc-moods .md-rain{background:#e2f0fc!important;color:#1c3e66!important;border-color:#bdd9f5!important}
+.sc-moods .md-rain i{color:#3f86d6}
+.sc-moods .md-sleep{background:#ebe4ff!important;color:#3a2d7d!important;border-color:#cfc2f5!important}
+.sc-moods .md-sleep i{color:#6b52d6}
+.sc-moods .md-drive{background:#fdecd0!important;color:#6a3c10!important;border-color:#f3d4a4!important}
+.sc-moods .md-drive i{color:#d2602b}
+.sc-moods .md-work{background:#f5ecd9!important;color:#5b431f!important;border-color:#e7d5b2!important}
+.sc-moods .md-work i{color:#9a6a2e}
+.sc-moods .md-love{background:#fde3ee!important;color:#7a2249!important;border-color:#f5c3d8!important}
+.sc-moods .md-love i{color:#de4f86}
+.sc-moods .mood.mchip:hover,.sc-moods .mood.mchip:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(229,169,92,.3),inset 0 1px 0 rgba(255,255,255,.6)!important;outline:none}
+.sc-mood-word{position:absolute;right:56px;bottom:82px;z-index:1;font-size:clamp(64px,8.2vw,108px);line-height:.8;color:#f6efe2;opacity:.97;text-shadow:0 10px 30px rgba(0,0,0,.45)}
+.sc-mood .mood.mplay{position:absolute;right:24px;bottom:20px;z-index:2;width:58px!important;height:58px!important;min-height:0;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:var(--mv-btn)!important;color:var(--mv-ink)!important;border:0!important;font-size:18px!important;box-shadow:0 12px 28px rgba(229,169,92,.4),inset 0 2px 0 rgba(255,255,255,.4)!important;cursor:pointer}
+.sc-mood .mood.mplay span{padding-left:3px;line-height:1}
+.sc-mood .mood.mplay:hover{background:#f5c18d!important}
+
+/* STARS · GAME */
+.sc-mini{display:flex;flex-direction:column;min-height:288px;padding:20px 22px;position:relative;background-size:cover;background-position:center}
+.sc-stars{background:linear-gradient(180deg,rgba(8,13,28,.18) 0%,rgba(8,13,28,.34) 24%,rgba(10,16,32,.88) 56%,#0c1326 86%),url("m/img/sky.jpg") 50% 0%/cover no-repeat,#0c1326}
+.sc-game{background:linear-gradient(180deg,rgba(8,13,28,.3) 0%,rgba(8,13,28,.14) 34%,rgba(10,16,32,.8) 68%,#0c1326 100%),url("m/img/sea_joseon.jpg") 50% 44%/cover no-repeat,#0c1326}
+.sc-mini .sc-k{font-size:9.5px;letter-spacing:.2em;white-space:nowrap}
+.sc-mini-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.sc-beta{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--mv-ink);background:var(--mv-btn);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(229,169,92,.28)}
+.sc-stars-word{font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);margin-top:-4px}
+.sc-game-word{display:block;margin:24px 0 4px;font-size:clamp(38px,3.9vw,56px);line-height:.82;color:#f6efe2;text-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;z-index:2}
+.sc-mini-body{margin-top:auto;position:relative;z-index:2;padding-top:12px}
+.sc-mini-body h3{margin:0 0 6px;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.3}
+.sc-mini-body h3 small{font-size:.62em;font-weight:700;color:#c9a978;letter-spacing:0}
+.sc-mini-body p{margin:0 0 12px;font-size:13px;color:#b4bed2;line-height:1.55;word-break:keep-all}
+.sc-mini .act-say{font-family:"Nanum Myeongjo",Georgia,serif;font-size:14px;color:#e6dccb;margin:0 0 14px;letter-spacing:0}
+.sc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sc-chip{display:inline-flex!important;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(12,19,38,.55);color:#eee8dc;font-size:12px;font-weight:600;line-height:1.1;text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
+.sc-chip i{display:inline-flex;color:var(--mv-gold)}
+.sc-chip i svg{width:11px;height:11px;display:block}
+.sc-chip:hover,.sc-chip:focus-visible{border-color:rgba(229,169,92,.8);background:rgba(229,169,92,.12);outline:none}
+body a.sc-chip.r-txt:hover,body a.sc-chip.r-txt.r-hold.r-hold{color:#fff!important;text-shadow:none!important;border-radius:999px!important}
+.sc-mini .sc-btns{margin-top:2px}
+.sc-mini .sc-btn{padding:10px 18px;font-size:13.5px}
+
+/* 4 아래 본문도 같은 미드나잇 톤 */
+section{padding:36px 0}
+section[id]{scroll-margin-top:72px}
+.head{margin-bottom:20px}
+.head h2{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(22px,2.5vw,30px);color:#f5efe4;letter-spacing:-.02em}
+.head p{color:#9aa6bd;font-size:13px}
+.fresh{color:var(--mv-gold)}
+.card{background:linear-gradient(180deg,#111b32 0%,#0d1529 100%)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 16px 40px rgba(0,0,0,.3)!important}
+.card:hover{background:#131e38!important;border-color:rgba(229,169,92,.5)!important}
+.card .thumb{background:#0c1326!important}
+.card h3{color:#f3ede3}
+.card .play{background:rgba(11,17,32,.78);border-color:rgba(229,169,92,.55);color:#f4cd96}
+.meta{color:#94a1b9}
+.meta b{color:var(--mv-gold)}
+.link{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important}
+.link:hover{background:rgba(255,255,255,.075)!important;border-color:rgba(229,169,92,.45)!important}
+.link .ico{background:rgba(229,169,92,.14)!important;color:var(--mv-gold)}
+.link .txt strong{color:#f4eee4}
+.link .txt span{color:#9aa6bd}
+#channels .link.big{border-color:rgba(229,169,92,.3)!important}
+#chMore{background:rgba(255,255,255,.06)!important;color:#f4eee4!important;border:1px solid rgba(255,255,255,.2)!important}
+footer{border-top:1px solid rgba(255,255,255,.08);color:#93a0b8}
+footer .mail{color:#f4eee4}
+.wel .wcard{background:#101a30!important;border-color:rgba(255,255,255,.1)!important;color:var(--ink)!important}
+.wel .wx{background:rgba(255,255,255,.08)!important;color:#c8d0e0!important}
+.wel .wpane span{color:#a9b4c9}
+#homeBgm{background:rgba(10,16,32,.94)!important;color:#f4eee4!important;border-color:rgba(229,169,92,.4)!important}
+
+/* 5 폰 첫 화면(관문) — 남청으로 이어지는 그라데이션 + 단추 3개(홈페이지 열기·한눈에 보기·섬으로 바로가기) */
+.entry::after{background:linear-gradient(180deg,rgba(11,17,32,0) 36%,rgba(11,17,32,.58) 68%,rgba(11,17,32,.95) 100%)}
+.entry .listen{background:var(--mv-btn)!important;color:var(--mv-ink)!important;border:0!important;font-weight:800!important;box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.entry .more-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:min(330px,100%);margin:12px 0 0!important;padding:14px 18px!important;border-radius:999px!important;
+  border:1.5px solid rgba(229,169,92,.82)!important;background:rgba(10,16,32,.6)!important;color:#ffe6c7!important;font-size:16.5px!important;font-weight:800!important;text-decoration:none!important;text-shadow:none!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.entry .more-btn::before{content:"";width:15px;height:15px;flex:0 0 15px;color:#f2c07a;
+  background:linear-gradient(currentColor,currentColor) 0 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/6px 6px no-repeat}
+.entry-isle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:min(330px,100%);min-height:50px;margin-top:12px;padding:13px 20px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.26);background:rgba(10,16,32,.45);color:#ece5d8;font-size:16px;font-weight:700;letter-spacing:-.01em;text-decoration:none;line-height:1.1;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 20px rgba(0,0,0,.26)}
+.entry-isle span{color:#f2c07a;font-weight:700}
+.entry-isle:hover,.entry-isle:focus-visible{border-color:rgba(229,169,92,.8);color:#fff;outline:none}
+body.m-ch .entry-isle{display:none!important}
+body.more .entry .more-btn{display:flex}   /* 홈피 안에 들어간 뒤 위로 올려 본 첫 화면에서도 '한눈에 보기'는 그대로 */
+body a.entry-isle.r-txt.r-hold.r-hold,body a.entry-isle.r-txt.r-press.r-press{border-radius:999px!important;color:#fff!important;text-decoration:none!important}
+
+/* 6 폰·좁은 화면 — 폰 먼저 */
+@media(min-width:621px) and (max-width:1000px){
+  nav.mv-nav .wrap{height:58px}
+  nav.mv-nav .brand{font-size:22px}
+  nav.mv-nav ul{gap:14px;font-size:13px}
+  nav.mv-nav .universe-link{padding:7px 12px!important;font-size:12.5px!important}
+}
+@media(max-width:980px){
+  .mv-hero-grid{grid-template-columns:1fr;gap:22px}
+  .mv-lp{justify-content:center}
+  .lp-stage{width:min(100%,380px)}
+  .sc-grid{grid-template-columns:1fr}
+  .sc-sub{white-space:normal}
+}
+@media(max-width:620px){
+  nav.mv-nav .wrap{height:58px}
+  nav.mv-nav .brand{font-size:22px}
+  nav.mv-nav ul{gap:0}
+  nav.mv-nav ul li{display:none}
+  nav.mv-nav ul li.nav-game{display:block}
+  nav.mv-nav ul li.nav-game a{display:block;padding:7px 13px!important;border-radius:999px!important;background:rgba(229,169,92,.14)!important;color:#ffe6c7!important;border:1px solid rgba(229,169,92,.5)!important;font-size:13px!important;font-weight:700!important}
+  .wrap{padding:0 20px}
+  header.mv-hero{padding:26px 0 20px}
+  .mv-eyebrow{font-size:10.5px;letter-spacing:.2em;margin-bottom:10px}
+  .mv-hero h1{font-size:clamp(30px,9vw,38px);line-height:1.2;margin-bottom:8px}
+  .mv-hero .lead{font-size:14.5px!important;margin-bottom:18px}
+  .mv-hero .cta{gap:12px;align-items:stretch!important}
+  .mv-hero .btn.primary{width:100%;padding:16px 24px!important;font-size:17px!important}
+  .mv-isle-link{width:100%;justify-content:center;padding:8px 2px}
+  .mv-thumbs{gap:10px;margin-top:20px;margin-right:-20px;padding-right:20px}
+  .mv-th{width:118px}
+  .lp-stage{width:min(100%,330px)}
+  .lp-now{padding:8px 14px 8px 12px;left:0}
+  .lp-t b{font-size:12.5px}
+  section.showcase{padding:18px 0 26px}
+  .sc-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:16px}
+  .sc-title{font-size:30px}
+  .sc-sub{text-align:left;font-size:12.5px;line-height:1.6}
+  .sc-grid,.sc-right{grid-template-columns:1fr;gap:14px}
+  .sc-art{aspect-ratio:1.22/1}
+  .sc-art>.sc-k{left:20px;top:18px}
+  .sc-stamp{width:84px;height:84px;right:14px;top:16px}
+  .sc-stamp b{font-size:25px}
+  .sc-island-word{left:22px;font-size:64px;margin-bottom:-10px}
+  .sc-body{padding:34px 22px 22px}
+  .sc-body h3{font-size:25px}
+  .sc-body p{font-size:13.5px;margin-bottom:16px}
+  .sc-btn{padding:13px 20px;font-size:14px}
+  .sc-mood{min-height:0;padding:22px 20px 86px;background:linear-gradient(90deg,#0b1226 0%,rgba(11,18,38,.92) 44%,rgba(11,18,38,.5) 100%),url("m/img/sea_joseon.jpg") 82% 24%/170% auto no-repeat,#0c1326}
+  .sc-mood h3{font-size:24px}
+  .sc-moods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
+  .sc-moods .mood.mchip{padding:12px 8px!important;font-size:14px!important;width:100%!important}
+  .sc-mood-word{right:86px;bottom:14px;font-size:62px}
+  .sc-mood .mood.mplay{right:20px;bottom:17px;width:52px!important;height:52px!important}
+  .sc-mini{min-height:270px;padding:18px}
+  .sc-stars-word,.sc-game-word{font-size:46px}
+  .sc-mini-body h3{font-size:21px}
+  .sc-mini .sc-btn{padding:11px 16px;font-size:13.5px}
+  .sc-chips{gap:7px}
+  .sc-chip{padding:8px 12px;font-size:12.5px}
+  section{padding:26px 0}
+  .head{flex-direction:column;align-items:flex-start;gap:4px}
+  .head h2{font-size:21px}
+  .head p{text-align:left}
+}
+@media(min-width:621px) and (max-width:700px){
+  nav.mv-nav ul{gap:16px;font-size:13.5px}
+  nav.mv-nav .wrap{height:58px}
+}@media(hover:none){.sc-moods .mood.mchip:hover,.sc-btn:hover,.mv-th:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.sc-btn,.mv-th,.sc-moods .mood.mchip{transition:none}}
+</style>
+
+<!-- ══ 12/20 미드나잇 — 김훈 몫: 하단 본문 미드나잇 톤(플레이리스트·새 음악·쇼츠·이야기·채널·푸터) ══ -->
+<style id="midnightBody">
+/* 하단 본문 — 시안과 같은 넓은 여백(내용 폭 1156px)·큰 아트워크·가느다란 금빛 구분선·유리 카드 보더/호버 */
+#playlist .wrap,#new .wrap,#shorts .wrap,#story .wrap,#channels .wrap,footer .wrap{max-width:1200px}
+
+/* 섹션 머리 — 가는 구분선 + 영문 kicker(data-kicker) + 큰 흰 제목 */
+#playlist > .wrap > .head,
+#new > .wrap > .head,
+#shorts > .wrap > .head,
+#channels > .wrap > .head{
+  position:relative;align-items:flex-end;gap:18px;
+  margin:0 0 30px;padding:38px 0 0;
+  border-top:1px solid rgba(255,255,255,.09);
+}
+#playlist .head h2::before,
+#new .head h2::before,
+#shorts .head h2::before,
+#channels .head h2::before{
+  content:attr(data-kicker);
+  display:block;margin:0 0 12px;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-weight:700;font-size:12px;line-height:1;letter-spacing:.26em;
+  color:var(--mn-gold);
+}
+#playlist .head h2,
+#new .head h2,
+#shorts .head h2,
+#channels .head h2{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.25;letter-spacing:-.02em;
+  color:#fff;
+}
+#playlist .head p,
+#new .head p,
+#shorts .head p,
+#channels .head p{color:#9aa5bd !important;font-size:13.5px;letter-spacing:.02em}
+.fresh{color:var(--mn-gold)}
+
+/* 플레이리스트 · 새 음악 · 쇼츠 — 카드 상자를 벗고 아트워크가 주인공 */
+#playlist .grid,#new .grid,#shorts .grid{gap:24px}
+#playlist .card,#new .card,#shorts .card{
+  background:transparent !important;border:0 !important;border-radius:0 !important;
+  box-shadow:none !important;overflow:visible;
+}
+#playlist .card .thumb,#new .card .thumb,#shorts .card .thumb{
+  border-radius:20px;overflow:hidden;background:#0d1526;
+  border:1px solid rgba(229,169,92,.20);
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  transition:border-color .28s,box-shadow .28s;
+}
+#playlist .card .thumb::after,#new .card .thumb::after,#shorts .card .thumb::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,17,32,0) 52%,rgba(11,17,32,.62) 100%);
+}
+#playlist .card .play,#new .card .play,#shorts .card .play{
+  z-index:2;width:48px;height:48px;right:14px;bottom:14px;font-size:15px;
+  background:linear-gradient(140deg,#f4c98b,#e5a95c);color:#2a1a09;
+  border:0;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s,box-shadow .25s;
+}
+#playlist .card:hover .thumb,#new .card:hover .thumb,#shorts .card:hover .thumb{
+  border-color:rgba(229,169,92,.72);
+  box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(229,169,92,.28),0 0 34px rgba(229,169,92,.18);
+}
+#playlist .card:hover .play,#new .card:hover .play,#shorts .card:hover .play{transform:scale(1.08);box-shadow:0 10px 26px rgba(229,169,92,.35)}
+#playlist .card .body,#new .card .body,#shorts .card .body{padding:20px 4px 0}
+#playlist .card h3,#new .card h3,#shorts .card h3{
+  margin:0 0 10px;font-size:clamp(17px,1.6vw,20px);font-weight:700;line-height:1.45;
+  color:#f8f3ea;letter-spacing:-.01em;word-break:keep-all;
+}
+#playlist .card .meta,#new .card .meta,#shorts .card .meta{color:var(--mn-gold) !important;font-size:13.5px;font-weight:600;letter-spacing:.06em}
+#playlist .card:hover,#new .card:hover,#shorts .card:hover{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+#shorts .badge{background:linear-gradient(100deg,#f4c98b,#e5a95c);color:#2a1a09;letter-spacing:.1em}
+
+/* 이야기(감정 일기) — 남청 유리 편지 */
+#story .note{
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(229,169,92,.14),transparent 55%),
+    linear-gradient(160deg,rgba(24,36,64,.72),rgba(13,20,40,.86));
+  border:1px solid rgba(229,169,92,.28);border-radius:26px;padding:42px 40px;
+  box-shadow:0 22px 54px rgba(0,0,0,.4);
+}
+#story .note p{color:#f3ede2}
+#story .note a{color:var(--mn-gold);border-bottom-color:rgba(229,169,92,.45)}
+
+/* 미라러쉬의 채널 — 남청 유리 카드 + 골드 아이콘·호버 보더 */
+#channels .links{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+#channels .link{
+  background:var(--mn-card) !important;
+  border:1px solid rgba(229,169,92,.18) !important;
+  border-radius:18px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.32) !important;
+  padding:18px 20px !important;
+  transition:transform .22s,border-color .22s,box-shadow .22s,background .22s !important;
+}
+#channels .link:hover{
+  background:linear-gradient(160deg,rgba(30,45,80,.78),rgba(15,24,48,.9)) !important;
+  border-color:rgba(229,169,92,.65) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(229,169,92,.14) !important;
+  transform:translateY(-3px);
+}
+#channels .link .ico{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(229,169,92,.12);color:var(--mn-gold);border:1px solid rgba(229,169,92,.25);font-size:17px}
+#channels .link .txt strong{color:#faf5ec;font-weight:700}
+#channels .link .txt span{color:#9aa5bd !important}
+#channels .link .arrow{color:rgba(229,169,92,.75)}
+#channels .link.big{padding:22px 22px !important;border-color:rgba(229,169,92,.32) !important}
+#channels .link.big:hover{border-color:rgba(229,169,92,.78) !important}
+#channels .link.big .ico{width:52px;height:52px;flex:0 0 52px;font-size:22px}
+#channels .link.big .txt strong{font-size:18px}
+#channels .link.big .txt span{font-size:13px}
+#channels .link:not(.big){opacity:1}
+#chMore{background:rgba(229,169,92,.06) !important;color:#f1e4cf !important;border:1px solid rgba(229,169,92,.42) !important;padding:11px 22px !important;letter-spacing:.02em;transition:.2s}
+#chMore:hover{background:rgba(229,169,92,.16) !important;border-color:rgba(229,169,92,.85) !important;color:#fff !important}
+
+/* 푸터 */
+footer{border-top:1px solid rgba(255,255,255,.09) !important;color:#8f9ab2 !important;padding:44px 0 68px;font-size:13px}
+footer .mail{color:var(--mn-gold)}
+footer .mail:hover{color:#ffe3bd}
+
+/* 좁은 화면 — 카드 한 줄씩, 여백은 살짝 줄여 */
+@media(max-width:900px){
+  #playlist .grid,#new .grid{grid-template-columns:repeat(2,1fr);gap:18px}
+}
+@media(max-width:600px){
+  #playlist .grid,#new .grid{grid-template-columns:1fr;gap:22px}
+  #shorts .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  #playlist > .wrap > .head,#new > .wrap > .head,#shorts > .wrap > .head,#channels > .wrap > .head{padding-top:28px;margin-bottom:22px;flex-direction:column;align-items:flex-start;gap:6px}
+  #playlist .head h2::before,#new .head h2::before,#shorts .head h2::before,#channels .head h2::before{font-size:10.5px;letter-spacing:.18em;margin-bottom:9px}
+  #playlist .head p,#new .head p,#shorts .head p,#channels .head p{text-align:left !important;font-size:12.5px !important}
+  #playlist .card .body,#new .card .body,#shorts .card .body{padding:14px 2px 0}
+  #playlist .card h3,#new .card h3{font-size:17px}
+  #story .note{padding:28px 22px;border-radius:22px}
+  footer{padding:34px 0 56px}
 }
 </style>
+
+<!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
+<link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220">
+<!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
+<script>
+(function () {
+  function mlpSync() {
+    var on = !!(document.querySelector('#entryPlay.playing') ||
+      document.querySelector('#homeBgm.on') ||
+      (document.getElementById('moodSheet') && document.getElementById('moodSheet').classList.contains('on')));
+    document.body.classList.toggle('mlp-playing', on);
+  }
+  if (window.MutationObserver) new MutationObserver(mlpSync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  mlpSync();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mira Lush /home/ — 미드나잇 LP 쇼케이스 디테일 + 폰(≤700px) 반응형
+   파일: home/home_midnight_responsive_1220.css   (home/index.html 끝에서 링크)
+   2026-12-20 · 훈 몫(모바일 반응형·터치 44px·유리 카드·LP NOW PLAYING)을
+   단비 몫 구조(.mv-nav·.mv-hero·.lp-*·.sc-* · <style id="midnight1220">)에 맞춰 합친 판.
+   + 김훈 몫 <style id="midnightBody"> 는 이 파일보다 먼저(뒤쪽 아님) 로드된다.
+
+   · 새 이미지·유료 API 없음. 기존 home/assets·home/m/img 그림만 쓴다.
+   · 상시 반짝임(animation … infinite)은 넣지 않는다 — NOW PLAYING 막대는
+     실제로 소리가 흐를 때(body.mlp-playing)만 움직인다.
+   · 기존 기능(기분 칩 → moodSheet, #entryMore → #m/more, 섬/별자리/게임/채널
+     링크, ?ch= 채널 입구)는 건드리지 않고 모양·크기만 보강한다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. 김훈 몫 <style id="midnightBody"> 가 쓰는 색 변수 ──────────────────────
+   (김훈 안내대로 <style id="midnightShell"> 블록은 합치지 않고, 그 안의 :root 변수만
+    여기 옮겨 왔다 — kicker 금색(var(--mn-gold))·채널 유리 카드(var(--mn-card))) */
+:root{
+  --mn-ink:#f4efe6; --mn-muted:#aab4ca; --mn-faint:#8a94ad;
+  --mn-bg:#0b1120; --mn-bg2:#131d35; --mn-panel:#101a30;
+  --mn-gold:#e5a95c; --mn-gold-hi:#f4c98b; --mn-gold-dk:#c88a45;
+  --mn-line:rgba(229,169,92,.24); --mn-line-soft:rgba(255,255,255,.08);
+  --mn-card:linear-gradient(160deg,rgba(24,36,64,.62),rgba(13,20,40,.82));
+}
+
+/* ── 1. 유리 카드 디테일 — 단비 카드 위에 유리질 테두리·안쪽 하이라이트 ───── */
+.sc-card{
+  border-color:rgba(240,181,122,.22);
+  box-shadow:0 22px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.sc-island{
+  background:linear-gradient(160deg,rgba(34,48,82,.68) 0%,rgba(18,26,48,.86) 52%,rgba(10,15,30,.94) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
+}
+.mv-hero h1 span{
+  background:linear-gradient(100deg,#f6c27d 0%,#ffe9c4 42%,#ee9d58 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+
+/* ── 2. LP NOW PLAYING — 소리가 흐를 때만 이퀄라이저·금빛 테두리가 살아난다 ── */
+body.mlp-playing .lp-now{
+  border-color:rgba(242,178,106,.92);
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(242,163,92,.45);
+}
+body.mlp-playing .lp-eq i{animation:mlpEq .85s ease-in-out infinite alternate}
+body.mlp-playing .lp-eq i:nth-child(2){animation-delay:.14s}
+body.mlp-playing .lp-eq i:nth-child(3){animation-delay:.28s}
+body.mlp-playing .lp-eq i:nth-child(4){animation-delay:.42s}
+body.mlp-playing .lp-eq i:nth-child(5){animation-delay:.56s}
+@keyframes mlpEq{from{height:22%}to{height:100%}}
+@media (prefers-reduced-motion:reduce){body.mlp-playing .lp-eq i{animation:none}}
+
+/* ── 3. 폰(≤700px) 반응형 — 터치 영역 44px 이상 · 단추 1→2→3 규격 ────────── */
+@media (max-width:700px){
+  /* 첫 화면 단추 1→2→3: ① 홈페이지 열기 330×66 · ② 한눈에 보기 330×56 · ③ 섬으로 바로가기 330×54 */
+  .entry .listen{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    width:min(330px,100%);min-height:66px;padding:16px 22px!important;
+    font-size:21px!important;letter-spacing:.01em;
+  }
+  .entry .listen::after{content:"→";font-weight:800;transform:translateY(-1px)}
+  body.m-ch .entry .listen::after{content:none}   /* ?ch= 채널 입구 '음악 듣기'는 화살표 없이 */
+  .entry .more-btn{
+    display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+    width:min(330px,100%);min-height:56px;margin:12px 0 0!important;padding:14px 20px!important;
+    font-size:17px!important;letter-spacing:.01em;
+  }
+  .entry .more-btn::after{content:"→";font-weight:700;color:#f2c07a}
+  .entry .entry-isle{min-height:54px;font-size:16.5px}
+
+  /* 상단 내비 — 손가락 닿는 곳 44px 이상 */
+  nav.mv-nav .brand{padding:11px 0}
+  nav.mv-nav ul li.nav-game a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* 히어로 */
+  header.mv-hero{padding:24px 0 8px}
+  .mv-isle-link{min-height:44px}
+
+  /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
+  .sc-moods .mood.mchip{min-height:44px;gap:6px}
+  .sc-moods .mchip i svg{width:14px;height:14px}
+  .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
+  .sc-btn{min-height:46px;padding:12px 18px}
+  .sc-mini .sc-btn{min-height:48px;padding:12px 16px}
+  .sc-mood .mood.mplay{width:52px!important;height:52px!important}
+  .is-hot{min-height:44px}
+
+  /* 채널 '더 보기' 단추 */
+  #chMore{display:block;width:100%;min-height:48px;margin-top:12px!important;padding:12px 18px!important}
+
+  /* 푸터 문의 링크도 손가락 44px */
+  footer .mail{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+}
+
+/* 아주 좁은 폰(≤370px): 기분 칩 2열 글씨가 줄바꿈 없이 들어가게 */
+@media (max-width:370px){
+  .sc-moods .mood.mchip{font-size:12.5px!important;padding:12px 6px!important}
+  .sc-chip{font-size:12px;padding:8px 11px}
+}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
+<meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WK8BQMPWL4"></script>
 <script>
@@ -9,31 +10,92 @@
   gtag('js', new Date());
   gtag('config', 'G-WK8BQMPWL4');
 </script>
-<meta charset="utf-8">
-<script>/* 12/9: 주소 맨 앞으로 들어온 사람은 음악 홈으로 (구글 심사용 도구 설명은 ?tools 로 그대로 볼 수 있음) */if(!/[?&]tools/.test(location.search))location.replace("home/"+location.hash);</script>
-
+<script>/* 12/9 → 12/20 통합 흐름: 주소 맨 앞(루트 /)으로 들어온 사람은 곧바로 미드나잇 홈(home/)으로.
+   예전에는 location.hash 만 넘겨 ?ch=채널·?team=1 같은 검색어가 사라졌다 — 이제 검색어와 해시를 그대로 넘긴다.
+   구글 심사용 도구 설명은 ?tools 로 그대로 볼 수 있음(리디렉트하지 않음). */
+(function () {
+  var isTools = /[?&]tools(=|&|$)/.test(location.search);
+  document.documentElement.setAttribute('data-mode', isTools ? 'tools' : 'home');
+  if (!isTools) location.replace('home/' + location.search + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=home/"></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mira Lush Music Tools</title>
+<title>Mira Lush · 미라러쉬 — 그냥 틀어 놓기만 해도 좋은 음악</title>
+<meta name="description" content="미라러쉬의 음악과 이야기. 유튜브 플레이리스트, 감정 일기, 그리고 모든 채널을 한곳에서.">
+<link rel="canonical" href="https://miralush-music.github.io/home/">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:title" content="Mira Lush · 미라러쉬">
+<meta property="og:description" content="그냥 틀어 놓기만 해도 좋은 음악.">
+<meta property="og:url" content="https://miralush-music.github.io/home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mira Lush · 미라러쉬">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.6em; }
-  a { color: #0b57d0; }
+  /* 루트는 미드나잇 홈(home/)으로 넘기는 입구다 — 넘어가는 동안에도 밤빛 바탕(흰 화면 번쩍임 없음) */
+  html{background:#0b1120}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;
+    background:
+      radial-gradient(1100px 560px at 10% -6%,rgba(229,169,92,.10),transparent 62%),
+      radial-gradient(900px 520px at 92% 8%,rgba(84,118,200,.18),transparent 66%),
+      linear-gradient(180deg,#0b1120 0%,#0e1528 40%,#131d35 100%);
+    color:#f4efe6;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;text-align:center;
+  }
+  #handoff{padding:24px}
+  #handoff .hl-k{display:block;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:.26em;color:#e5a95c}
+  #handoff .hl-brand{display:block;font-family:"Nanum Myeongjo",Georgia,serif;font-size:30px;letter-spacing:.02em;color:#fff}
+  #handoff p{margin:10px 0 22px;color:#aab4ca;font-size:14px}
+  #handoff .hl-go{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;
+    background:linear-gradient(100deg,#f4c98b,#e5a95c);color:#2a1a09;font-weight:700;font-size:15px;text-decoration:none;
+    box-shadow:0 14px 34px rgba(229,169,92,.28);
+  }
+  #handoff .hl-go:hover{filter:brightness(1.06)}
+  /* ?tools — 구글 심사·개인용 도구 설명 화면(원래 있던 내용 그대로) */
+  #tools{display:none}
+  html[data-mode="tools"] #tools{display:block}
+  html[data-mode="tools"] #handoff{display:none}
+  html[data-mode="tools"]{background:#fff}
+  html[data-mode="tools"] body{display:block;min-height:0;background:#fff;color:#222;text-align:left}
+  #tools .tools-wrap{max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;font-family:system-ui,sans-serif}
+  #tools h1{font-size:1.6em}
+  #tools a{color:#0b57d0}
 </style>
 </head>
 <body>
-<h1>Mira Lush Music Tools</h1>
-<p>These are small personal tools used by the owner of the YouTube channels
-<b>Mira Lush</b>, <b>Red Jazz Corner</b> and <b>Plymaker</b> to manage their own channels:
-uploading their own music videos, setting titles, descriptions and thumbnails,
-and adding translated titles and descriptions.</p>
-<p>The tools are used only by the channel owner, on the owner's own computer.
-They are not offered to the public.</p>
-<p>이 도구는 미라러쉬·Red Jazz Corner·플리메이커 채널 주인이 자기 채널을 관리하려고 쓰는 개인용 도구입니다
-(내 영상 올리기, 제목·설명·썸네일 넣기, 번역 넣기). 다른 사람에게 제공하지 않습니다.</p>
-<ul>
-  <li><a href="privacy.html">Privacy Policy / 개인정보처리방침</a></li>
-  <li><a href="terms.html">Terms of Service / 서비스 약관</a></li>
-</ul>
-<p>Contact: <a href="https://github.com/miralush-music">github.com/miralush-music</a></p>
+<div id="handoff">
+  <span class="hl-k">MIRA LUSH · 미라러쉬</span>
+  <span class="hl-brand">Mira Lush</span>
+  <p>미드나잇 홈으로 들어갑니다…</p>
+  <a class="hl-go" href="home/">바로 들어가기 →</a>
+</div>
+
+<main id="tools">
+  <div class="tools-wrap">
+    <h1>Mira Lush Music Tools</h1>
+    <p>These are small personal tools used by the owner of the YouTube channels
+    <b>Mira Lush</b>, <b>Red Jazz Corner</b> and <b>Plymaker</b> to manage their own channels:
+    uploading their own music videos, setting titles, descriptions and thumbnails,
+    and adding translated titles and descriptions.</p>
+    <p>The tools are used only by the channel owner, on the owner's own computer.
+    They are not offered to the public.</p>
+    <p>이 도구는 미라러쉬·Red Jazz Corner·플리메이커 채널 주인이 자기 채널을 관리하려고 쓰는 개인용 도구입니다
+    (내 영상 올리기, 제목·설명·썸네일 넣기, 번역 넣기). 다른 사람에게 제공하지 않습니다.</p>
+    <ul>
+      <li><a href="privacy.html">Privacy Policy / 개인정보처리방침</a></li>
+      <li><a href="terms.html">Terms of Service / 서비스 약관</a></li>
+    </ul>
+    <p>Contact: <a href="https://github.com/miralush-music">github.com/miralush-music</a></p>
+  </div>
+</main>
+
+<script>
+  /* ?tools 로 들어온 심사·도구 화면은 문서 제목·언어를 도구 설명으로 (홈으로 넘어갈 때 제목이 번쩍이지 않게) */
+  if (document.documentElement.getAttribute('data-mode') === 'tools') {
+    document.title = 'Mira Lush Music Tools';
+    document.documentElement.lang = 'en';
+  }
+</script>
 </body>
 </html>

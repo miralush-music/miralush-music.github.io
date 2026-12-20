@@ -1,5 +1,5 @@
-/* 화면 3 — 더 보기 (폰) — 12/17 9번
-   섬 지도 · 기분 따라 듣기 · 다른 채널 · 책 · 유튜브·카페. */
+/* 화면 3 — 한눈에 보기 (폰) — 12/17 9번 · 12/20 미드나잇
+   섬 지도 · 기분 따라 듣기 · 다른 채널 · 책 · 유튜브·카페를 한 화면에서. 옛 홈을 여는 잔여 단추·문구는 두지 않음(12/20 확정). */
 (function () {
   'use strict';
   var ML = window.ML; if (!ML) return;
@@ -38,10 +38,9 @@
     var out = '<a class="m-pill m-hasico m-out-yt" href="' + L.youtube + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">' + YT_MARK + '</i><span>유튜브 ↗</span></a>' +
       '<a class="m-pill m-hasico m-out-nc" href="' + L.cafeNaver + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">N</i><span>네이버 카페 ↗</span></a>' +
       '<a class="m-pill m-hasico m-out-dc" href="' + L.cafe + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">D</i><span>다음 카페 ↗</span></a>' +
-      '<a class="m-pill m-hasico m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>' +
-      '<button type="button" class="m-pill" data-old="channels">다른 곳 모두 보기</button>';
+      '<a class="m-pill m-hasico m-out-nb" href="' + L.blog + '" target="_blank" rel="noopener"><i class="m-ic m-brand" aria-hidden="true">B</i><span>네이버 블로그 ↗</span></a>';
     var a = ML.show('<div class="m-pg">' +
-      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h">더 보기</h1><div class="m-rule"></div>' +
+      '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h">한눈에 보기</h1><div class="m-rule"></div>' +
       '<div class="m-list">' +
       card('map', I.pin, '섬 지도로 가기', '다섯 바다가 있는 섬 지도로 갑니다', '', '들어가기 →', '추천 입구') +
       card('mood', I.head, '기분 따라 듣기', '지친 날 · 비 오는 날 · 잔잔한 오후', moods, '고르기 ›') +
@@ -56,8 +55,6 @@
       var t = e.target;
       var mg = t.closest('[data-mood-go]');
       if (mg) { var b = document.querySelector('.mood[data-mood="' + mg.getAttribute('data-mood-go') + '"]'); if (b) b.click(); return; }
-      var old = t.closest('[data-old]');
-      if (old) { openOld(old.getAttribute('data-old')); return; }
       if (t.closest('.m-open-box')) return;
       var c = t.closest('.m-card'); if (!c) return;
       var k = c.getAttribute('data-k');
@@ -74,14 +71,5 @@
     if (window.MiraBooks) { Array.prototype.forEach.call(document.querySelectorAll('#mApp [data-bookcards]:empty'), window.MiraBooks.paint); return; }
     if (document.getElementById('mBookJs')) return;
     var s = document.createElement('script'); s.id = 'mBookJs'; s.src = ML.base + '../assets/bookcards.js?v=1220b'; document.body.appendChild(s);
-  }
-  /* 홈의 채널 목록 섹션(#channels)으로 바로 가기 */
-  function openOld(where) {
-    ML.hide();
-    history.replaceState(null, '', location.pathname + location.search + '#' + where);
-    document.body.classList.add('more');
-    var t = document.getElementById(where), n = document.querySelector('nav');
-    if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - (n ? n.offsetHeight : 0)));
-    ML.ev('m_old_home', { to: where });
   }
 })();
