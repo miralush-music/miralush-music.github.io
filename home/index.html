@@ -752,7 +752,8 @@ body.more .entry .more-btn{display:none}
       </a>
 
       <a class="link big" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">
-        <div class="ico">✎</div>
+        <!-- 12/20 형님 — 네이버 그린(#03C75A) 둥근 사각 + 흰 N + 오른쪽 아래 작은 펜 배지 -->
+        <div class="ico ico-nblog" aria-hidden="true"><svg class="nb-n" viewBox="0 0 24 24" focusable="false"><path d="M4.7 19.3V4.7h4.15l6.3 8.5V4.7h4.15v14.6h-4.15l-6.3-8.5v8.5z" fill="#fff"/></svg><span class="nb-pen"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20l1.15-4.3L15.8 5a2 2 0 0 1 2.83 0l.37.37a2 2 0 0 1 0 2.83L8.3 18.85 4 20z" fill="currentColor"/><path d="M14.2 6.6l3.2 3.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
         <div class="txt"><strong>네이버 블로그</strong><span>곡에 얹힌 이야기 · 감정 일기</span></div>
         <div class="arrow">↗</div>
       </a>
@@ -1894,6 +1895,11 @@ body a.entry-isle.r-txt.r-hold.r-hold,body a.entry-isle.r-txt.r-press.r-press{bo
 #channels .link.big{padding:22px 22px !important;border-color:rgba(229,169,92,.32) !important}
 #channels .link.big:hover{border-color:rgba(229,169,92,.78) !important}
 #channels .link.big .ico{width:52px;height:52px;flex:0 0 52px;font-size:22px}
+/* 12/20 형님 — 네이버 블로그 아이콘: 네이버 그린 둥근 사각 배경 + 흰 N 마크(+왼쪽 위로 살짝) + 오른쪽 아래 흰 원 펜 배지 */
+#channels .link .ico.ico-nblog{background:#03C75A!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;border-radius:13px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 14px rgba(3,199,90,.28)}
+#channels .link .ico.ico-nblog .nb-n{width:56%;height:56%;display:block;transform:translate(-2px,-2px);filter:drop-shadow(0 1px 1px rgba(0,84,36,.28))}
+#channels .link .ico.ico-nblog .nb-pen{position:absolute;right:2px;bottom:2px;width:19px;height:19px;border-radius:50%;background:#fff;color:#03C75A;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,62,26,.38)}
+#channels .link .ico.ico-nblog .nb-pen svg{width:11px;height:11px;display:block}
 #channels .link.big .txt strong{font-size:18px}
 #channels .link.big .txt span{font-size:13px}
 #channels .link:not(.big){opacity:1}
