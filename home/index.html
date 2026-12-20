@@ -449,9 +449,11 @@ body.more .entry .more-btn{display:none}
       <div class="mv-eyebrow">MIRA LUSH — SINCE 2025 · SEOUL</div>
       <h1>그냥 틀어 놓기만 해도 <span>좋은 음악</span></h1>
       <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
+      <!-- 12/20 — 히어로 단추 2개: ① 오늘의 선율 듣기 = 오른쪽 LP(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)와 같은 시간대 라디오를 바로 연다(직접 누를 때만, 자동 재생 없음). 기존 '홈페이지 들어가기'는 이미 홈페이지 안이라 문구가 맞지 않고 누르면 아래 쇼케이스로 살짝 내려갈 뿐이라 교체.
+           ② 전체 섬 지도 보기 = ../universe/ (아래 Island 카드의 3D '섬으로 걸어 들어가기' 입구와 역할 분리 — 기존 '미라러쉬 섬으로 바로가기'가 Island 카드와 겹쳤음) -->
       <div class="cta mv-cta">
-        <a class="btn primary mv-gold" id="heroHome" href="#showcase">홈페이지 들어가기</a>
-        <a class="mv-isle-link" id="heroIsle" href="../island-rooms/?tour=1">미라러쉬 섬으로 바로가기 <span aria-hidden="true">→</span></a>
+        <button class="btn primary mv-gold" type="button" id="heroHome">오늘의 선율 듣기 <span aria-hidden="true">▶</span></button>
+        <a class="mv-isle-link" id="heroIsle" href="../universe/">전체 섬 지도 보기 <span aria-hidden="true">→</span></a>
       </div>
       <!-- 12/20 형님 — 7장 썸네일 필름 무한 회전(마키): 트랙을 2세트 복제해 -50%→0 왼쪽→오른쪽 seamless 루프, 호버·포커스 때 일시정지. 누르면 카드가 살짝 커지며 연결 영상이 바로 재생(직접 누를 때만) -->
       <!-- 12/20 망고 — 검은 화면 원인: 옛 썸네일 2장(xGPZEDxVOA·L_1hMfJp_CVwM)은 유튜브에서 내려간(재생 불가) 영상이라 누르면 까맣게 떴다. 지금 내려받을 수 있는 최신 플레이리스트 3곡으로 교체 -->
@@ -543,8 +545,8 @@ body.more .entry .more-btn{display:none}
           <h3 id="scIslandT">미라러쉬 섬으로</h3>
           <p>걸으며 음악 듣고 도감 모으기 — 다섯 바다가 있는 밤섬.</p>
           <div class="sc-btns">
+            <!-- 12/20 — 히어로의 '전체 섬 지도 보기 →'(../universe/)와 같은 곳으로 가는 ghost 단추는 겹침이라 뺐다(Island 카드는 3D 섬 입구 하나만) -->
             <a class="sc-btn gold" href="../island-rooms/?tour=1"><i class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#scIcoIvory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="scIcoIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="url(#scIcoIvory)" stroke="none"/></svg></i>섬으로 걸어 들어가기 <span aria-hidden="true">→</span></a>
-            <a class="sc-btn ghost" href="../universe/">전체 지도 보기</a>
           </div>
         </div>
       </article>
@@ -1466,7 +1468,8 @@ w.parentNode.appendChild(b);})();
 })();
 </script>
 <script>
-/* 12/20 미드나잇 히어로 '홈페이지 들어가기' — 아래 쇼케이스(#showcase)로 부드럽게 */
+/* 12/20 미드나잇 히어로 ① '오늘의 선율 듣기 ▶' — 오른쪽 LP(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)와 같은 재생을 바로 연다.
+   LP 카드(.lp-stage)의 클릭 처리(시간대 라디오 → 기분 음악 창)를 그대로 부른다. 자동 재생 없음 — 직접 누를 때만. */
 (function () {
   var b = document.getElementById('heroHome');
   if (!b) return;
@@ -1478,14 +1481,9 @@ w.parentNode.appendChild(b);})();
     });
   });
   b.addEventListener('click', function (e) {
-    var t = document.getElementById('showcase');
-    if (!t) return;
     e.preventDefault();
-    var n = document.querySelector('nav'), off = n ? n.offsetHeight : 0;
-    var y = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - off - 4);
-    var c = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
-    try { window.scrollTo({ top: y, behavior: c ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, y); }
-    if (typeof gtag === 'function') { try { gtag('event', 'home_enter', { from: 'hero' }); } catch (x) {} }
+    var lp = document.querySelector('.lp-stage');
+    if (lp) lp.click();   /* LP 카드와 같은 시간대 라디오(기분 음악 창) */
   });
 })();
 </script>
@@ -1493,7 +1491,7 @@ w.parentNode.appendChild(b);})();
 <link rel="stylesheet" href="m/common.css?v=1220o">
 <script src="m/app.js?v=1220b" defer></script>
 <script src="m/s2_channel.js?v=1220o" defer></script>
-<script src="m/s3_more.js?v=1220o" defer></script>
+<script src="m/s3_more.js?v=1220p" defer></script>
 <script src="m/s4_map.js?v=1220o" defer></script>
 <script src="m/s5_sea.js?v=1220o" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
@@ -1590,7 +1588,7 @@ header.mv-hero{padding:44px 0 26px;text-align:left}
 .mv-hero .lead{color:#b8c2d6!important;font-size:clamp(14.5px,1.5vw,17px)!important;margin:0 0 22px;max-width:34em}
 .mv-hero .cta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap;gap:14px 22px}
 .mv-hero .btn.primary,.mv-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px!important;border-radius:999px!important;border:0!important;
-  background:var(--mv-btn)!important;color:var(--mv-ink)!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.01em;
+  background:var(--mv-btn)!important;color:var(--mv-ink)!important;font-family:inherit!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.01em;cursor:pointer;
   box-shadow:0 10px 26px rgba(229,169,92,.26),inset 0 1px 0 rgba(255,255,255,.35)!important}
 .mv-hero .btn.primary:hover{background:#f4bf8c!important}
 .mv-isle-link{display:inline-flex!important;align-items:center;gap:6px;padding:6px 2px;font-size:14.5px;font-weight:600;color:#e9dfd0;text-decoration:underline;text-decoration-color:rgba(229,169,92,.55);text-underline-offset:5px}

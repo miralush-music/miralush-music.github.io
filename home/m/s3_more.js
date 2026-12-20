@@ -53,14 +53,16 @@
     var a = ML.show('<div class="m-pg">' +
       '<p class="m-k w">MIRA LUSH · MENU</p><h1 class="m-h m-h-wave" data-wave="한눈에 보기">한눈에 보기</h1><div class="m-rule"></div>' +
       '<div class="m-list">' +
-      card('map', I.pin, '섬 지도로 가기', '다섯 바다가 있는 섬 지도로 갑니다', '', '들어가기 →', '추천 입구') +
+      /* 12/20 — 아래 '다른 채널'·'전체 섬 지도 보기'와 헷갈리지 않게: 첫 칸은 다섯 바다가 그려진 '바다별 섬 지도'(#m/map)로 */
+      card('map', I.pin, '바다별 섬 지도', '다섯 바다가 그려진 섬 지도에서 골라 들어갑니다', '', '지도 보기 →', '추천 입구') +
       card('mood', I.head, '기분 따라 듣기', '지친 날 · 비 오는 날 · 잔잔한 오후', moods, '고르기 ›') +
-      card('seas', I.dots, '다른 채널', '조선 · 재즈 · 새벽 · 쉼으로 갈아탑니다', seas, '갈아타기 ›') +
+      card('seas', I.dots, '다른 채널', '조선 · 재즈 · 새벽 · 쉼 · 쇼츠 바다로 갈아탑니다', seas, '갈아타기 ›') +
       card('book', I.book, '책', '시집 · 동화 · 소설을 한자리에', '<div data-bookcards></div>', '펼치기 ›') +
       card('out', I.play, '유튜브 · 카페', '미라러쉬 채널과 카페로 나갑니다', out, '열기 ↗') +
       linkCard('island', I.isle, '../island-rooms/?tour=1', '미라러쉬 섬으로 가기', '등불 켜진 섬 아일랜드로 바로 들어갑니다', '들어가기 →') +
       linkCard('stars', I.star, '../space/', '별자리 우주로 가기', '오늘의 별과 별자리 우주를 보러 갑니다', '보러 가기 →') +
-      linkCard('islemap', I.mapall, '../universe/', '아일랜드 전체 지도 보기', '다섯 바다 섬을 한눈에 펼쳐 봅니다', '전체 보기 →') +
+      /* 12/20 — 히어로 ② '전체 섬 지도 보기 →'와 같은 이름·같은 곳(../universe/)으로 맞춰 헷갈리지 않게 */
+      linkCard('islemap', I.mapall, '../universe/', '전체 섬 지도 보기', '다섯 바다의 모든 섬을 한 지도에 펼쳐 봅니다', '전체 보기 →') +
       '</div>' +
       '<div class="m-foot">누르면 그 자리로 바로 갑니다' +
       '<span class="m-sig">— <br><br>MIRA LUSH · 미라러쉬</span></div></div>');
