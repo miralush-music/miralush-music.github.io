@@ -1,3 +1,4 @@
+@property --scA{syntax:"<angle>";inherits:false;initial-value:0deg}
 /* 미라러쉬 폰 화면 공통 모양 — 피클 7장 시안(re_7장_최종_1217) 기준, 12/17 9번
    전부 폰(좁은 화면, 700px 이하)에서만. PC 모양은 이 파일과 상관없음. */
 @media (max-width:700px){
@@ -61,8 +62,17 @@
   .m-map::before{top:0;background:linear-gradient(180deg,#131c31,rgba(19,28,49,0))}
   .m-map::after{bottom:0;background:linear-gradient(0deg,#0d1427,rgba(13,20,39,0))}
   /* 12/20 망고 — 살아 있는 섬 지도: 섬 주변 은은한 빛이 숨 쉬고, 금빛·하늘빛 별가루 24개가 샤르르 떠다니며 반짝 (전부 pointer-events:none — .m-spot 터치를 가로채지 않음, transform/opacity만 써서 가볍게) */
-  .m-map .m-glow{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.75;
-    animation:mGlowBreath 5.4s ease-in-out infinite;will-change:opacity}
+  /* 12/20 형님(15:43 보완) — 폰 섬 지도 5개 섬 순차 은빛 돌기: 다섯 섬이 한꺼번에 숨 쉬지 않고 조선 바다 → 재즈 바다 → 새벽·일본 바다 → 쉼 바다 → 쇼츠 바다 순서로 차례차례 은빛으로 빛났다 사라짐(10s 주기, 섬마다 2s 슬롯).
+     섬 고유 색 대신 공통 은빛(백금빛 #e6eefc, 226,236,255)만 사용:
+     ① .m-glow 안 <i> 5개(s4_map.js, seas 순서) = 섬 주변 은은한 은빛 후광(opacity 만 써서 가볍게) ② .m-spot::before = 바다 자리 테두리 선을 따라 도는 은빛 호(conic-gradient + mask, --scA 회전 — 한 바퀴 돌아 제자리로 오며 사라짐). 전부 pointer-events:none */
+  .m-map .m-glow{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .m-map .m-glow i{position:absolute;inset:0;display:block;pointer-events:none;mix-blend-mode:screen;opacity:0;will-change:opacity;
+    animation:mGlowRelay 10s ease-in-out infinite}
+  .m-map .m-glow i[data-sea-glow="joseon"]{animation-delay:0s}
+  .m-map .m-glow i[data-sea-glow="jazz"]{animation-delay:-8s}
+  .m-map .m-glow i[data-sea-glow="dawn"]{animation-delay:-6s}
+  .m-map .m-glow i[data-sea-glow="rest"]{animation-delay:-4s}
+  .m-map .m-glow i[data-sea-glow="shorts"]{animation-delay:-2s}
   .m-map .m-sparks{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
   .m-sparks i,.m-sparks i::before,.m-sparks i::after{pointer-events:none}
   .m-sparks i{position:absolute;display:block;width:0;height:0;
@@ -76,11 +86,11 @@
     background:linear-gradient(90deg,transparent 44%,var(--c,#ffe3a6) 50%,transparent 56%),linear-gradient(0deg,transparent 44%,var(--c,#ffe3a6) 50%,transparent 56%);
     filter:drop-shadow(0 0 4px var(--c,#ffe3a6));
     animation:mSparkTwinkle var(--tw,2.6s) ease-in-out var(--dl,0s) infinite;will-change:transform,opacity}
-  @keyframes mGlowBreath{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes mGlowRelay{0%{opacity:0}4%{opacity:.9}9%{opacity:1}14%{opacity:.85}18%{opacity:0}18.01%,100%{opacity:0}}
   @keyframes mSparkDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--dx,0px),var(--dy,-14px),0)}}
   @keyframes mSparkTwinkle{0%,100%{opacity:.08;transform:scale(.55)}36%{opacity:1;transform:scale(1.5)}56%{opacity:.42;transform:scale(.95)}78%{opacity:.95;transform:scale(1.18)}}
   @media (prefers-reduced-motion:reduce){
-    .m-map .m-glow{animation:none;opacity:.8}
+    .m-map .m-glow i{animation:none;opacity:.55}
     .m-sparks i,.m-sparks i::before,.m-sparks i::after{animation:none!important}
     .m-sparks i::before{opacity:.6}.m-sparks i::after{opacity:.5}
   }
@@ -124,6 +134,20 @@
   @media (hover:hover){.m-spot:hover::after{opacity:1;transform:translate(-50%,0)}}
   .m-spot.me{border-color:rgba(var(--sr,242,163,92),.55);box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.55),0 0 26px rgba(var(--sr,242,163,92),.45);animation:mGlow 1.8s ease-in-out 3}
   @keyframes mGlow{50%{box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.25),0 0 10px rgba(var(--sr,242,163,92),.2)}}
+  /* 12/20 형님(15:43 보완) — 바다 자리 테두리 선을 따라 도는 은빛 호(.m-spot::before): 같은 10s 주기로 조선(0s) → 재즈(-8s) → 새벽(-6s) → 쉼(-4s) → 쇼츠(-2s), 한 바퀴 돌아 제자리로 오며 사라짐. ::after 는 누를 때 이름 칩(그대로 둠) */
+  @media (prefers-reduced-motion:no-preference){
+    .m-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;opacity:0;
+      background:conic-gradient(from var(--scA,0deg),rgba(226,236,255,0) 0deg,rgba(226,236,255,.2) 46deg,rgba(238,244,255,.96) 86deg,#ffffff 92deg,rgba(238,244,255,.96) 98deg,rgba(226,236,255,.2) 138deg,rgba(226,236,255,0) 184deg,rgba(226,236,255,0) 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+      animation:mSpotRing 10s ease-in-out infinite}
+    .m-spot[data-sea="joseon"]::before{animation-delay:0s}
+    .m-spot[data-sea="jazz"]::before{animation-delay:-8s}
+    .m-spot[data-sea="dawn"]::before{animation-delay:-6s}
+    .m-spot[data-sea="rest"]::before{animation-delay:-4s}
+    .m-spot[data-sea="shorts"]::before{animation-delay:-2s}
+    @keyframes mSpotRing{0%{opacity:0;--scA:-70deg}4%{opacity:.9}9%{opacity:1}18%{opacity:0;--scA:290deg}18.01%,100%{opacity:0;--scA:-70deg}}
+  }
 
   /* 5 바다 (채널 카드) */
   .m-q{margin:18px 0 4px;font:400 18px/1.3 var(--m-serif);color:#fff}
