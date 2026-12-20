@@ -1540,11 +1540,12 @@ section.showcase{padding:30px 0 34px}
 .is-hot.is-jazz{--sr:247,201,126;left:61.79%;top:32.33%;width:21.54%;height:8.51%}/* 재즈 바다 — 앰버골드 #f7c97e */
 .is-hot.is-dawn{--sr:196,181,253;left:49.74%;top:73.70%;width:31.79%;height:8.51%}/* 새벽·일본 바다 — 연라벤더 달빛 #c4b5fd */
 /* 12/20 형님 — 앞의 단순 점(•) 대신 바다 성격의 작은 단색 선 아이콘(조선=사괘 없는 둥근 태극 곡선 · 재즈=음표 · 새벽·일본=초승달), 바다 고유 빛 색 + 발광. 그림 속 점 자리(지도 780폭 기준 170.8·510.8·416.4, 584.1·452.3·700.4)에 겹쳐 놓음 */
-.is-hot .sc-sea-ico{position:absolute;left:17.14%;top:51.5%;width:17px;height:17px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0e1c30 0 54%,rgba(14,28,48,0) 76%);pointer-events:none;font-style:normal;line-height:0}
-.is-hot .sc-sea-ico svg{width:13px;height:13px;display:block;color:rgb(var(--sr));filter:drop-shadow(0 0 2.5px rgba(var(--sr),.95)) drop-shadow(0 0 5px rgba(var(--sr),.6))}
-.is-hot.is-joseon .sc-sea-ico{left:17.14%;top:51.2%}
-.is-hot.is-jazz .sc-sea-ico{left:17.14%;top:51.6%}
-.is-hot.is-dawn .sc-sea-ico{left:11.45%;top:51.8%}
+.is-hot .sc-sea-ico{position:absolute;left:17.14%;top:51.5%;width:20px;height:20px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0e1c30 0 54%,rgba(14,28,48,0) 76%);pointer-events:none;font-style:normal;line-height:0}
+.is-hot .sc-sea-ico svg{width:16px;height:16px;display:block;color:rgb(var(--sr));filter:drop-shadow(0 0 2.5px rgba(var(--sr),.95)) drop-shadow(0 0 5px rgba(var(--sr),.6))}
+/* 아이콘을 16px로 키우면서 그림 속 글씨(조선·재즈 25.6%, 새벽·일본 16.9% 지점부터)와 부딪히지 않게 중심을 살짝 왼쪽으로(점은 넓어진 어두운 원판이 덮음) */
+.is-hot.is-joseon .sc-sea-ico{left:15.0%;top:51.2%}
+.is-hot.is-jazz .sc-sea-ico{left:15.0%;top:51.6%}
+.is-hot.is-dawn .sc-sea-ico{left:10.3%;top:51.8%}
 .is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt:hover,body a.is-hot.r-txt:focus-visible{transform:scale(1.04);background:rgba(var(--sr),.16);box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.25),0 0 28px 8px rgba(var(--sr),.6),inset 0 0 14px rgba(var(--sr),.25);outline:none}
 body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:scale(1.04)!important;background:rgba(var(--sr),.18)!important;box-shadow:0 0 0 1.5px rgba(var(--sr),.95),0 0 0 5px rgba(var(--sr),.26),0 0 30px 9px rgba(var(--sr),.62),inset 0 0 14px rgba(var(--sr),.25)!important;color:inherit!important;text-shadow:none!important;border-radius:999px!important;transition-duration:.1s}
 @media (prefers-reduced-motion:reduce){.is-hot,.is-hot:hover,.is-hot:focus-visible,body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:none!important;transition:none}}
@@ -1565,7 +1566,7 @@ body a.is-hot.r-txt.r-hold.r-hold,body a.is-hot.r-txt.r-press.r-press{transform:
 .sc-btn.gold:hover{background:#f5c18d;box-shadow:0 12px 28px rgba(229,169,92,.36)}
 /* 12/20 형님 — 금빛 주인공 단추 2곳(섬으로 걸어 들어가기·게임 하러 가기) 앞에 작은 아이콘(나침반·게임패드)을 넣어 '★ 별자리 우주'·기분 칩 6개와 통일 — 금빛 위에서 잘 띄게 아이콘은 은빛·아이보리 그라데이션 + 윤곽 그림자(#fffef8, 15px), 글씨는 잉크(#2b1a0e) 유지, 상시 반짝임 없음 */
 .sc-btn.gold i.sc-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fffef8;font-style:normal;line-height:1;vertical-align:-2px;filter:drop-shadow(0 1px 2px rgba(43,26,14,.45))}
-.sc-btn.gold i.sc-ico svg{width:15px;height:15px;display:block}
+.sc-btn.gold i.sc-ico svg{width:16px;height:16px;display:block}/* 12/20 형님 — 아이콘이 글씨(14px)보다 살짝 크게(16px) 또렷이 먼저 눈에 띄게 */
 .sc-btn.ghost{background:rgba(255,255,255,.05);color:#e9e4da;border:1px solid rgba(255,255,255,.26)}
 .sc-btn.ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(229,169,92,.6)}
 a.sc-btn.gold.r-txt,a.sc-btn.gold.r-txt:hover,a.sc-btn.gold.r-txt.r-hold.r-hold,a.sc-btn.gold.r-txt.r-press.r-press{color:var(--mv-ink)!important;text-shadow:none!important;border-radius:999px!important}
@@ -1582,7 +1583,7 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
   border:1px solid rgba(255,255,255,.4)!important;font-family:inherit!important;font-size:14px!important;font-weight:700!important;line-height:1.1!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;text-align:center;
   box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important;transition:transform .15s ease,box-shadow .15s ease!important}
 .sc-moods .mchip i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1;font-size:0}
-.sc-moods .mchip i svg{width:15px;height:15px;display:block}
+.sc-moods .mchip i svg{width:16px;height:16px;display:block}/* 12/20 형님 — 글씨(14px)보다 살짝 크게 16px(≈1.15em) */
 .sc-moods .md-tired{background:#eef3d6!important;color:#3c4f1c!important;border-color:#d5e2b4!important}
 .sc-moods .md-tired i{color:#7aa53a}
 .sc-moods .md-rain{background:#e2f0fc!important;color:#1c3e66!important;border-color:#bdd9f5!important}
@@ -1627,6 +1628,7 @@ a.sc-btn.ghost.r-txt,a.sc-btn.ghost.r-txt:hover,a.sc-btn.ghost.r-txt.r-hold.r-ho
 .sc-chip{display:inline-flex!important;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(12,19,38,.55);color:#eee8dc;font-size:12px;font-weight:600;line-height:1.1;text-decoration:none;transition:border-color .18s ease,background-color .18s ease}
 .sc-chip i{display:inline-flex;color:var(--mv-gold)}
 .sc-chip i svg{width:11px;height:11px;display:block}
+.sc-chip.star i svg{width:15px;height:15px}/* 12/20 형님 — 주인공 금빛 칩 별도 글씨(12px)보다 크게 15px(1.25em) */
 .sc-chip:hover,.sc-chip:focus-visible{border-color:rgba(229,169,92,.8);background:rgba(229,169,92,.12);outline:none}
 body a.sc-chip.r-txt:hover,body a.sc-chip.r-txt.r-hold.r-hold{color:#fff!important;text-shadow:none!important;border-radius:999px!important}
 /* 12/20 형님 — 별자리 카드 첫 칩 '✦ 별자리 우주'만 주인공 금빛(섬으로 걸어 들어가기·게임 하러 가기와 같은 톤, 상시 반짝임 없음) */

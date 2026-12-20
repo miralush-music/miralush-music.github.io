@@ -88,7 +88,7 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
   /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
   .sc-moods .mood.mchip{min-height:44px;gap:6px}
-  .sc-moods .mchip i svg{width:14px;height:14px}
+  .sc-moods .mchip i svg{width:16px;height:16px}
   .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
   .sc-chip.star{min-height:44px;padding:8px 15px;font-size:13px}
   .sc-btn{min-height:46px;padding:12px 18px}
@@ -100,8 +100,12 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .is-hot.is-jazz{left:61.79%;top:32.79%;width:21.54%;height:7.98%}
   .is-hot.is-dawn{left:49.74%;top:71.62%;width:31.79%;height:7.95%}
   .is-hot::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
+  /* 폰은 그림 속 칩이 작아(높이 ~23px) 아이콘 10px·원판 14px로 — 글씨와 겹치지 않게 점 자리 그대로 */
   .is-hot .sc-sea-ico{width:14px;height:14px}
   .is-hot .sc-sea-ico svg{width:10px;height:10px}
+  .is-hot.is-joseon .sc-sea-ico{left:17.14%}
+  .is-hot.is-jazz .sc-sea-ico{left:17.14%}
+  .is-hot.is-dawn .sc-sea-ico{left:11.45%}
 
   /* 채널 '더 보기' 단추 */
   #chMore{display:block;width:100%;min-height:48px;margin-top:12px!important;padding:12px 18px!important}
