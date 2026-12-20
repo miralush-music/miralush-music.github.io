@@ -12,8 +12,10 @@
     play: svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>'),
     /* 12/20 16:56 형님 — 아래 2칸 추가: 미라러쉬 섬(아일랜드) 입구 · 별자리 우주 입구 */
     isle: svg('<path d="M3 18.4c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"/><path d="M6.4 15c1.6-3 3.4-4.5 5.6-4.5s4 1.5 5.6 4.5z"/><circle cx="17.2" cy="6.4" r="2.2"/>'),
-    star: svg('<path d="M12 3.2l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>')
-  };
+    star: svg('<path d="M12 3.2l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.7l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>'),
+    /* 12/20 17:10 형님 — 8번째 칸: 아일랜드 전체 지도(펼친 지도) 입구 */
+    mapall: svg('<path d="M3 6.5l6-2 6 2 6-2v13l-6 2-6-2-6 2z"/><path d="M9 4.5v13M15 6.5v13"/>')
+  }; 
   /* 12/20 망고 — 펼친 안 칩마다 자기 특색 (형님 지시 5번): 기분 칩 아이콘(달·빗방울·별·차·커피·하트) */
   var MOODS = [['tired', '지친 날', 'moon'], ['rain', '비 오는 날', 'drop'], ['sleep', '잠 안 올 때', 'star'], ['drive', '운전', 'car'], ['work', '일할 때', 'cup'], ['love', '설레는 날', 'heart']];
   var MICO = {
@@ -58,6 +60,7 @@
       card('out', I.play, '유튜브 · 카페', '미라러쉬 채널과 카페로 나갑니다', out, '열기 ↗') +
       linkCard('island', I.isle, '../island-rooms/?tour=1', '미라러쉬 섬으로 가기', '등불 켜진 섬 아일랜드로 바로 들어갑니다', '들어가기 →') +
       linkCard('stars', I.star, '../space/', '별자리 우주로 가기', '오늘의 별과 별자리 우주를 보러 갑니다', '보러 가기 →') +
+      linkCard('islemap', I.mapall, '../universe/', '아일랜드 전체 지도 보기', '다섯 바다 섬을 한눈에 펼쳐 봅니다', '전체 보기 →') +
       '</div>' +
       '<div class="m-foot">누르면 그 자리로 바로 갑니다' +
       '<span class="m-sig">— <br><br>MIRA LUSH · 미라러쉬</span></div></div>');
@@ -87,7 +90,7 @@
       if (mg) { var bk = mg.getAttribute('data-mood-go'); var b = document.querySelector('.mood[data-mood="' + bk + '"]'); if (b) b.click(); syncMoodActive(); return; }
       if (t.closest('.m-open-box')) return;
       var c = t.closest('.m-card'); if (!c) return;
-      if (c.tagName === 'A') return;   /* 섬·별자리 우주 입구 2칸은 링크 그대로 이동 */
+      if (c.tagName === 'A') return;   /* 섬·별자리 우주·아일랜드 전체 지도 입구 3칸은 링크 그대로 이동 */
       var k = c.getAttribute('data-k');
       if (k === 'map') { ML.go('#m/map'); return; }
       var on = !c.classList.contains('on');

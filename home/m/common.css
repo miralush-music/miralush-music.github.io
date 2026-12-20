@@ -275,7 +275,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    12/20 16:56·16:58 형님 — 한눈에 보기(#m/more)
    ① 제목 '한눈에 보기' 왼쪽→오른쪽 은은한 빛 물결(heroTitleWave 8s 재사용, 움직임 줄이기면 정지)
-   ② 맨 위~아래 7칸(기존 5칸 + 새 섬 입구·별자리 우주 입구) 위→아래 고유 색 릴레이 빛남:
+   ② 맨 위~아래 8칸(기존 5칸 + 섬 입구·별자리 우주 입구·아일랜드 전체 지도 입구) 위→아래 고유 색 릴레이 빛남:
       칸 테두리·광채와 왼쪽 아이콘이 그 칸 고유 색(--c-hi / --c-glow)으로 환하게 번쩍 → 다음 칸.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -305,25 +305,28 @@
 .mc-island{--c-bd:#3f9a6a;--c-bg1:#173226;--c-bg2:#1c3b2d;--c-ibd:#5ecb93;--c-ibg:#28543e;--c-ic:#c2f2d8;--c-btn:#7fd6a8;--c-glow:94,203,147;--c-hi:#7ee0aa;--c-img:url(img/sea_rest.jpg);--pb:rgba(94,203,147,.75);--pbg:rgba(94,203,147,.15);--pc:#dcf7e8;--pd:#5ecb93;--pg:rgba(94,203,147,.55)}
 .mc-stars{--c-bd:#7a63c8;--c-bg1:#211d3f;--c-bg2:#2a2550;--c-ibd:#b49cff;--c-ibg:#3d3272;--c-ic:#e0d6ff;--c-btn:#c3b0ff;--c-glow:180,156,255;--c-hi:#cdbbff;--c-img:url(img/sky.jpg);--pb:rgba(180,156,255,.75);--pbg:rgba(180,156,255,.15);--pc:#ece6ff;--pd:#b49cff;--pg:rgba(180,156,255,.55)}
 .mc-stars .m-ico{border-radius:12px}
+/* 12/20 17:10 형님 — 8번째 칸: 아일랜드 전체 지도(하늘빛 파랑) */
+.mc-islemap{--c-bd:#3f8fb8;--c-bg1:#152b3d;--c-bg2:#1b3548;--c-ibd:#5fc6f0;--c-ibg:#25506a;--c-ic:#cdeeff;--c-btn:#86d6f7;--c-glow:95,198,240;--c-hi:#93e0ff;--c-img:url(img/map.jpg);--pb:rgba(95,198,240,.75);--pbg:rgba(95,198,240,.15);--pc:#dff5ff;--pd:#5fc6f0;--pg:rgba(95,198,240,.55)}
+.mc-islemap .m-ico{border-radius:12px}
 .mc-island .m-pill,.mc-stars .m-pill{display:inline-flex;align-items:center;gap:7px;padding:9px 13px 9px 11px;border:1.5px solid var(--pb);background:var(--pbg);color:var(--pc);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 8px rgba(0,0,0,.16)}
 
-/* 위→아래 릴레이(총 10.5초 = 7칸 × 1.5초). 한 키프레임을 각 칸이 1.5초씩 늦게 시작한다.
-   박자 안: 0.3초쯤 환하게 번쩍 → 0.8초쯤까지 잔광 → 1.5초에 원래대로 → 나머지 9초는 쉼. */
+/* 위→아래 릴레이(총 12초 = 8칸 × 1.5초). 한 키프레임을 각 칸이 1.5초씩 늦게 시작한다.
+   박자 안: 0.3초쯤 환하게 번쩍 → 0.8초쯤까지 잔광 → 1.5초에 원래대로 → 나머지 10.5초는 쉼. */
 @keyframes mRelayCard{
   0%{border-color:var(--c-bd);box-shadow:0 0 12px rgba(var(--c-glow),.18),0 10px 26px rgba(0,0,0,.32)}
-  3%{border-color:var(--c-hi);box-shadow:0 0 0 1.5px var(--c-hi),0 0 22px 2px rgba(var(--c-glow),.85),0 0 44px 8px rgba(var(--c-glow),.45),0 10px 26px rgba(0,0,0,.32)}
-  8%{border-color:var(--c-hi);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 16px rgba(var(--c-glow),.55),0 0 30px rgba(var(--c-glow),.25),0 10px 26px rgba(0,0,0,.32)}
-  14.2857%,100%{border-color:var(--c-bd);box-shadow:0 0 12px rgba(var(--c-glow),.18),0 10px 26px rgba(0,0,0,.32)}
+  2.5%{border-color:var(--c-hi);box-shadow:0 0 0 1.5px var(--c-hi),0 0 22px 2px rgba(var(--c-glow),.85),0 0 44px 8px rgba(var(--c-glow),.45),0 10px 26px rgba(0,0,0,.32)}
+  6.6667%{border-color:var(--c-hi);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 16px rgba(var(--c-glow),.55),0 0 30px rgba(var(--c-glow),.25),0 10px 26px rgba(0,0,0,.32)}
+  12.5%,100%{border-color:var(--c-bd);box-shadow:0 0 12px rgba(var(--c-glow),.18),0 10px 26px rgba(0,0,0,.32)}
 }
 @keyframes mRelayIco{
   0%{filter:drop-shadow(0 0 0 rgba(var(--c-glow),0));transform:scale(1);box-shadow:0 0 0 0 rgba(var(--c-glow),0)}
-  3%{filter:brightness(1.45) saturate(1.15) drop-shadow(0 0 6px rgba(var(--c-glow),.95)) drop-shadow(0 0 16px rgba(var(--c-glow),.7));transform:scale(1.14);box-shadow:0 0 0 1.5px var(--c-hi),0 0 18px 2px rgba(var(--c-glow),.8)}
-  8%{filter:brightness(1.25) saturate(1.05) drop-shadow(0 0 4px rgba(var(--c-glow),.8)) drop-shadow(0 0 10px rgba(var(--c-glow),.5));transform:scale(1.08);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 12px rgba(var(--c-glow),.55)}
-  14.2857%,100%{filter:drop-shadow(0 0 0 rgba(var(--c-glow),0));transform:scale(1);box-shadow:0 0 0 0 rgba(var(--c-glow),0)}
+  2.5%{filter:brightness(1.45) saturate(1.15) drop-shadow(0 0 6px rgba(var(--c-glow),.95)) drop-shadow(0 0 16px rgba(var(--c-glow),.7));transform:scale(1.14);box-shadow:0 0 0 1.5px var(--c-hi),0 0 18px 2px rgba(var(--c-glow),.8)}
+  6.6667%{filter:brightness(1.25) saturate(1.05) drop-shadow(0 0 4px rgba(var(--c-glow),.8)) drop-shadow(0 0 10px rgba(var(--c-glow),.5));transform:scale(1.08);box-shadow:0 0 0 1px rgba(var(--c-glow),.6),0 0 12px rgba(var(--c-glow),.55)}
+  12.5%,100%{filter:drop-shadow(0 0 0 rgba(var(--c-glow),0));transform:scale(1);box-shadow:0 0 0 0 rgba(var(--c-glow),0)}
 }
 @media (prefers-reduced-motion:no-preference){
-  #mApp .m-list .m-card{animation:mRelayCard 10.5s ease-in-out infinite}
-  #mApp .m-list .m-card .m-ico{animation:mRelayIco 10.5s ease-in-out infinite}
+  #mApp .m-list .m-card{animation:mRelayCard 12s ease-in-out infinite}
+  #mApp .m-list .m-card .m-ico{animation:mRelayIco 12s ease-in-out infinite}
   #mApp .m-list .m-card:nth-child(1),#mApp .m-list .m-card:nth-child(1) .m-ico{animation-delay:0s}
   #mApp .m-list .m-card:nth-child(2),#mApp .m-list .m-card:nth-child(2) .m-ico{animation-delay:1.5s}
   #mApp .m-list .m-card:nth-child(3),#mApp .m-list .m-card:nth-child(3) .m-ico{animation-delay:3s}
@@ -331,6 +334,7 @@
   #mApp .m-list .m-card:nth-child(5),#mApp .m-list .m-card:nth-child(5) .m-ico{animation-delay:6s}
   #mApp .m-list .m-card:nth-child(6),#mApp .m-list .m-card:nth-child(6) .m-ico{animation-delay:7.5s}
   #mApp .m-list .m-card:nth-child(7),#mApp .m-list .m-card:nth-child(7) .m-ico{animation-delay:9s}
+  #mApp .m-list .m-card:nth-child(8),#mApp .m-list .m-card:nth-child(8) .m-ico{animation-delay:10.5s}
 }
 @media (prefers-reduced-motion:reduce){
   #mApp .m-list .m-card,#mApp .m-list .m-card .m-ico{animation:none}
@@ -343,6 +347,7 @@
                                   + 지금 재생/선택 중(.is-active, #moodSheet 열림)인 칩은 뚜렷한 은빛 강조
    ② 책 카드 [data-bookcards] (.bk) : 시집 ↔ 그림책 두 카드가 번갈아 금빛으로 빛남(4s = 2장 × 2s)
    ③ 유튜브·카페 칩(.m-ch-chip) : 유튜브 → 네이버 카페 → 다음 카페 → 네이버 블로그 차례로 각자 로고색으로(6s = 4칩 × 1.5s)
+   ④ 다른 채널 바다 칩(.mc-seas .m-open-box .m-pill) : 조선 → 재즈 → 새벽·일본 → 쉼 → 쇼츠 차례로 각 바다 고유 색으로(7.5s = 5칩 × 1.5s)
    전부 prefers-reduced-motion:no-preference 에서만 animation 실행(움직임 줄이기면 정지)
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -407,4 +412,25 @@
 }
 @media (prefers-reduced-motion:reduce){
   .m-pill.m-mood-chip::before,.m-pill.m-mood-chip::after,.m-open-box .bk,.m-open-box .bk .bk-cover,.m-pill.m-ch-chip::after,.m-pill.m-ch-chip .m-ic{animation:none}
+}
+
+/* ④ 다른 채널 카드 펼침 안 — 5개 바다 칩(조선 → 재즈 → 새벽·일본 → 쉼 → 쇼츠)이 차례대로
+   각 바다 고유 색(테두리·광채)으로 반짝 빛났다 사라진다(7.5s = 5칩 × 1.5s). 12/20 17:10 형님 지시 */
+.mc-seas .m-open-box .m-pill{position:relative;overflow:visible;transition:border-color .15s ease,box-shadow .15s ease,filter .15s ease}
+.mc-seas .m-open-box .m-pill .m-ic{transition:filter .15s ease,transform .15s ease}
+.mc-seas .m-open-box .m-pill::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 1.5px var(--pd,#f2a35c),0 0 14px 2px var(--pg,rgba(242,163,92,.5)),0 0 28px 6px var(--pg,rgba(242,163,92,.5)),inset 0 0 10px rgba(255,255,255,.25)}
+@keyframes mSeaChip{0%,20%,100%{opacity:0;filter:brightness(1)}4%{opacity:1;filter:brightness(1.18)}12%{opacity:1;filter:brightness(1)}20.01%{opacity:0}}
+@keyframes mSeaIco{0%,20%,100%{filter:none;transform:scale(1)}4%,12%{filter:brightness(1.45) drop-shadow(0 0 5px var(--pd,#f2a35c)) drop-shadow(0 0 10px var(--pg,rgba(242,163,92,.6)));transform:scale(1.16)}}
+@media (prefers-reduced-motion:no-preference){
+  .mc-seas .m-open-box .m-pill::after{animation:mSeaChip 7.5s ease-in-out infinite}
+  .mc-seas .m-open-box .m-pill .m-ic{animation:mSeaIco 7.5s ease-in-out infinite}
+  .mc-seas .m-open-box .m-pill:nth-child(1)::after,.mc-seas .m-open-box .m-pill:nth-child(1) .m-ic{animation-delay:0s}
+  .mc-seas .m-open-box .m-pill:nth-child(2)::after,.mc-seas .m-open-box .m-pill:nth-child(2) .m-ic{animation-delay:1.5s}
+  .mc-seas .m-open-box .m-pill:nth-child(3)::after,.mc-seas .m-open-box .m-pill:nth-child(3) .m-ic{animation-delay:3s}
+  .mc-seas .m-open-box .m-pill:nth-child(4)::after,.mc-seas .m-open-box .m-pill:nth-child(4) .m-ic{animation-delay:4.5s}
+  .mc-seas .m-open-box .m-pill:nth-child(5)::after,.mc-seas .m-open-box .m-pill:nth-child(5) .m-ic{animation-delay:6s}
+}
+@media (prefers-reduced-motion:reduce){
+  .mc-seas .m-open-box .m-pill::after,.mc-seas .m-open-box .m-pill .m-ic{animation:none}
 }
