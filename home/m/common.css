@@ -94,9 +94,21 @@
   .m-spot[data-sea="dawn"]{--sr:127,157,240;--sc:#7f9df0}      /* 밤파랑 */
   .m-spot[data-sea="rest"]{--sr:243,226,196;--sc:#f3e2c4}      /* 따뜻한 크림 */
   .m-spot[data-sea="shorts"]{--sr:255,133,119;--sc:#ff8577}    /* 코랄 */
-  /* 평소 자리 표시 = 오른쪽 아래 구석의 작은 빛 점 (그림·이름 글씨를 가리지 않음). 12/20 망고 — 상시 반짝임은 딱 4곳만이라 이 점은 정적으로 둠 */
-  .m-spot::before{content:"";position:absolute;right:9%;bottom:9%;width:9px;height:9px;border-radius:50%;background:var(--sc,#f2a35c);
-    box-shadow:0 0 10px 2px rgba(var(--sr,242,163,92),.8);opacity:.85;pointer-events:none}
+  /* 12/20 망고 — 평소 자리 표시: 구석의 점(•) 대신 지도 그림 속 바다 이름 칩의 • 점 자리에 겹쳐 놓는 바다별 미니 아이콘(홈 Island 카드와 같은 아이콘·바다 고유 색·자체 발광, 상시 반짝임 없음).
+     아이콘은 .m-spot 안 <i class="m-sea-ico"> (s4_map.js SEA_ICON) · 손가락이 닿으면 아이콘 자신도 눌림을 받아(안쪽 button.closest('[data-sea]') 로 이어짐) 터치 영역이 좁아지지 않음.
+     --ix/--iy 는 .m-spot 상자 기준 %(390px 폰 실측: map.jpg 780×1180 의 점 좌표 조선 170.8·584.1 / 재즈 510.8·452.3 / 새벽 416.4·700.4 / 쉼 152.4·849.6 / 쇼츠 500.6·1010.2).
+     그림 속 글씨가 점 오른쪽 5px(css)부터 시작하므로 아이콘 중심을 점에서 왼쪽으로 약 3.6px(css) 옮겨 글씨와 겹치지 않게(점은 어두운 원판·아이콘이 덮음) */
+  .m-spot .m-sea-ico{position:absolute;left:var(--ix,0%);top:var(--iy,0%);width:14px;height:14px;transform:translate(-50%,-50%);display:grid;place-items:center;
+    border-radius:50%;background:radial-gradient(circle,#0c1628 0 56%,rgba(12,22,40,0) 80%);font-style:normal;line-height:0}   /* pointer-events:auto — 칩 왼쪽 끝(둥근 모서리 밖)에 걸친 아이콘을 눌러도 button.closest 로 잡혀 그 바다로 감 */
+  .m-spot .m-sea-ico svg{display:block;width:12px;height:12px;color:var(--sc,#f2a35c);
+    filter:drop-shadow(0 0 2px rgba(var(--sr,242,163,92),.95)) drop-shadow(0 0 5px rgba(var(--sr,242,163,92),.7))}
+  .m-spot[data-sea="joseon"] .m-sea-ico{--ix:35.94%;--iy:93.62%;width:13px;height:8.7px;border-radius:2px;background:none}   /* 미니 태극기 — 흰 바탕이 점을 덮음 */
+  .m-spot[data-sea="joseon"] .m-sea-ico svg{width:13px;height:8.7px;border-radius:2px;filter:drop-shadow(0 0 2px rgba(var(--sr,242,163,92),.9)) drop-shadow(0 0 5px rgba(var(--sr,242,163,92),.6))}
+  .m-spot[data-sea="jazz"] .m-sea-ico{--ix:28.00%;--iy:85.35%}   /* 우드+황금빛 콘트라베이스 */
+  .m-spot[data-sea="dawn"] .m-sea-ico{--ix:3.33%;--iy:84.45%}   /* 빨강·주황 호롱등 — 따뜻한 붉은 주황빛 발광 */
+  .m-spot[data-sea="dawn"] .m-sea-ico svg{filter:drop-shadow(0 0 2px rgba(255,116,48,.95)) drop-shadow(0 0 5px rgba(255,84,32,.72))}
+  .m-spot[data-sea="rest"] .m-sea-ico{--ix:32.77%;--iy:88.82%}   /* 연두·민트 나뭇잎 */
+  .m-spot[data-sea="shorts"] .m-sea-ico{--ix:29.60%;--iy:90.38%}   /* 코랄 레드 재생(▶) */
   /* 손 대는 순간(.r-hold/.r-press) = 바다 이름 칩이 위쪽에 살짝 떠오름 */
   .m-spot::after{content:attr(data-name) " →";position:absolute;left:50%;top:5%;transform:translate(-50%,4px);padding:6px 11px;border-radius:999px;white-space:nowrap;
     background:rgba(10,15,29,.88);border:1px solid rgba(var(--sr,242,163,92),.85);color:#fff;font:600 12px/1 var(--m-sans);letter-spacing:.01em;
