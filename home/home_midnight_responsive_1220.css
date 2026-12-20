@@ -88,7 +88,7 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
 
   /* 무엇을 할까요? 4카드 — 기분 칩·초점 칩·바다 hotspot·단추 모두 44px 이상 */
   .sc-moods .mood.mchip{min-height:44px;gap:6px}
-  .sc-moods .mchip i svg{width:16px;height:16px}
+  .sc-moods .mchip i svg{width:18px;height:18px}/* 12/20 — PC와 같은 18px, 칩 높이 44px 유지 */
   .sc-chip{min-height:44px;padding:8px 13px;font-size:12.5px}
   .sc-chip.star{min-height:44px;padding:8px 15px;font-size:13px}
   .sc-btn{min-height:46px;padding:12px 18px}
@@ -102,10 +102,13 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .is-hot::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
   /* 폰은 그림 속 칩이 작아(높이 ~23px) 음표·달 11px·원판 14px, 조선 태극기 13×8.7px — 글씨와 겹치지 않게 중심을 살짝 왼쪽으로 */
   .is-hot .sc-sea-ico{width:14px;height:14px}
+  .is-hot.is-dawn .sc-sea-ico{left:10.6%;width:16px;height:16px}
   .is-hot .sc-sea-ico svg{width:11px;height:11px}
+  .is-hot.is-dawn .sc-sea-ico svg{width:12px;height:12px}/* 12/20 — 호롱등은 폰 12px */
   .is-hot.is-joseon .sc-sea-ico{left:14.5%;width:13px;height:8.7px;background:none}
   .is-hot.is-joseon .sc-sea-ico svg{width:13px;height:8.7px}
-  .is-hot.is-jazz .sc-sea-ico{left:16.3%}
+  .is-hot.is-jazz .sc-sea-ico{left:16.3%;width:15px;height:15px}
+  .is-hot.is-jazz .sc-sea-ico svg{width:12px;height:12px}/* 12/20 — 콘트라베이스는 폰 12px */
   .is-hot.is-dawn .sc-sea-ico{left:10.6%}
 
   /* 채널 '더 보기' 단추 */
@@ -120,4 +123,11 @@ body a.sc-chip.star.r-txt.r-hold.r-hold,body a.sc-chip.star.r-txt.r-press.r-pres
   .sc-moods .mood.mchip{font-size:12.5px!important;padding:12px 6px!important}
   .sc-chip{font-size:12px;padding:8px 11px}
   .sc-chip.star{font-size:12.5px;padding:8px 13px}
+}
+
+/* 12/20 — Island 섬 입구 등불(.sc-lamp) 폰 좌표: 폰 카드 비율(1.22/1, index.html ≤620px) 커버 크롭 216~855행에 맞춘 위치 (PC 1.3/1 좌표는 index.html에 있음) */
+@media (max-width:620px){
+  .sc-lamp-joseon{left:30.13%;top:45.47%}
+  .sc-lamp-jazz{left:66.92%;top:22.79%}
+  .sc-lamp-dawn{left:79.49%;top:66.60%}
 }
