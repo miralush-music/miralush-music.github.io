@@ -602,3 +602,91 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
 #mApp .m-pg .m-list .m-badge{margin-bottom:8px;padding:5px 11px;font-size:11px}
 #mApp .m-pg .m-list .m-pill{font-size:13px}
 #mApp .m-pg .m-list .m-card .m-open-box{padding-top:12px}
+/* ═══════════════════════════════════════════════════════════════════════════
+   12/23 — 폰 #m/map · #m/sea/* 단순화 시안 (훈 · 로컬 시안, 라이브 미반영)
+   ① 썸네일 상단 검은 띠 제거 — 유튜브 썸네일을 검은 띠 없는 16:9 hq720 으로 받고(없으면 mqdefault),
+      카드 안에서는 object-fit:cover 로 채운다 → 레터박스·상단 검은 띠 0.
+   ② 바다 화면 배경 확장 — 그 바다 그림(sea.img)을 화면 전체에 고정으로 깔고 카드를 유리 카드로 올린다.
+      .m-pg[data-sea] 만 바꾸면 5개 바다 모두 같은 구조로 재사용.
+   ③ #m/map 상단 중복 정리 — 눈썹 'MIRA LUSH ISLAND' 제거, 달의 '미라러쉬' 글자는 '섬 안으로 →' 입구로.
+      상시 반짝임(섬 은빛 릴레이 · 별가루 · 자리 테두리 호 · 제목 물결 · 카드 릴레이/광택)을 없애고
+      누를 때(.r-hold/.r-press/:active)와 키보드 포커스(:focus-visible)에만 반응.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:700px){
+
+  /* ── #m/map ── */
+  #mApp .m-map-pg{padding-top:22px}
+  #mApp .m-map-pg .m-k{display:none}   /* s4_map.js 에서 이미 뺀 눈썹 — 캐시된 JS 대비 */
+  #mApp .m-map-pg .m-h{text-shadow:0 2px 16px rgba(0,0,0,.45)}
+  /* 달 = 섬 안으로 들어가는 입구. 브랜드 중복 글자 '미라러쉬' → '섬 안으로 →' */
+  #mApp .m-moon{display:grid;place-content:center;justify-items:center;gap:2px;width:62px;height:62px;top:-2px;
+    border-radius:50%;background:radial-gradient(circle at 38% 36%,#fbf4e4,#e2d5ba 62%,#cdbd9e);
+    box-shadow:0 0 16px rgba(243,234,216,.26),inset -6px -8px 14px rgba(120,98,64,.16);
+    color:#4f4133;font:inherit;line-height:1;text-align:center;text-decoration:none;
+    transition:transform .1s ease,box-shadow .1s ease}
+  #mApp .m-moon-tx{display:block;font:600 10.5px/1 var(--m-sans);letter-spacing:.02em}
+  #mApp .m-moon-ar{display:block;font:600 12px/1 var(--m-sans);letter-spacing:0}
+  #mApp .m-moon.r-hold,#mApp .m-moon.r-press,#mApp .m-moon:active,#mApp .m-moon:focus-visible{
+    transform:scale(1.06);box-shadow:0 0 0 2px rgba(243,234,216,.9),0 0 24px rgba(243,234,216,.6)}
+  #mApp .m-moon:focus-visible{outline:none}
+  /* 상시 반짝임 제거 — 섬 은빛 릴레이 · 별가루 · 제목 물결 */
+  #mApp .m-map .m-glow,#mApp .m-map .m-sparks{display:none!important}
+  #mApp .m-h.m-h-wave::after,#mApp .m-title-wave::after{animation:none!important;opacity:0!important}
+  /* 자리 테두리 호: 10초마다 도는 호 → 손 닿았을 때와 포커스 때만 */
+  #mApp .m-spot::before{animation:none!important;opacity:0;transition:opacity .1s ease;--scA:40deg}
+  #mApp .m-spot.r-hold::before,#mApp .m-spot.r-press::before,#mApp .m-spot:active::before,#mApp .m-spot:focus-visible::before{opacity:1}
+  #mApp .m-spot:focus-visible{outline:none;border-color:rgba(var(--sr,242,163,92),.95);
+    box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.85),0 0 0 6px rgba(var(--sr,242,163,92),.22),0 0 28px 8px rgba(var(--sr,242,163,92),.5)}
+  #mApp .m-spot:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+  #mApp .m-spot.me{animation:none;border-color:rgba(var(--sr,242,163,92),.6);
+    box-shadow:0 0 0 2px rgba(var(--sr,242,163,92),.6),0 0 22px rgba(var(--sr,242,163,92),.4)}
+
+  /* ── #m/sea/* ── */
+  #mApp .m-sea-pg{position:relative;padding:22px 14px calc(96px + env(safe-area-inset-bottom))}
+  #mApp .m-sea-pg > *:not(.m-sea-bg){position:relative;z-index:1}
+  /* 그 바다 그림을 화면에 고정으로 깔고 → 어두운 그라데이션 → 그 위에 카드 */
+  #mApp .m-sea-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0a0f1d}
+  #mApp .m-sea-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+  #mApp .m-sea-bg::before{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(7,11,22,.88) 0%,rgba(7,11,22,.70) 12%,rgba(7,11,22,.44) 26%,rgba(7,11,22,.24) 40%,rgba(7,11,22,.30) 60%,rgba(7,11,22,.86) 100%)}
+  #mApp .m-sea-bg::after{content:"";position:absolute;inset:0;z-index:2;
+    background:radial-gradient(80% 42% at 50% 100%,rgba(var(--mr,111,214,184),.22),transparent 72%),
+               radial-gradient(90% 60% at 50% 0%,rgba(4,7,14,.55),transparent 62%)}
+  #mApp .m-sea-pg .m-k{margin-bottom:8px;color:#f6b26c;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  #mApp .m-sea-pg .m-h{font-size:34px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  #mApp .m-sea-pg .m-q{margin:14px 0 2px;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+  #mApp .m-sea-pg .m-p{color:#eef1f8!important;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+  /* 카드: 2열 유리 카드, 썸네일은 16:9 원본을 cover 로 채워 검은 띠 없음 */
+  #mApp .m-sea-pg .m-grid{gap:12px;margin-top:18px}
+  #mApp .m-sea-pg .m-alb{border-radius:16px;border:1px solid rgba(255,255,255,.24);background:rgba(9,13,25,.62);
+    box-shadow:0 12px 28px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden;
+    transition:transform .1s ease,box-shadow .1s ease,border-color .1s ease,filter .1s ease}
+  #mApp .m-sea-pg .m-alb img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;object-position:50% 45%;display:block;background:#0c1120}
+  #mApp .m-sea-pg .m-alb .cap{padding:46px 11px 12px;
+    background:linear-gradient(180deg,rgba(7,10,20,0) 0%,rgba(7,10,20,.70) 38%,rgba(7,10,20,.96) 100%)}
+  #mApp .m-sea-pg .m-alb b{font-size:14.5px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  #mApp .m-sea-pg .m-alb small{color:#d4dae7;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+  /* 상시 반짝임 제거 — 카드 차례 빛 릴레이(+광택 스윕) → 누를 때/포커스 때만 */
+  #mApp .m-grid .m-alb{animation:none!important}
+  #mApp .m-grid .m-alb::after{animation:none!important;opacity:0!important;transition:opacity .18s ease!important;background-position:50% 0}
+  #mApp .m-grid .m-alb.r-hold.r-hold,#mApp .m-grid .m-alb.r-press.r-press,#mApp .m-grid .m-alb:active,#mApp .m-grid .m-alb:focus-visible{
+    transform:scale(1.035)!important;
+    border-color:rgba(var(--mr,242,163,92),.95)!important;
+    box-shadow:0 0 0 2px rgba(var(--mr,242,163,92),.9),0 0 22px 2px rgba(var(--mr,242,163,92),.55),0 14px 30px rgba(0,0,0,.5)!important;
+    filter:brightness(1.08)}
+  #mApp .m-grid .m-alb.r-press.r-press::after,#mApp .m-grid .m-alb.r-hold.r-hold::after{opacity:.5!important}
+  #mApp .m-grid .m-alb:focus-visible{outline:none}
+  #mApp .m-sea-pg .m-foot{color:#e4e8f2;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+  #mApp .m-sea-pg .m-back{background:rgba(9,14,28,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    border-color:rgba(255,255,255,.3);transition:transform .1s ease,box-shadow .1s ease,border-color .1s ease}
+  #mApp .m-sea-pg .m-back.r-hold,#mApp .m-sea-pg .m-back.r-press,#mApp .m-sea-pg .m-back:active,#mApp .m-sea-pg .m-back:focus-visible{
+    transform:scale(1.04);border-color:rgba(var(--mr,242,163,92),.95);
+    box-shadow:0 0 0 2px rgba(var(--mr,242,163,92),.8),0 0 18px rgba(var(--mr,242,163,92),.5)}
+  #mApp .m-sea-pg .m-back:focus-visible{outline:none}
+  #mApp .m-sea-pg .m-small:focus-visible{outline:2px solid rgba(var(--mr,242,163,92),.9);outline-offset:3px;border-radius:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #mApp .m-spot,#mApp .m-alb,#mApp .m-moon,#mApp .m-back{transition:none!important}
+}
