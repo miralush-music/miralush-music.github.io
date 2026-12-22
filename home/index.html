@@ -434,11 +434,10 @@ body.more .entry .more-btn{display:none}
     <g class="es-star es4" transform="translate(390 300)"><circle r="21" fill="url(#esHalo)"/><path d="M0 -6 L.9 -.9 L6 0 L.9 .9 L0 6 L-.9 .9 L-6 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
   </svg>
   <p class="say">그냥 틀어 놓기만 해도<br><span class="say-hi">좋은 음악</span></p>
-  <!-- 12/20 미드나잇 — 폰 첫 화면 단추 3개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴) ③ 섬으로 바로가기. 첫 화면 유튜브 임베드 없음
+  <!-- 12/23 최종통합 — 폰 첫 화면 단추 2개: ① 홈페이지 열기(메인) ② 한눈에 보기(전체 메뉴). ③ 섬으로 바로가기는 뺐다(아일랜드 카드 타일로). 첫 화면 유튜브 임베드 없음
        12/20 16:53 형님 — 단추 앞 아이콘(집·반짝 별·나침반) + 금빛 4박자 순차 점등(8초: 0~2s ① → 2~4s ② → 4~6s ③ → 6~8s 셋 다 환하게) -->
   <button class="listen" type="button" id="entryPlay"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.7 12 3.5l8.6 7.2"/><path d="M5.6 9.3V20h12.8V9.3"/><path d="M9.7 20v-5.2h4.6V20"/></svg></i><span class="entry-lbl">홈페이지 열기</span></button>
   <button class="more-btn" type="button" id="entryMore"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 3.2c.4 3.7 1.9 5.2 5.6 5.6-3.7.4-5.2 1.9-5.6 5.6-.4-3.7-1.9-5.2-5.6-5.6 3.7-.4 5.2-1.9 5.6-5.6z"/><path d="M17.4 13.2c.26 2.3 1.2 3.24 3.5 3.5-2.3.26-3.24 1.2-3.5 3.5-.26-2.3-1.2-3.24-3.5-3.5 2.3-.26 3.24-1.2 3.5-3.5z"/></svg></i><span class="entry-lbl">한눈에 보기</span></button>
-  <a class="entry-isle" id="entryIsle" href="../island-rooms/?tour=1"><i class="entry-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="currentColor" stroke="none"/></svg></i><span class="entry-lbl">섬으로 바로가기</span> <span class="entry-arr" aria-hidden="true">→</span></a>
   <div class="eplayer" id="entryPlayer" hidden></div>
 </section>
 
@@ -446,15 +445,10 @@ body.more .entry .more-btn{display:none}
 <header class="hero mv-hero" id="top">
   <div class="wrap mv-hero-grid">
     <div class="mv-copy">
-      <div class="mv-eyebrow">MIRA LUSH — SINCE 2025 · SEOUL</div>
+      <div class="mv-eyebrow">SINCE 2025 · SEOUL</div>
       <h1>그냥 틀어 놓기만 해도 <span>좋은 음악</span></h1>
       <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
-      <!-- 12/20 — 히어로 단추 2개: ① 오늘의 선율 듣기 = 오른쪽 LP(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)와 같은 시간대 라디오를 바로 연다(직접 누를 때만, 자동 재생 없음). 기존 '홈페이지 들어가기'는 이미 홈페이지 안이라 문구가 맞지 않고 누르면 아래 쇼케이스로 살짝 내려갈 뿐이라 교체.
-           ② 전체 섬 지도 보기 = ../universe/ (아래 Island 카드의 3D '섬으로 걸어 들어가기' 입구와 역할 분리 — 기존 '미라러쉬 섬으로 바로가기'가 Island 카드와 겹쳤음) -->
-      <div class="cta mv-cta">
-        <button class="btn primary mv-gold" type="button" id="heroHome">오늘의 선율 듣기 <span aria-hidden="true">▶</span></button>
-        <a class="mv-isle-link" id="heroIsle" href="../universe/">전체 섬 지도 보기 <span aria-hidden="true">→</span></a>
-      </div>
+      <!-- 12/23 최종통합 — 히어로 단추 2개(오늘의 선율 듣기 · 전체 섬 지도 보기)는 뺐다. 오른쪽 LP(오늘의 선율)만 남긴다. -->
       <!-- 12/20 형님 — 7장 썸네일 필름 무한 회전(마키): 트랙을 2세트 복제해 -50%→0 왼쪽→오른쪽 seamless 루프, 호버·포커스 때 일시정지. 누르면 카드가 살짝 커지며 연결 영상이 바로 재생(직접 누를 때만) -->
       <!-- 12/20 망고 — 검은 화면 원인: 옛 썸네일 2장(xGPZEDxVOA·L_1hMfJp_CVwM)은 유튜브에서 내려간(재생 불가) 영상이라 누르면 까맣게 떴다. 지금 내려받을 수 있는 최신 플레이리스트 3곡으로 교체 -->
       <div class="mv-thumbs" aria-label="최근 플레이리스트">
@@ -506,7 +500,7 @@ body.more .entry .more-btn{display:none}
         </figure>
         <div class="lp-now">
           <span class="lp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="lp-t"><em>NOW PLAYING</em><b>미라러쉬 라디오 — 오늘의 선율</b></span>
+          <span class="lp-t"><em>NOW PLAYING</em><b>오늘의 선율</b></span>
         </div>
       </div>
     </div>
@@ -519,7 +513,7 @@ body.more .entry .more-btn{display:none}
   <div class="wrap">
     <div class="sc-head">
       <div class="sc-hgroup">
-        <p class="sc-eyebrow"><i aria-hidden="true"></i>MIRA LUSH · SHOWCASE</p>
+        <p class="sc-eyebrow"><i aria-hidden="true"></i>SHOWCASE</p>
         <h2 class="sc-title">무엇을 할까요? <em class="serif-word sc-play">Play</em></h2>
       </div>
       <p class="sc-sub">네 갈래 문, 오늘 마음 가는 곳으로.<br>음악은 틀어 두기만 해도 좋아요.</p>
@@ -527,40 +521,33 @@ body.more .entry .more-btn{display:none}
 
     <div class="sc-grid">
       <!-- ISLAND -->
+      <!-- 12/23 최종통합 — 아일랜드 카드: 지도·스탬프·도감 설명·하단 버튼 대신 다섯 섬 그림(sea_*.jpg) 타일로 바로. 누르면 각 섬으로 직행(폰: #m/sea/<섬>, PC: 그 섬 주소) -->
       <article class="sc-card sc-island" aria-labelledby="scIslandT">
-        <div class="sc-art">
-          <span class="sc-k">MIRA LUSH · ISLAND</span>
-          <span class="sc-stamp" aria-hidden="true"><small>MIRA LUSH</small><b>Island</b><span>밤섬 산책</span></span>
-          <!-- 12/20 형님 — 세 섬 입구의 작은 등불 불빛 포인트(조선 한옥 입구 석등 · 재즈바 앞 · 일본가옥 앞): 빛나는 작은 불씨 핵 + 부드럽게 퍼지는 후광 원, 장식 전용(pointer-events:none), 상시 애니메이션 없음. 좌표는 map.jpg 780×1180의 등불 자리 -->
-          <i class="sc-lamp sc-lamp-joseon" aria-hidden="true"></i>
-          <i class="sc-lamp sc-lamp-jazz" aria-hidden="true"></i>
-          <i class="sc-lamp sc-lamp-dawn" aria-hidden="true"></i>
-          <!-- 지도 그림 안의 바다 이름 칩(조선·재즈·새벽·일본) 위치를 그대로 누를 수 있게 — 폰은 #m/sea/<바다> 화면, PC는 그 바다 첫 섬으로 -->
-          <a class="is-hot is-joseon" href="#m/sea/joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 바다로"><i class="sc-silver" aria-hidden="true"></i><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="29" height="19" rx="2.4" fill="#fdfdf8" stroke="rgba(10,20,40,.35)" stroke-width="1"/><g transform="rotate(-90 15 10)"><circle cx="15" cy="10" r="4.9" fill="#1c4fa1"/><path d="M15 5.1 A4.9 4.9 0 0 1 15 14.9 A2.45 2.45 0 0 0 15 10 A2.45 2.45 0 0 1 15 5.1 Z" fill="#cd2e3a"/></g><g transform="translate(8.9 3.9) rotate(-45)" fill="#0d1117"><rect x="-2.4" y="-1.6" width="4.8" height=".85" rx=".2"/><rect x="-2.4" y="-.42" width="4.8" height=".85" rx=".2"/><rect x="-2.4" y=".76" width="4.8" height=".85" rx=".2"/></g><g transform="translate(21.1 3.9) rotate(45)" fill="#0d1117"><rect x="-2.4" y="-1.6" width="2" height=".85" rx=".2"/><rect x=".4" y="-1.6" width="2" height=".85" rx=".2"/><rect x="-2.4" y="-.42" width="4.8" height=".85" rx=".2"/><rect x="-2.4" y=".76" width="2" height=".85" rx=".2"/><rect x=".4" y=".76" width="2" height=".85" rx=".2"/></g><g transform="translate(21.1 16.1) rotate(-45)" fill="#0d1117"><rect x="-2.4" y="-1.6" width="2" height=".85" rx=".2"/><rect x=".4" y="-1.6" width="2" height=".85" rx=".2"/><rect x="-2.4" y="-.42" width="2" height=".85" rx=".2"/><rect x=".4" y="-.42" width="2" height=".85" rx=".2"/><rect x="-2.4" y=".76" width="2" height=".85" rx=".2"/><rect x=".4" y=".76" width="2" height=".85" rx=".2"/></g><g transform="translate(8.9 16.1) rotate(45)" fill="#0d1117"><rect x="-2.4" y="-1.6" width="4.8" height=".85" rx=".2"/><rect x="-2.4" y="-.42" width="2" height=".85" rx=".2"/><rect x=".4" y="-.42" width="2" height=".85" rx=".2"/><rect x="-2.4" y=".76" width="4.8" height=".85" rx=".2"/></g></svg></i></a>
-          <a class="is-hot is-jazz" href="#m/sea/jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 바다로"><i class="sc-silver" aria-hidden="true"></i><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="scJazzBassWood" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#e09a52"/><stop offset=".5" stop-color="#b96a2d"/><stop offset="1" stop-color="#7d3e16"/></linearGradient></defs><circle cx="12" cy="2.5" r="1.9" fill="#8a4a1f"/><circle cx="12" cy="2.5" r=".85" fill="#ffd166"/><rect x="10.5" y="3.8" width="3" height="3.4" rx=".7" fill="#8a4a1f"/><rect x="9.4" y="4.4" width="1.6" height=".7" rx=".3" fill="#ffd166"/><rect x="13" y="5.4" width="1.6" height=".7" rx=".3" fill="#ffd166"/><rect x="10.9" y="6.8" width="2.2" height="3" fill="#8a4a1f"/><path d="M12 8.7C8.4 8.7 6.2 10.5 6.4 12.8c.1 1.4 1.6 2 1.7 3.3.1.9-1.7 1.6-1.9 3.1-.3 2 2.4 3.4 5.8 3.4s6.1-1.4 5.8-3.4c-.2-1.5-2-2.2-1.9-3.1.1-1.3 1.6-1.9 1.7-3.3.2-2.3-2-4.1-5.6-4.1z" fill="url(#scJazzBassWood)"/><ellipse cx="9.6" cy="12.3" rx="1.5" ry="2.4" fill="#ffdca6" opacity=".3"/><path d="M9.1 14.1v2.6M14.9 14.1v2.6" stroke="#55250d" stroke-width=".75" stroke-linecap="round"/><path d="M11.2 6.9v10.3M12.8 6.9v10.3" stroke="#ffd166" stroke-width=".72"/><rect x="10" y="17.1" width="4" height="1" rx=".5" fill="#ffd166"/><path d="M10.9 18.5h2.2l-.5 3h-1.2z" fill="#ffd166"/><path d="M12 21.6v1.6" stroke="#ffd166" stroke-width="1.1" stroke-linecap="round"/></svg></i></a>
-          <a class="is-hot is-dawn" href="#m/sea/dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 바다로"><i class="sc-silver" aria-hidden="true"></i><i class="sc-sea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="scDawnLantern" cx="50%" cy="44%" r="62%"><stop offset="0" stop-color="#fff3bd"/><stop offset=".34" stop-color="#ffb03e"/><stop offset=".72" stop-color="#ef5422"/><stop offset="1" stop-color="#b8221a"/></radialGradient></defs><rect x="8.4" y="1.1" width="7.2" height="2.4" rx="1.1" fill="#ffd47e"/><ellipse cx="12" cy="11.3" rx="7.7" ry="8.3" fill="url(#scDawnLantern)"/><path d="M5 8.4c2.2 1 11.8 1 14 0M4.4 11.4c2.6 1.1 12.6 1.1 15.2 0M5.2 14.4c2.2 1 11.4 1 13.6 0" fill="none" stroke="#7d150f" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round"/><rect x="8.4" y="19.1" width="7.2" height="2.2" rx="1.1" fill="#ffd47e"/><path d="M12 21.3v2.2" stroke="#ffd47e" stroke-width="1.6" stroke-linecap="round"/></svg></i></a>
-        </div>
-        <div class="sc-body">
-          <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
-          <h3 id="scIslandT">미라러쉬 섬으로</h3>
-          <p>걸으며 음악 듣고 도감 모으기 — 다섯 바다가 있는 밤섬.</p>
-          <div class="sc-btns">
-            <!-- 12/20 — 히어로의 '전체 섬 지도 보기 →'(../universe/)와 같은 곳으로 가는 ghost 단추는 겹침이라 뺐다(Island 카드는 3D 섬 입구 하나만) -->
-            <a class="sc-btn gold" href="../island-rooms/?tour=1"><i class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#scIcoIvory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="scIcoIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="url(#scIcoIvory)" stroke="none"/></svg></i>섬으로 걸어 들어가기 <span aria-hidden="true">→</span></a>
+        <div class="sc-isle-body">
+          <div class="sc-isle-head">
+            <h3 id="scIslandT">다섯 섬으로</h3>
+            <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
+          </div>
+          <div class="sc-isles" role="group" aria-label="다섯 섬 바로 가기">
+            <a class="sc-isle-tile is-joseon" href="../island-rooms/?island=joseon-kpop" data-sea="joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 섬으로"><img src="m/img/sea_joseon.jpg" alt="" loading="lazy"><span>조선</span></a>
+            <a class="sc-isle-tile is-jazz" href="../island-rooms/?island=redjazz" data-sea="jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 섬으로"><img src="m/img/sea_jazz.jpg" alt="" loading="lazy"><span>재즈</span></a>
+            <a class="sc-isle-tile is-dawn" href="../island-rooms/?island=yoake" data-sea="dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 섬으로"><img src="m/img/sea_dawn.jpg" alt="" loading="lazy"><span>새벽·일본</span></a>
+            <a class="sc-isle-tile is-rest" href="../island-rooms/?island=golmokhouse" data-sea="rest" data-isle="../island-rooms/?island=golmokhouse" aria-label="쉼 섬으로"><img src="m/img/sea_rest.jpg" alt="" loading="lazy"><span>쉼</span></a>
+            <a class="sc-isle-tile is-shorts" href="../island-rooms/?island=segye" data-sea="shorts" data-isle="../island-rooms/?island=segye" aria-label="쇼츠 섬으로"><img src="m/img/sea_shorts.jpg" alt="" loading="lazy"><span>쇼츠</span></a>
           </div>
         </div>
       </article>
 
       <div class="sc-right">
-        <!-- MOOD -->
-        <article class="sc-card sc-mood" aria-labelledby="scMoodT">
-          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳(바람에 살랑 흔들림) + 하늘 쪽 작은 별 3개 반짝임 (좌표는 CSS, 장식 전용) -->
+        <!-- MOOD — 12/23 최종통합: 평소 접힘(기본 collapsed), '기분 고르기' 단추를 눌러야 6칩 열림 -->
+        <article class="sc-card sc-mood sc-fold" id="scMood" aria-labelledby="scMoodT">
+          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳 + 하늘 쪽 작은 별 3개 (좌표는 CSS, 장식 전용, 상시 반짝임 정지) -->
           <i class="sc-glow sc-glow-mood1" aria-hidden="true"></i>
           <i class="sc-glow sc-glow-mood2" aria-hidden="true"></i>
           <i class="sc-tw sc-tw-m1" aria-hidden="true"></i>
           <i class="sc-tw sc-tw-m2" aria-hidden="true"></i>
           <i class="sc-tw sc-tw-m3" aria-hidden="true"></i>
-          <span class="sc-k">MIRA LUSH · MOOD</span>
+          <span class="sc-k">MOOD</span>
           <h3 id="scMoodT">기분 따라 고르는 음악</h3>
           <p class="sc-lead">기분을 고르면, 어울리는 선율을 바로 틀어 드려요.</p>
           <div class="sc-moods" id="moods" role="group" aria-label="기분 고르기">
@@ -571,8 +558,8 @@ body.more .entry .more-btn{display:none}
             <button class="mood mchip md-work" type="button" data-mood="work"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v4.6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.2h1.4a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8.2 5.2c0-1 .8-1 .8-2M11.6 5.2c0-1 .8-1 .8-2"/></svg></i>일할 때</button>
             <button class="mood mchip md-love" type="button" data-mood="love"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19.6s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.3c0 4.9-7 9.3-7 9.3z"/></svg></i>설레는 날</button>
           </div>
+          <button class="sc-mood-toggle" type="button" id="moodToggle" aria-expanded="false" aria-controls="moods"><span class="sc-mood-toggle-tx">기분 고르기</span> <i aria-hidden="true">▾</i></button>
           <span class="serif-word sc-word sc-mood-word" aria-hidden="true">Mood</span>
-          <button class="mood mplay" type="button" data-mood="tired" aria-label="지친 날 음악 듣기"><span aria-hidden="true">▶</span></button>
         </article>
 
         <!-- STARS -->
@@ -599,40 +586,26 @@ body.more .entry .more-btn{display:none}
             <g class="sc-meteor"><line x1="0" y1="0" x2="-62" y2="-47" stroke="url(#scMeteorTail)" stroke-width="2.8" stroke-linecap="round"/><circle r="2.6" fill="#fffdf4"/></g>
           </svg>
           <div class="sc-mini-top">
-            <span class="sc-k">MIRA LUSH · STARS</span>
+            <span class="sc-k">STARS</span>
             <span class="serif-word sc-word sc-stars-word" aria-hidden="true">Stars</span>
           </div>
           <div class="sc-mini-body">
             <h3 id="scStarsT">별자리 · 오늘 운세</h3>
             <p class="act-say" id="todayLine">“오늘도 잘 쉬어 가세요.”</p>
-            <div class="sc-chips">
-              <a class="sc-chip star" href="../space/"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#scStarIvory)" aria-hidden="true"><defs><linearGradient id="scStarIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><path d="M12 2.6l2.5 6.3 6.8.5-5.2 4.4 1.7 6.6L12 16.9l-5.8 3.5 1.7-6.6-5.2-4.4 6.8-.5z"/></svg></i>별자리 우주</a>
-              <a class="sc-chip" href="../horoscope/">별자리 운세</a>
-              <a class="sc-chip" href="../island-rooms/?island=saju">사주</a>
+            <!-- 12/23 최종통합 — 별자리 우주 칩 제거, 별자리 운세·사주 나란히 2칸 1탭 직행 -->
+            <div class="sc-chips sc-chips-2">
+              <a class="sc-chip go2" href="../horoscope/">별자리 운세</a>
+              <a class="sc-chip go2" href="../island-rooms/?island=saju">사주</a>
             </div>
           </div>
         </article>
 
-        <!-- GAME -->
-        <article class="sc-card sc-mini sc-game" aria-labelledby="scGameT">
-          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳(바람에 살랑 흔들림) + 하늘 쪽 작은 별 3개 반짝임 (좌표는 CSS, 장식 전용) -->
-          <i class="sc-glow sc-glow-game1" aria-hidden="true"></i>
-          <i class="sc-glow sc-glow-game2" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-g1" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-g2" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-g3" aria-hidden="true"></i>
-          <div class="sc-mini-top">
-            <span class="sc-k">MIRA LUSH · GAME</span>
-            <span class="sc-beta">BETA</span>
-          </div>
-          <span class="serif-word sc-word sc-game-word" aria-hidden="true">Game</span>
+        <!-- GAME — 12/23 최종통합: 조용히 축소(워드마크·설명·BETA 배지·두 번째 단추 제거) -->
+        <article class="sc-card sc-mini sc-game sc-game-quiet" aria-labelledby="scGameT">
+          <span class="sc-k">GAME</span>
           <div class="sc-mini-body">
-            <h3 id="scGameT">섬의 밤 게임 <small>(베타)</small></h3>
-            <p>음표 모으기, 친구랑 같이 하는 섬의 밤</p>
-            <div class="sc-btns">
-              <a class="sc-btn gold" href="../game/"><i class="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#scPadIvory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="scPadIvory" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7f5ef"/><stop offset="1" stop-color="#cbd2df"/></linearGradient></defs><path d="M17.3 5.5H6.7a4 4 0 0 0-3.98 3.6c-.01.05-.02.1-.02.15C2.6 9.9 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4a2 2 0 0 1 1.4-.6h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.1-.68-6.75a.6.6 0 0 0-.02-.15 4 4 0 0 0-4-3.6z"/><path d="M6.5 10.5h3M8 9v3"/><circle cx="14.8" cy="10.6" r=".9" fill="url(#scPadIvory)" stroke="none"/><circle cx="16.9" cy="12.7" r=".9" fill="url(#scPadIvory)" stroke="none"/></svg></i>게임 하러 가기 <span aria-hidden="true">→</span></a>
-              <a class="sc-btn ghost" href="../game/party/">같이 하기</a>
-            </div>
+            <h3 id="scGameT">섬의 밤 게임</h3>
+            <a class="sc-game-link" href="../game/">게임 하러 가기 <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -644,14 +617,14 @@ body.more .entry .more-btn{display:none}
   <div class="wrap">
     <div class="enter-grid">
       <a class="enter-isle" data-mode="space" href="../space/">
-        <div class="k">MIRA LUSH CONSTELLATION</div>
-        <h2>미라러쉬 별자리 입장</h2>
+        <div class="k">CONSTELLATION</div>
+        <h2>별자리 입장</h2>
         <p>채널과 방이 별자리로 모여 있는 우주로 들어갑니다.</p>
         <span class="go">별자리로 들어가기 →</span>
       </a>
       <a class="enter-isle" href="../universe/">
-        <div class="k">MIRA LUSH ISLAND</div>
-        <h2>미라러쉬 아일랜드 (전체 보기)</h2>
+        <div class="k">ISLAND</div>
+        <h2>아일랜드 (전체 보기)</h2>
         <p>음악을 들으며 방을 구경하고 소품을 모으는 섬들을 한눈에 봅니다.</p>
         <span class="go">아일랜드 전체 보기 →</span>
       </a>
@@ -660,7 +633,7 @@ body.more .entry .more-btn{display:none}
       <a class="enter-card row" href="../island-rooms/?tour=1">
         <div>
           <div class="k">QUICK START · 바로 체험</div>
-          <h3>미라러쉬 섬 바로 둘러보기</h3>
+          <h3>섬 바로 둘러보기</h3>
         </div>
         <span class="go">지도 없이 바로 입장 →</span>
       </a>
@@ -685,7 +658,7 @@ body.more .entry .more-btn{display:none}
 <section id="playlist">
   <div class="wrap">
     <div class="head">
-      <h2 data-kicker="MIRA LUSH · PLAYLIST">많이 들으신 플레이리스트</h2>
+      <h2 data-kicker="PLAYLIST">많이 들으신 플레이리스트</h2>
       <p>유튜브 채널 @MiraLush</p>
     </div>
     <div class="grid">
@@ -721,7 +694,7 @@ body.more .entry .more-btn{display:none}
 <section id="new">
   <div class="wrap">
     <div class="head">
-      <h2 data-kicker="MIRA LUSH · NEW">이번 주 새 음악</h2>
+      <h2 data-kicker="NEW">이번 주 새 음악</h2>
       <p>유튜브 채널 @MiraLush · 최신 3곡 <span class="fresh" id="feed-time"></span></p>
     </div>
     <div class="grid" id="new-grid">
@@ -757,7 +730,7 @@ body.more .entry .more-btn{display:none}
 <section id="shorts">
   <div class="wrap">
     <div class="head">
-      <h2 data-kicker="MIRA LUSH · SHORTS">새로 올라온 쇼츠</h2>
+      <h2 data-kicker="SHORTS">새로 올라온 쇼츠</h2>
       <p>유튜브 채널 @MiraLush</p>
     </div>
     <div class="grid shorts" id="shorts-grid">
@@ -815,7 +788,7 @@ body.more .entry .more-btn{display:none}
 <section id="channels">
   <div class="wrap">
     <div class="head">
-      <h2 data-kicker="MIRA LUSH · CHANNELS">미라러쉬의 채널</h2>
+      <h2 data-kicker="CHANNELS">미라러쉬의 채널</h2>
       <p>어디서든 이어서 들으세요</p>
     </div>
     <div class="links">
@@ -917,7 +890,7 @@ body.more .entry .more-btn{display:none}
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Mira Lush · 미라러쉬</div>
+    <div>© 2026 Mira Lush</div>
     <div>문의 <a class="mail" href="https://blog.naver.com/miralush_garden" target="_blank" rel="noopener">네이버 블로그</a> ·
       <a class="mail" href="#" id="showWelcome">처음 안내 다시 보기</a></div>
   </div>
@@ -1468,30 +1441,41 @@ w.parentNode.appendChild(b);})();
 })();
 </script>
 <script>
-/* 12/20 미드나잇 히어로 ① '오늘의 선율 듣기 ▶' — 오른쪽 LP(NOW PLAYING · 미라러쉬 라디오 — 오늘의 선율)와 같은 재생을 바로 연다.
-   LP 카드(.lp-stage)의 클릭 처리(시간대 라디오 → 기분 음악 창)를 그대로 부른다. 자동 재생 없음 — 직접 누를 때만. */
+/* 12/23 최종통합 — 히어로 단추 2개(오늘의 선율 듣기·전체 섬 지도 보기)는 뺐고 오른쪽 LP(.lp-stage)만 남긴다.
+   · 아일랜드 카드의 다섯 섬 타일(.sc-isle-tile): 폰은 #m/sea/<섬> 화면, PC는 그 섬 주소로 직행.
+   · 기분 따라 고르는 음악: 평소 접힘 — '기분 고르기'(#moodToggle)를 누르면 6칩이 열린다. */
 (function () {
   var b = document.getElementById('heroHome');
-  if (!b) return;
-  Array.prototype.forEach.call(document.querySelectorAll('.is-hot'), function (a) {
-    a.addEventListener('click', function (e) {
-      var phone = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
-      if (phone && window.ML && window.ML.data) return;   /* 폰: #m/sea/<바다> 화면(app.js)으로 */
-      e.preventDefault(); location.href = a.getAttribute('data-isle');
-    });
-  });
-  b.addEventListener('click', function (e) {
+  if (b) b.addEventListener('click', function (e) {
     e.preventDefault();
     var lp = document.querySelector('.lp-stage');
-    if (lp) lp.click();   /* LP 카드와 같은 시간대 라디오(기분 음악 창) */
+    if (lp) lp.click();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.is-hot, .sc-isle-tile'), function (a) {
+    a.addEventListener('click', function (e) {
+      var phone = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+      var sea = a.getAttribute('data-sea');
+      if (phone && window.ML && window.ML.data && sea) { e.preventDefault(); window.ML.go('#m/sea/' + sea); return; }   /* 폰: #m/sea/<섬> 화면 */
+      var to = a.getAttribute('data-isle');
+      if (to) { e.preventDefault(); location.href = to; }
+    });
+  });
+  var mf = document.getElementById('scMood'), mt = document.getElementById('moodToggle');
+  if (mf && mt) mt.addEventListener('click', function () {
+    var on = !mf.classList.contains('open');
+    mf.classList.toggle('open', on);
+    mt.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var tx = mt.querySelector('.sc-mood-toggle-tx');
+    if (tx) tx.textContent = on ? '접기' : '기분 고르기';
+    if (typeof gtag === 'function') { try { gtag('event', 'mood_fold', { open: on ? 'yes' : 'no' }); } catch (x) {} }
   });
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
-<link rel="stylesheet" href="m/common.css?v=1220o">
+<link rel="stylesheet" href="m/common.css?v=1223b">
 <script src="m/app.js?v=1220b" defer></script>
 <script src="m/s2_channel.js?v=1220o" defer></script>
-<script src="m/s3_more.js?v=1220p" defer></script>
+<script src="m/s3_more.js?v=1223b" defer></script>
 <script src="m/s4_map.js?v=1220o" defer></script>
 <script src="m/s5_sea.js?v=1220o" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
@@ -2123,6 +2107,233 @@ footer .mail:hover{color:#ffe3bd}
 
 <!-- ══ 12/20 미드나잇 — 훈 몫: 유리 카드·LP NOW PLAYING 디테일 + 폰(≤700px) 반응형·터치 44px ══ -->
 <link rel="stylesheet" href="home_midnight_responsive_1220.css?v=1220o">
+
+<!-- ══ 12/23 단순화 시안 — 상시 반짝임 정지 + hover/active 때만 살짝 커지며 빛남 ══
+     김성훈 님 요청: "그냥 큰글씨로 한눈에보게 그래서 한눈에 보기만 반짝이고 /
+     처음 홈피갈때도 반짝이는건 가져다 누르면 커지며 반짝이게"
+     · 1220 스타일(home_midnight_responsive_1220.css · react.css · common.css)의 상시(infinite) 애니메이션을
+       이 블록에서 전부 덮어쓴다. 파일 3종(home/index.html · m/s3_more.js · m/common.css)만 교체해도 그대로 동작.
+     · 예외: 폰 입구(#entry)의 '한눈에 보기'(#entryMore) 버튼 하나만 은은한 상시 반짝임 유지.
+     · 기능(음악 재생 · LP 클릭 모달 · 기분 칩 · 모두 열기 등)은 건드리지 않는다. -->
+<style id="calm1223">
+/* ── 1. 상시(infinite) 애니메이션 전부 정지 ─────────────────────────────── */
+.mv-track,
+.lp-vinyl,
+.lp-now::after,
+.lp-sky .lp-star,.lp-sky .lp-meteor,
+.is-hot::before,.is-hot .sc-silver,
+.sc-moods .mood.mchip::before,.sc-moods .mood.mchip::after,
+.sc-stars-glow .st,.sc-stars-glow .sc-meteor,
+.sc-island-word,.sc-mood-word,.sc-stars-word,.sc-game-word,
+.mv-hero h1::after,
+.entry .say::after,body.m-ch .entry .say::after,
+.entry-sky .es-star,.entry-sky .es-meteor,
+.sc-lamp::before,.sc-glow::before,.sc-tw,
+.sc-island .sc-btn.gold i.sc-ico svg,.sc-stars .sc-chip.star i svg,.sc-game .sc-btn.gold i.sc-ico svg,
+#entryPlay,#entryPlay:not(.playing),
+.entry .listen::before,.entry .more-btn::before,.entry-isle::before,
+.entry .listen .entry-ico,.entry .more-btn .entry-ico,.entry-isle .entry-ico,
+body.m-ch .entry .m-chip,
+body.m-ch .entry #entryPlay::before,body.m-ch .entry #entryMore::before,body.m-ch .entry .m-isle::before,
+body.mlp-playing .lp-eq i{
+  animation:none!important;
+}
+/* 정지 상태에서 보이면 안 되는 빛 레이어(빛 물결·별똥별·테두리 스윕)는 숨김 */
+.mv-hero h1::after,.entry .say::after,body.m-ch .entry .say::after,
+.lp-now::after,.lp-sky .lp-meteor,.entry-sky .es-meteor,.sc-stars-glow .sc-meteor{
+  display:none!important;
+}
+/* 워드마크는 빛 스윕 없이 차분한 원래 색으로 (움직임 줄이기 상태와 같은 정적 모습) */
+.sc-island-word{background-position:100% 0,0 0!important}
+.sc-mood-word,.sc-stars-word,.sc-game-word{background-color:#e6dfd2!important;background-position:100% 0!important;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))!important}
+.sc-stars-glow .st{opacity:.8!important}
+/* hover 때만 켜지는 빛 레이어(바다 자리·기분 칩)는 부드럽게 전환 */
+.is-hot::before,.is-hot .sc-silver,.sc-moods .mood.mchip::before,.sc-moods .mood.mchip::after{transition:opacity .25s ease,background-position .35s ease}
+
+/* ── 2. 폰 입구(#entry) 예외: '한눈에 보기'(#entryMore) 버튼만 은은한 상시 반짝임 ── */
+@keyframes calmMoreGlow{
+  0%,100%{filter:brightness(1) drop-shadow(0 0 2px rgba(243,192,122,.28))}
+  50%{filter:brightness(1.07) drop-shadow(0 0 8px rgba(255,216,155,.62)) drop-shadow(0 0 20px rgba(243,192,122,.34))}
+}
+@media (max-width:700px){
+  #entry .more-btn{position:relative;isolation:isolate;animation:calmMoreGlow 3.6s ease-in-out infinite!important}
+  #entry .more-btn::before,body.m-ch .entry #entryMore::before{
+    content:"";display:block;position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:-1;opacity:.42;
+    box-shadow:0 0 0 1.5px rgba(255,216,155,.72),0 0 14px 2px rgba(243,192,122,.46),0 0 30px 6px rgba(243,192,122,.24),inset 0 0 14px rgba(255,226,170,.16);
+    animation:none!important;
+  }
+  #entry .listen::before,#entry .entry-isle::before{opacity:0}
+}
+
+/* ── 3. 평소엔 정지, hover / active / focus-visible 때만 살짝 커지며 빛남 ── */
+.mv-th,.sc-btn,.sc-chip,.sc-mood .mplay,.mv-gold,.mv-isle-link,.universe-link,
+.card,.link,.lp-stage,.is-hot,.mood.mchip,#entry .listen,#entry .more-btn,#entry .entry-isle,
+#chMore,footer .mail,nav a,
+#mApp .m-card,#mApp .m-pill,#mApp .m-gobtn,#mApp .m-back,#mApp .m-go,#mApp .m-small,#mApp .m-alb,#mApp .m-moon,#mApp .bk,#mApp .m-spot{
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease,opacity .2s ease;
+}
+@media (hover:hover){
+  /* 버튼·단추·칩: 살짝 커짐(1.04~1.05) + 밝아진 빛 */
+  .mv-gold:hover,#heroHome:hover,.sc-btn:hover,.sc-chip:hover,.mv-isle-link:hover,
+nav .universe-link:hover,#chMore:hover,footer .mail:hover,.sc-mood .mood.mplay:hover,
+#mApp .m-gobtn:hover,#mApp .m-go:hover,#mApp .m-back:hover,#mApp .m-small:hover{
+    transform:scale(1.04);
+    filter:brightness(1.08);
+  }
+  .mv-gold:hover,#heroHome:hover{box-shadow:0 0 0 2px rgba(255,231,196,.55),0 12px 30px rgba(229,169,92,.42),0 0 26px rgba(243,192,122,.52),inset 0 1px 0 rgba(255,255,255,.4)!important}
+  .sc-btn.gold:hover{box-shadow:0 0 0 2px rgba(255,231,196,.5),0 12px 30px rgba(229,169,92,.42),0 0 26px rgba(243,192,122,.5),inset 0 1px 0 rgba(255,255,255,.4)!important}
+  .sc-btn.ghost:hover{box-shadow:0 0 0 1.5px rgba(229,169,92,.75),0 0 22px rgba(229,169,92,.38)!important}
+  .sc-chip:hover{border-color:rgba(229,169,92,.85);box-shadow:0 0 0 1.5px rgba(229,169,92,.5),0 0 18px rgba(229,169,92,.45),0 8px 20px rgba(0,0,0,.25)}
+  .sc-chip.star:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 0 0 2px rgba(255,236,210,.85),0 0 22px rgba(229,169,92,.55),0 12px 26px rgba(229,169,92,.42)!important}
+  .sc-mood .mood.mplay:hover{box-shadow:0 0 0 2px rgba(255,231,196,.6),0 0 24px rgba(243,192,122,.6),0 12px 28px rgba(229,169,92,.48)!important;background:#f5c18d!important}
+  .mv-isle-link:hover,nav .universe-link:hover,#chMore:hover,footer .mail:hover{text-shadow:0 0 14px rgba(243,192,122,.75)}
+  .m-pill:hover{transform:scale(1.05)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1.5px var(--pb,#f2a35c),0 0 16px var(--pg,rgba(242,163,92,.45))!important;filter:brightness(1.06)}
+  #mApp .m-gobtn:hover,#mApp .m-go:hover,#mApp .m-back:hover,#mApp .m-small:hover{box-shadow:0 0 0 1.5px rgba(255,231,196,.6),0 0 18px rgba(243,192,122,.5)!important;color:#fff!important}
+
+  /* 카드·표지·썸네일·바다 자리: 살짝 커짐 + 자기 색 빛 */
+  .card:hover,.link:hover,.lp-stage:hover,#mApp .m-alb:hover,#mApp .bk:hover,.mv-th:hover,#mApp .m-moon:hover{transform:scale(1.03);filter:brightness(1.06)}
+  .card:hover,.link:hover{box-shadow:0 0 0 1.5px rgba(229,169,92,.55),0 0 24px rgba(229,169,92,.3),0 18px 44px rgba(0,0,0,.45)!important}
+  .lp-stage:hover .lp-now{border-color:rgba(246,213,162,.95);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(242,163,92,.42)}
+  .is-hot:hover,.is-hot:focus-visible{transform:scale(1.05)!important}
+  .is-hot:hover .sc-silver,.is-hot:focus-visible .sc-silver,.is-hot:active .sc-silver{opacity:1!important;background-position:50% 0!important;transition:opacity .2s ease,background-position .3s ease}
+  .is-hot:hover::before,.is-hot:focus-visible::before{opacity:.85!important;transition:opacity .2s ease}
+  .mood.mchip:hover{transform:translateY(-2px) scale(1.04)!important}
+  .mood.mchip:hover::before{opacity:.9!important;transition:opacity .2s ease}
+  .mood.mchip:hover::after{opacity:.95!important;background-position:50% 0!important;transition:opacity .2s ease,background-position .3s ease}
+  .mv-th:hover{opacity:1;border-color:rgba(244,201,139,.95);box-shadow:0 0 0 1px rgba(229,169,92,.55),0 0 18px rgba(229,169,92,.5),0 10px 22px rgba(0,0,0,.4)!important;filter:brightness(1.06)}
+  #mApp .m-card:hover{transform:scale(1.035);filter:brightness(1.08);border-color:var(--c-hi,var(--c-bd,#e2a35c))!important;
+    box-shadow:0 0 0 1.5px var(--c-hi,var(--c-bd,#e2a35c)),0 0 24px 2px rgba(var(--c-glow,226,163,92),.5),0 12px 30px rgba(0,0,0,.36)!important}
+  #mApp .m-alb:hover{box-shadow:0 0 0 1.5px var(--mhi,var(--mr,#f2a35c)),0 0 22px rgba(var(--mr,242,163,92),.55),0 12px 26px rgba(0,0,0,.4)!important}
+  #mApp .bk:hover{box-shadow:0 0 0 2px #f5d896,0 0 20px rgba(232,200,138,.7),0 10px 22px rgba(0,0,0,.35)}
+  #mApp .m-moon:hover{box-shadow:0 0 0 2px rgba(255,231,196,.5),0 0 24px rgba(243,192,122,.55)}
+  #mApp .m-spot:hover{transform:translate(-50%,-50%) scale(1.04)!important}
+}
+
+/* 누를 때(:active) — 살짝 커지며 빛남 (터치의 .r-press/.r-hold 는 react.css 와 함께 동작) */
+body .r-t:active,body a.r-txt:active,
+.mv-th:active,.sc-btn:active,.sc-chip:active,.is-hot:active,.mood.mchip:active,
+.lp-stage:active,.card:active,.link:active,#chMore:active,
+#mApp .m-card:active,#mApp .m-pill:active,#mApp .m-gobtn:active,#mApp .m-go:active,#mApp .m-back:active,#mApp .m-small:active,#mApp .m-alb:active,#mApp .bk:active,#mApp .m-moon:active{
+  transform:scale(1.035)!important;
+  filter:brightness(1.1)!important;
+  transition-duration:.08s!important;
+}
+body .m-spot:active{transform:translate(-50%,-50%) scale(1.035)!important;filter:brightness(1.1)!important;transition-duration:.08s!important}
+.mv-th:active,.sc-btn:active,.sc-chip:active,#chMore:active,
+#mApp .m-card:active,#mApp .m-pill:active,#mApp .m-gobtn:active,#mApp .m-go:active,#mApp .m-back:active,#mApp .m-small:active,#mApp .m-alb:active,#mApp .bk:active,#mApp .m-moon:active{
+  box-shadow:0 0 0 2px rgba(255,231,196,.65),0 0 24px 4px rgba(243,192,122,.55),0 10px 24px rgba(0,0,0,.4)!important;
+}
+
+/* 폰 입구(#entry) 버튼 3개 — hover/누름 때만 커지며 빛남 (한눈에 보기만 상시 은은한 반짝임 유지) */
+@media (max-width:700px){
+  #entry .listen,#entry .more-btn,#entry .entry-isle{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease,background-color .22s ease!important}
+  #entry .listen::before,#entry .entry-isle::before{transition:opacity .22s ease!important}
+  #entry .listen:active,#entry .more-btn:active,#entry .entry-isle:active,
+  #entry .listen.r-press,#entry .more-btn.r-press,#entry .entry-isle.r-press,
+  #entry .listen.r-hold,#entry .more-btn.r-hold,#entry .entry-isle.r-hold{
+    transform:scale(1.035)!important;filter:brightness(1.12)!important;transition-duration:.08s!important;
+    box-shadow:0 0 0 2px rgba(255,216,155,.8),0 0 26px 5px rgba(243,192,122,.65),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  }
+  #entry .listen:active::before,#entry .entry-isle:active::before,
+  #entry .listen.r-press::before,#entry .entry-isle.r-press::before,
+  #entry .listen.r-hold::before,#entry .entry-isle.r-hold::before{opacity:1!important}
+}
+@media (max-width:700px) and (hover:hover){
+  #entry .listen:hover,#entry .more-btn:hover,#entry .entry-isle:hover{transform:scale(1.045)!important;filter:brightness(1.09)!important}
+  #entry .listen:hover,#entry .more-btn:hover{box-shadow:0 14px 32px rgba(0,0,0,.42),0 0 0 2px rgba(255,216,155,.65),0 0 24px 4px rgba(243,192,122,.6),inset 0 1px 0 rgba(255,255,255,.4)!important}
+  #entry .entry-isle:hover{box-shadow:0 0 0 2px rgba(255,216,155,.6),0 0 24px 4px rgba(243,192,122,.45)!important;border-color:rgba(255,216,155,.9)!important}
+  #entry .listen:hover::before,#entry .entry-isle:hover::before{opacity:1!important}
+}
+
+/* 키보드 포커스도 같은 빛으로 보이게 */
+.mv-th:focus-visible,.sc-btn:focus-visible,.sc-chip:focus-visible,.card:focus-visible,.link:focus-visible,.is-hot:focus-visible,.mood.mchip:focus-visible,.lp-stage:focus-visible,#chMore:focus-visible,#entry .listen:focus-visible,#entry .more-btn:focus-visible,#entry .entry-isle:focus-visible,
+#mApp .m-card:focus-visible,#mApp .m-pill:focus-visible,#mApp .m-back:focus-visible,#mApp .m-go:focus-visible,#mApp .m-small:focus-visible,#mApp .m-alb:focus-visible,#mApp .bk:focus-visible{
+  outline:2px solid #ffd89b!important;outline-offset:3px!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  #entry .more-btn{animation:none!important}
+  .mv-th,.sc-btn,.sc-chip,.is-hot,.mood.mchip,.card,.link,.lp-stage,.mv-gold,.mv-isle-link,#entry .listen,#entry .more-btn,#entry .entry-isle,#chMore,#mApp .m-card,#mApp .m-pill,#mApp .m-gobtn,#mApp .m-back,#mApp .m-go,#mApp .m-small,#mApp .m-alb,#mApp .bk,#mApp .m-spot{transition:none!important}
+}
+</style>
+
+<style id="final1223">
+/* ══ 12/23 최종통합 시안 — 중복 제거 · 아일랜드 섬 타일 · 메뉴 정리 · (PC styles; 폰 #m/more 는 common.css) ══ */
+
+/* 1. 히어로 — 단추 2개를 뺐다(오른쪽 LP '오늘의 선율'만 유지). 문구·필름 간격만 정리 */
+.mv-hero .lead{margin:0 0 20px!important}
+.mv-thumbs{margin-top:22px}
+
+/* 2. 아일랜드 카드 — 지도·스탬프·도감 설명·하단 버튼 대신 다섯 섬 그림(sea_*.jpg) 타일. 누르면 각 섬으로 직행 */
+.sc-island{display:flex;flex-direction:column;overflow:hidden}
+.sc-isle-body{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:22px 24px 24px;background:linear-gradient(180deg,#101a30 0%,#0c1326 100%)}
+.sc-isle-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 16px}
+.sc-island .sc-isle-head h3{margin:0;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;color:#f7f1e6;line-height:1.25}
+.sc-island .sc-island-word{position:static;left:auto;bottom:auto;margin:0;flex:0 0 auto;font-size:clamp(38px,3.6vw,54px);line-height:.8;letter-spacing:-.01em}
+.sc-isles{position:relative;z-index:1;flex:1 1 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1.12fr 1fr;gap:10px;min-height:300px}
+.sc-isle-tile{position:relative;display:block;min-height:0;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#0c1526;box-shadow:0 10px 24px rgba(0,0,0,.32);isolation:isolate;text-decoration:none;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease}
+.sc-isle-tile:nth-child(1),.sc-isle-tile:nth-child(2){grid-column:span 3}
+.sc-isle-tile:nth-child(n+3){grid-column:span 2}
+.sc-isle-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.sc-isle-tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,13,28,0) 42%,rgba(8,13,28,.82) 100%)}
+.sc-isle-tile span{position:absolute;left:14px;bottom:11px;z-index:2;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(17px,1.5vw,21px);line-height:1.1;letter-spacing:-.01em;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.75);pointer-events:none}
+.sc-isle-tile:nth-child(n+3) span{left:11px;bottom:9px;font-size:clamp(14px,1.2vw,17px)}
+@media (hover:hover){
+  body a.sc-isle-tile:hover{transform:scale(1.035);filter:brightness(1.08);border-color:rgba(244,201,139,.9);text-decoration:none;
+    box-shadow:0 0 0 1.5px rgba(244,201,139,.75),0 0 24px 2px rgba(229,169,92,.45),0 14px 30px rgba(0,0,0,.42);z-index:3}
+  body a.sc-isle-tile:hover img{transform:scale(1.06)}
+}
+body a.sc-isle-tile:active,body a.sc-isle-tile.r-hold.r-hold,body a.sc-isle-tile.r-press.r-press{transform:scale(1.035)!important;filter:brightness(1.1)!important;transition-duration:.08s;
+  border-color:rgba(244,201,139,.95)!important;box-shadow:0 0 0 2px rgba(255,231,196,.65),0 0 24px 4px rgba(243,192,122,.55),0 12px 26px rgba(0,0,0,.42)!important}
+.sc-isle-tile:focus-visible{outline:2px solid #ffd89b!important;outline-offset:3px}
+
+/* 3. 기분 따라 고르는 음악 — 평소 접힘(기본 collapsed), '기분 고르기'를 눌러야 6칩 열림 */
+.sc-mood.sc-fold{min-height:0;padding:24px 28px 24px}
+.sc-mood.sc-fold h3{margin:8px 0 6px}
+.sc-mood.sc-fold .sc-lead{margin:0 0 16px}
+.sc-mood.sc-fold .sc-moods{display:none;grid-template-columns:repeat(3,max-content);margin:2px 0 18px}
+.sc-mood.sc-fold.open .sc-moods{display:grid}
+.sc-mood-toggle{margin-top:auto;align-self:flex-start;position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:999px;border:1px solid rgba(255,231,196,.35);background:var(--mv-btn);color:var(--mv-ink);
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 10px 24px rgba(229,169,92,.26),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background-color .2s ease}
+.sc-mood-toggle i{font-style:normal;display:inline-block;transition:transform .2s ease}
+.sc-mood.open .sc-mood-toggle i{transform:rotate(180deg)}
+@media (hover:hover){ .sc-mood-toggle:hover{transform:scale(1.04);filter:brightness(1.08);box-shadow:0 0 0 2px rgba(255,231,196,.55),0 0 26px rgba(243,192,122,.52),0 12px 30px rgba(229,169,92,.42)!important} }
+.sc-mood-toggle:active{transform:scale(1.035)!important;filter:brightness(1.1)!important;transition-duration:.08s}
+.sc-mood-toggle:focus-visible{outline:2px solid #ffd89b!important;outline-offset:3px!important}
+
+/* 4. 별자리 운세 · 사주 — 나란히 2칸 1탭 직행 (별자리 우주 칩 제거) */
+.sc-chips.sc-chips-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc-chip.go2{justify-content:center;width:100%;min-height:46px;padding:12px 10px!important;font-size:14.5px!important;font-weight:800!important;
+  background:rgba(229,169,92,.12);border:1px solid rgba(229,169,92,.6);color:#ffe6c7;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+@media (hover:hover){ .sc-chip.go2:hover{background:rgba(229,169,92,.22)!important;border-color:rgba(246,213,162,.95)!important;color:#fff8ec!important} }
+
+/* 5. 섬의 밤 게임 — 조용히 축소 */
+.sc-game.sc-game-quiet{min-height:0;align-self:end;padding:18px 22px 20px;background:linear-gradient(180deg,rgba(8,13,28,.55),rgba(10,16,32,.94)),url("m/img/sea_joseon.jpg") 50% 44%/cover no-repeat,#0c1326!important;box-shadow:0 14px 34px rgba(0,0,0,.26)}
+.sc-game-quiet .sc-mini-body{padding-top:0;margin-top:8px}
+.sc-game-quiet .sc-k{font-size:9.5px;letter-spacing:.2em;color:#8f9db8}
+.sc-game-quiet h3{font-size:17px!important;font-weight:700!important;color:#dfe5f1!important;margin:0 0 10px}
+.sc-game-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#c9b18a;text-decoration:none;letter-spacing:.01em}
+.sc-game-link span{color:var(--mv-gold)}
+.sc-game-link:hover{color:#ffe6c7}
+
+/* 6. 좁은 화면(≤620px) — 폰에서도 겹침 없이 */
+@media(max-width:620px){
+  .sc-isle-body{padding:18px 16px 18px}
+  .sc-isles{min-height:230px;gap:8px}
+  .sc-isle-tile span{left:10px;bottom:8px;font-size:17px}
+  .sc-isle-tile:nth-child(n+3) span{font-size:13.5px;left:8px;bottom:7px}
+  .sc-island .sc-island-word{font-size:40px}
+  .sc-mood.sc-fold{padding:20px 18px 20px}
+  .sc-mood.sc-fold .sc-moods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:2px 0 16px}
+  .sc-mood.sc-fold .sc-moods .mood.mchip{width:100%!important}
+  .sc-chip.go2{min-height:48px;font-size:14px!important}
+}
+</style>
+
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {

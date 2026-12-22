@@ -515,3 +515,90 @@
 @media (prefers-reduced-motion:reduce){
   .mc-seas .m-open-box .m-pill::after,.mc-seas .m-open-box .m-pill .m-ic{animation:none}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12/23 최종통합 시안 — 폰 화면 상시(infinite) 반짝임·릴레이 정지 + 다크 남청 상단 바 + '한눈에 보기' 큰 글씨
+   · 이 파일(common.css)이 켜던 상시 애니메이션만 여기서 정지한다.
+     home_midnight_responsive_1220.css·react.css 쪽 상시 애니메이션은
+     home/index.html 끝의 <style id="calm1223"> 가 함께 덮어쓴다(파일 3종만 교체해도 동작).
+   · hover / active / 누르는 중(.r-hold·.r-press) 반응은 index.html 의 calm1223 + react.css 가 맡는다.
+   · 예외: 폰 입구 '한눈에 보기' 버튼(#entryMore) 하나만 은은한 상시 반짝임 유지(index.html calm1223).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. 상시 애니메이션 정지 — 평소엔 차분하게 정지 */
+.mc-map,
+.m-sky::before,.m-sky .m-back,
+#mApp .m-list .m-card,#mApp .m-list .m-card .m-ico,
+.m-h.m-h-wave::after,.m-title-wave::after,
+.m-pill.m-mood-chip::before,.m-pill.m-mood-chip::after,
+.m-open-box .bk,.m-open-box .bk .bk-cover,
+.m-open-box .m-pill.m-ch-chip::after,.m-open-box .m-pill.m-ch-chip .m-ic,
+.mc-seas .m-open-box .m-pill::after,.mc-seas .m-open-box .m-pill .m-ic,
+.m-map .m-glow i,
+.m-sparks i,.m-sparks i::before,.m-sparks i::after,
+.m-spot::before,
+.m-grid .m-alb,.m-grid .m-alb::after,
+.m-panel .m-go::after,.m-panel .m-back::after,.m-panel .m-small::after{
+  animation:none!important;
+}
+/* 빛 물결·은빛 고리처럼 정지 상태에서 보이면 안 되는 레이어는 숨김 */
+.m-h.m-h-wave::after,.m-title-wave::after{display:none!important}
+/* 별가루·섬 후광은 정지 상태의 옅은 빛으로만 (움직임 없음) */
+.m-map .m-glow i{opacity:0!important}
+.m-sparks i::before{opacity:.6!important}
+.m-sparks i::after{opacity:.5!important}
+/* 섬 지도·별자리 화면의 은은한 정적 후광 */
+.m-sky::before{opacity:.55!important}
+.mc-map{box-shadow:0 0 18px rgba(226,132,63,.35),0 10px 26px rgba(0,0,0,.32)!important}
+
+/* 2. 다크 남청 상단 바 — #m/more · #m/map · #m/sea 화면 모두 공통 (기존 흰 상단 바 → 남청) */
+#mApp .m-bar{background:linear-gradient(180deg,#101a30 0%,#0b1120 100%)!important;border-bottom:1px solid rgba(255,255,255,.09)!important;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#mApp .m-bar a{display:flex!important;align-items:baseline;gap:9px;color:#f7f1e6!important}
+#mApp .m-bar small{color:#9aa6bd!important;font-size:11px!important;letter-spacing:.14em}
+
+/* 3. 한눈에 보기(#m/more) — 다크 남청 통일 + 큰 글씨 5개 핵심 동선 (12/23 최종통합)
+   · 네온 테두리·오른쪽 알약 단추(m-gobtn)·중복 카드·긴 설명문 제거
+   · 항목 추가/삭제/재정렬은 s3_more.js 의 MORE_ITEMS 배열 하나만 고치면 된다
+   · 평소 정지, 손 닿을 때(hover / active / .r-hold / .r-press)만 살짝 커지며 빛난다 */
+#mApp .m-more-pg{padding-top:26px}
+#mApp .m-more-pg .m-h{font-size:36px}
+#mApp .m-more-pg .m-rule{margin:16px 0 20px;background:rgba(226,232,248,.16)}
+#mApp .m-more-pg .m-list{gap:12px}
+#mApp .m-pg.m-more-pg .m-list .m-card{overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.10)!important;
+  background:linear-gradient(180deg,#17223c 0%,#111a30 100%)!important;box-shadow:0 10px 26px rgba(0,0,0,.34)!important}
+#mApp .m-more-pg .m-list .m-card::before{display:none}
+#mApp .m-more-pg .m-list .m-card::after{display:none}
+#mApp .m-pg.m-more-pg .m-list .m-card > .row{display:flex;align-items:center;gap:14px;padding:22px 18px 22px 20px;min-height:84px}
+#mApp .m-pg.m-more-pg .m-list .m-ico{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:none!important;color:#eab27e!important}
+#mApp .m-pg.m-more-pg .m-list .m-ico svg{width:27px;height:27px}
+#mApp .m-pg.m-more-pg .m-list .m-tx{flex:1 1 auto;min-width:0}
+#mApp .m-pg.m-more-pg .m-list .m-tx b{display:block;font:700 26px/1.22 var(--m-serif);letter-spacing:-.01em;color:#fff;word-break:keep-all}
+#mApp .m-pg.m-more-pg .m-list .m-tx span{display:none}
+#mApp .m-pg.m-more-pg .m-list .m-arr{flex:0 0 auto;font-size:20px;line-height:1;color:#eab27e;transition:transform .2s ease}
+#mApp .m-pg.m-more-pg .m-list .m-card.on .m-arr{transform:rotate(180deg)}
+#mApp .m-pg.m-more-pg .m-list .m-gobtn,#mApp .m-pg.m-more-pg .m-list .m-badge{display:none!important}
+#mApp .m-pg.m-more-pg .m-list .m-card .m-open-box{display:none;padding:14px 18px 20px 20px;border-top:1px solid rgba(255,255,255,.08);gap:9px}
+#mApp .m-pg.m-more-pg .m-list .m-card.on .m-open-box{display:flex}
+#mApp .m-pg.m-more-pg .m-list .m-pill{font-size:14.5px;padding:12px 15px}
+#mApp .m-more-pg .m-foot-mini{margin-top:auto;padding-top:26px}
+#mApp .m-more-pg .m-mini-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
+#mApp .m-more-pg .m-mini-links a{display:inline-flex;align-items:center;gap:6px;padding:6px 4px;font:500 13px/1 var(--m-sans);color:#aab4c9;text-decoration:none}
+#mApp .m-more-pg .m-mini-links a .m-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;border-radius:50%;color:#fff;font:800 10px/18px var(--m-sans);font-style:normal}
+#mApp .m-more-pg .m-mini-links a .m-ic svg{width:11px;height:11px;display:block}
+#mApp .m-more-pg .m-mini-links .m-out-yt{background:#ff4d4d}
+#mApp .m-more-pg .m-mini-links .m-out-nc{background:#03c75a}
+#mApp .m-more-pg .m-mini-links .m-out-nb{background:#2bd67b}
+#mApp .m-more-pg .m-mini-links a:hover,#mApp .m-more-pg .m-mini-links a:active{color:#ffe6c7}
+@media (hover:hover){
+  body #mApp .m-more-pg .m-list .m-card:hover{transform:scale(1.025);filter:brightness(1.08);border-color:rgba(234,178,126,.7)!important;
+    box-shadow:0 0 0 1.5px rgba(234,178,126,.55),0 0 22px 2px rgba(229,169,92,.34),0 12px 28px rgba(0,0,0,.36)!important}
+  body #mApp .m-more-pg .m-mini-links a:hover{transform:scale(1.04)}
+}
+body #mApp .m-more-pg .m-list .m-card:active,
+body #mApp .m-more-pg .m-list .m-card.r-hold.r-hold,
+body #mApp .m-more-pg .m-list .m-card.r-press.r-press{transform:scale(1.03)!important;filter:brightness(1.1)!important;border-color:rgba(255,231,196,.7)!important;
+  box-shadow:0 0 0 2px rgba(255,231,196,.55),0 0 22px 4px rgba(243,192,122,.45),0 10px 24px rgba(0,0,0,.36)!important}
+body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!important;outline-offset:2px}
+#mApp .m-pg .m-list .m-badge{margin-bottom:8px;padding:5px 11px;font-size:11px}
+#mApp .m-pg .m-list .m-pill{font-size:13px}
+#mApp .m-pg .m-list .m-card .m-open-box{padding-top:12px}
