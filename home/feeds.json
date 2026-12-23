@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "plvSaGIBk-8",
+      "title": "🎄 그냥 틀어놓기만 해도, 크리스마스 저녁 트리 불빛마저 포근해지는 음악 | A Soft Christmas Glow | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=plvSaGIBk-8",
+      "published": "2026-12-23T22:00:17+00:00",
+      "thumb": "https://i.ytimg.com/vi/plvSaGIBk-8/hq720.jpg"
+    },
+    {
       "id": "h3wVT3X_jqA",
       "title": "🎁 그냥 틀어놓기만 해도, 눈 내린 아침 크리스마스 선물 포장마저 설레는 음악 | Wrapped in Christmas Snow | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=h3wVT3X_jqA",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=lWCUaPTM6_8",
       "published": "2026-12-21T22:00:23+00:00",
       "thumb": "https://i.ytimg.com/vi/lWCUaPTM6_8/hq720.jpg"
-    },
-    {
-      "id": "OCkgAeXiQoU",
-      "title": "🍊 그냥 틀어놓기만 해도, 크리스마스 앞 동짓날 긴 밤마저 포근해지는 음악 | The Warmest Winter Night | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=OCkgAeXiQoU",
-      "published": "2026-12-20T22:00:21+00:00",
-      "thumb": "https://i.ytimg.com/vi/OCkgAeXiQoU/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "SEac4Fpjsxo",
+      "title": "지친 저녁에 건네는 30초 위로 ✨ | Rest Easy Tonight | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/SEac4Fpjsxo",
+      "published": "2026-12-23T10:00:00+00:00",
+      "thumb": "https://i.ytimg.com/vi/SEac4Fpjsxo/oar2.jpg"
+    },
     {
       "id": "Bo97FuI0C0M",
       "title": "긴 밤에 건네는 30초 위로 🍊 | A Little Warmth Tonight | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/67JfQygQqQA",
       "published": "2026-12-21T14:39:03+00:00",
       "thumb": "https://i.ytimg.com/vi/67JfQygQqQA/oar2.jpg"
-    },
-    {
-      "id": "UPtV1Z8S__8",
-      "title": "무거운 아침에 건네는 30초 위로 🪴 | Easy Now, Morning | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/UPtV1Z8S__8",
-      "published": "2026-12-20T10:00:25+00:00",
-      "thumb": "https://i.ytimg.com/vi/UPtV1Z8S__8/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-22T23:04:38Z"
+  "updatedAt": "2026-12-23T23:06:39Z"
 }
