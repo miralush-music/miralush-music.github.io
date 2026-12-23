@@ -404,7 +404,7 @@ body.more .entry .more-btn{display:none}
     <a class="brand" href="#top">Mira Lush<small>미라러쉬</small></a>
     <ul>
       <li class="nav-on"><a href="#playlist">플레이리스트</a></li>
-      <li><a class="universe-link" href="../universe/">아일랜드 (전체 보기)</a></li>
+      <li><a class="universe-link" href="../universe/">다섯 섬으로</a></li>
       <li><a href="../space/">별자리</a></li>
       <li class="nav-game"><a href="../game/">게임</a></li>
       <li><a href="#channels">채널</a></li>
@@ -447,7 +447,6 @@ body.more .entry .more-btn{display:none}
     <div class="mv-copy">
       <div class="mv-eyebrow">SINCE 2025 · SEOUL</div>
       <h1>그냥 틀어 놓기만 해도 <span>좋은 음악</span></h1>
-      <p class="lead">말 대신 선율로, 하루를 살며시 덮어 드려요.</p>
       <!-- 12/23 최종통합 — 히어로 단추 2개(오늘의 선율 듣기 · 전체 섬 지도 보기)는 뺐다. 오른쪽 LP(오늘의 선율)만 남긴다. -->
       <!-- 12/20 형님 — 7장 썸네일 필름 무한 회전(마키): 트랙을 2세트 복제해 -50%→0 왼쪽→오른쪽 seamless 루프, 호버·포커스 때 일시정지. 누르면 카드가 살짝 커지며 연결 영상이 바로 재생(직접 누를 때만) -->
       <!-- 12/20 망고 — 검은 화면 원인: 옛 썸네일 2장(xGPZEDxVOA·L_1hMfJp_CVwM)은 유튜브에서 내려간(재생 불가) 영상이라 누르면 까맣게 떴다. 지금 내려받을 수 있는 최신 플레이리스트 3곡으로 교체 -->
@@ -475,7 +474,7 @@ body.more .entry .more-btn{display:none}
       </div>
     </div>
     <div class="mv-lp">
-      <div class="lp-stage" role="button" tabindex="0" aria-label="미라러쉬 라디오 — 오늘의 선율 듣기">
+      <div class="lp-stage" role="button" tabindex="0" aria-label="미라러쉬 라디오 — 오늘의 음악 듣기">
         <span class="lp-vinyl" aria-hidden="true"><i></i></span>
         <figure class="lp-sleeve"><img src="assets/entry_starnight.jpg" alt="">
           <!-- 12/20 16:07 망고 — LP 슬리브(은하수 밤하늘) 위 별 4개 반짝임 + 가끔 별똥별 1개. 슬리브에 보이는 그림 영역(720×507, 좌우 반전) 기준 좌표, 장식 전용 pointer-events:none -->
@@ -500,15 +499,18 @@ body.more .entry .more-btn{display:none}
         </figure>
         <div class="lp-now">
           <span class="lp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="lp-t"><em>NOW PLAYING</em><b>오늘의 선율</b></span>
+          <span class="lp-t"><b>오늘의 음악</b></span>
         </div>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 12/20 미드나잇 — 무엇을 할까요? Play · 4개 쇼케이스 (Island · Mood · Stars · Game) -->
-<section class="acts showcase" id="acts" aria-label="무엇을 할까요? 네 갈래 쇼케이스">
+<!-- 12/23 — 무엇을 할까요? Play · 큰 카드 5장 (다섯 섬으로 · 기분 따라 고르는 음악 · 별자리 운세 · 사주 · 미라러쉬 섬)
+     카드 1장 = 목적지 1개, 카드 전체가 <a> 하나. 안쪽 타일·작은 단추·펼침·서브 링크 없음.
+     PC(>980): 위 2장(50:50) + 아래 3장(33.3씩) / 폰(≤700): 위 1장(전폭) + 아래 2×2 (home/m/common.css)
+     ② 기분 따라 고르는 음악은 ../mood/ 전용 페이지로 연결 -->
+<section class="acts showcase" id="acts" aria-label="무엇을 할까요? Play — 다섯 갈래">
   <span id="showcase" class="sc-anchor" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sc-head">
@@ -516,99 +518,68 @@ body.more .entry .more-btn{display:none}
         <p class="sc-eyebrow"><i aria-hidden="true"></i>SHOWCASE</p>
         <h2 class="sc-title">무엇을 할까요? <em class="serif-word sc-play">Play</em></h2>
       </div>
-      <p class="sc-sub">네 갈래 문, 오늘 마음 가는 곳으로.<br>음악은 틀어 두기만 해도 좋아요.</p>
     </div>
 
-    <div class="sc-grid">
-      <!-- ISLAND -->
-      <!-- 12/23 최종통합 — 아일랜드 카드: 지도·스탬프·도감 설명·하단 버튼 대신 다섯 섬 그림(sea_*.jpg) 타일로 바로. 누르면 각 섬으로 직행(폰: #m/sea/<섬>, PC: 그 섬 주소) -->
-      <article class="sc-card sc-island" aria-labelledby="scIslandT">
-        <div class="sc-isle-body">
-          <div class="sc-isle-head">
-            <h3 id="scIslandT">다섯 섬으로</h3>
-            <span class="serif-word sc-word sc-island-word" aria-hidden="true">Island</span>
-          </div>
-          <div class="sc-isles" role="group" aria-label="다섯 섬 바로 가기">
-            <a class="sc-isle-tile is-joseon" href="../island-rooms/?island=joseon-kpop" data-sea="joseon" data-isle="../island-rooms/?island=joseon-kpop" aria-label="조선 섬으로"><img src="m/img/sea_joseon.jpg" alt="" loading="lazy"><span>조선</span></a>
-            <a class="sc-isle-tile is-jazz" href="../island-rooms/?island=redjazz" data-sea="jazz" data-isle="../island-rooms/?island=redjazz" aria-label="재즈 섬으로"><img src="m/img/sea_jazz.jpg" alt="" loading="lazy"><span>재즈</span></a>
-            <a class="sc-isle-tile is-dawn" href="../island-rooms/?island=yoake" data-sea="dawn" data-isle="../island-rooms/?island=yoake" aria-label="새벽·일본 섬으로"><img src="m/img/sea_dawn.jpg" alt="" loading="lazy"><span>새벽·일본</span></a>
-            <a class="sc-isle-tile is-rest" href="../island-rooms/?island=golmokhouse" data-sea="rest" data-isle="../island-rooms/?island=golmokhouse" aria-label="쉼 섬으로"><img src="m/img/sea_rest.jpg" alt="" loading="lazy"><span>쉼</span></a>
-            <a class="sc-isle-tile is-shorts" href="../island-rooms/?island=segye" data-sea="shorts" data-isle="../island-rooms/?island=segye" aria-label="쇼츠 섬으로"><img src="m/img/sea_shorts.jpg" alt="" loading="lazy"><span>쇼츠</span></a>
-          </div>
-        </div>
-      </article>
+    <div class="sc5-grid">
+      <!-- ① 다섯 섬으로 — PC·폰 모두 ../universe/ 허브 (다섯 섬 큰 카드 5장 → 그 바다 페이지 ../sea/?sea=<섬>) -->
+      <a class="sc5-card sc5-isles" href="../universe/" aria-label="다섯 섬으로 — 다섯 섬 고르기">
+        <img class="sc5-bg" src="m/img/map.jpg" alt="" loading="lazy">
+        <span class="sc5-veil" aria-hidden="true"></span>
+        <span class="sc5-top"><span class="sc5-k">FIVE ISLANDS</span><span class="serif-word sc5-word" aria-hidden="true">Island</span></span>
+        <span class="sc5-body">
+          <span class="sc5-title">다섯 섬으로</span>
+          <span class="sc5-sub">조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠</span>
+          <span class="sc5-go">다섯 섬 고르기 <b aria-hidden="true">→</b></span>
+        </span>
+      </a>
 
-      <div class="sc-right">
-        <!-- MOOD — 12/23 최종통합: 평소 접힘(기본 collapsed), '기분 고르기' 단추를 눌러야 6칩 열림 -->
-        <article class="sc-card sc-mood sc-fold" id="scMood" aria-labelledby="scMoodT">
-          <!-- 12/20 망고 — 한옥 처마 밑 호롱등 불빛 글로우 2곳 + 하늘 쪽 작은 별 3개 (좌표는 CSS, 장식 전용, 상시 반짝임 정지) -->
-          <i class="sc-glow sc-glow-mood1" aria-hidden="true"></i>
-          <i class="sc-glow sc-glow-mood2" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-m1" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-m2" aria-hidden="true"></i>
-          <i class="sc-tw sc-tw-m3" aria-hidden="true"></i>
-          <span class="sc-k">MOOD</span>
-          <h3 id="scMoodT">기분 따라 고르는 음악</h3>
-          <p class="sc-lead">기분을 고르면, 어울리는 선율을 바로 틀어 드려요.</p>
-          <div class="sc-moods" id="moods" role="group" aria-label="기분 고르기">
-            <button class="mood mchip md-tired" type="button" data-mood="tired"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4C10 4 5 9 5 16c0 1.5.4 2.8 1 3.9C8 15 11 12.6 15 11c-3.3 2-6 5-8 9 1 .6 2 1 3.3 1C17 21 20 14 19 4z"/></svg></i>지친 날</button>
-            <button class="mood mchip md-rain" type="button" data-mood="rain"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c-4.6 0-8.4 3.6-8.6 8h17.2c-.2-4.4-4-8-8.6-8z"/><path d="M12 11.6V18a2.2 2.2 0 0 0 4.4 0"/><path d="M12 3.6V2.2"/></svg></i>비 오는 날</button>
-            <button class="mood mchip md-sleep" type="button" data-mood="sleep"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg></i>잠 안 올 때</button>
-            <button class="mood mchip md-drive" type="button" data-mood="drive"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5v-3.2l2.1-4.8h11.8l2.1 4.8v3.2"/><path d="M4 13.3h16"/><circle cx="7.6" cy="16.6" r="1.5"/><circle cx="16.4" cy="16.6" r="1.5"/></svg></i>운전</button>
-            <button class="mood mchip md-work" type="button" data-mood="work"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v4.6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.2h1.4a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8.2 5.2c0-1 .8-1 .8-2M11.6 5.2c0-1 .8-1 .8-2"/></svg></i>일할 때</button>
-            <button class="mood mchip md-love" type="button" data-mood="love"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19.6s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.3c0 4.9-7 9.3-7 9.3z"/></svg></i>설레는 날</button>
-          </div>
-          <button class="sc-mood-toggle" type="button" id="moodToggle" aria-expanded="false" aria-controls="moods"><span class="sc-mood-toggle-tx">기분 고르기</span> <i aria-hidden="true">▾</i></button>
-          <span class="serif-word sc-word sc-mood-word" aria-hidden="true">Mood</span>
-        </article>
+      <!-- ② 기분 따라 고르는 음악 — 전용 페이지 ../mood/ -->
+      <a class="sc5-card sc5-mood" id="sc5Mood" href="../mood/" aria-label="기분 따라 고르는 음악 — 기분 음악 듣기">
+        <img class="sc5-bg" src="m/img/sea_rest.jpg" alt="" loading="lazy">
+        <span class="sc5-veil" aria-hidden="true"></span>
+        <span class="sc5-top"><span class="sc5-k">MOOD</span><span class="serif-word sc5-word" aria-hidden="true">Mood</span></span>
+        <span class="sc5-body">
+          <span class="sc5-title">기분 따라 고르는 음악</span>
+          <span class="sc5-sub">오늘 기분에 맞는 음악</span>
+          <span class="sc5-go">기분 음악 듣기 <b aria-hidden="true">→</b></span>
+        </span>
+      </a>
 
-        <!-- STARS -->
-        <article class="sc-card sc-mini sc-stars" aria-labelledby="scStarsT">
-          <!-- 12/20 형님 — Stars 카드 배경 별자리 주요 별 4개를 은빛·연금빛 글로우로 살리고 은은하게 숨쉬듯 반짝임(sky.jpg와 같은 좌표계 780×1000, 바탕 그림과 똑같이 cover·상단 맞춤) -->
-          <svg class="sc-stars-glow" viewBox="0 0 780 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="scStarHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#fffaf0" stop-opacity=".88"/>
-                <stop offset=".24" stop-color="#f4f1ea" stop-opacity=".5"/>
-                <stop offset=".56" stop-color="#ffe1af" stop-opacity=".16"/>
-                <stop offset="1" stop-color="#ffe1af" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="scMeteorTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-62" y2="-47">
-                <stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/>
-                <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g class="st st1" transform="translate(180 27)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
-            <g class="st st2" transform="translate(420 121)"><circle r="32" fill="url(#scStarHalo)"/><path d="M0 -11 L1.5 -1.5 L11 0 L1.5 1.5 L0 11 L-1.5 1.5 L-11 0 L-1.5 -1.5 Z" fill="#fffdf4" opacity=".68"/><circle r="2.4" fill="#fffef8"/></g>
-            <g class="st st3" transform="translate(585 144)"><circle r="34" fill="url(#scStarHalo)"/><path d="M0 -12 L1.6 -1.6 L12 0 L1.6 1.6 L0 12 L-1.6 1.6 L-12 0 L-1.6 -1.6 Z" fill="#fffdf4" opacity=".72"/><circle r="2.6" fill="#fffef8"/></g>
-            <g class="st st4" transform="translate(544 227)"><circle r="30" fill="url(#scStarHalo)"/><path d="M0 -10 L1.4 -1.4 L10 0 L1.4 1.4 L0 10 L-1.4 1.4 L-10 0 L-1.4 -1.4 Z" fill="#fffdf4" opacity=".66"/><circle r="2.2" fill="#fffef8"/></g>
-            <!-- 12/20 망고 — 가끔 작은 별똥별 1개가 대각선으로 스쳐 지나감(8초 주기 중 ~0.8초) -->
-            <g class="sc-meteor"><line x1="0" y1="0" x2="-62" y2="-47" stroke="url(#scMeteorTail)" stroke-width="2.8" stroke-linecap="round"/><circle r="2.6" fill="#fffdf4"/></g>
-          </svg>
-          <div class="sc-mini-top">
-            <span class="sc-k">STARS</span>
-            <span class="serif-word sc-word sc-stars-word" aria-hidden="true">Stars</span>
-          </div>
-          <div class="sc-mini-body">
-            <h3 id="scStarsT">별자리 · 오늘 운세</h3>
-            <p class="act-say" id="todayLine">“오늘도 잘 쉬어 가세요.”</p>
-            <!-- 12/23 최종통합 — 별자리 우주 칩 제거, 별자리 운세·사주 나란히 2칸 1탭 직행 -->
-            <div class="sc-chips sc-chips-2">
-              <a class="sc-chip go2" href="../horoscope/">별자리 운세</a>
-              <a class="sc-chip go2" href="../island-rooms/?island=saju">사주</a>
-            </div>
-          </div>
-        </article>
+      <!-- ③ 별자리 운세 -->
+      <a class="sc5-card sc5-stars" href="../horoscope/" aria-label="별자리 운세 보기">
+        <img class="sc5-bg" src="m/img/sky.jpg" alt="" loading="lazy">
+        <span class="sc5-veil" aria-hidden="true"></span>
+        <span class="sc5-top"><span class="sc5-k">STARS</span><span class="serif-word sc5-word" aria-hidden="true">Stars</span></span>
+        <span class="sc5-body">
+          <span class="sc5-title">별자리 운세</span>
+          <span class="sc5-sub">오늘의 별자리 이야기</span>
+          <span class="sc5-go">운세 보기 <b aria-hidden="true">→</b></span>
+        </span>
+      </a>
 
-        <!-- GAME — 12/23 최종통합: 조용히 축소(워드마크·설명·BETA 배지·두 번째 단추 제거) -->
-        <article class="sc-card sc-mini sc-game sc-game-quiet" aria-labelledby="scGameT">
-          <span class="sc-k">GAME</span>
-          <div class="sc-mini-body">
-            <h3 id="scGameT">섬의 밤 게임</h3>
-            <a class="sc-game-link" href="../game/">게임 하러 가기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
+      <!-- ④ 사주 -->
+      <a class="sc5-card sc5-saju" href="../island-rooms/?island=saju" aria-label="사주 보기">
+        <img class="sc5-bg" src="m/img/sea_joseon.jpg" alt="" loading="lazy">
+        <span class="sc5-veil" aria-hidden="true"></span>
+        <span class="sc5-top"><span class="sc5-k">SAJU</span><span class="serif-word sc5-word" aria-hidden="true">Saju</span></span>
+        <span class="sc5-body">
+          <span class="sc5-title">사주</span>
+          <span class="sc5-sub">태어난 날의 사주 풀이</span>
+          <span class="sc5-go">사주 보기 <b aria-hidden="true">→</b></span>
+        </span>
+      </a>
+
+      <!-- ⑤ 미라러쉬 섬 — 3D 섬 방 직행 (../island-rooms/) -->
+      <a class="sc5-card sc5-isle" href="../island-rooms/" aria-label="미라러쉬 섬 — 3D 섬 방으로 입장">
+        <img class="sc5-bg" src="m/img/sea_jazz.jpg" alt="" loading="lazy">
+        <span class="sc5-veil" aria-hidden="true"></span>
+        <span class="sc5-top"><span class="sc5-k">MIRALUSH ISLE</span><span class="serif-word sc5-word" aria-hidden="true">Isle</span></span>
+        <span class="sc5-body">
+          <span class="sc5-title">미라러쉬 섬</span>
+          <span class="sc5-sub">3D 섬 방으로 바로 입장</span>
+          <span class="sc5-go">섬 방 들어가기 <b aria-hidden="true">→</b></span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -623,10 +594,10 @@ body.more .entry .more-btn{display:none}
         <span class="go">별자리로 들어가기 →</span>
       </a>
       <a class="enter-isle" href="../universe/">
-        <div class="k">ISLAND</div>
-        <h2>아일랜드 (전체 보기)</h2>
-        <p>음악을 들으며 방을 구경하고 소품을 모으는 섬들을 한눈에 봅니다.</p>
-        <span class="go">아일랜드 전체 보기 →</span>
+        <div class="k">ISLAND · 다섯 섬으로</div>
+        <h2>다섯 섬으로</h2>
+        <p>조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠 — 다섯 바다 중 마음 가는 섬을 고릅니다.</p>
+        <span class="go">다섯 섬 고르기 →</span>
       </a>
     </div>
     <div class="enter-row">
@@ -1163,6 +1134,7 @@ body.more .entry .more-btn{display:none}
       return h >= 22 || h < 6 ? 'sleep' : h < 10 ? 'drive' : h < 18 ? 'work' : 'tired';
     };
     var openRadio = function () { openMood(radioMood()); };
+    window.__mlOpenMood = openMood; window.__mlRadioMood = radioMood;   /* 12/23 큰 카드 '기분 따라 고르는 음악' 연결용 */
     lpStage.addEventListener('click', openRadio);
     lpStage.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openRadio(); }
@@ -1472,10 +1444,10 @@ w.parentNode.appendChild(b);})();
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
-<link rel="stylesheet" href="m/common.css?v=1223b">
+<link rel="stylesheet" href="m/common.css?v=1223c">
 <script src="m/app.js?v=1220b" defer></script>
 <script src="m/s2_channel.js?v=1220o" defer></script>
-<script src="m/s3_more.js?v=1223b" defer></script>
+<script src="m/s3_more.js?v=1223c" defer></script>
 <script src="m/s4_map.js?v=1220o" defer></script>
 <script src="m/s5_sea.js?v=1220o" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
@@ -2334,6 +2306,96 @@ body a.sc-isle-tile:active,body a.sc-isle-tile.r-hold.r-hold,body a.sc-isle-tile
 }
 </style>
 
+<style id="cards5_1223">
+/* ══ 12/23 큰 카드 5장 — 무엇을 할까요? Play ═══════════════════════════════════
+   · 카드 1장 = 목적지 1개, 카드 전체가 <a> 하나. 타일·작은 단추·펼침·서브 링크 없음.
+   · PC(>980): 6칸 그리드 — 위 2장(span 3 = 50:50) + 아래 3장(span 2 = 33.3씩).
+     행마다 같은 aspect-ratio → 카드 높이 동일, 빈 칸·빈 구멍 0.
+   · 701~980: 2칸 — 1~4번 카드 2×2 + 5번 카드 전폭(span 2).
+   · 폰(≤700): home/m/common.css — 위 1장(전폭) + 아래 2×2(같은 높이).
+   · 상시(infinite) 반짝임은 제목의 Play 글자 하나에만. 5장 카드는 평소 완전히 정지(animation:none),
+     hover·active·focus-visible 때만 금빛/은빛으로 빛나며 살짝 커진다. */
+.sc-head{align-items:flex-end}
+.sc-head .sc-hgroup{min-width:0}
+.sc-title .sc-play{display:inline-block;color:var(--mv-gold);
+  animation:sc5PlayGlow 3.8s ease-in-out infinite;will-change:filter,text-shadow}
+@keyframes sc5PlayGlow{
+  0%,100%{filter:brightness(1);text-shadow:0 0 8px rgba(229,169,92,.28),0 0 18px rgba(229,169,92,.10)}
+  50%{filter:brightness(1.18);text-shadow:0 0 14px rgba(246,205,150,.80),0 0 32px rgba(229,169,92,.44),0 0 52px rgba(229,169,92,.18)}
+}
+@media (prefers-reduced-motion:reduce){.sc-title .sc-play{animation:none}}
+
+.sc5-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+.sc5-grid > .sc5-card:nth-child(1),.sc5-grid > .sc5-card:nth-child(2){grid-column:span 3;aspect-ratio:1.58/1}
+.sc5-grid > .sc5-card:nth-child(n+3){grid-column:span 2;aspect-ratio:1.34/1}
+
+a.sc5-card{position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:24px;
+  border:1px solid rgba(255,255,255,.10);background:#0c1326;color:#f7f1e6!important;text-decoration:none!important;text-shadow:none!important;
+  box-shadow:0 22px 54px rgba(0,0,0,.36);
+  transform:scale(1);filter:brightness(1);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+  animation:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.sc5-card .sc5-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0;
+  transform:scale(1);transition:transform .5s ease;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a.sc5-isles .sc5-bg{object-position:50% 34%}
+a.sc5-mood .sc5-bg{object-position:50% 46%}
+a.sc5-stars .sc5-bg{object-position:50% 26%}
+a.sc5-saju .sc5-bg{object-position:50% 52%}
+a.sc5-isle .sc5-bg{object-position:50% 42%}
+.sc5-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,12,26,.44) 0%,rgba(7,12,26,.04) 26%,rgba(7,12,26,.22) 44%,rgba(7,12,26,.84) 72%,rgba(7,12,26,.97) 100%),
+             linear-gradient(90deg,rgba(7,12,26,.40) 0%,rgba(7,12,26,.08) 34%,rgba(7,12,26,0) 58%)}
+/* 다섯 섬 지도 그림(map.jpg) 안 글씨가 카드 제목과 겹치지 않게 왼쪽 아래를 한 겹 더 덮는다 */
+a.sc5-isles .sc5-veil{background:
+  linear-gradient(180deg,rgba(7,12,26,.42) 0%,rgba(7,12,26,.02) 18%,rgba(7,12,26,.10) 32%,rgba(7,12,26,.86) 50%,rgba(7,12,26,.98) 64%,rgba(7,12,26,.995) 100%),
+  linear-gradient(90deg,rgba(7,12,26,.34) 0%,rgba(7,12,26,.06) 34%,rgba(7,12,26,0) 52%)}
+.sc5-top{position:absolute;left:26px;right:26px;top:22px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+.sc5-k{font-size:11px;letter-spacing:.24em;color:#f0cb93;font-weight:700;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.sc5-word{font-size:clamp(38px,3.6vw,56px);line-height:.8;color:#f8f2e6;opacity:.86;text-shadow:0 8px 22px rgba(0,0,0,.55)}
+.sc5-grid > .sc5-card:nth-child(n+3) .sc5-word{font-size:clamp(30px,2.7vw,42px)}
+.sc5-body{position:absolute;left:26px;right:26px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.sc5-title{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(24px,2.5vw,36px);line-height:1.2;letter-spacing:-.02em;color:#fbf6ec;text-shadow:0 2px 14px rgba(0,0,0,.7);word-break:keep-all}
+.sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:clamp(21px,1.9vw,28px)}
+.sc5-sub{font-size:13.5px;line-height:1.45;color:#d6deec;text-shadow:0 1px 8px rgba(0,0,0,.7);word-break:keep-all}
+.sc5-grid > .sc5-card:nth-child(n+3) .sc5-sub{font-size:12.5px}
+.sc5-go{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13.5px;font-weight:700;color:#f2cd97;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:color .2s ease}
+.sc5-go b{display:inline-block;font-weight:700;transition:transform .2s ease}
+
+@media (hover:hover){
+  body a.sc5-card:hover{transform:scale(1.028);filter:brightness(1.07);border-color:rgba(247,214,162,.92);z-index:4;
+    box-shadow:0 0 0 1.5px rgba(247,214,162,.85),0 0 30px 5px rgba(229,169,92,.46),0 0 70px 18px rgba(229,169,92,.18),0 24px 54px rgba(0,0,0,.5)!important}
+  body a.sc5-card:hover .sc5-bg{transform:scale(1.055)}
+  body a.sc5-card:hover .sc5-go{color:#fff8ec}
+  body a.sc5-card:hover .sc5-go b{transform:translateX(4px)}
+  body a.sc5-card:hover .sc5-word{opacity:1}
+}
+body a.sc5-card:active,body a.sc5-card.r-press.r-press,body a.sc5-card.r-hold.r-hold{
+  transform:scale(1.028)!important;filter:brightness(1.1)!important;transition-duration:.08s!important;border-radius:24px!important;
+  border-color:rgba(255,231,196,.95)!important;color:#f7f1e6!important;text-shadow:none!important;
+  box-shadow:0 0 0 2px rgba(255,231,196,.72),0 0 28px 6px rgba(243,192,122,.58),0 24px 54px rgba(0,0,0,.5)!important}
+body a.sc5-card:focus-visible{outline:2px solid #ffd89b!important;outline-offset:3px!important;
+  transform:scale(1.028);filter:brightness(1.07);
+  border-color:rgba(247,214,162,.95)!important;
+  box-shadow:0 0 0 1.5px rgba(247,214,162,.9),0 0 30px 5px rgba(229,169,92,.5),0 24px 54px rgba(0,0,0,.5)!important}
+body a.sc5-card.r-txt{color:#f7f1e6!important;text-shadow:none!important;vertical-align:baseline}
+body a.sc5-card.r-txt:hover{color:#f7f1e6!important;text-shadow:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  a.sc5-card,a.sc5-card .sc5-bg{transition:none}
+  body a.sc5-card:hover,body a.sc5-card:focus-visible{transform:none!important}
+}
+
+/* 701~980 — 2칸(1~4번 2×2 + 5번 전폭) */
+@media (min-width:701px) and (max-width:980px){
+  .sc5-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .sc5-grid > .sc5-card:nth-child(1),.sc5-grid > .sc5-card:nth-child(2),.sc5-grid > .sc5-card:nth-child(3),.sc5-grid > .sc5-card:nth-child(4){grid-column:span 1;aspect-ratio:1.34/1}
+  .sc5-grid > .sc5-card:nth-child(5){grid-column:span 2;aspect-ratio:2.7/1}
+  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:24px}
+  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-word{font-size:34px}
+  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-sub{font-size:12.5px}
+}
+</style>
+
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->
 <script>
 (function () {
@@ -2347,5 +2409,8 @@ body a.sc-isle-tile:active,body a.sc-isle-tile.r-hold.r-hold,body a.sc-isle-tile
   mlpSync();
 })();
 </script>
+<!-- 12/23 큰 카드 5장 — 5장 모두 카드 전체가 <a> 하나로 바로 이동한다.
+     ① ../universe/ 다섯 섬 허브 · ② ../mood/ 기분 따라 고르는 음악 전용 페이지 · ③ ../horoscope/ · ④ ../island-rooms/?island=saju · ⑤ ../island-rooms/
+     react.js 가 a.r-txt 를 붙이지만 누름·호버 모양은 cards5_1223 의 .sc5-card 규칙이 덮어쓴다. -->
 </body>
 </html>

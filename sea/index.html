@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1120">
+<title>바다 · 다섯 섬으로 · Mira Lush 미라러쉬</title>
+<meta name="description" content="미라러쉬 다섯 섬의 바다 페이지 — 그 바다의 채널만 모아 봅니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e20'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23f4cf92'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%236fe3d3'/%3E%3Ccircle cx='17' cy='45' r='2' fill='%23b79cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══ 다섯 섬으로 허브 + 바다 페이지 — 공통 스타일 (2026-12-23 · 훈 시안) ═══
+   · 다크 남청 상단 바(#101a30→#0b1120)를 허브·바다 두 화면에서 똑같이 쓴다.
+   · 평소 반짝임(상시 animation)은 0 — transition 만 쓰고 :hover / :active / :focus-visible 에서만 빛나고 살짝 커진다. */
+:root{
+  --bar1:#101a30; --bar2:#0b1120;
+  --bg:#060a16; --ink:#f6f1e6; --ink2:#d9dfeb; --muted:#aab3c6;
+  --line:rgba(255,255,255,.12);
+  --gold:#f4cf92;
+  --a-joseon:#7fdcc2; --a-jazz:#f5b06a; --a-dawn:#94abff; --a-rest:#f0e4c6; --a-shorts:#ff9a8c;
+  --ac:var(--gold);
+  --serif:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif;
+  --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{margin:0;padding:0;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;
+  background:radial-gradient(90% 42% at 50% -8%,#13213f 0%,rgba(19,33,63,0) 62%),linear-gradient(180deg,#080d1c 0%,#060a16 48%,#04060d 100%);
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+
+/* ── 상단 바 (다크 남청) ── */
+.bar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bar1) 0%,var(--bar2) 100%);
+  border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 26px rgba(0,0,0,.34)}
+.bar-in{max-width:1240px;margin:0 auto;height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:baseline;gap:10px;color:#f7f1e6;min-width:0}
+.brand b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.04em;line-height:1;white-space:nowrap}
+.brand small{font-size:11px;letter-spacing:.16em;color:#9aa6bd;white-space:nowrap}
+.bar-links{display:flex;align-items:center;gap:8px}
+.bar-links a,.bar .hub{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+  color:#cfd6e6;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);white-space:nowrap;
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
+@media (hover:hover){
+  .bar-links a:hover,.bar .hub:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);
+    box-shadow:0 0 18px -6px rgba(244,207,146,.8);transform:translateY(-1px)}
+}
+.bar-links a:active,.bar .hub:active{transform:scale(.98);color:#fff}
+.bar-links a:focus-visible,.bar .hub:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 다섯 섬 빠른 이동 탭 (바다 페이지) ── */
+.tabs{max-width:1240px;margin:0 auto;padding:0 22px 11px;display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
+  letter-spacing:-.01em;color:#c9d1e3;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);white-space:nowrap;
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--tc,#8899b5);opacity:.9}
+.tab[aria-current="page"]{color:#071019;background:var(--tc,var(--ac));border-color:var(--tc,var(--ac));box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+.tab[aria-current="page"] .dot{background:#071019;opacity:.75}
+@media (hover:hover){
+  .tab:not([aria-current="page"]):hover{color:#fff;border-color:var(--tc,var(--ac));background:rgba(255,255,255,.09);
+    box-shadow:0 0 18px -6px var(--tc,var(--ac));transform:translateY(-1px)}
+}
+.tab:active{transform:scale(.97)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 공통 꼬리 ── */
+.foot{max-width:1240px;margin:36px auto 0;padding:20px 22px 34px;text-align:center;font-size:11.5px;color:#7f8ba1;letter-spacing:.02em}
+.foot a{color:#aab5ca;text-decoration:underline;text-underline-offset:3px;margin:0 6px}
+.foot a:hover{color:#fff}
+
+/* ─────────────────────────────────────────────────────────────
+   허브 — 다섯 섬으로 (universe/index.html)
+   ───────────────────────────────────────────────────────────── */
+.hub-main{max-width:1240px;margin:0 auto;padding:0 22px 10px}
+.hub-hero{padding:46px 6px 26px}
+.hub-k{margin:0 0 12px;font-size:11.5px;letter-spacing:.26em;font-weight:700;color:var(--gold)}
+.hub-title{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(40px,5.4vw,72px);letter-spacing:-.01em;line-height:1.04;color:#fffdf6;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.hub-lead{margin:14px 0 0;font-size:clamp(14px,1.4vw,17px);color:#c6cddd}
+.isles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.isle{--ac:var(--gold);position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:22px;
+  border:1px solid rgba(255,255,255,.14);background:#0b1324;box-shadow:0 18px 44px rgba(0,0,0,.42);min-height:290px;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,filter .28s}
+.isle.is-joseon{--ac:var(--a-joseon)}
+.isle.is-jazz{--ac:var(--a-jazz)}
+.isle.is-dawn{--ac:var(--a-dawn)}
+.isle.is-rest{--ac:var(--a-rest)}
+.isle.is-shorts{--ac:var(--a-shorts)}
+.isle:nth-child(1),.isle:nth-child(2){grid-column:span 6;min-height:400px}
+.isle:nth-child(3),.isle:nth-child(4),.isle:nth-child(5){grid-column:span 4;min-height:300px}
+.isle-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.isle-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s ease}
+.isle-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,9,20,.08) 0%,rgba(5,9,20,0) 30%,rgba(5,9,20,.5) 62%,rgba(5,9,20,.93) 100%)}
+.isle-tx{position:absolute;left:24px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:1px;pointer-events:none;max-width:calc(100% - 48px)}
+.isle-en{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--ac);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.isle-nm{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.3vw,46px);line-height:1.06;color:#fff;letter-spacing:-.01em;
+  text-shadow:0 2px 14px rgba(0,0,0,.68)}
+.isle-sub{margin-top:4px;font-size:13.5px;font-weight:500;color:#dde3ef;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.isle-go{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#eef2fb;background:rgba(6,10,22,.55);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none;
+  transition:border-color .25s,color .25s,box-shadow .25s,background .25s}
+.isle-go i{font-style:normal}
+@media (hover:hover){
+  .isle:hover{transform:translateY(-3px) scale(1.012);border-color:var(--ac);filter:brightness(1.06);
+    box-shadow:0 0 0 1.5px var(--ac),0 0 36px -8px var(--ac),0 26px 54px rgba(0,0,0,.5);z-index:3}
+  .isle:hover .isle-bg img{transform:scale(1.06)}
+  .isle:hover .isle-go{border-color:var(--ac);color:#fff;background:rgba(6,10,22,.72);box-shadow:0 0 20px -4px var(--ac)}
+}
+.isle:active{transform:translateY(-1px) scale(1.012);filter:brightness(1.1);border-color:var(--ac);transition-duration:.08s;
+  box-shadow:0 0 0 1.5px var(--ac),0 0 30px -8px var(--ac),0 20px 44px rgba(0,0,0,.46)}
+.isle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hub-note{margin:20px 4px 0;font-size:12.5px;color:#94a0b6;text-align:center}
+
+/* ─────────────────────────────────────────────────────────────
+   바다 페이지 (sea/index.html?sea=…)
+   ───────────────────────────────────────────────────────────── */
+/* 배경 그림·어둠막은 z-index:0 인 위치 지정 층으로 두고 본문을 그 위(z-index:1)에 올린다.
+   (음수 z-index 로 두면 body 배경 그라데이션에 가려 보이지 않음) */
+.sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#060a16}
+.sea-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.sea-veil{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,9,20,.82) 0%,rgba(5,9,20,.46) 20%,rgba(5,9,20,.3) 44%,rgba(5,9,20,.62) 78%,rgba(3,5,11,.92) 100%),
+             radial-gradient(120% 55% at 50% 0%,rgba(8,13,28,.55) 0%,rgba(8,13,28,0) 70%)}
+.sea-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px 8px}
+body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
+.sea-hero{padding:50px 6px 24px}
+.sea-k{margin:0 0 10px;font-size:11.5px;letter-spacing:.26em;font-weight:700;color:var(--ac)}
+.sea-h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(40px,5vw,68px);line-height:1.05;color:#fffdf6;
+  text-shadow:0 2px 22px rgba(0,0,0,.6);letter-spacing:-.01em}
+.sea-q{margin:16px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.1vw,27px);line-height:1.42;color:#fdf7e8;
+  text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.sea-sub{margin:10px 0 0;font-size:14.5px;color:#d6dcea;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:8px 0 4px}
+.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(9,13,25,.6);
+  box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s,border-color .26s,filter .26s}
+.card-a{display:block;position:relative;aspect-ratio:3 / 4.2;color:inherit}
+.card-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.card-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,9,20,0) 42%,rgba(5,9,20,.62) 72%,rgba(5,9,20,.94) 100%)}
+.card-cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.card-cap b{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.22;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.card-cap small{font-size:11.5px;color:#e1e7f3;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.card-yt{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:700;color:#e9eefb;background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:border-color .2s,color .2s,background .2s,box-shadow .2s,transform .2s}
+@media (hover:hover){
+  .card:hover{transform:translateY(-3px) scale(1.02);border-color:var(--ac);filter:brightness(1.05);
+    box-shadow:0 0 0 1.5px var(--ac),0 0 32px -8px var(--ac),0 22px 46px rgba(0,0,0,.5);z-index:3}
+  .card:hover .card-a img{transform:scale(1.06)}
+  .card:hover .card-yt{border-color:var(--ac);color:#fff;background:rgba(6,10,22,.8);box-shadow:0 0 16px -4px var(--ac)}
+  .card-yt:hover{border-color:var(--gold)!important;color:#fff!important;box-shadow:0 0 16px -4px var(--gold)!important;transform:scale(1.04)}
+}
+.card:active{transform:translateY(-1px) scale(1.015);filter:brightness(1.08);border-color:var(--ac);transition-duration:.08s;
+  box-shadow:0 0 0 1.5px var(--ac),0 0 28px -8px var(--ac),0 18px 38px rgba(0,0,0,.46)}
+.card-a:focus-visible,.card-yt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dive{margin:40px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.dive-box{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 28px 24px;border-radius:24px;
+  background:rgba(8,12,24,.56);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dive-k{margin:0;font-size:11.5px;letter-spacing:.2em;font-weight:700;color:#aeb8cc}
+.dive-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;border:1px solid var(--ac);color:#fff;
+  font-size:15px;font-weight:800;letter-spacing:-.01em;background:rgba(255,255,255,.05);
+  transition:background .22s,color .22s,box-shadow .22s,transform .22s,border-color .22s}
+@media (hover:hover){
+  .dive-btn:hover{background:var(--ac);color:#081018;transform:translateY(-2px) scale(1.03);
+    box-shadow:0 0 30px -6px var(--ac),0 14px 30px rgba(0,0,0,.4)}
+}
+.dive-btn:active{transform:scale(.98)}
+.dive-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dive-n{margin:0;font-size:11.5px;color:#92a0b8}
+.sea-back{display:flex;justify-content:center;margin:24px 0 0}
+.sea-back a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:#d4dbeb;border:1px solid rgba(255,255,255,.16);background:rgba(8,12,24,.45);
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
+@media (hover:hover){.sea-back a:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);box-shadow:0 0 18px -6px rgba(244,207,146,.8)}}
+.sea-back a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── 반응형 ── */
+@media (max-width:980px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media (max-width:720px){
+  .bar-in{height:50px;padding:0 14px}
+  .brand b{font-size:19px}
+  .brand small{font-size:10px;letter-spacing:.12em}
+  .bar-links{gap:6px}
+  .bar-links a,.bar .hub{padding:6px 10px;font-size:11.5px}
+  .tabs{padding:0 14px 9px;gap:5px}
+  .tab{padding:6px 11px;font-size:12.5px}
+  .hub-main,.sea-main{padding-left:14px;padding-right:14px}
+  .hub-hero{padding:28px 4px 16px}
+  .hub-lead{font-size:13.5px}
+  .isles{grid-template-columns:1fr;gap:12px}
+  .isle:nth-child(n){grid-column:auto;min-height:0;aspect-ratio:16 / 10;border-radius:18px}
+  .isle-tx{left:16px;bottom:13px;max-width:calc(100% - 32px)}
+  .isle-nm{font-size:30px}
+  .isle-sub{font-size:12px}
+  .isle-go{top:11px;right:11px;padding:4px 9px;font-size:10.5px}
+  .hub-note{font-size:11.5px;margin-top:14px}
+  .sea-hero{padding:28px 4px 14px}
+  .sea-q{font-size:18.5px;margin-top:12px}
+  .sea-sub{font-size:13px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{border-radius:14px}
+  .card-cap{left:10px;right:10px;bottom:9px}
+  .card-cap b{font-size:15.5px}
+  .card-cap small{font-size:10.5px}
+  .card-yt{top:7px;right:7px;padding:4px 7px;font-size:9.5px}
+  .dive{margin-top:28px}
+  .dive-box{padding:18px 18px 20px;border-radius:20px;width:100%}
+  .dive-btn{padding:12px 22px;font-size:14px}
+  .foot{padding:16px 14px 26px}
+}
+@media (max-width:360px){
+  .isle-go{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body data-page="sea">
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../home/" aria-label="Mira Lush 미라러쉬 홈으로"><b>Mira Lush</b><small>미라러쉬</small></a>
+    <a class="hub" href="../universe/">← 다섯 섬으로</a>
+  </div>
+  <nav class="tabs" aria-label="다섯 섬 빠른 이동">
+    <a class="tab" data-sea="joseon" href="../sea/?sea=joseon" style="--tc:#6fd6b8"><span class="dot" aria-hidden="true"></span>조선</a>
+    <a class="tab" data-sea="jazz" href="../sea/?sea=jazz" style="--tc:#f2a35c"><span class="dot" aria-hidden="true"></span>재즈</a>
+    <a class="tab" data-sea="dawn" href="../sea/?sea=dawn" style="--tc:#8fa8ff"><span class="dot" aria-hidden="true"></span>새벽·일본</a>
+    <a class="tab" data-sea="rest" href="../sea/?sea=rest" style="--tc:#e0d2ae"><span class="dot" aria-hidden="true"></span>쉼</a>
+    <a class="tab" data-sea="shorts" href="../sea/?sea=shorts" style="--tc:#ff8577"><span class="dot" aria-hidden="true"></span>쇼츠</a>
+  </nav>
+</header>
+<div class="sea-bg" aria-hidden="true"><img id="seaBg" src="" alt=""></div>
+<div class="sea-veil" aria-hidden="true"></div>
+<main class="sea-main" id="seaMain">
+  <section class="sea-hero" aria-labelledby="seaTitle">
+    <p class="sea-k" id="seaEn"></p>
+    <h1 class="sea-h1" id="seaTitle"></h1>
+    <p class="sea-q" id="seaQ"></p>
+    <p class="sea-sub" id="seaSub"></p>
+  </section>
+  <section class="cards" id="seaCards" aria-label="바다 채널"></section>
+  <section class="dive" aria-labelledby="diveK">
+    <div class="dive-box">
+      <p class="dive-k" id="diveK">직접 걸어 들어가고 싶다면</p>
+      <a class="dive-btn" id="diveBtn" href="#">3D 섬 방 놀러가기 <span aria-hidden="true">→</span></a>
+      <p class="dive-n">원하는 사람만 누르는 선택 버튼이에요</p>
+    </div>
+  </section>
+  <p class="sea-back"><a id="seaBack" href="../universe/">← 다섯 섬으로</a></p>
+</main>
+
+<footer class="foot">미라러쉬 · 다섯 바다, 다섯 섬 — <a href="../universe/">다섯 섬으로</a> · <a href="../home/">홈으로</a></footer>
+<script>
+(function () {
+  'use strict';
+  var SEAS = {"joseon":{"id":"joseon","name":"조선 바다","en":"JOSEON SEA","chip":"조선 · 옛 감성","title":"기와 밑 등롱과,\n흐릿한 우리 가락","sub":"기와 밑 등롱과 옛 가락을 모아 둔 바다","img":"../home/m/img/sea_joseon.jpg","accent":"#7fdcc2","tab":"#6fd6b8","short":"조선","island":"../island-rooms/?island=joseon-kpop","cards":[{"slug":"joseon-kpop","name":"조선 K팝","sub":"","img":"https://i.ytimg.com/vi/0aZZbzT4eUA/hq720.jpg","fb":"https://i.ytimg.com/vi/0aZZbzT4eUA/mqdefault.jpg","href":"../home/?ch=joseon-kpop","yt":"https://www.youtube.com/@JoseonK-Pop"},{"slug":"joseon-ost","name":"조선 OST","sub":"","img":"https://i.ytimg.com/vi/D-Mi_amWn7Q/hq720.jpg","fb":"https://i.ytimg.com/vi/D-Mi_amWn7Q/mqdefault.jpg","href":"../home/?ch=joseon-ost","yt":"https://www.youtube.com/@JoseonOST"},{"slug":"joseon-kgayo","name":"조선 K가요","sub":"","img":"https://i.ytimg.com/vi/OYnWCM4OUA8/hq720.jpg","fb":"https://i.ytimg.com/vi/OYnWCM4OUA8/mqdefault.jpg","href":"../home/?ch=joseon-kgayo","yt":"https://www.youtube.com/@JoseonK-Gayo"},{"slug":"joseon-trot","name":"조선 트롯가요","sub":"","img":"https://i.ytimg.com/vi/zZZ9YgzEfqg/hq720.jpg","fb":"https://i.ytimg.com/vi/zZZ9YgzEfqg/mqdefault.jpg","href":"../home/?ch=joseon-trot","yt":"https://www.youtube.com/@JoseonTrotGayo"},{"slug":"joseon-medley","name":"조선 메들리","sub":"","img":"https://i.ytimg.com/vi/GLmAb73NNVU/hq720.jpg","fb":"https://i.ytimg.com/vi/GLmAb73NNVU/mqdefault.jpg","href":"../home/?ch=joseon-medley","yt":"https://www.youtube.com/@JoseonMedley"},{"slug":"joseon-reggae","name":"조선 레게한","sub":"","img":"../home/m/img/sea_joseon.jpg","fb":"","href":"../home/?ch=joseon-reggae","yt":"https://www.youtube.com/@joseonreggaehan"},{"slug":"joseon-folk","name":"조선 포크팝","sub":"","img":"../home/m/img/sea_joseon.jpg","fb":"","href":"../home/?ch=joseon-folk","yt":"https://www.youtube.com/@joseonfolkpop"}]},"jazz":{"id":"jazz","name":"재즈 바다","en":"JAZZ SEA","chip":"재즈 · 밤의 라운지","title":"불 켜진 창가,\n느린 재즈 한 잔","sub":"붉은 네온과 빗소리 피아노를 모아 둔 바다","img":"../home/m/img/sea_jazz.jpg","accent":"#f5b06a","tab":"#f2a35c","short":"재즈","island":"../island-rooms/?island=redjazz","cards":[{"slug":"redjazz","name":"Red Jazz Corner","sub":"붉은 네온의 재즈 클럽","img":"../home/m/img/card_redjazz.jpg","fb":"","href":"../home/?ch=redjazz","yt":"https://www.youtube.com/@RedJazzCorner"},{"slug":"paris","name":"Afternoon Paris Jazz","sub":"파리 카페의 오후","img":"../home/m/img/card_paris.jpg","fb":"","href":"../home/?ch=paris","yt":"https://www.youtube.com/@AfternoonParisJazz"},{"slug":"puddle","name":"Puddle Piano Jazz","sub":"비 오는 피아노 방","img":"../home/m/img/card_puddle.jpg","fb":"","href":"../home/?ch=puddle","yt":"https://www.youtube.com/@PuddlePianoJazz"},{"slug":"redtango","name":"Red Tango Lounge","sub":"탱고가 흐르는 홀","img":"../home/m/img/card_redtango.jpg","fb":"","href":"../home/?ch=redtango","yt":"https://www.youtube.com/@redtangolounge"}]},"dawn":{"id":"dawn","name":"새벽 · 일본 바다","en":"DAWN SEA","chip":"새벽 · 일본 감성","title":"새벽 골목,\n불 꺼지기 전의 노래","sub":"도쿄의 밤과 오래된 레코드를 모아 둔 바다","img":"../home/m/img/sea_dawn.jpg","accent":"#94abff","tab":"#8fa8ff","short":"새벽·일본","island":"../island-rooms/?island=yoake","cards":[{"slug":"yoake","name":"Yoake Radio FM","sub":"","img":"https://i.ytimg.com/vi/HIcs4zTqitQ/hq720.jpg","fb":"https://i.ytimg.com/vi/HIcs4zTqitQ/mqdefault.jpg","href":"../home/?ch=yoake","yt":"https://www.youtube.com/@YoakeRadioFM"},{"slug":"kissa","name":"Tokyo Kissa Lofi","sub":"","img":"https://i.ytimg.com/vi/4BhAI2Rzc3g/hq720.jpg","fb":"https://i.ytimg.com/vi/4BhAI2Rzc3g/mqdefault.jpg","href":"../home/?ch=kissa","yt":"https://www.youtube.com/@TokyoKissaLofi"},{"slug":"sideb","name":"Side B Diary","sub":"","img":"https://i.ytimg.com/vi/htPEDDWiKqs/hq720.jpg","fb":"https://i.ytimg.com/vi/htPEDDWiKqs/mqdefault.jpg","href":"../home/?ch=sideb","yt":"https://www.youtube.com/@SideBDiary"},{"slug":"summerdrive","name":"Summer Drive Radio","sub":"","img":"../home/m/img/sea_dawn.jpg","fb":"","href":"../home/?ch=summerdrive","yt":"https://www.youtube.com/@summerdriveradio"}]},"rest":{"id":"rest","name":"쉼 바다","en":"REST SEA","chip":"쉼 · 포근한 오후","title":"창가 의자에서\n잠깐 쉬어 가요","sub":"골목 겨울밤과 조용한 오후를 모아 둔 바다","img":"../home/m/img/sea_rest.jpg","accent":"#f0e4c6","tab":"#e0d2ae","short":"쉼","island":"../island-rooms/?island=golmokhouse","cards":[{"slug":"golmokhouse","name":"golmokhouse","sub":"","img":"https://i.ytimg.com/vi/xdE-qbtAgl8/hq720.jpg","fb":"https://i.ytimg.com/vi/xdE-qbtAgl8/mqdefault.jpg","href":"../home/?ch=golmokhouse","yt":"https://www.youtube.com/@golmokhouse"},{"slug":"soomiya","name":"Soomiya Room","sub":"","img":"https://i.ytimg.com/vi/-aFlPejheGM/hq720.jpg","fb":"https://i.ytimg.com/vi/-aFlPejheGM/mqdefault.jpg","href":"../home/?ch=soomiya","yt":"https://www.youtube.com/@soomiyaroom"},{"slug":"swimteo","name":"작은 쉼터","sub":"","img":"../home/m/img/sea_rest.jpg","fb":"","href":"../home/?ch=swimteo","yt":"https://www.youtube.com/@jageunswimteo"}]},"shorts":{"id":"shorts","name":"쇼츠 바다","en":"SHORTS SEA","chip":"쇼츠 · 짧게 한 편","title":"짧게 보고\n가볍게 웃는 곳","sub":"심리 게임·음식 이야기·오늘의 소식을 모아 둔 바다","img":"../home/m/img/sea_shorts.jpg","accent":"#ff9a8c","tab":"#ff8577","short":"쇼츠","island":"../island-rooms/?island=segye","cards":[{"slug":"goreumyeon","name":"고르면 보여요","sub":"","img":"https://i.ytimg.com/vi/Z6oQPz9Fi7g/hq720.jpg","fb":"https://i.ytimg.com/vi/Z6oQPz9Fi7g/mqdefault.jpg","href":"../home/?ch=goreumyeon","yt":"https://www.youtube.com/@고르면보여요"},{"slug":"algomeok","name":"알고 먹으면 더 맛있다","sub":"","img":"https://i.ytimg.com/vi/vPjRfyHIzts/hq720.jpg","fb":"https://i.ytimg.com/vi/vPjRfyHIzts/mqdefault.jpg","href":"../home/?ch=algomeok","yt":"https://www.youtube.com/@알고먹으면더맛있다"},{"slug":"segye","name":"오늘의 세계 한 컷","sub":"쇼츠 바다","img":"../home/m/img/card_segye.jpg","fb":"","href":"../home/?ch=segye","yt":"https://www.youtube.com/@segyehancut"},{"slug":"waenani","name":"오늘 왜 난리야","sub":"쇼츠 바다","img":"../home/m/img/card_waenani.jpg","fb":"","href":"../home/?ch=waenani","yt":"https://www.youtube.com/@oneulwaenanriya"},{"slug":"yeonye","name":"오늘의 연예 한 줄","sub":"쇼츠 바다","img":"../home/m/img/card_yeonye.jpg","fb":"","href":"../home/?ch=yeonye","yt":"https://www.youtube.com/@yeonyehanjul"},{"slug":"thisweek","name":"이번 주 볼 거리","sub":"쇼츠 바다","img":"../home/m/img/card_thisweek.jpg","fb":"","href":"../home/?ch=thisweek","yt":"https://www.youtube.com/@ibeonjubolgeori"},{"slug":"joseon-drama","name":"조선 숏드라마","sub":"한 편의 짧은 이야기","img":"../home/m/img/card_joseon-drama.jpg?v=1220c","fb":"","href":"../home/?ch=joseon-drama","yt":"https://www.youtube.com/channel/UCr6D4qr5v4tWzUKxxWbJnyg/"}]}};
+  var PREVIEW = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function renderSea(id) {
+    if (!SEAS[id]) id = 'joseon';
+    var sea = SEAS[id];
+    document.documentElement.style.setProperty('--ac', sea.accent);
+    document.title = sea.name + ' · 다섯 섬으로 · Mira Lush 미라러쉬';
+
+    var bg = document.getElementById('seaBg');
+    bg.src = sea.img; bg.alt = '';
+    document.getElementById('seaEn').textContent = sea.en;
+    document.getElementById('seaTitle').textContent = sea.name;
+    document.getElementById('seaQ').innerHTML = esc(sea.title).replace(/\n/g, '<br>');
+    document.getElementById('seaSub').textContent = sea.sub;
+
+    /* 상단 5개 섬 탭 — 지금 바다에 aria-current */
+    Array.prototype.forEach.call(document.querySelectorAll('#seaTabs .tab[data-sea], .tab[data-sea]'), function (t) {
+      if (t.getAttribute('data-sea') === id) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+
+    var cardsEl = document.getElementById('seaCards');
+    cardsEl.setAttribute('aria-label', sea.name + ' 채널 ' + sea.cards.length + '곳');
+    cardsEl.innerHTML = sea.cards.map(function (c) {
+      var fb = c.fb ? ' onerror="this.onerror=null;this.src=\'' + esc(c.fb) + '\'"' : '';
+      return '<article class="card">' +
+        '<a class="card-a" href="' + esc(c.href) + '" data-real="' + esc(c.href) + '" aria-label="' + esc(c.name) + ' 채널 입구">' +
+          '<img loading="lazy" src="' + esc(c.img) + '" alt=""' + fb + '>' +
+          '<span class="card-shade" aria-hidden="true"></span>' +
+          '<span class="card-cap"><b>' + esc(c.name) + '</b>' + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</span>' +
+        '</a>' +
+        (c.yt ? '<a class="card-yt" href="' + esc(c.yt) + '" target="_blank" rel="noopener" aria-label="' + esc(c.name) + ' 유튜브 채널 열기">유튜브 ↗</a>' : '') +
+      '</article>';
+    }).join('');
+
+    var dive = document.getElementById('diveBtn');
+    dive.href = sea.island;
+    dive.setAttribute('data-real', sea.island);
+    var back = document.getElementById('seaBack');
+    back.setAttribute('aria-label', '다섯 섬으로 돌아가기');
+
+    if (PREVIEW && window.__pvBind) window.__pvBind();
+  }
+  window.__renderSea = renderSea;
+
+  if (!PREVIEW) {
+    var params = new URLSearchParams(location.search);
+    renderSea((params.get('sea') || '').trim());
+  }
+})();
+</script>
+</body>
+</html>
