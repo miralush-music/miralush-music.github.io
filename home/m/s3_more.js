@@ -1,7 +1,7 @@
-/* 화면 3 — 한눈에 보기 (폰) — 12/17 9번 · 12/20 미드나잇 · 12/23 최종통합 시안
-   12/23 최종통합: 다크 남청 상단 바·큰 글씨 5개 핵심 동선만 남겼다
-   (바다별 섬 지도 · 기분 따라 듣기 · 책 · 별자리 지도 · 아일랜드 지도).
-   네온 테두리·오른쪽 알약 단추·중복 카드(다른 채널/유튜브·카페)·긴 설명문은 뺐다.
+/* 화면 3 — 한눈에 보기 (폰) — 12/17 9번 · 12/20 미드나잇 · 12/24 최종 구성
+   12/24 형님 확정 — 맨 위 '섬 전체 지도'(../universe/) 1개 + 아래 5개:
+     다섯 섬으로(#m/map 수채화 5섬 지도) · 기분 따라 듣기(../mood/ 직행) · 별자리 운세(../horoscope/) · 사주(../island-rooms/?island=saju) · 미라러쉬 섬(../island-rooms/).
+   책 메뉴는 뺐다(추후 출간 시 미라러쉬 섬 내부 책방에서 연동). 기분 6알약 펼침도 없애고 ../mood/로 바로 들어간다.
    유튜브·카페·블로그는 맨 아래 작은 글씨 링크 한 줄로만 둔다.
 
    ── 항목 추가 · 삭제 · 재정렬 방법 (아래 MORE_ITEMS 배열 하나만 고치면 됩니다) ──
@@ -14,7 +14,7 @@
    · inner : 펼침 안쪽 내용 키 — 'moods'(기분 6칩) · 'seas'(다른 채널 5칩) · 'out'(유튜브·카페 4칩) · 'book'(책 표지)
              없거나 '' 이면 펼쳐지지 않습니다.
    · type:'card' 도 id 가 'map' 이면 다른 카드처럼 펼치지 않고 지도 화면(#m/map)으로 바로 이동합니다.
-   현재 구성(4칸): isles(link→../universe/ 다섯 섬으로) · mood · book · stars(link)
+   현재 구성(6칸): allmap(link→../universe/ 섬 전체 지도) · map(card→#m/map 다섯 섬으로) · mood(link→../mood/) · stars(link→../horoscope/) · saju(link→../island-rooms/?island=saju) · isle(link→../island-rooms/)
 */
 (function () {
   'use strict';
@@ -46,12 +46,14 @@
 
   /* ══ 한눈에 보기 항목 목록 (이 배열이 곧 화면 순서) ═══════════════════════
      12/23 최종통합 — 큰 글씨 5개 핵심 동선만. 추가·삭제·재정렬은 이 배열만 고치면 됩니다. */
-  /* 12/23 큰카드5장 시안 — '다섯 섬으로' 허브(../universe/) 하나로 바다별 섬 지도·아일랜드 지도를 통일 */
+  /* 12/24 형님 확정 — 맨 위 섬 전체 지도 1개 + 아래 5개(다섯 섬으로·기분 따라 듣기·별자리 운세·사주·미라러쉬 섬). 책 메뉴·기분 알약 펼침은 뺐다. */
   var MORE_ITEMS = [
-    { type: 'link', id: 'isles',   icon: 'mapall', href: '../universe/', title: '다섯 섬으로' },
-    { type: 'card', id: 'mood',    icon: 'head',   title: '기분 따라 듣기', inner: 'moods' },
-    { type: 'card', id: 'book',    icon: 'book',   title: '책', inner: 'book' },
-    { type: 'link', id: 'stars',   icon: 'star',   href: '../space/', title: '별자리 지도' }
+    { type: 'link', id: 'allmap', icon: 'mapall', href: '../universe/', title: '섬 전체 지도' },
+    { type: 'card', id: 'map',    icon: 'pin',    title: '다섯 섬으로' },
+    { type: 'link', id: 'mood',   icon: 'head',   href: '../mood/', title: '기분 따라 듣기' },
+    { type: 'link', id: 'stars',  icon: 'star',   href: '../horoscope/', title: '별자리 운세' },
+    { type: 'link', id: 'saju',   icon: 'dots',   href: '../island-rooms/?island=saju', title: '사주' },
+    { type: 'link', id: 'isle',   icon: 'isle',   href: '../island-rooms/', title: '미라러쉬 섬' }
   ];
 
   /* 12/23 최종통합 — 카드 한 칸: 큰 제목 + 오른쪽 화살표만(배지·설명·알약 단추 없음) */
@@ -111,7 +113,7 @@
       if (mg) { var bk = mg.getAttribute('data-mood-go'); var b = document.querySelector('.mood[data-mood="' + bk + '"]'); if (b) b.click(); syncMoodActive(); return; }
       if (t.closest('.m-open-box')) return;
       var c = t.closest('.m-card'); if (!c) return;
-      if (c.tagName === 'A') return;   /* 별자리 지도·아일랜드 지도 칸은 링크 그대로 이동 */
+      if (c.tagName === 'A') return;   /* 섬 전체 지도·기분·별자리 운세·사주·미라러쉬 섬 칸은 링크 그대로 이동 */
       var k = c.getAttribute('data-k');
       if (k === 'map') { ML.go('#m/map'); return; }
       var on = !c.classList.contains('on');
