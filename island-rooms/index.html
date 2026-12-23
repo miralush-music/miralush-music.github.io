@@ -1389,7 +1389,7 @@ body.saju-mode #nowPlay{display:none!important}
 } }
 </script>
 
-<script src="assets/kid_basic_3d.js"></script><!-- 12/20 kid_basic 3D 입체 캐릭터 (실패 시 2D 스프라이트 유지) -->
+<script src="assets/kid_basic_3d.js?v=1224b"></script><!-- 12/20 kid_basic 3D 입체 캐릭터 (실패 시 2D 스프라이트 유지) · 12/24 캐시 방지 ?v=1224b -->
 
 <script type="module">
 /* ══════════════════════════════════════════════════════════════════
@@ -15753,10 +15753,13 @@ async function start(THREE) {
         if (window.KidBasic3D) {
           try {
             if (vizSprite) vizSprite.visible = false;
-            kid3d = window.KidBasic3D.create({ THREE, basePath: 'assets/', expression: kid4Smile ? 'smile' : 'normal' });
+            const k3 = window.KidBasic3D.create({ THREE, basePath: 'assets/', expression: kid4Smile ? 'smile' : 'normal' });
+            kid3d = k3;
             kid3dOn = true;
-            playerViz.add(kid3d.group);
-            kid3d.ready.catch((err) => {
+            playerViz.add(k3.group);
+            k3.ready.catch((err) => {
+              /* 12/24 — 이미 새 3D 모델로 바뀐 뒤(입장 재적용 등) 옛 모델의 실패가 와도 새 모델을 끄지 않는다 */
+              if (kid3d !== k3) return;
               console.warn('[kid_basic_3d] 텍스처 준비 실패 — 2D 스프라이트로 되돌립니다', err);
               if (kid3d) { try { kid3d.dispose(); } catch (e) {} kid3d = null; }
               kid3dOn = false;

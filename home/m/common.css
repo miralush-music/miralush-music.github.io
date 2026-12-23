@@ -730,3 +730,95 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
 @media (max-width:700px) and (hover:hover){
   body #acts a.sc5-card:hover{transform:scale(1.035)!important}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12/24 형님 — 폰 '한눈에 보기'(#m/more) 사진 배경 카드 3장
+   PC '무엇을 할까요? Play' 큰 카드와 같은 디자인 언어:
+     배경 사진(.mb-bg) + 남청 스크림(.mb-veil) + 우상단 큰 세리프 영문 워터마크(.mb-word)
+     + 좌하단 큰 흰 명조 제목(.mb-title) + 오른쪽 작은 →(.mb-arr)
+   · 평소 정지, 누를 때(:active/.r-hold/.r-press)·키보드 포커스(:focus-visible)·hover 때만
+     은은한 금빛 테두리 + 살짝 확대(1.022)
+   · 사진 초점은 카드마다 .mc-<id> .mb-bg 의 background-position 으로 조절.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:700px){
+  #mApp .m-more-pg .m-list{gap:14px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big{
+    position:relative;display:block;width:100%;height:clamp(132px,39vw,152px);min-height:0;padding:0;
+    border-radius:20px!important;overflow:hidden;isolation:isolate;
+    border:1px solid rgba(255,255,255,.12)!important;background:#0c1326!important;
+    color:#f7f1e6!important;text-decoration:none!important;text-shadow:none!important;
+    box-shadow:0 16px 36px rgba(0,0,0,.42)!important;
+    transform:scale(1);filter:brightness(1);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,filter .2s ease;
+    cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big::before,
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big::after{display:none!important;content:none!important}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-bg{
+    position:absolute;inset:0;z-index:0;display:block;pointer-events:none;
+    background-position:50% 50%;background-size:cover;background-repeat:no-repeat;
+    transform:scale(1);transition:transform .45s ease}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-veil{
+    position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,12,26,.42) 0%,rgba(7,12,26,.03) 22%,rgba(7,12,26,.16) 44%,rgba(7,12,26,.86) 74%,rgba(7,12,26,.97) 100%),
+               linear-gradient(90deg,rgba(7,12,26,.40) 0%,rgba(7,12,26,.08) 36%,rgba(7,12,26,0) 60%)}
+  /* ① 다섯 섬으로 — 수채화 5섬 지도(map.jpg). 그림 속 바다 이름과 제목이 겹치지 않게 아래를 한 겹 더 덮는다 */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-map .mb-bg{background-image:url(img/map.jpg);background-position:50% 30%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-map .mb-veil{background:
+    linear-gradient(180deg,rgba(7,12,26,.44) 0%,rgba(7,12,26,.02) 16%,rgba(7,12,26,.10) 30%,rgba(7,12,26,.86) 52%,rgba(7,12,26,.98) 66%,rgba(7,12,26,1) 100%),
+    linear-gradient(90deg,rgba(7,12,26,.36) 0%,rgba(7,12,26,.06) 36%,rgba(7,12,26,0) 56%)}
+  /* ② 기분 따라 듣기 — 따뜻한 햇살 창가(sea_rest.jpg) */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-mood .mb-bg{background-image:url(img/sea_rest.jpg);background-position:50% 54%}
+  /* ③ 미라러쉬 섬 — 아기자기한 3D 섬(isle.jpg?v=1224) */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-isle .mb-bg{background-image:url(img/isle.jpg?v=1224);background-position:50% 46%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-top{
+    position:absolute;left:18px;right:18px;top:12px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-word{
+    font-family:"Cormorant Garamond","Nanum Myeongjo",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.01em;
+    font-size:46px;line-height:.8;color:#f8f2e6;opacity:.86;text-shadow:0 8px 22px rgba(0,0,0,.55)}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-body{
+    position:absolute;left:20px;right:16px;bottom:13px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-title{
+    display:block;font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:28px;line-height:1.2;letter-spacing:-.02em;
+    color:#fbf6ec;text-shadow:0 2px 14px rgba(0,0,0,.7);word-break:keep-all}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-arr{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.32);background:rgba(9,14,28,.34);color:#fbf6ec;font-size:17px;line-height:1;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  /* 평소 정지 — 누를 때·포커스 때만 은은한 금빛 테두리 + 살짝 확대 */
+  body #mApp .m-pg.m-more-pg .m-list .m-card.m-big:active,
+  body #mApp .m-pg.m-more-pg .m-list .m-card.m-big.r-hold.r-hold,
+  body #mApp .m-pg.m-more-pg .m-list .m-card.m-big.r-press.r-press{
+    transform:scale(1.022)!important;filter:brightness(1.06)!important;transition-duration:.08s!important;
+    border-color:rgba(247,214,162,.92)!important;
+    box-shadow:0 0 0 1.5px rgba(247,214,162,.82),0 0 26px 4px rgba(229,169,92,.42),0 16px 36px rgba(0,0,0,.48)!important}
+  body #mApp .m-pg.m-more-pg .m-list .m-card.m-big:focus-visible{
+    outline:2px solid #ffd89b!important;outline-offset:2px;
+    transform:scale(1.022);filter:brightness(1.06);border-color:rgba(247,214,162,.92)!important;
+    box-shadow:0 0 0 1.5px rgba(247,214,162,.82),0 0 26px 4px rgba(229,169,92,.42),0 16px 36px rgba(0,0,0,.48)!important}
+  @media (hover:hover){
+    body #mApp .m-pg.m-more-pg .m-list .m-card.m-big:hover{
+      transform:scale(1.022);filter:brightness(1.06);border-color:rgba(247,214,162,.92)!important;
+      box-shadow:0 0 0 1.5px rgba(247,214,162,.82),0 0 26px 4px rgba(229,169,92,.42),0 16px 36px rgba(0,0,0,.48)!important}
+    body #mApp .m-pg.m-more-pg .m-list .m-card.m-big:hover .mb-bg{transform:scale(1.04)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big,#mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-bg{transition:none!important}
+  }
+
+  /* 12/24 형님 — #m/map 맨 위 '전체 지도 보기 →' (../universe/ 다섯 섬 허브) 링크 */
+  #mApp .m-map-pg .m-allmap{
+    display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(242,163,92,.55);background:rgba(12,19,38,.52);color:#f8e8cc;
+    font:600 12.5px/1 var(--m-sans);letter-spacing:.01em;text-decoration:none;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 6px 16px rgba(0,0,0,.26);
+    transition:transform .1s ease,box-shadow .1s ease,border-color .1s ease,background .1s ease}
+  #mApp .m-map-pg .m-allmap span{font-size:13px;line-height:1}
+  #mApp .m-map-pg .m-allmap:active,#mApp .m-map-pg .m-allmap.r-hold,#mApp .m-map-pg .m-allmap.r-press,#mApp .m-map-pg .m-allmap:focus-visible{
+    transform:scale(1.05);border-color:rgba(255,231,196,.95);background:rgba(24,34,60,.72);color:#fff6e8;
+    box-shadow:0 0 0 1.5px rgba(255,231,196,.66),0 0 20px 2px rgba(229,169,92,.4)}
+  #mApp .m-map-pg .m-allmap:focus-visible{outline:none}
+  @media (hover:hover){
+    #mApp .m-map-pg .m-allmap:hover{border-color:rgba(255,231,196,.9);background:rgba(24,34,60,.72);color:#fff6e8;
+      box-shadow:0 0 0 1.5px rgba(255,231,196,.6),0 0 20px 2px rgba(229,169,92,.36)}
+  }
+}
