@@ -525,11 +525,9 @@ body.more .entry .more-btn{display:none}
       <a class="sc5-card sc5-isles" href="../universe/" aria-label="다섯 섬으로 — 다섯 섬 고르기">
         <img class="sc5-bg" src="m/img/map.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
-        <span class="sc5-top"><span class="sc5-k">FIVE ISLANDS</span><span class="serif-word sc5-word" aria-hidden="true">Island</span></span>
+        <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Island</span></span>
         <span class="sc5-body">
           <span class="sc5-title">다섯 섬으로</span>
-          <span class="sc5-sub">조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠</span>
-          <span class="sc5-go">다섯 섬 고르기 <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
@@ -537,11 +535,9 @@ body.more .entry .more-btn{display:none}
       <a class="sc5-card sc5-mood" id="sc5Mood" href="../mood/" aria-label="기분 따라 고르는 음악 — 기분 음악 듣기">
         <img class="sc5-bg" src="m/img/sea_rest.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
-        <span class="sc5-top"><span class="sc5-k">MOOD</span><span class="serif-word sc5-word" aria-hidden="true">Mood</span></span>
+        <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Mood</span></span>
         <span class="sc5-body">
           <span class="sc5-title">기분 따라 고르는 음악</span>
-          <span class="sc5-sub">오늘 기분에 맞는 음악</span>
-          <span class="sc5-go">기분 음악 듣기 <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
@@ -549,11 +545,9 @@ body.more .entry .more-btn{display:none}
       <a class="sc5-card sc5-stars" href="../horoscope/" aria-label="별자리 운세 보기">
         <img class="sc5-bg" src="m/img/sky.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
-        <span class="sc5-top"><span class="sc5-k">STARS</span><span class="serif-word sc5-word" aria-hidden="true">Stars</span></span>
+        <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Stars</span></span>
         <span class="sc5-body">
           <span class="sc5-title">별자리 운세</span>
-          <span class="sc5-sub">오늘의 별자리 이야기</span>
-          <span class="sc5-go">운세 보기 <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
@@ -561,23 +555,19 @@ body.more .entry .more-btn{display:none}
       <a class="sc5-card sc5-saju" href="../island-rooms/?island=saju" aria-label="사주 보기">
         <img class="sc5-bg" src="m/img/sea_joseon.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
-        <span class="sc5-top"><span class="sc5-k">SAJU</span><span class="serif-word sc5-word" aria-hidden="true">Saju</span></span>
+        <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Saju</span></span>
         <span class="sc5-body">
           <span class="sc5-title">사주</span>
-          <span class="sc5-sub">태어난 날의 사주 풀이</span>
-          <span class="sc5-go">사주 보기 <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
       <!-- ⑤ 미라러쉬 섬 — 3D 섬 방 직행 (../island-rooms/) -->
       <a class="sc5-card sc5-isle" href="../island-rooms/" aria-label="미라러쉬 섬 — 3D 섬 방으로 입장">
-        <img class="sc5-bg" src="m/img/sea_jazz.jpg" alt="" loading="lazy">
+        <img class="sc5-bg" src="m/img/isle.jpg?v=1224" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
-        <span class="sc5-top"><span class="sc5-k">MIRALUSH ISLE</span><span class="serif-word sc5-word" aria-hidden="true">Isle</span></span>
+        <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Isle</span></span>
         <span class="sc5-body">
           <span class="sc5-title">미라러쉬 섬</span>
-          <span class="sc5-sub">3D 섬 방으로 바로 입장</span>
-          <span class="sc5-go">섬 방 들어가기 <b aria-hidden="true">→</b></span>
         </span>
       </a>
     </div>
@@ -2088,18 +2078,19 @@ footer .mail:hover{color:#ffe3bd}
      · 예외: 폰 입구(#entry)의 '한눈에 보기'(#entryMore) 버튼 하나만 은은한 상시 반짝임 유지.
      · 기능(음악 재생 · LP 클릭 모달 · 기분 칩 · 모두 열기 등)은 건드리지 않는다. -->
 <style id="calm1223">
-/* ── 1. 상시(infinite) 애니메이션 전부 정지 ─────────────────────────────── */
+/* ── 1. 상시(infinite) 애니메이션 정지 ──────────────────────────────────────
+   12/24 형님 — '다른 건 다 멈춰도' 살릴 4가지만 이 목록에서 뺐다:
+     ① 배경 밤하늘 별 반짝임·유성(좌→우): .lp-sky .lp-star/.lp-meteor, .entry-sky .es-star/.es-meteor
+     ② LP판 회전(.lp-vinyl → lpSpin 18s)
+     ③ 히어로 제목 '그냥 틀어 놓기만 해도 좋은 음악' 은빛 빛 물결(.mv-hero h1::after · .entry .say::after → heroTitleWave/mTitleWave 8s)
+     ④ 'Play' 글자 발광(.sc-title .sc-play → sc5PlayGlow, cards5_1223)
+   카드 5장(.sc5-card)과 나머지 장식은 그대로 평소 정지. */
 .mv-track,
-.lp-vinyl,
 .lp-now::after,
-.lp-sky .lp-star,.lp-sky .lp-meteor,
 .is-hot::before,.is-hot .sc-silver,
 .sc-moods .mood.mchip::before,.sc-moods .mood.mchip::after,
 .sc-stars-glow .st,.sc-stars-glow .sc-meteor,
 .sc-island-word,.sc-mood-word,.sc-stars-word,.sc-game-word,
-.mv-hero h1::after,
-.entry .say::after,body.m-ch .entry .say::after,
-.entry-sky .es-star,.entry-sky .es-meteor,
 .sc-lamp::before,.sc-glow::before,.sc-tw,
 .sc-island .sc-btn.gold i.sc-ico svg,.sc-stars .sc-chip.star i svg,.sc-game .sc-btn.gold i.sc-ico svg,
 #entryPlay,#entryPlay:not(.playing),
@@ -2110,9 +2101,8 @@ body.m-ch .entry #entryPlay::before,body.m-ch .entry #entryMore::before,body.m-c
 body.mlp-playing .lp-eq i{
   animation:none!important;
 }
-/* 정지 상태에서 보이면 안 되는 빛 레이어(빛 물결·별똥별·테두리 스윕)는 숨김 */
-.mv-hero h1::after,.entry .say::after,body.m-ch .entry .say::after,
-.lp-now::after,.lp-sky .lp-meteor,.entry-sky .es-meteor,.sc-stars-glow .sc-meteor{
+/* 정지 상태에서 보이면 안 되는 빛 레이어(테두리 스윕)는 숨김 — 별똥별·제목 빛 물결은 12/24 복원되어 보인다 */
+.lp-now::after,.sc-stars-glow .sc-meteor{
   display:none!important;
 }
 /* 워드마크는 빛 스윕 없이 차분한 원래 색으로 (움직임 줄이기 상태와 같은 정적 모습) */
@@ -2349,24 +2339,18 @@ a.sc5-isle .sc5-bg{object-position:50% 42%}
 a.sc5-isles .sc5-veil{background:
   linear-gradient(180deg,rgba(7,12,26,.42) 0%,rgba(7,12,26,.02) 18%,rgba(7,12,26,.10) 32%,rgba(7,12,26,.86) 50%,rgba(7,12,26,.98) 64%,rgba(7,12,26,.995) 100%),
   linear-gradient(90deg,rgba(7,12,26,.34) 0%,rgba(7,12,26,.06) 34%,rgba(7,12,26,0) 52%)}
-.sc5-top{position:absolute;left:26px;right:26px;top:22px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
-.sc5-k{font-size:11px;letter-spacing:.24em;color:#f0cb93;font-weight:700;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+/* 12/24 형님 — 작은 설명 줄(.sc5-sub)·하단 링크(.sc5-go)·작은 영문 아이브로우(.sc5-k) 걷어냄: 그림 + 큰 제목(한글) + 큰 세리프 워터마크만 */
+.sc5-top{position:absolute;left:26px;right:26px;top:22px;z-index:2;display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;pointer-events:none}
 .sc5-word{font-size:clamp(38px,3.6vw,56px);line-height:.8;color:#f8f2e6;opacity:.86;text-shadow:0 8px 22px rgba(0,0,0,.55)}
 .sc5-grid > .sc5-card:nth-child(n+3) .sc5-word{font-size:clamp(30px,2.7vw,42px)}
-.sc5-body{position:absolute;left:26px;right:26px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:7px;pointer-events:none}
-.sc5-title{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(24px,2.5vw,36px);line-height:1.2;letter-spacing:-.02em;color:#fbf6ec;text-shadow:0 2px 14px rgba(0,0,0,.7);word-break:keep-all}
-.sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:clamp(21px,1.9vw,28px)}
-.sc5-sub{font-size:13.5px;line-height:1.45;color:#d6deec;text-shadow:0 1px 8px rgba(0,0,0,.7);word-break:keep-all}
-.sc5-grid > .sc5-card:nth-child(n+3) .sc5-sub{font-size:12.5px}
-.sc5-go{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13.5px;font-weight:700;color:#f2cd97;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:color .2s ease}
-.sc5-go b{display:inline-block;font-weight:700;transition:transform .2s ease}
+.sc5-body{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;display:flex;flex-direction:column;gap:0;pointer-events:none}
+.sc5-title{font-family:"Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(26px,2.7vw,38px);line-height:1.2;letter-spacing:-.02em;color:#fbf6ec;text-shadow:0 2px 14px rgba(0,0,0,.7);word-break:keep-all}
+.sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:clamp(23px,2.1vw,31px)}
 
 @media (hover:hover){
   body a.sc5-card:hover{transform:scale(1.028);filter:brightness(1.07);border-color:rgba(247,214,162,.92);z-index:4;
     box-shadow:0 0 0 1.5px rgba(247,214,162,.85),0 0 30px 5px rgba(229,169,92,.46),0 0 70px 18px rgba(229,169,92,.18),0 24px 54px rgba(0,0,0,.5)!important}
   body a.sc5-card:hover .sc5-bg{transform:scale(1.055)}
-  body a.sc5-card:hover .sc5-go{color:#fff8ec}
-  body a.sc5-card:hover .sc5-go b{transform:translateX(4px)}
   body a.sc5-card:hover .sc5-word{opacity:1}
 }
 body a.sc5-card:active,body a.sc5-card.r-press.r-press,body a.sc5-card.r-hold.r-hold{
@@ -2390,9 +2374,8 @@ body a.sc5-card.r-txt:hover{color:#f7f1e6!important;text-shadow:none!important}
   .sc5-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .sc5-grid > .sc5-card:nth-child(1),.sc5-grid > .sc5-card:nth-child(2),.sc5-grid > .sc5-card:nth-child(3),.sc5-grid > .sc5-card:nth-child(4){grid-column:span 1;aspect-ratio:1.34/1}
   .sc5-grid > .sc5-card:nth-child(5){grid-column:span 2;aspect-ratio:2.7/1}
-  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:24px}
+  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-title{font-size:26px}
   .sc5-grid > .sc5-card:nth-child(n+3) .sc5-word{font-size:34px}
-  .sc5-grid > .sc5-card:nth-child(n+3) .sc5-sub{font-size:12.5px}
 }
 </style>
 

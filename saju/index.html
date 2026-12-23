@@ -101,6 +101,21 @@ button{font-family:inherit}
     radial-gradient(1px 1px at 96px 356px,rgba(255,255,255,.35),transparent 1.8px);
 }
 @keyframes twk{0%{opacity:.32}100%{opacity:.58}}
+/* 12/24 형님 — 별똥별: 왼쪽 위 → 오른쪽 아래(↘). 머리(오른쪽 끝)가 밝고 꼬리는 왼쪽 위로 사라진다 */
+.shooters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.shooters i{position:absolute;display:block;left:calc(-8vw - var(--len,180px));width:var(--len,180px);height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(196,226,255,.07) 38%,rgba(214,236,255,.48) 74%,rgba(255,252,240,.95) 100%);
+  opacity:0;transform-origin:right center;animation:shootL2R var(--dur,14s) linear infinite;animation-delay:var(--delay,-3s);will-change:transform,opacity}
+.shooters i::after{content:"";position:absolute;right:-1px;top:50%;width:2.6px;height:2.6px;margin-top:-1.3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(200,230,255,.75),0 0 16px 4px rgba(150,200,255,.25)}
+.shooters .sh1{top:9%;--len:170px;--dur:13s;--delay:-4s;--tilt:10deg;--dist:118vw}
+.shooters .sh2{top:34%;--len:120px;--dur:19s;--delay:-12s;--tilt:13deg;--dist:118vw}
+@keyframes shootL2R{
+  0%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(0,0,0)}
+  4%{opacity:.9}
+  12%{opacity:.55}
+  22%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,118vw),0,0)}
+  100%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,118vw),0,0)}
+}
 .moon{
   position:absolute;right:-150px;top:-190px;width:560px;height:560px;border-radius:50%;
   background:radial-gradient(circle at 42% 40%,rgba(255,238,205,.15),rgba(244,207,146,.05) 44%,rgba(244,207,146,0) 72%);
@@ -317,6 +332,7 @@ details.terms .body{padding:0 16px 14px;border-top:1px solid var(--line);margin-
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
+  .shooters{display:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -327,6 +343,7 @@ details.terms .body{padding:0 16px 14px;border-top:1px solid var(--line);margin-
   <div class="aurora"><i class="a1"></i><i class="a2"></i></div>
   <div class="stars s1"></div>
   <div class="stars s2"></div>
+  <div class="shooters" aria-hidden="true"><i class="sh1"></i><i class="sh2"></i></div>
   <div class="moon"></div>
 </div>
 

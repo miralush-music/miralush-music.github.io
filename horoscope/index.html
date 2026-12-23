@@ -65,7 +65,9 @@ a{color:inherit;text-decoration:none}
 .g1{width:52vw;height:52vw;left:-12vw;top:-14vw;background:radial-gradient(circle,rgba(52,84,160,.30),rgba(52,84,160,0) 70%)}
 .g2{width:46vw;height:46vw;right:-10vw;top:12vw;background:radial-gradient(circle,rgba(120,80,180,.22),rgba(120,80,180,0) 70%)}
 .g3{width:40vw;height:40vw;left:32vw;bottom:-18vw;background:radial-gradient(circle,rgba(40,130,140,.16),rgba(40,130,140,0) 70%)}
-.shoot{position:absolute;width:120px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,245,220,.85),rgba(255,255,255,0));opacity:0;animation:shoot 14s linear infinite}
+/* 12/24 형님 — 유성은 왼쪽→오른쪽(머리가 앞=오른쪽 끝이 밝고 꼬리는 왼쪽으로 사라짐) */
+.shoot{position:absolute;width:130px;height:1.6px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(196,226,255,.08) 38%,rgba(214,236,255,.50) 74%,rgba(255,252,240,.95) 100%);opacity:0;animation:shoot 14s linear infinite}
+.shoot::after{content:"";position:absolute;right:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(190,230,255,.8),0 0 18px 5px rgba(150,200,255,.3)}
 .shoot.s1{top:12%;left:-16%;animation-delay:4s}
 .shoot.s2{top:38%;left:-20%;animation-delay:11s;width:180px}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(12deg)}4%{opacity:.85}16%{opacity:0;transform:translate(120vw,26vh) rotate(12deg)}100%{opacity:0;transform:translate(120vw,26vh) rotate(12deg)}}

@@ -879,7 +879,7 @@ footer .dot{opacity:.5}
         var p = { x:Math.random()*w, y:Math.pow(Math.random(),1.25)*h, s:Math.random()*1.25+.35,
                   a:.25+Math.random()*.65 };
         pts.push(p);
-        if(i % 5 === 0) tw.push({ p:p, ph:Math.random()*Math.PI*2, sp:.6+Math.random()*1.6 });
+        if(i % 3 === 0) tw.push({ p:p, ph:Math.random()*Math.PI*2, sp:.6+Math.random()*1.6 });  /* 12/24 형님 — 반짝이는 별 1/3로 */
       }
       draw(0);
     }

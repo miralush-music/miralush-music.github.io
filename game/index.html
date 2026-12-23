@@ -211,6 +211,21 @@ body{
     radial-gradient(1px 1px at 86% 46%, rgba(255,255,255,.35), transparent);
   animation:hub-twinkle 6s ease-in-out infinite alternate}
 @keyframes hub-twinkle{from{opacity:.55}to{opacity:1}}
+/* 12/24 형님 — 게임 허브 밤하늘 유성: 왼쪽→오른쪽(↘), 머리(오른쪽 끝)가 밝다 */
+.hub-sky .hm{position:absolute;display:block;left:calc(-8vw - var(--len,170px));width:var(--len,170px);height:1.6px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(196,226,255,.07) 38%,rgba(214,236,255,.5) 74%,rgba(255,252,240,.95) 100%);
+  opacity:0;transform-origin:right center;animation:hubMeteor var(--dur,14s) linear infinite;animation-delay:var(--delay,-4s);will-change:transform,opacity}
+.hub-sky .hm::after{content:"";position:absolute;right:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(190,230,255,.8),0 0 18px 5px rgba(150,200,255,.3)}
+.hub-sky .hm1{top:7%;--len:180px;--dur:13s;--delay:-3s;--tilt:10deg;--dist:115vw}
+.hub-sky .hm2{top:24%;--len:120px;--dur:21s;--delay:-13s;--tilt:13deg;--dist:115vw}
+@keyframes hubMeteor{
+  0%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(0,0,0)}
+  4%{opacity:.9}
+  12%{opacity:.55}
+  24%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,115vw),0,0)}
+  100%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,115vw),0,0)}
+}
+@media (prefers-reduced-motion:reduce){.hub-sky .hm{animation:none;opacity:0}}
 .hub-sky::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-16%;height:46%;
   background:radial-gradient(50% 50% at 50% 50%, rgba(244,201,139,.16) 0%, rgba(201,210,227,.06) 42%, rgba(11,17,32,0) 72%);
   border-radius:50% 50% 0 0}
@@ -352,7 +367,7 @@ body{
 
 <!-- 2026-12-20 · 게임 첫 화면(허브) — 3종 게임을 폰 첫 화면에서 한눈에 -->
 <section class="hub" id="hub" aria-label="미라러쉬 게임 첫 화면">
-  <div class="hub-sky" aria-hidden="true"></div>
+  <div class="hub-sky" aria-hidden="true"><i class="hm hm1"></i><i class="hm hm2"></i></div>
   <div class="hub-wrap">
     <header class="hub-top">
       <a class="hub-pill" href="../island-rooms/">🏝️ <span>섬으로</span></a>

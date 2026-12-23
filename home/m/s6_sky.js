@@ -10,6 +10,19 @@
     var d = ML.data, line = ML.today(d.lines), song = ML.today(d.moodSongs);
     var back = /from=island/.test(location.search) ? '../island-rooms/' : '../island-rooms/?tour=1';
     var a = ML.show('<div class="m-pg"><div class="m-sky" style="background-image:url(' + ML.url('m/img/sky.jpg') + ')">' +
+      '<div class="m-sky-deco" aria-hidden="true">' +
+        '<i class="ms" style="left:8%;top:11%;width:2.4px;height:2.4px;--o:.75;--d:5.4s;--dl:-1s"></i>' +
+        '<i class="ms" style="left:22%;top:21%;width:2px;height:2px;--o:.6;--d:6.8s;--dl:-2.6s"></i>' +
+        '<i class="ms" style="left:34%;top:8%;width:1.8px;height:1.8px;--o:.5;--d:7.6s;--dl:-4.1s"></i>' +
+        '<i class="ms" style="left:47%;top:16%;width:2.6px;height:2.6px;--o:.72;--d:5.9s;--dl:-.7s"></i>' +
+        '<i class="ms" style="left:58%;top:6%;width:2px;height:2px;--o:.56;--d:6.4s;--dl:-3.4s"></i>' +
+        '<i class="ms" style="left:69%;top:19%;width:2.2px;height:2.2px;--o:.66;--d:7.1s;--dl:-5.2s"></i>' +
+        '<i class="ms" style="left:81%;top:9%;width:1.8px;height:1.8px;--o:.48;--d:8.2s;--dl:-1.9s"></i>' +
+        '<i class="ms" style="left:91%;top:24%;width:2.4px;height:2.4px;--o:.7;--d:6.1s;--dl:-4.7s"></i>' +
+        '<i class="ms" style="left:14%;top:36%;width:1.8px;height:1.8px;--o:.46;--d:8.6s;--dl:-6.1s"></i>' +
+        '<i class="ms" style="left:76%;top:34%;width:2px;height:2px;--o:.55;--d:7.3s;--dl:-3.1s"></i>' +
+        '<i class="mm mm1"></i><i class="mm mm2"></i>' +
+      '</div>' +
       '<p class="m-k">MIRA LUSH  CONSTELLATION</p>' +
       '<div class="m-panel"><p class="t m-title-wave" data-wave="오늘의 한 줄 · 위로 별자리">오늘의 한 줄 · 위로 별자리</p><q>' + ML.esc(line) + '</q>' +
       '<button type="button" class="m-go" id="mSkyPlay">이 기분 노래 듣기</button><div id="mSkyBox"></div>' +

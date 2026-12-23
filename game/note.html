@@ -206,6 +206,10 @@
     .vol { min-height: 44px; margin: -12px 0; }
     .vol input { height: 44px; margin: 0; }
   }
+  /* 12/24 형님 — 밤하늘 별은 은은하게 반짝이게 (다른 출렁임은 그대로 정지, 움직임 줄이기면 정지) */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage.is-night .stars { animation: twinkle 6s ease-in-out infinite alternate !important; }
+  }
 </style>
 </head>
 <body>

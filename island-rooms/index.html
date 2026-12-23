@@ -65,6 +65,22 @@ body{
 #skyStars{transition:opacity 1.2s linear}
 #skyStarsB{transition:opacity 1.2s linear;animation:starTw 5.2s ease-in-out infinite alternate}
 @keyframes starTw{from{filter:brightness(.35)}to{filter:brightness(1.25)}}
+/* 12/24 형님 — 섬 밤하늘 유성: 왼쪽→오른쪽(↘), 밤에만(별과 함께) 은은히. 3D 장면(#scene) 뒤 */
+#skyMeteors{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s linear}
+#skyMeteors i{position:absolute;display:block;left:calc(-8vw - var(--len,170px));width:var(--len,170px);height:1.6px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(196,226,255,.07) 38%,rgba(214,236,255,.5) 74%,rgba(255,252,240,.95) 100%);
+  opacity:0;transform-origin:right center;animation:isleMeteor var(--dur,15s) linear infinite;animation-delay:var(--delay,-5s);will-change:transform,opacity}
+#skyMeteors i::after{content:"";position:absolute;right:-1px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(190,230,255,.8),0 0 18px 5px rgba(150,200,255,.3)}
+#skyMeteors .sm1{top:6%;--len:180px;--dur:14s;--delay:-4s;--tilt:10deg;--dist:112vw}
+#skyMeteors .sm2{top:22%;--len:120px;--dur:23s;--delay:-15s;--tilt:13deg;--dist:112vw}
+@keyframes isleMeteor{
+  0%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(0,0,0)}
+  4%{opacity:.85}
+  11%{opacity:.5}
+  21%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,112vw),0,0)}
+  100%{opacity:0;transform:rotate(var(--tilt,10deg)) translate3d(var(--dist,112vw),0,0)}
+}
+@media (prefers-reduced-motion:reduce){#skyMeteors{display:none}}
 /* 밤의 달: 부드러운 빛무리와 옅은 무늬 */
 #moon{
   position:absolute;left:72%;top:6%;width:min(8.5vw,92px);height:min(8.5vw,92px);
@@ -1050,6 +1066,7 @@ body.saju-mode #nowPlay{display:none!important}
   <div id="sunGlow" aria-hidden="true"></div>
   <canvas id="skyStars" aria-hidden="true"></canvas>
   <canvas id="skyStarsB" aria-hidden="true"></canvas>
+  <div id="skyMeteors" aria-hidden="true"><i class="sm1"></i><i class="sm2"></i></div>
   <div id="moon" aria-hidden="true"></div>
   <canvas id="scene" aria-label="미라러쉬 아일랜드 3D 장면" role="img" tabindex="0"></canvas>
   <div class="vignette" aria-hidden="true"></div>
@@ -1592,7 +1609,7 @@ async function start(THREE) {
   const WIN_TOD = { dawn: 'dawn', morning: 'day', day: 'day', dusk: 'dusk', night: 'night' };
 
   const skyEl = $('#sky'), glowEl = $('#sunGlow');
-  const starsEl = $('#skyStars'), starsTwEl = $('#skyStarsB'), moonEl = $('#moon');
+  const starsEl = $('#skyStars'), starsTwEl = $('#skyStarsB'), moonEl = $('#moon'), skyMeteorsEl = $('#skyMeteors');
   let todNow = null, todPhase = null, todPaintedAt = -1e9;
   let frozen = false;   /* 시험용: 캡처 직전에 프레임을 멈춰 둔다 */
   /* 2026-12-08 덧붙임에서 채우는 훅 (tick 보다 먼저 자리를 잡아 둔다) */
@@ -1721,6 +1738,7 @@ async function start(THREE) {
     const starO = Math.min(1, Math.max(0, (dark - 0.46) / 0.22));
     if (starsEl) starsEl.style.opacity = (starO * 0.92).toFixed(3);
     if (starsTwEl) starsTwEl.style.opacity = (starO * 0.85).toFixed(3);
+    if (skyMeteorsEl) skyMeteorsEl.style.opacity = (starO * 0.9).toFixed(3);
     if (moonEl) {
       const mo = Math.min(1, Math.max(0, (dark - 0.52) / 0.14));
       moonEl.style.opacity = (mo * 0.96).toFixed(3);

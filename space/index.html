@@ -105,9 +105,10 @@ button{font-family:inherit}
 .starsky .d1 i{box-shadow:0 0 3px 0 rgba(190,215,255,.35)}
 .starsky .d2 i{box-shadow:0 0 4px 0 rgba(200,220,255,.45)}
 .starsky .d3 i{box-shadow:0 0 6px 1px rgba(214,232,255,.55)}
-.starsky .d3 i.tw{animation:twk 11s ease-in-out infinite}
+/* 12/24 형님 — 반짝이는 별을 세 겹 모두로 넓히고 별마다 속도(5.5~12s)를 조금씩 다르게(은은하게) */
+.starsky .disc i.tw{animation:twk var(--twd,9s) ease-in-out infinite}
 @keyframes orbit{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
-@keyframes twk{0%,100%{opacity:calc(var(--o,.7) * .45)}50%{opacity:var(--o,.7)}}
+@keyframes twk{0%,100%{opacity:calc(var(--o,.7) * .32)}50%{opacity:var(--o,.7)}}
 
 /* ── 배경: 별똥별 (왼쪽 → 오른쪽, 머리가 앞서고 꼬리가 뒤로 사라진다) ── */
 .meteors{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -1099,9 +1100,9 @@ function renderStarsky(){
   let seed = 20261204;
   const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
   const layers = [
-    {cls:'d1', n:250, r:47, size:[0.7, 1.6], op:[.22, .62], tw:0},
-    {cls:'d2', n:160, r:46, size:[1.1, 2.2], op:[.28, .78], tw:0},
-    {cls:'d3', n:110, r:44, size:[1.6, 3.2], op:[.4, 1],   tw:1}
+    {cls:'d1', n:250, r:47, size:[0.7, 1.6], op:[.22, .62], tw:.22},
+    {cls:'d2', n:160, r:46, size:[1.1, 2.2], op:[.28, .78], tw:.42},
+    {cls:'d3', n:110, r:44, size:[1.6, 3.2], op:[.4, 1],   tw:.70}
   ];
   host.innerHTML = '';
   layers.forEach(L => {
@@ -1117,9 +1118,10 @@ function renderStarsky(){
       const op = (L.op[0] + rnd() * (L.op[1] - L.op[0])).toFixed(2);
       const t = rnd();
       const hue = t > .93 ? ' warm' : (t > .84 ? ' cool' : '');
-      const tw = (L.tw && rnd() > .45) ? ' tw' : '';
+      const tw = (rnd() < L.tw) ? ' tw' : '';
+      const twd = (5.5 + rnd() * 6.5).toFixed(1);
       const del = (-rnd() * 11).toFixed(1);
-      html += '<i class="' + (hue + tw).trim() + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + sz + 'px;height:' + sz + 'px;--o:' + op + ';opacity:' + op + ';animation-delay:' + del + 's"></i>';
+      html += '<i class="' + (hue + tw).trim() + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + sz + 'px;height:' + sz + 'px;--o:' + op + ';--twd:' + twd + 's;opacity:' + op + ';animation-delay:' + del + 's"></i>';
     }
     disc.innerHTML = html;
     host.appendChild(disc);
