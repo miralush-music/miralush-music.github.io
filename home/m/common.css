@@ -703,7 +703,7 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
 
 /* ═══════════════════════════════════════════════════════════════════════════
    12/23 — 무엇을 할까요? Play · 큰 카드 5장 (폰 390 기준)
-   위 1장(다섯 섬으로, 전폭) + 아래 2×2(같은 높이) → 빈 칸·빈 구멍 0.
+   위 1장(다른 음악들의 섬, 전폭) + 아래 2×2(같은 높이) → 빈 칸·빈 구멍 0.
    카드 1장 = 목적지 1개, 카드 전체가 <a> 하나. 상시 반짝임은 Play 글자에만(index.html).
    ※ common.css 는 index.html 안 <style> 보다 먼저 실려서 같은 선택자면 밀린다 → #acts 를 붙여 확실히 이긴다.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -761,7 +761,7 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
     position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
     background:linear-gradient(180deg,rgba(7,12,26,.42) 0%,rgba(7,12,26,.03) 22%,rgba(7,12,26,.16) 44%,rgba(7,12,26,.86) 74%,rgba(7,12,26,.97) 100%),
                linear-gradient(90deg,rgba(7,12,26,.40) 0%,rgba(7,12,26,.08) 36%,rgba(7,12,26,0) 60%)}
-  /* ① 다섯 섬으로 — 수채화 5섬 지도(map.jpg). 그림 속 바다 이름과 제목이 겹치지 않게 아래를 한 겹 더 덮는다 */
+  /* ① 다른 음악들의 섬 — 수채화 5섬 지도(map.jpg). 그림 속 바다 이름과 제목이 겹치지 않게 아래를 한 겹 더 덮는다 */
   #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-map .mb-bg{background-image:url(img/map.jpg);background-position:50% 30%}
   #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-map .mb-veil{background:
     linear-gradient(180deg,rgba(7,12,26,.44) 0%,rgba(7,12,26,.02) 16%,rgba(7,12,26,.10) 30%,rgba(7,12,26,.86) 52%,rgba(7,12,26,.98) 66%,rgba(7,12,26,1) 100%),
@@ -805,7 +805,59 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
     #mApp .m-pg.m-more-pg .m-list .m-card.m-big,#mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-bg{transition:none!important}
   }
 
-  /* 12/24 형님 — #m/map 맨 위 '전체 지도 보기 →' (../universe/ 다섯 섬 허브) 링크 */
+  /* 12/24 형님 — 폰 ‘한눈에 보기’ 카드에도 PC와 같은 은은한 살아 있음(피크 opacity 0.15~0.28 · 장식 전용 pointer-events:none)
+     ① 맵(다른 음악들의 섬) = 밤바다 물빛 윤슬  ② 기분 따라 듣기 = 창가 햇살 광선·보케 */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-fx{position:absolute;inset:0;z-index:1;display:block;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-fx i{position:absolute;display:block;pointer-events:none;will-change:opacity,transform}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water i{height:2px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(226,242,255,.95) 0%,rgba(190,222,255,.40) 42%,rgba(190,222,255,0) 72%);opacity:.08}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w1{left:8%;top:10%;width:12%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w2{left:24%;top:20%;width:10%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w3{left:42%;top:7%;width:10%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w4{left:46%;top:30%;width:7%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w5{left:88%;top:15%;width:8%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w6{left:50%;top:16%;width:6%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .ray{filter:blur(6px);opacity:.1;transform-origin:72% 10%}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .r1{left:26%;top:-40%;width:72%;height:170%;background:linear-gradient(128deg,transparent 36%,rgba(255,238,196,.30) 43%,rgba(255,244,214,.12) 48%,transparent 54%,rgba(255,234,186,.20) 59%,transparent 66%)}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .r2{left:38%;top:-30%;width:56%;height:160%;background:linear-gradient(120deg,transparent 42%,rgba(255,228,170,.24) 50%,transparent 60%);filter:blur(9px);opacity:.09}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun i[class^="b"]{border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,232,178,.45) 45%,rgba(255,232,178,0) 72%);opacity:.06}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b1{left:66%;top:14%;width:5px;height:5px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b2{left:55%;top:35%;width:5px;height:5px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b3{left:76%;top:57%;width:7px;height:7px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b4{left:43%;top:50%;width:4px;height:4px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b5{left:18%;top:39%;width:6px;height:6px}
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b6{left:85%;top:21%;width:5px;height:5px}
+  @keyframes mbWater{0%,100%{opacity:.04;transform:translateX(-3%) scaleX(.86)}50%{opacity:.24;transform:translateX(3%) scaleX(1.12)}}
+  @keyframes mbWaterDrift{0%{opacity:0;transform:translateX(-6%) scaleX(.82)}35%{opacity:.20}65%{opacity:.22;transform:translateX(5%) scaleX(1.1)}100%{opacity:0;transform:translateX(11%) scaleX(1.04)}}
+  @keyframes mbRay{0%,100%{opacity:.07;transform:rotate(-1.4deg) translateY(0)}50%{opacity:.22;transform:rotate(.5deg) translateY(1.4%)}}
+  @keyframes mbBokeh{0%,100%{opacity:.04;transform:translateY(0) scale(.85)}50%{opacity:.24;transform:translateY(-4px) scale(1.08)}}
+  @media (prefers-reduced-motion:no-preference){
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w1{animation:mbWater 8.6s ease-in-out infinite}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w2{animation:mbWaterDrift 11.5s ease-in-out infinite;animation-delay:-3s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w3{animation:mbWater 9.8s ease-in-out infinite;animation-delay:-1.6s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w4{animation:mbWaterDrift 12.8s ease-in-out infinite;animation-delay:-7s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w5{animation:mbWater 10.4s ease-in-out infinite;animation-delay:-4.2s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water .w6{animation:mbWaterDrift 13.6s ease-in-out infinite;animation-delay:-2.4s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .r1{animation:mbRay 11s ease-in-out infinite}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .r2{animation:mbRay 14.5s ease-in-out infinite;animation-delay:-5.2s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b1{animation:mbBokeh 6.8s ease-in-out infinite}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b2{animation:mbBokeh 8.2s ease-in-out infinite;animation-delay:-2.1s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b3{animation:mbBokeh 7.4s ease-in-out infinite;animation-delay:-4.6s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b4{animation:mbBokeh 9.1s ease-in-out infinite;animation-delay:-1.3s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b5{animation:mbBokeh 8.8s ease-in-out infinite;animation-delay:-5.8s}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .b6{animation:mbBokeh 7.9s ease-in-out infinite;animation-delay:-3.3s}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-fx i{animation:none!important}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-water i{opacity:.09!important}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun .ray{opacity:.1!important}
+    #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-sun i[class^="b"]{opacity:.08!important}
+  }
+  /* 12/24 형님 — 미라러쉬 섬(Isle) 카드는 환한 아침 수채화(isle.jpg)라 오버레이를 조금 더 옅게(밝게), 글자 가독성은 유지 */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-isle .mb-veil{background:
+    linear-gradient(180deg,rgba(7,12,26,.28) 0%,rgba(7,12,26,.02) 22%,rgba(7,12,26,.06) 48%,rgba(7,12,26,.40) 72%,rgba(7,12,26,.82) 100%),
+    linear-gradient(90deg,rgba(7,12,26,.16) 0%,rgba(7,12,26,.02) 36%,rgba(7,12,26,0) 60%)}
+
+  /* 12/24 형님 — #m/map 맨 위 '전체 지도 보기 →' (../universe/ 다른 음악들의 섬 허브) 링크 */
   #mApp .m-map-pg .m-allmap{
     display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:8px 14px;border-radius:999px;
     border:1px solid rgba(242,163,92,.55);background:rgba(12,19,38,.52);color:#f8e8cc;

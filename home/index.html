@@ -404,7 +404,7 @@ body.more .entry .more-btn{display:none}
     <a class="brand" href="#top">Mira Lush<small>미라러쉬</small></a>
     <ul>
       <li class="nav-on"><a href="#playlist">플레이리스트</a></li>
-      <li><a class="universe-link" href="../universe/">다섯 섬으로</a></li>
+      <li><a class="universe-link" href="../universe/">다른 음악들의 섬</a></li>
       <li><a href="../space/">별자리</a></li>
       <li class="nav-game"><a href="../game/">게임</a></li>
       <li><a href="#channels">채널</a></li>
@@ -506,11 +506,11 @@ body.more .entry .more-btn{display:none}
   </div>
 </header>
 
-<!-- 12/23 — 무엇을 할까요? Play · 큰 카드 5장 (다섯 섬으로 · 기분 따라 고르는 음악 · 별자리 운세 · 사주 · 미라러쉬 섬)
+<!-- 12/23 — 무엇을 할까요? Play · 큰 카드 5장 (다른 음악들의 섬 · 기분 따라 고르는 음악 · 별자리 운세 · 사주 · 미라러쉬 섬)
      카드 1장 = 목적지 1개, 카드 전체가 <a> 하나. 안쪽 타일·작은 단추·펼침·서브 링크 없음.
      PC(>980): 위 2장(50:50) + 아래 3장(33.3씩) / 폰(≤700): 위 1장(전폭) + 아래 2×2 (home/m/common.css)
      ② 기분 따라 고르는 음악은 ../mood/ 전용 페이지로 연결 -->
-<section class="acts showcase" id="acts" aria-label="무엇을 할까요? Play — 다섯 갈래">
+<section class="acts showcase" id="acts" aria-label="무엇을 할까요? Play">
   <span id="showcase" class="sc-anchor" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sc-head">
@@ -521,13 +521,15 @@ body.more .entry .more-btn{display:none}
     </div>
 
     <div class="sc5-grid">
-      <!-- ① 다섯 섬으로 — PC·폰 모두 ../universe/ 허브 (다섯 섬 큰 카드 5장 → 그 바다 페이지 ../sea/?sea=<섬>) -->
-      <a class="sc5-card sc5-isles" href="../universe/" aria-label="다섯 섬으로 — 다섯 섬 고르기">
+      <!-- ① 다른 음악들의 섬 — PC·폰 모두 ../universe/ 허브 (섬 큰 카드 → 그 바다 페이지 ../sea/?sea=<섬>) -->
+      <a class="sc5-card sc5-isles" href="../universe/" aria-label="다른 음악들의 섬 — 섬 고르기">
         <img class="sc5-bg" src="m/img/map.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
+        <!-- 12/24 형님 — 밤바다 수면에 아주 은은한 물빛 윤슬(느리게 반짝·흐름) · 장식 전용 pointer-events:none -->
+        <span class="sc5-fx sc5-water" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i><i class="w6"></i><i class="w7"></i><i class="w8"></i></span>
         <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Island</span></span>
         <span class="sc5-body">
-          <span class="sc5-title">다섯 섬으로</span>
+          <span class="sc5-title">다른 음악들의 섬</span>
         </span>
       </a>
 
@@ -535,6 +537,8 @@ body.more .entry .more-btn{display:none}
       <a class="sc5-card sc5-mood" id="sc5Mood" href="../mood/" aria-label="기분 따라 고르는 음악 — 기분 음악 듣기">
         <img class="sc5-bg" src="m/img/sea_rest.jpg" alt="" loading="lazy">
         <span class="sc5-veil" aria-hidden="true"></span>
+        <!-- 12/24 형님 — 창문 틈으로 비치는 은은한 햇살 광선 + 작은 햇살 가루(보케) · 장식 전용 pointer-events:none -->
+        <span class="sc5-fx sc5-sun" aria-hidden="true"><i class="ray r1"></i><i class="ray r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i><i class="b8"></i></span>
         <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Mood</span></span>
         <span class="sc5-body">
           <span class="sc5-title">기분 따라 고르는 음악</span>
@@ -551,13 +555,15 @@ body.more .entry .more-btn{display:none}
             <radialGradient id="c5sHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/><stop offset=".3" stop-color="#eef3ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
             <linearGradient id="c5sTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-78" y2="-54"><stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/></linearGradient>
           </defs>
+          <!-- 12/24 형님 — 별·유성은 뒷 그림(sky.jpg)의 열린 밤하늘 영역(창틀·인물·창턱 제외)에만 (clip-path) -->
           <g class="c5-meteor m1"><line x1="0" y1="0" x2="-78" y2="-54" stroke="url(#c5sTail)" stroke-width="3.4" stroke-linecap="round"/><circle r="3.2" fill="#fffdf4"/></g>
-          <g class="c5-star s1" transform="translate(62 54)"><circle r="24" fill="url(#c5sHalo)"/><path d="M0 -9 L1.1 -1.1 L9 0 L1.1 1.1 L0 9 L-1.1 1.1 L-9 0 L-1.1 -1.1 Z" fill="#fffdf4" opacity=".85"/><circle r="2" fill="#fffef8"/></g>
-          <g class="c5-star s2" transform="translate(148 92)"><circle r="20" fill="url(#c5sHalo)"/><path d="M0 -8 L1 -1 L8 0 L1 1 L0 8 L-1 1 L-8 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
-          <g class="c5-star s3" transform="translate(96 138)"><circle r="22" fill="url(#c5sHalo)"/><path d="M0 -8.5 L1.05 -1.05 L8.5 0 L1.05 1.05 L0 8.5 L-1.05 1.05 L-8.5 0 L-1.05 -1.05 Z" fill="#fffdf4" opacity=".85"/><circle r="1.9" fill="#fffef8"/></g>
-          <g class="c5-star s4" transform="translate(232 44)"><circle r="18" fill="url(#c5sHalo)"/><path d="M0 -7 L.9 -.9 L7 0 L.9 .9 L0 7 L-.9 .9 L-7 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
-          <g class="c5-star s5" transform="translate(305 100)"><circle r="16" fill="url(#c5sHalo)"/><path d="M0 -6 L.85 -.85 L6 0 L.85 .85 L0 6 L-.85 .85 L-6 0 L-.85 -.85 Z" fill="#fffdf4" opacity=".85"/><circle r="1.4" fill="#fffef8"/></g>
-          <g class="c5-dots" fill="#fffdf4"><circle cx="38" cy="120" r="1.3"/><circle cx="122" cy="30" r="1.2"/><circle cx="190" cy="84" r="1.4"/><circle cx="268" cy="122" r="1.2"/><circle cx="66" cy="196" r="1.3"/><circle cx="160" cy="170" r="1.1"/><circle cx="220" cy="150" r="1.2"/><circle cx="342" cy="60" r="1.3"/><circle cx="386" cy="142" r="1.2"/><circle cx="30" cy="232" r="1.2"/></g>
+          <g class="c5-star s1" transform="translate(110 54)"><circle r="22" fill="url(#c5sHalo)"/><path d="M0 -9 L1.1 -1.1 L9 0 L1.1 1.1 L0 9 L-1.1 1.1 L-9 0 L-1.1 -1.1 Z" fill="#fffdf4" opacity=".85"/><circle r="2" fill="#fffef8"/></g>
+          <g class="c5-star s2" transform="translate(188 118)"><circle r="18" fill="url(#c5sHalo)"/><path d="M0 -8 L1 -1 L8 0 L1 1 L0 8 L-1 1 L-8 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
+          <g class="c5-star s3" transform="translate(92 150)"><circle r="18" fill="url(#c5sHalo)"/><path d="M0 -8.5 L1.05 -1.05 L8.5 0 L1.05 1.05 L0 8.5 L-1.05 1.05 L-8.5 0 L-1.05 -1.05 Z" fill="#fffdf4" opacity=".85"/><circle r="1.9" fill="#fffef8"/></g>
+          <g class="c5-star s4" transform="translate(272 70)"><circle r="16" fill="url(#c5sHalo)"/><path d="M0 -7 L.9 -.9 L7 0 L.9 .9 L0 7 L-.9 .9 L-7 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
+          <g class="c5-star s5" transform="translate(330 148)"><circle r="15" fill="url(#c5sHalo)"/><path d="M0 -6 L.85 -.85 L6 0 L.85 .85 L0 6 L-.85 .85 L-6 0 L-.85 -.85 Z" fill="#fffdf4" opacity=".85"/><circle r="1.4" fill="#fffef8"/></g>
+          <g class="c5-star s6" transform="translate(344 246)"><circle r="13" fill="url(#c5sHalo)"/><path d="M0 -5.5 L.8 -.8 L5.5 0 L.8 .8 L0 5.5 L-.8 .8 L-5.5 0 L-.8 -.8 Z" fill="#fffdf4" opacity=".85"/><circle r="1.3" fill="#fffef8"/></g>
+          <g class="c5-dots" fill="#fffdf4"><circle cx="60" cy="34" r="1.3"/><circle cx="142" cy="26" r="1.2"/><circle cx="170" cy="70" r="1.4"/><circle cx="232" cy="38" r="1.2"/><circle cx="286" cy="92" r="1.3"/><circle cx="352" cy="50" r="1.2"/><circle cx="206" cy="128" r="1.2"/><circle cx="130" cy="132" r="1.1"/><circle cx="72" cy="118" r="1.3"/><circle cx="96" cy="208" r="1.2"/><circle cx="148" cy="180" r="1.1"/><circle cx="342" cy="190" r="1.2"/><circle cx="352" cy="288" r="1.1"/></g>
         </svg>
         <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Stars</span></span>
         <span class="sc5-body">
@@ -573,15 +579,16 @@ body.more .entry .more-btn{display:none}
         <svg class="sc5-sky" viewBox="0 0 420 314" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs>
             <radialGradient id="c5jHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/><stop offset=".3" stop-color="#eef3ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
-            <linearGradient id="c5jTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-78" y2="-54"><stop offset="0" stop-color="#fffdf4" stop-opacity=".95"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/></linearGradient>
+            <linearGradient id="c5jTail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-42" y2="-28"><stop offset="0" stop-color="#fffdf4" stop-opacity=".9"/><stop offset="1" stop-color="#fffdf4" stop-opacity="0"/></linearGradient>
           </defs>
-          <g class="c5-meteor m2"><line x1="0" y1="0" x2="-78" y2="-54" stroke="url(#c5jTail)" stroke-width="3.4" stroke-linecap="round"/><circle r="3.2" fill="#fffdf4"/></g>
-          <g class="c5-star s1" transform="translate(58 50)"><circle r="22" fill="url(#c5jHalo)"/><path d="M0 -8.5 L1.05 -1.05 L8.5 0 L1.05 1.05 L0 8.5 L-1.05 1.05 L-8.5 0 L-1.05 -1.05 Z" fill="#fffdf4" opacity=".85"/><circle r="1.9" fill="#fffef8"/></g>
-          <g class="c5-star s2" transform="translate(140 88)"><circle r="18" fill="url(#c5jHalo)"/><path d="M0 -7 L.9 -.9 L7 0 L.9 .9 L0 7 L-.9 .9 L-7 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
-          <g class="c5-star s3" transform="translate(92 126)"><circle r="20" fill="url(#c5jHalo)"/><path d="M0 -8 L1 -1 L8 0 L1 1 L0 8 L-1 1 L-8 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
-          <g class="c5-star s4" transform="translate(226 46)"><circle r="16" fill="url(#c5jHalo)"/><path d="M0 -6 L.85 -.85 L6 0 L.85 .85 L0 6 L-.85 .85 L-6 0 L-.85 -.85 Z" fill="#fffdf4" opacity=".85"/><circle r="1.4" fill="#fffef8"/></g>
-          <g class="c5-star s5" transform="translate(322 102)"><circle r="15" fill="url(#c5jHalo)"/><path d="M0 -5.5 L.8 -.8 L5.5 0 L.8 .8 L0 5.5 L-.8 .8 L-5.5 0 L-.8 -.8 Z" fill="#fffdf4" opacity=".85"/><circle r="1.3" fill="#fffef8"/></g>
-          <g class="c5-dots" fill="#fffdf4"><circle cx="34" cy="104" r="1.3"/><circle cx="110" cy="28" r="1.2"/><circle cx="186" cy="80" r="1.3"/><circle cx="262" cy="112" r="1.2"/><circle cx="60" cy="186" r="1.2"/><circle cx="152" cy="164" r="1.1"/><circle cx="214" cy="146" r="1.2"/><circle cx="346" cy="56" r="1.2"/><circle cx="384" cy="148" r="1.3"/><circle cx="28" cy="226" r="1.2"/></g>
+          <!-- 12/24 형님 — 별·유성은 양쪽 기와 처마 사이 열린 밤하늘 틈(가로 32~68% · 세로 4~34%) 안에만 (clip-path로 기와 위에 안 올라감) -->
+          <g class="c5-meteor m2"><line x1="0" y1="0" x2="-42" y2="-28" stroke="url(#c5jTail)" stroke-width="3" stroke-linecap="round"/><circle r="2.6" fill="#fffdf4"/></g>
+          <g class="c5-star s1" transform="translate(162 44)"><circle r="20" fill="url(#c5jHalo)"/><path d="M0 -8.5 L1.05 -1.05 L8.5 0 L1.05 1.05 L0 8.5 L-1.05 1.05 L-8.5 0 L-1.05 -1.05 Z" fill="#fffdf4" opacity=".85"/><circle r="1.9" fill="#fffef8"/></g>
+          <g class="c5-star s2" transform="translate(206 72)"><circle r="15" fill="url(#c5jHalo)"/><path d="M0 -7 L.9 -.9 L7 0 L.9 .9 L0 7 L-.9 .9 L-7 0 L-.9 -.9 Z" fill="#fffdf4" opacity=".85"/><circle r="1.6" fill="#fffef8"/></g>
+          <g class="c5-star s3" transform="translate(248 36)"><circle r="18" fill="url(#c5jHalo)"/><path d="M0 -8 L1 -1 L8 0 L1 1 L0 8 L-1 1 L-8 0 L-1 -1 Z" fill="#fffdf4" opacity=".85"/><circle r="1.8" fill="#fffef8"/></g>
+          <g class="c5-star s4" transform="translate(176 88)"><circle r="13" fill="url(#c5jHalo)"/><path d="M0 -6 L.85 -.85 L6 0 L.85 .85 L0 6 L-.85 .85 L-6 0 L-.85 -.85 Z" fill="#fffdf4" opacity=".85"/><circle r="1.4" fill="#fffef8"/></g>
+          <g class="c5-star s5" transform="translate(250 80)"><circle r="14" fill="url(#c5jHalo)"/><path d="M0 -5.5 L.8 -.8 L5.5 0 L.8 .8 L0 5.5 L-.8 .8 L-5.5 0 L-.8 -.8 Z" fill="#fffdf4" opacity=".85"/><circle r="1.3" fill="#fffef8"/></g>
+          <g class="c5-dots" fill="#fffdf4"><circle cx="146" cy="24" r="1.1"/><circle cx="172" cy="20" r="1.2"/><circle cx="188" cy="44" r="1.1"/><circle cx="222" cy="26" r="1.3"/><circle cx="236" cy="52" r="1.2"/><circle cx="268" cy="28" r="1.1"/><circle cx="196" cy="96" r="1.2"/><circle cx="218" cy="92" r="1.1"/><circle cx="262" cy="96" r="1.2"/><circle cx="158" cy="70" r="1.1"/></g>
         </svg>
         <span class="sc5-top"><span class="serif-word sc5-word" aria-hidden="true">Saju</span></span>
         <span class="sc5-body">
@@ -612,10 +619,10 @@ body.more .entry .more-btn{display:none}
         <span class="go">별자리로 들어가기 →</span>
       </a>
       <a class="enter-isle" href="../universe/">
-        <div class="k">ISLAND · 다섯 섬으로</div>
-        <h2>다섯 섬으로</h2>
-        <p>조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠 — 다섯 바다 중 마음 가는 섬을 고릅니다.</p>
-        <span class="go">다섯 섬 고르기 →</span>
+        <div class="k">ISLAND · 다른 음악들의 섬</div>
+        <h2>다른 음악들의 섬</h2>
+        <p>조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠 — 마음 가는 바다의 섬을 고릅니다.</p>
+        <span class="go">섬 고르기 →</span>
       </a>
     </div>
     <div class="enter-row">
@@ -1462,11 +1469,11 @@ w.parentNode.appendChild(b);})();
 })();
 </script>
 <!-- 12/17 형님 02:11 — 폰만 피클 7장 시안 화면(PC는 그대로). 화면마다 파일 하나 + channels.json -->
-<link rel="stylesheet" href="m/common.css?v=1224b">
+<link rel="stylesheet" href="m/common.css?v=1224d">
 <script src="m/app.js?v=1220b" defer></script>
 <script src="m/s2_channel.js?v=1220o" defer></script>
-<script src="m/s3_more.js?v=1224b" defer></script>
-<script src="m/s4_map.js?v=1224b" defer></script>
+<script src="m/s3_more.js?v=1224d" defer></script>
+<script src="m/s4_map.js?v=1224d" defer></script>
 <script src="m/s5_sea.js?v=1220o" defer></script>
 <!-- 12/17 형님 02:22·02:23·02:25 — 누를 수 있는 것 손 대면 반응(PC·폰), 음악 듣기만 숨 쉬듯, 진동 없음 -->
 <link rel="stylesheet" href="m/react.css?v=1220b">
@@ -2436,6 +2443,92 @@ body a.sc5-card.r-txt:hover{color:#f7f1e6!important;text-shadow:none!important}
   .sc5-sky .c5-star,.sc5-sky .c5-dots{opacity:.72!important;animation:none!important}
   .sc5-sky .c5-meteor{opacity:0!important;animation:none!important}
 }
+</style>
+
+<!-- 12/24 형님 — Island(다른 음악들의 섬) 밤바다 물빛 윤슬 · Mood(기분 따라 고르는 음악) 창가 햇살 광선·보케.
+     아주 은은하게(피크 opacity 0.15~0.28) 가만히 보면 살짝 살아 있는 정도 · 장식 전용 pointer-events:none · reduces-motion 정지 -->
+<style id="fx5_1224">
+.sc5-fx{position:absolute;inset:0;z-index:1;display:block;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.sc5-fx i{position:absolute;display:block;pointer-events:none;will-change:opacity,transform}
+/* Island — 밤바다 수면 윤슬: 가느다란 수평 하이라이트가 천천히 숨 쉬며 흐른다 */
+.sc5-water i{height:2px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(226,242,255,.95) 0%,rgba(190,222,255,.40) 42%,rgba(190,222,255,0) 72%);opacity:.08}
+.sc5-water .w1{left:10%;top:9%;width:9%}
+.sc5-water .w2{left:27%;top:15%;width:7%}
+.sc5-water .w3{left:47%;top:19%;width:8%}
+.sc5-water .w4{left:56%;top:29%;width:7%}
+.sc5-water .w5{left:85%;top:34%;width:8%}
+.sc5-water .w6{left:64%;top:42%;width:6%}
+.sc5-water .w7{left:72%;top:11%;width:6%}
+.sc5-water .w8{left:92%;top:21%;width:5%}
+/* Mood — 창가 햇살: 대각선 광선 두 줄기 + 작은 햇살 가루(보케) */
+.sc5-sun .ray{filter:blur(7px);opacity:.1;transform-origin:72% 10%}
+.sc5-sun .r1{left:28%;top:-24%;width:68%;height:140%;background:linear-gradient(128deg,transparent 36%,rgba(255,238,196,.30) 43%,rgba(255,244,214,.12) 48%,transparent 54%,rgba(255,234,186,.20) 59%,transparent 66%)}
+.sc5-sun .r2{left:40%;top:-18%;width:52%;height:130%;background:linear-gradient(120deg,transparent 42%,rgba(255,228,170,.24) 50%,transparent 60%);filter:blur(10px);opacity:.09}
+.sc5-sun i[class^="b"]{border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,232,178,.45) 45%,rgba(255,232,178,0) 72%);opacity:.06}
+.sc5-sun .b1{left:66%;top:32%;width:7px;height:7px}
+.sc5-sun .b2{left:55%;top:46%;width:6px;height:6px}
+.sc5-sun .b3{left:76%;top:61%;width:9px;height:9px}
+.sc5-sun .b4{left:46%;top:61%;width:5px;height:5px}
+.sc5-sun .b5{left:23%;top:75%;width:8px;height:8px}
+.sc5-sun .b6{left:85%;top:30%;width:6px;height:6px}
+.sc5-sun .b7{left:37%;top:42%;width:5px;height:5px}
+.sc5-sun .b8{left:65%;top:85%;width:7px;height:7px}
+@keyframes c5Water{0%,100%{opacity:.04;transform:translateX(-3%) scaleX(.86)}50%{opacity:.24;transform:translateX(3%) scaleX(1.12)}}
+@keyframes c5WaterDrift{0%{opacity:0;transform:translateX(-6%) scaleX(.82)}35%{opacity:.20}65%{opacity:.22;transform:translateX(5%) scaleX(1.1)}100%{opacity:0;transform:translateX(11%) scaleX(1.04)}}
+@keyframes c5Ray{0%,100%{opacity:.07;transform:rotate(-1.4deg) translateY(0)}50%{opacity:.22;transform:rotate(.5deg) translateY(1.4%)}}
+@keyframes c5Bokeh{0%,100%{opacity:.04;transform:translateY(0) scale(.85)}50%{opacity:.24;transform:translateY(-5px) scale(1.08)}}
+@media (prefers-reduced-motion:no-preference){
+  .sc5-water .w1{animation:c5Water 8.6s ease-in-out infinite}
+  .sc5-water .w2{animation:c5WaterDrift 11.5s ease-in-out infinite;animation-delay:-3s}
+  .sc5-water .w3{animation:c5Water 9.8s ease-in-out infinite;animation-delay:-1.6s}
+  .sc5-water .w4{animation:c5WaterDrift 12.8s ease-in-out infinite;animation-delay:-7s}
+  .sc5-water .w5{animation:c5Water 10.4s ease-in-out infinite;animation-delay:-4.2s}
+  .sc5-water .w6{animation:c5WaterDrift 13.6s ease-in-out infinite;animation-delay:-2.4s}
+  .sc5-water .w7{animation:c5Water 9.2s ease-in-out infinite;animation-delay:-6.1s}
+  .sc5-water .w8{animation:c5WaterDrift 12.2s ease-in-out infinite;animation-delay:-9.3s}
+  .sc5-sun .r1{animation:c5Ray 11s ease-in-out infinite}
+  .sc5-sun .r2{animation:c5Ray 14.5s ease-in-out infinite;animation-delay:-5.2s}
+  .sc5-sun .b1{animation:c5Bokeh 6.8s ease-in-out infinite}
+  .sc5-sun .b2{animation:c5Bokeh 8.2s ease-in-out infinite;animation-delay:-2.1s}
+  .sc5-sun .b3{animation:c5Bokeh 7.4s ease-in-out infinite;animation-delay:-4.6s}
+  .sc5-sun .b4{animation:c5Bokeh 9.1s ease-in-out infinite;animation-delay:-1.3s}
+  .sc5-sun .b5{animation:c5Bokeh 8.8s ease-in-out infinite;animation-delay:-5.8s}
+  .sc5-sun .b6{animation:c5Bokeh 7.9s ease-in-out infinite;animation-delay:-3.3s}
+  .sc5-sun .b7{animation:c5Bokeh 9.6s ease-in-out infinite;animation-delay:-6.7s}
+  .sc5-sun .b8{animation:c5Bokeh 8.5s ease-in-out infinite;animation-delay:-.9s}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc5-fx i{animation:none!important}
+  .sc5-water i{opacity:.09!important}
+  .sc5-sun .ray{opacity:.1!important}
+  .sc5-sun i[class^="b"]{opacity:.08!important}
+}
+/* 12/24 형님 — Stars·Saju 별·유성은 뒷 그림의 밤하늘 영역에만(기와·창틀·인물 위로 안 넘어감) · 은은하게 */
+.sc5-saju .sc5-sky{clip-path:inset(4% 32% 66% 32%);-webkit-clip-path:inset(4% 32% 66% 32%);opacity:.9}
+.sc5-stars .sc5-sky{clip-path:polygon(10% 0%,87% 0%,87% 100%,76% 100%,76% 64%,40% 64%,40% 100%,14% 100%);-webkit-clip-path:polygon(10% 0%,87% 0%,87% 100%,76% 100%,76% 64%,40% 64%,40% 100%,14% 100%);opacity:.85}
+@keyframes c5MeteorSaju{
+  0%,66%{transform:translate(150px,24px);opacity:0}
+  68%{opacity:.78}
+  80%{transform:translate(226px,72px);opacity:.78}
+  84%{transform:translate(258px,94px);opacity:0}
+  100%{transform:translate(258px,94px);opacity:0}
+}
+@keyframes c5MeteorStars{
+  0%,76%{transform:translate(66px,26px);opacity:0}
+  78%{opacity:.8}
+  88%{transform:translate(250px,134px);opacity:.8}
+  92%{transform:translate(330px,180px);opacity:0}
+  100%{transform:translate(330px,180px);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sc5-saju .sc5-sky .c5-meteor{animation:c5MeteorSaju 12s linear infinite;animation-delay:-5s}
+  .sc5-stars .sc5-sky .c5-meteor{animation:c5MeteorStars 11.5s linear infinite;animation-delay:-8.4s}
+  .sc5-stars .sc5-sky .s6{animation-delay:-4.4s}
+}
+/* 12/24 형님 — 미라러쉬 섬(Isle) 카드는 환한 아침 수채화(isle.jpg)라 오버레이를 조금 더 옅게(밝게), 글자 가독성은 유지 */
+a.sc5-isle .sc5-veil{background:
+  linear-gradient(180deg,rgba(7,12,26,.28) 0%,rgba(7,12,26,.03) 18%,rgba(7,12,26,.02) 40%,rgba(7,12,26,.34) 68%,rgba(7,12,26,.82) 100%),
+  linear-gradient(90deg,rgba(7,12,26,.18) 0%,rgba(7,12,26,.03) 30%,rgba(7,12,26,0) 54%)}
 </style>
 
 <!-- 12/20 미드나잇 — NOW PLAYING 배지: 실제로 소리가 흐를 때만(body.mlp-playing) 이퀄라이저·금빛 테두리가 살아난다 (쉬는 때는 정적) -->

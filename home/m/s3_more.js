@@ -1,6 +1,6 @@
 /* 화면 3 — 한눈에 보기 (폰) — 12/17 9번 · 12/20 미드나잇 · 12/24 최종 구성
    12/24 형님 확정 — 초심플 3칸. PC '무엇을 할까요? Play' 큰 카드와 같은 결의 사진 배경 카드:
-     다섯 섬으로(#m/map 수채화 5섬 지도 · Island) · 기분 따라 듣기(../mood/ 직행 · Mood) · 미라러쉬 섬(../island-rooms/ · Isle).
+     다른 음악들의 섬(#m/map 수채화 섬 지도 · Island) · 기분 따라 듣기(../mood/ 직행 · Mood) · 미라러쉬 섬(../island-rooms/ · Isle).
    섬 전체 지도·별자리 운세·사주는 뺐다(섬 전체 보기는 #m/map 맨 위 '전체 지도 보기 →'(../universe/) 링크로 옮겼다).
    책 메뉴는 뺐다(추후 출간 시 미라러쉬 섬 내부 책방에서 연동). 기분 6알약 펼침도 없애고 ../mood/로 바로 들어간다.
    유튜브·카페·블로그는 맨 아래 작은 글씨 링크 한 줄로만 둔다.
@@ -13,7 +13,7 @@
        { type:'card', id:'키', word:'Mood', title:'제목' }                     // id 가 'map' 이면 지도 화면(#m/map)으로 이동
    · word  : 우상단 큰 세리프 영문 워터마크 (Island · Mood · Isle) — 홈 PC 큰 카드와 같은 꼴
    · 배경 사진·초점·스크림은 common.css 의 .mc-<id> .mb-bg / .mb-veil (지금: mc-map · mc-mood · mc-isle)
-   현재 구성(3칸): map(card→#m/map · Island · 다섯 섬으로) · mood(link→../mood/ · Mood · 기분 따라 듣기) · isle(link→../island-rooms/ · Isle · 미라러쉬 섬)
+   현재 구성(3칸): map(card→#m/map · Island · 다른 음악들의 섬) · mood(link→../mood/ · Mood · 기분 따라 듣기) · isle(link→../island-rooms/ · Isle · 미라러쉬 섬)
 */
 (function () {
   'use strict';
@@ -46,17 +46,24 @@
   /* ══ 한눈에 보기 항목 목록 (이 배열이 곧 화면 순서) ═══════════════════════
      12/24 형님 확정 — 초심플 3칸. 추가·삭제·재정렬은 이 배열만 고치면 됩니다. */
   var MORE_ITEMS = [
-    { type: 'card', id: 'map',  word: 'Island', title: '다섯 섬으로' },
+    { type: 'card', id: 'map',  word: 'Island', title: '다른 음악들의 섬' },
     { type: 'link', id: 'mood', word: 'Mood',   href: '../mood/', title: '기분 따라 듣기' },
     { type: 'link', id: 'isle', word: 'Isle',   href: '../island-rooms/', title: '미라러쉬 섬' }
   ];
 
+  /* 12/24 형님 — 폰 카드에도 PC와 같은 은은한 살아 있음: ① 맵 = 밤바다 물빛 윤슬 ② 기분 = 창가 햇살 광선·보케 (장식 전용 pointer-events:none) */
+  var CARD_FX = {
+    map: '<span class="mb-fx mb-water" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i><i class="w6"></i></span>',
+    mood: '<span class="mb-fx mb-sun" aria-hidden="true"><i class="ray r1"></i><i class="ray r2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i></span>'
+  };
+
   /* 12/24 형님 — PC 큰 카드(무엇을 할까요? Play)와 같은 사진 배경 카드 한 장:
-     배경 사진(.mb-bg) + 남청 스크림(.mb-veil) + 우상단 영문 워터마크 + 좌하단 흰 명조 제목 + 오른쪽 작은 → */
+     배경 사진(.mb-bg) + 남청 스크림(.mb-veil) + 은은한 효과(.mb-fx) + 우상단 영문 워터마크 + 좌하단 흰 명조 제목 + 오른쪽 작은 → */
   function photoCard(it) {
     var inner =
       '<span class="mb-bg" aria-hidden="true"></span>' +
       '<span class="mb-veil" aria-hidden="true"></span>' +
+      (CARD_FX[it.id] || '') +
       '<span class="mb-top"><span class="serif-word mb-word" aria-hidden="true">' + it.word + '</span></span>' +
       '<span class="mb-body"><span class="mb-title">' + it.title + '</span><span class="mb-arr" aria-hidden="true">→</span></span>';
     if (it.type === 'link') {

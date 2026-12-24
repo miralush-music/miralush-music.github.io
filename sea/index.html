@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1120">
-<title>바다 · 다섯 섬으로 · Mira Lush 미라러쉬</title>
-<meta name="description" content="미라러쉬 다섯 섬의 바다 페이지 — 그 바다의 채널만 모아 봅니다.">
+<title>바다 · 다른 음악들의 섬 · Mira Lush 미라러쉬</title>
+<meta name="description" content="미라러쉬 다른 음악들의 섬 바다 페이지 — 그 바다의 채널만 모아 봅니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e20'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23f4cf92'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%236fe3d3'/%3E%3Ccircle cx='17' cy='45' r='2' fill='%23b79cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* ═══ 다섯 섬으로 허브 + 바다 페이지 — 공통 스타일 (2026-12-23 · 훈 시안) ═══
+/* ═══ 다른 음악들의 섬 허브 + 바다 페이지 — 공통 스타일 (2026-12-23 · 훈 시안) ═══
    · 다크 남청 상단 바(#101a30→#0b1120)를 허브·바다 두 화면에서 똑같이 쓴다.
    · 평소 반짝임(상시 animation)은 0 — transition 만 쓰고 :hover / :active / :focus-visible 에서만 빛나고 살짝 커진다. */
 :root{
@@ -53,7 +53,7 @@ button{font-family:inherit}
 .bar-links a:active,.bar .hub:active{transform:scale(.98);color:#fff}
 .bar-links a:focus-visible,.bar .hub:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ── 다섯 섬 빠른 이동 탭 (바다 페이지) ── */
+/* ── 다른 음악들의 섬 빠른 이동 탭 (바다 페이지) ── */
 .tabs{max-width:1240px;margin:0 auto;padding:0 22px 11px;display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
@@ -75,7 +75,7 @@ button{font-family:inherit}
 .foot a:hover{color:#fff}
 
 /* ─────────────────────────────────────────────────────────────
-   허브 — 다섯 섬으로 (universe/index.html)
+   허브 — 다른 음악들의 섬 (universe/index.html)
    ───────────────────────────────────────────────────────────── */
 .hub-main{max-width:1240px;margin:0 auto;padding:0 22px 10px}
 .hub-hero{padding:46px 6px 26px}
@@ -233,9 +233,9 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="../home/" aria-label="Mira Lush 미라러쉬 홈으로"><b>Mira Lush</b><small>미라러쉬</small></a>
-    <a class="hub" href="../universe/">← 다섯 섬으로</a>
+    <a class="hub" href="../universe/">← 다른 음악들의 섬</a>
   </div>
-  <nav class="tabs" aria-label="다섯 섬 빠른 이동">
+  <nav class="tabs" aria-label="섬 빠른 이동">
     <a class="tab" data-sea="joseon" href="../sea/?sea=joseon" style="--tc:#6fd6b8"><span class="dot" aria-hidden="true"></span>조선</a>
     <a class="tab" data-sea="jazz" href="../sea/?sea=jazz" style="--tc:#f2a35c"><span class="dot" aria-hidden="true"></span>재즈</a>
     <a class="tab" data-sea="dawn" href="../sea/?sea=dawn" style="--tc:#8fa8ff"><span class="dot" aria-hidden="true"></span>새벽·일본</a>
@@ -260,10 +260,10 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
       <p class="dive-n">원하는 사람만 누르는 선택 버튼이에요</p>
     </div>
   </section>
-  <p class="sea-back"><a id="seaBack" href="../universe/">← 다섯 섬으로</a></p>
+  <p class="sea-back"><a id="seaBack" href="../universe/">← 다른 음악들의 섬</a></p>
 </main>
 
-<footer class="foot">미라러쉬 · 다섯 바다, 다섯 섬 — <a href="../universe/">다섯 섬으로</a> · <a href="../home/">홈으로</a></footer>
+<footer class="foot">미라러쉬 · 다른 음악들의 섬 — <a href="../universe/">다른 음악들의 섬</a> · <a href="../home/">홈으로</a></footer>
 <script>
 (function () {
   'use strict';
@@ -276,7 +276,7 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
     if (!SEAS[id]) id = 'joseon';
     var sea = SEAS[id];
     document.documentElement.style.setProperty('--ac', sea.accent);
-    document.title = sea.name + ' · 다섯 섬으로 · Mira Lush 미라러쉬';
+    document.title = sea.name + ' · 다른 음악들의 섬 · Mira Lush 미라러쉬';
 
     var bg = document.getElementById('seaBg');
     bg.src = sea.img; bg.alt = '';
@@ -309,7 +309,7 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
     dive.href = sea.island;
     dive.setAttribute('data-real', sea.island);
     var back = document.getElementById('seaBack');
-    back.setAttribute('aria-label', '다섯 섬으로 돌아가기');
+    back.setAttribute('aria-label', '다른 음악들의 섬으로 돌아가기');
 
     if (PREVIEW && window.__pvBind) window.__pvBind();
   }

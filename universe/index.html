@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#040914">
-<title>여덟 섬, 밤바다 위에서 · Mira Lush 미라러쉬</title>
-<meta name="description" content="미라러쉬 여덟 섬 전체 지도 — 어두운 밤바다 한가운데 아침 햇살의 미라러쉬 섬, 그 둘레에 음악 다섯 섬과 밤하늘 두 섬.">
+<title>다른 음악들의 섬 · Mira Lush 미라러쉬</title>
+<meta name="description" content="미라러쉬 섬 전체 지도 — 어두운 밤바다 한가운데 아침 햇살의 미라러쉬 섬, 그 둘레에 다른 음악들의 섬과 밤하늘의 섬.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081024'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2316131d' stroke='%23f4cf92' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f4cf92'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%2316131d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js" } }
 </script>
 <style>
-/* ═══ 미라러쉬 여덟 섬 3D 지도 ═══
+/* ═══ 미라러쉬 다른 음악들의 섬 3D 지도 ═══
    단일 HTML + three.js(공개 CDN). 서버·결제·외부 이미지 없음.
    색·활자: 사이트 공통 다크 남청 + 금빛(--gold #f4cf92), 섬 강조색 5종 승계. */
 :root{
@@ -182,15 +182,15 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
 </head>
 <body data-motion="full">
 <div id="app">
-  <canvas id="sea" tabindex="0" role="img" aria-label="미라러쉬 여덟 섬 3D 지도. 끌어서 돌리고 확대할 수 있으며, 섬을 누르면 들어갈 길이 열립니다."></canvas>
+  <canvas id="sea" tabindex="0" role="img" aria-label="다른 음악들의 섬 3D 지도. 끌어서 돌리고 확대할 수 있으며, 섬을 누르면 들어갈 길이 열립니다."></canvas>
   <canvas id="skyfx" aria-hidden="true"></canvas>
   <div class="vig" aria-hidden="true"></div>
 
   <header class="top">
     <div class="head">
       <a class="brand" href="../home/" aria-label="미라러쉬 홈으로"><b>Mira Lush</b><small>미라러쉬</small></a>
-      <h1>여덟 섬, 밤바다 위에서</h1>
-      <p>어두운 밤바다 한가운데 아침부터 환한 미라러쉬 섬. 그 둘레에 음악 다섯 섬과 밤하늘 두 섬이 잠들어 있어요.</p>
+      <h1>다른 음악들의 섬</h1>
+      <p>어두운 밤바다 한가운데 아침부터 환한 미라러쉬 섬. 그 둘레에 다른 음악들의 섬과 밤하늘의 섬들이 잠들어 있어요.</p>
     </div>
     <nav class="top-links" aria-label="바로가기">
       <a href="../space/">별자리 지도</a>
@@ -211,7 +211,7 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
     <button type="button" id="z-reset" aria-label="시점 되돌리기">⟲</button>
   </div>
 
-  <nav class="chips" id="chips" aria-label="여덟 섬 바로가기">
+  <nav class="chips" id="chips" aria-label="섬 바로가기">
     <a class="chip" href="../island-rooms/" data-island="mira" style="--ac:#f4cf92"><i class="dot"></i>미라러쉬</a>
     <a class="chip" href="../sea/?sea=joseon" data-island="joseon" style="--ac:#7fdcc2"><i class="dot"></i>한국(조선)</a>
     <a class="chip" href="../sea/?sea=jazz" data-island="jazz" style="--ac:#f5b06a"><i class="dot"></i>재즈</a>
@@ -234,12 +234,12 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
 
   <div id="boot">
     <span class="t">바다를 그리는 중…</span>
-    <span class="s">여덟 섬이 잠에서 깨어나고 있어요</span>
+    <span class="s">섬들이 잠에서 깨어나고 있어요</span>
     <div class="bar"><i></i></div>
   </div>
 
   <div id="fallback" role="status"></div>
-  <noscript><p>여덟 섬 지도는 자바스크립트가 필요해요. 아래 섬 이름으로 바로 들어갈 수 있어요.</p></noscript>
+  <noscript><p>섬 지도는 자바스크립트가 필요해요. 아래 섬 이름으로 바로 들어갈 수 있어요.</p></noscript>
 </div>
 
 <script>
@@ -256,7 +256,7 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
 
 <script type="module">
 /* ════════════════════════════════════════════════════════════════════
-   미라러쉬 여덟 섬 3D 지도 — three.js
+   미라러쉬 다른 음악들의 섬 3D 지도 — three.js
    · 모든 텍스처는 런타임 캔버스 생성(외부 이미지 0)
    · three.js 는 공개 CDN(0.161.0) importmap 하나만 사용 — 라이브 섬 페이지와 같은 방식
    ════════════════════════════════════════════════════════════════════ */

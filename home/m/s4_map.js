@@ -3,7 +3,7 @@
    피클 시안 밤바다 섬 그림 위에 바다마다 누르는 자리(자리 = channels.json mapSpots [x%, y%, 너비%, 높이%]).
    누르면 그 바다(#m/sea/…)로. 채널 입구(?ch=)에서 온 사람은 자기 바다가 세 번 반짝임.
    자리 모양·빛·이름 칩(data-name)·바다 아이콘(.m-sea-ico)은 common.css .m-spot / 반응(translate 유지)은 react.css.
-   12/24 형님 — 지도 화면 맨 위에 '전체 지도 보기 →'(../universe/ 다섯 섬 허브) 링크 추가.
+   12/24 형님 — 지도 화면 맨 위에 '전체 지도 보기 →'(../universe/ 다른 음악들의 섬 허브) 링크 추가.
    12/20 망고 — 지도 그림 속 바다 이름 칩의 • 점 위에 홈 Island 카드와 똑같은 바다별 미니 SVG 아이콘을 올림:
    조선=미니 태극기 · 재즈=우드+금빛 콘트라베이스 · 새벽·일본=빨강·주황 호롱등 · 쉼=연두·민트 나뭇잎 · 쇼츠=코랄 레드 재생(▶).
    아이콘 모양만 여기 SEA_ICON 에 있고, 제자리(left/top %·크기·발광)는 common.css .m-spot .m-sea-ico. */
@@ -32,9 +32,9 @@
     }).join('');
     var a = ML.show('<div class="m-pg m-map-pg">' +
       '<div class="m-map-top"><a class="m-allmap" href="../universe/">전체 지도 보기 <span aria-hidden="true">→</span></a>' +
-      '<h1 class="m-h">섬 지도</h1><p class="m-p" style="color:#fff">다섯 바다, 다섯 섬</p>' +
+      '<h1 class="m-h">섬 지도</h1><p class="m-p" style="color:#fff">다른 음악들의 섬</p>' +
       '<a class="m-moon" href="../island-rooms/?tour=1" aria-label="미라러쉬 섬 안으로 들어가기"><span class="m-moon-tx">섬 안으로</span><span class="m-moon-ar" aria-hidden="true">→</span></a></div>' +
-      '<div class="m-map"><img src="' + ML.url('m/img/map.jpg') + '" alt="밤바다 위 다섯 섬: 재즈 바다, 조선 바다, 새벽·일본 바다, 쉼 바다, 쇼츠 바다" draggable="false">' + spots + '</div>' +
+      '<div class="m-map"><img src="' + ML.url('m/img/map.jpg') + '" alt="밤바다 위 다른 음악들의 섬: 재즈 바다, 조선 바다, 새벽·일본 바다, 쉼 바다, 쇼츠 바다" draggable="false">' + spots + '</div>' +
       '<div class="m-foot">섬을 누르면 그 바다로 들어가, 그 바다의 노래를 들려줍니다' +
       '<br><a class="m-small" href="../island-rooms/?tour=1">미라러쉬 섬 안으로 걸어 들어가기 (낚시 · 꾸미기)</a>' +
       '<span class="m-sig">MIRA LUSH · ISLAND</span></div></div>');
