@@ -5,7 +5,7 @@
 저장소에 넣을 때는 index.html 을 사이트 루트에, 모델은 `assets/models/` 아래에 두면
 페이지가 참조하는 상대 경로(`assets/models/<파일 이름>`)와 그대로 맞는다.
 
-※ 2026-12-05: 성훈 님이 고른 귀여운 모델 8종으로 전부 교체했다(모두 CC0 1.0).
+※ 2026-12-05: 운영자가 고른 귀여운 모델 8종으로 전부 교체했다(모두 CC0 1.0).
    고양이 방 — cat_1_chibi_toy_cat_vuena(러그를 걷는다) / cat_2_cute_kitten_white_mint(방석)
                / cat_3_black_cat_mint(오른쪽 방석) / cat_4_sleeping_curled_cat_mint(캣타워 판 위)
    강아지 방 — dog_01_cartoon_dog(개집 앞) / dog_02_corgi_cartoon(긴 의자 끝)

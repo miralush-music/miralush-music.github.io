@@ -2,304 +2,2036 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1120">
-<title>다섯 섬으로 · Mira Lush 미라러쉬</title>
-<meta name="description" content="미라러쉬의 다섯 바다 — 조선 · 재즈 · 새벽·일본 · 쉼 · 쇼츠. 마음이 가는 섬을 고르는 다섯 섬 허브.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e20'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23f4cf92'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%236fe3d3'/%3E%3Ccircle cx='17' cy='45' r='2' fill='%23b79cff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040914">
+<title>여덟 섬, 밤바다 위에서 · Mira Lush 미라러쉬</title>
+<meta name="description" content="미라러쉬 여덟 섬 전체 지도 — 어두운 밤바다 한가운데 아침 햇살의 미라러쉬 섬, 그 둘레에 음악 다섯 섬과 밤하늘 두 섬.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081024'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2316131d' stroke='%23f4cf92' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f4cf92'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%2316131d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.min.js" } }
+</script>
 <style>
-/* ═══ 다섯 섬으로 허브 + 바다 페이지 — 공통 스타일 (2026-12-23 · 훈 시안) ═══
-   · 다크 남청 상단 바(#101a30→#0b1120)를 허브·바다 두 화면에서 똑같이 쓴다.
-   · 평소 반짝임(상시 animation)은 0 — transition 만 쓰고 :hover / :active / :focus-visible 에서만 빛나고 살짝 커진다. */
+/* ═══ 미라러쉬 여덟 섬 3D 지도 ═══
+   단일 HTML + three.js(공개 CDN). 서버·결제·외부 이미지 없음.
+   색·활자: 사이트 공통 다크 남청 + 금빛(--gold #f4cf92), 섬 강조색 5종 승계. */
 :root{
-  --bar1:#101a30; --bar2:#0b1120;
-  --bg:#060a16; --ink:#f6f1e6; --ink2:#d9dfeb; --muted:#aab3c6;
-  --line:rgba(255,255,255,.12);
-  --gold:#f4cf92;
-  --a-joseon:#7fdcc2; --a-jazz:#f5b06a; --a-dawn:#94abff; --a-rest:#f0e4c6; --a-shorts:#ff9a8c;
-  --ac:var(--gold);
+  --ink:#f6f1e6; --muted:#a9b3c8; --gold:#f4cf92; --line:rgba(255,255,255,.13);
   --serif:"Nanum Myeongjo","Cormorant Garamond",Georgia,serif;
   --sans:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{margin:0;padding:0;background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;
-  background:radial-gradient(90% 42% at 50% -8%,#13213f 0%,rgba(19,33,63,0) 62%),linear-gradient(180deg,#080d1c 0%,#060a16 48%,#04060d 100%);
-  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:#03060e;color:var(--ink)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior:none;line-height:1.55}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
 button{font-family:inherit}
+#app{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;z-index:0}
+#sea.dragging{cursor:grabbing}
+#sea.pointing{cursor:pointer}
+#sea:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+#skyfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg, rgba(3,6,15,.55) 0%, rgba(3,6,15,0) 20%),
+             linear-gradient(0deg, rgba(3,6,15,.62) 0%, rgba(3,6,15,0) 24%)}
 
-/* ── 상단 바 (다크 남청) ── */
-.bar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bar1) 0%,var(--bar2) 100%);
-  border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 26px rgba(0,0,0,.34)}
-.bar-in{max-width:1240px;margin:0 auto;height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:inline-flex;align-items:baseline;gap:10px;color:#f7f1e6;min-width:0}
-.brand b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.04em;line-height:1;white-space:nowrap}
-.brand small{font-size:11px;letter-spacing:.16em;color:#9aa6bd;white-space:nowrap}
-.bar-links{display:flex;align-items:center;gap:8px}
-.bar-links a,.bar .hub{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
-  color:#cfd6e6;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);white-space:nowrap;
-  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
-@media (hover:hover){
-  .bar-links a:hover,.bar .hub:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);
-    box-shadow:0 0 18px -6px rgba(244,207,146,.8);transform:translateY(-1px)}
-}
-.bar-links a:active,.bar .hub:active{transform:scale(.98);color:#fff}
-.bar-links a:focus-visible,.bar .hub:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* ── 상단 ── */
+.top{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  padding:calc(18px + env(safe-area-inset-top)) 26px 0 26px;pointer-events:none}
+.top > *{pointer-events:auto}
+.head{min-width:0}
+.brand{display:inline-flex;align-items:baseline;gap:9px;color:#f8f2e7}
+.brand b{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.05em;line-height:1}
+.brand small{font-size:10.5px;letter-spacing:.2em;color:#9da9c2;font-weight:500}
+.head h1{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.1vw,29px);letter-spacing:-.01em;line-height:1.3;margin:9px 0 5px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.head p{margin:0;font-size:12.5px;color:#b7c0d4;letter-spacing:.01em;max-width:430px;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.top-links{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.top-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:500;
+  color:#d5dcec;border:1px solid var(--line);background:rgba(10,18,38,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.top-links a:hover{border-color:var(--gold);color:#fff;background:rgba(244,207,146,.12)}
+.top-links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ── 다섯 섬 빠른 이동 탭 (바다 페이지) ── */
-.tabs{max-width:1240px;margin:0 auto;padding:0 22px 11px;display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
-  letter-spacing:-.01em;color:#c9d1e3;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);white-space:nowrap;
-  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
-.tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--tc,#8899b5);opacity:.9}
-.tab[aria-current="page"]{color:#071019;background:var(--tc,var(--ac));border-color:var(--tc,var(--ac));box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
-.tab[aria-current="page"] .dot{background:#071019;opacity:.75}
-@media (hover:hover){
-  .tab:not([aria-current="page"]):hover{color:#fff;border-color:var(--tc,var(--ac));background:rgba(255,255,255,.09);
-    box-shadow:0 0 18px -6px var(--tc,var(--ac));transform:translateY(-1px)}
-}
-.tab:active{transform:scale(.97)}
-.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* ── 섬 이름표 (3D 위치에 투영) ── */
+#labels{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity .6s ease}
+body.ready #labels{opacity:1}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px 4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(7,13,28,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#eef1f8;font-size:12px;font-weight:500;letter-spacing:.01em;white-space:nowrap;cursor:pointer;
+  will-change:transform;transition:border-color .18s,background .18s,box-shadow .18s,color .18s}
+.lbl .dot{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);flex:0 0 auto}
+@media (hover:hover){ .lbl:hover{border-color:var(--ac);background:rgba(10,18,38,.9);color:#fff;box-shadow:0 0 18px -4px var(--ac)} }
+.lbl.on{border-color:var(--ac);background:rgba(10,18,38,.92);color:#fff;box-shadow:0 0 18px -4px var(--ac)}
+.lbl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ── 공통 꼬리 ── */
-.foot{max-width:1240px;margin:36px auto 0;padding:20px 22px 34px;text-align:center;font-size:11.5px;color:#7f8ba1;letter-spacing:.02em}
-.foot a{color:#aab5ca;text-decoration:underline;text-underline-offset:3px;margin:0 6px}
-.foot a:hover{color:#fff}
+/* ── 조작 안내 ── */
+.hint{position:absolute;z-index:15;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  margin:0;font-size:11.5px;letter-spacing:.02em;color:#93a0ba;white-space:nowrap;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hint .for-narrow{display:none}
 
-/* ─────────────────────────────────────────────────────────────
-   허브 — 다섯 섬으로 (universe/index.html)
-   ───────────────────────────────────────────────────────────── */
-.hub-main{max-width:1240px;margin:0 auto;padding:0 22px 10px}
-.hub-hero{padding:46px 6px 26px}
-.hub-k{margin:0 0 12px;font-size:11.5px;letter-spacing:.26em;font-weight:700;color:var(--gold)}
-.hub-title{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(40px,5.4vw,72px);letter-spacing:-.01em;line-height:1.04;color:#fffdf6;text-shadow:0 2px 20px rgba(0,0,0,.55)}
-.hub-lead{margin:14px 0 0;font-size:clamp(14px,1.4vw,17px);color:#c6cddd}
-.isles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.isle{--ac:var(--gold);position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:22px;
-  border:1px solid rgba(255,255,255,.14);background:#0b1324;box-shadow:0 18px 44px rgba(0,0,0,.42);min-height:290px;
-  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,filter .28s}
-.isle.is-joseon{--ac:var(--a-joseon)}
-.isle.is-jazz{--ac:var(--a-jazz)}
-.isle.is-dawn{--ac:var(--a-dawn)}
-.isle.is-rest{--ac:var(--a-rest)}
-.isle.is-shorts{--ac:var(--a-shorts)}
-.isle:nth-child(1),.isle:nth-child(2){grid-column:span 6;min-height:400px}
-.isle:nth-child(3),.isle:nth-child(4),.isle:nth-child(5){grid-column:span 4;min-height:300px}
-.isle-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
-.isle-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;
-  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s ease}
-.isle-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,9,20,.08) 0%,rgba(5,9,20,0) 30%,rgba(5,9,20,.5) 62%,rgba(5,9,20,.93) 100%)}
-.isle-tx{position:absolute;left:24px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:1px;pointer-events:none;max-width:calc(100% - 48px)}
-.isle-en{font-size:10.5px;letter-spacing:.24em;font-weight:700;color:var(--ac);text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.isle-nm{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.3vw,46px);line-height:1.06;color:#fff;letter-spacing:-.01em;
-  text-shadow:0 2px 14px rgba(0,0,0,.68)}
-.isle-sub{margin-top:4px;font-size:13.5px;font-weight:500;color:#dde3ef;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.isle-go{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
-  font-size:12px;font-weight:700;color:#eef2fb;background:rgba(6,10,22,.55);border:1px solid rgba(255,255,255,.24);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none;
-  transition:border-color .25s,color .25s,box-shadow .25s,background .25s}
-.isle-go i{font-style:normal}
-@media (hover:hover){
-  .isle:hover{transform:translateY(-3px) scale(1.012);border-color:var(--ac);filter:brightness(1.06);
-    box-shadow:0 0 0 1.5px var(--ac),0 0 36px -8px var(--ac),0 26px 54px rgba(0,0,0,.5);z-index:3}
-  .isle:hover .isle-bg img{transform:scale(1.06)}
-  .isle:hover .isle-go{border-color:var(--ac);color:#fff;background:rgba(6,10,22,.72);box-shadow:0 0 20px -4px var(--ac)}
-}
-.isle:active{transform:translateY(-1px) scale(1.012);filter:brightness(1.1);border-color:var(--ac);transition-duration:.08s;
-  box-shadow:0 0 0 1.5px var(--ac),0 0 30px -8px var(--ac),0 20px 44px rgba(0,0,0,.46)}
-.isle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.hub-note{margin:20px 4px 0;font-size:12.5px;color:#94a0b6;text-align:center}
+/* ── 확대·축소 ── */
+.zoom{position:absolute;z-index:21;right:22px;bottom:calc(94px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(8,14,30,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dfe5f2;font-size:17px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;padding:0;transition:border-color .2s,background .2s,color .2s,transform .12s}
+.zoom button:hover{border-color:var(--gold);color:#fff;background:rgba(244,207,146,.14)}
+.zoom button:active{transform:scale(.93)}
+.zoom button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ─────────────────────────────────────────────────────────────
-   바다 페이지 (sea/index.html?sea=…)
-   ───────────────────────────────────────────────────────────── */
-/* 배경 그림·어둠막은 z-index:0 인 위치 지정 층으로 두고 본문을 그 위(z-index:1)에 올린다.
-   (음수 z-index 로 두면 body 배경 그라데이션에 가려 보이지 않음) */
-.sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#060a16}
-.sea-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.sea-veil{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,9,20,.82) 0%,rgba(5,9,20,.46) 20%,rgba(5,9,20,.3) 44%,rgba(5,9,20,.62) 78%,rgba(3,5,11,.92) 100%),
-             radial-gradient(120% 55% at 50% 0%,rgba(8,13,28,.55) 0%,rgba(8,13,28,0) 70%)}
-.sea-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px 8px}
-body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
-.sea-hero{padding:50px 6px 24px}
-.sea-k{margin:0 0 10px;font-size:11.5px;letter-spacing:.26em;font-weight:700;color:var(--ac)}
-.sea-h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(40px,5vw,68px);line-height:1.05;color:#fffdf6;
-  text-shadow:0 2px 22px rgba(0,0,0,.6);letter-spacing:-.01em}
-.sea-q{margin:16px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.1vw,27px);line-height:1.42;color:#fdf7e8;
-  text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.sea-sub{margin:10px 0 0;font-size:14.5px;color:#d6dcea;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:8px 0 4px}
-.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(9,13,25,.6);
-  box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s,border-color .26s,filter .26s}
-.card-a{display:block;position:relative;aspect-ratio:3 / 4.2;color:inherit}
-.card-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
-  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
-.card-shade{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,9,20,0) 42%,rgba(5,9,20,.62) 72%,rgba(5,9,20,.94) 100%)}
-.card-cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
-.card-cap b{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.22;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.card-cap small{font-size:11.5px;color:#e1e7f3;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.card-yt{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;
-  font-size:10.5px;font-weight:700;color:#e9eefb;background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.24);
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  transition:border-color .2s,color .2s,background .2s,box-shadow .2s,transform .2s}
-@media (hover:hover){
-  .card:hover{transform:translateY(-3px) scale(1.02);border-color:var(--ac);filter:brightness(1.05);
-    box-shadow:0 0 0 1.5px var(--ac),0 0 32px -8px var(--ac),0 22px 46px rgba(0,0,0,.5);z-index:3}
-  .card:hover .card-a img{transform:scale(1.06)}
-  .card:hover .card-yt{border-color:var(--ac);color:#fff;background:rgba(6,10,22,.8);box-shadow:0 0 16px -4px var(--ac)}
-  .card-yt:hover{border-color:var(--gold)!important;color:#fff!important;box-shadow:0 0 16px -4px var(--gold)!important;transform:scale(1.04)}
-}
-.card:active{transform:translateY(-1px) scale(1.015);filter:brightness(1.08);border-color:var(--ac);transition-duration:.08s;
-  box-shadow:0 0 0 1.5px var(--ac),0 0 28px -8px var(--ac),0 18px 38px rgba(0,0,0,.46)}
-.card-a:focus-visible,.card-yt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.dive{margin:40px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.dive-box{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 28px 24px;border-radius:24px;
-  background:rgba(8,12,24,.56);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.dive-k{margin:0;font-size:11.5px;letter-spacing:.2em;font-weight:700;color:#aeb8cc}
-.dive-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;border:1px solid var(--ac);color:#fff;
-  font-size:15px;font-weight:800;letter-spacing:-.01em;background:rgba(255,255,255,.05);
-  transition:background .22s,color .22s,box-shadow .22s,transform .22s,border-color .22s}
-@media (hover:hover){
-  .dive-btn:hover{background:var(--ac);color:#081018;transform:translateY(-2px) scale(1.03);
-    box-shadow:0 0 30px -6px var(--ac),0 14px 30px rgba(0,0,0,.4)}
-}
-.dive-btn:active{transform:scale(.98)}
-.dive-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.dive-n{margin:0;font-size:11.5px;color:#92a0b8}
-.sea-back{display:flex;justify-content:center;margin:24px 0 0}
-.sea-back a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
-  color:#d4dbeb;border:1px solid rgba(255,255,255,.16);background:rgba(8,12,24,.45);
-  transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
-@media (hover:hover){.sea-back a:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);box-shadow:0 0 18px -6px rgba(244,207,146,.8)}}
-.sea-back a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* ── 아래 섬 칩 ── */
+.chips{position:absolute;z-index:20;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;align-items:center;gap:5px;padding:7px 9px;max-width:calc(100vw - 32px);
+  border-radius:999px;border:1px solid var(--line);background:rgba(8,14,30,.72);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 44px rgba(0,0,0,.45)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;text-decoration:none;
+  color:#ccd4e6;font-size:12.5px;font-weight:500;white-space:nowrap;border:1px solid transparent;
+  transition:color .18s,border-color .18s,background .18s}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 7px var(--ac);flex:0 0 auto}
+@media (hover:hover){ .chip:hover{color:#fff;border-color:var(--ac);background:rgba(255,255,255,.06)} }
+.chip.on{color:#fff;border-color:var(--ac);background:rgba(255,255,255,.08)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ── 반응형 ── */
-@media (max-width:980px){
-  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-}
-@media (max-width:720px){
-  .bar-in{height:50px;padding:0 14px}
-  .brand b{font-size:19px}
-  .brand small{font-size:10px;letter-spacing:.12em}
-  .bar-links{gap:6px}
-  .bar-links a,.bar .hub{padding:6px 10px;font-size:11.5px}
-  .tabs{padding:0 14px 9px;gap:5px}
-  .tab{padding:6px 11px;font-size:12.5px}
-  .hub-main,.sea-main{padding-left:14px;padding-right:14px}
-  .hub-hero{padding:28px 4px 16px}
-  .hub-lead{font-size:13.5px}
-  .isles{grid-template-columns:1fr;gap:12px}
-  .isle:nth-child(n){grid-column:auto;min-height:0;aspect-ratio:16 / 10;border-radius:18px}
-  .isle-tx{left:16px;bottom:13px;max-width:calc(100% - 32px)}
-  .isle-nm{font-size:30px}
-  .isle-sub{font-size:12px}
-  .isle-go{top:11px;right:11px;padding:4px 9px;font-size:10.5px}
-  .hub-note{font-size:11.5px;margin-top:14px}
-  .sea-hero{padding:28px 4px 14px}
-  .sea-q{font-size:18.5px;margin-top:12px}
-  .sea-sub{font-size:13px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .card{border-radius:14px}
-  .card-cap{left:10px;right:10px;bottom:9px}
-  .card-cap b{font-size:15.5px}
-  .card-cap small{font-size:10.5px}
-  .card-yt{top:7px;right:7px;padding:4px 7px;font-size:9.5px}
-  .dive{margin-top:28px}
-  .dive-box{padding:18px 18px 20px;border-radius:20px;width:100%}
-  .dive-btn{padding:12px 22px;font-size:14px}
-  .foot{padding:16px 14px 26px}
-}
-@media (max-width:360px){
-  .isle-go{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
+/* ── 미니 시트 (PC: 오른쪽 카드 / 폰: 아래 시트) ── */
+.sheet{position:absolute;z-index:40;right:26px;top:50%;width:min(340px, calc(100vw - 32px));
+  transform:translate(18px,-50%);opacity:0;pointer-events:none;visibility:hidden;
+  padding:24px 24px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg, rgba(13,22,44,.92), rgba(7,12,26,.92));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 26px 70px rgba(0,0,0,.55);
+  transition:opacity .32s ease, transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s linear .32s;
+  max-height:calc(100vh - 150px);overflow:auto;--ac:var(--gold)}
+.sheet.on{transform:translate(0,-50%);opacity:1;pointer-events:auto;visibility:visible;transition:opacity .32s ease, transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s}
+.sheet::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--ac), transparent)}
+.sheet-bar{display:none}
+.sheet-x{position:absolute;top:13px;right:13px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#dfe5f2;cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;padding:0}
+.sheet-x:hover{border-color:var(--gold);color:#fff}
+.sheet-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sheet-k{margin:0 36px 8px 0;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--ac)}
+.sheet-title{font-family:var(--serif);font-weight:400;font-size:27px;letter-spacing:-.01em;margin:0 0 10px;line-height:1.25}
+.sheet-desc{margin:0 0 14px;font-size:14px;line-height:1.72;color:#cfd6e6;word-break:keep-all}
+.sheet-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0}
+.sheet-tags li{font-size:12px;font-weight:500;padding:5px 11px 5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#dfe5f2;background:rgba(255,255,255,.04)}
+.sheet-tags li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:1.5px}
+.sheet-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:14px;
+  font-size:14px;font-weight:700;color:#0b1020;background:linear-gradient(120deg, var(--ac), #f8e3bd);
+  box-shadow:0 8px 24px -10px var(--ac);transition:transform .18s, box-shadow .18s, filter .18s}
+.sheet-link b{font-weight:700}
+.sheet-link:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 12px 28px -8px var(--ac)}
+.sheet-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
+/* ── 첫 로딩 ── */
+#boot{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(80% 60% at 50% 42%, #0c1a36 0%, #040814 72%);text-align:center;padding:24px;
+  transition:opacity .8s ease, visibility .8s}
+#boot.hide{opacity:0;visibility:hidden;pointer-events:none}
+#boot .t{font-family:var(--serif);font-size:20px;letter-spacing:.02em;color:#f1e7d3}
+#boot .s{font-size:12px;color:#8e9ab3;letter-spacing:.04em}
+#boot .bar{width:120px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
+#boot .bar i{display:block;height:100%;width:42%;background:linear-gradient(90deg, transparent, var(--gold), transparent);animation:boot 1.5s linear infinite}
+@keyframes boot{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+
+/* ── 3D를 못 불러왔을 때 ── */
+#fallback{position:absolute;z-index:65;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  max-width:calc(100vw - 32px);width:max-content;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(12,20,40,.94);font-size:12.5px;color:#dfe5f2;display:none;text-align:center;line-height:1.6}
+#fallback.show{display:block}
+noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;padding:14px 18px;border-radius:14px;background:rgba(12,20,40,.95);font-size:13px;max-width:calc(100vw - 32px);text-align:center}
+
+/* ── 폰 (≤700px) ── */
+@media (max-width:700px){
+  .top{padding:calc(12px + env(safe-area-inset-top)) 14px 0 14px;gap:8px}
+  .brand b{font-size:17px}
+  .brand small{font-size:9.5px;letter-spacing:.16em}
+  .head h1{font-size:18px;margin:6px 0 0;line-height:1.3}
+  .head p{display:none}
+  .top-links a{padding:6px 10px;font-size:11.5px}
+  .top-links a.only-wide{display:none}
+  .lbl{font-size:10.5px;padding:3px 8px 3px 6px;gap:4px}
+  .lbl .dot{width:5px;height:5px}
+  .hint{bottom:calc(74px + env(safe-area-inset-bottom));font-size:10.5px;width:100%;text-align:center;padding:0 12px}
+  .hint .for-wide{display:none}
+  .hint .for-narrow{display:inline}
+  .chips{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;max-width:none;
+    justify-content:flex-start;overflow-x:auto;scrollbar-width:none;border-radius:18px;padding:8px 10px;gap:4px;
+    -webkit-overflow-scrolling:touch;transition:opacity .25s}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:7px 11px;font-size:12px}
+  .zoom{right:10px;bottom:calc(100px + env(safe-area-inset-bottom));gap:6px;transition:opacity .25s}
+  .zoom button{width:36px;height:36px;font-size:16px}
+  .sheet{left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;
+    max-height:min(58vh, 470px);transform:translateY(20px);padding:12px 18px 16px;border-radius:22px}
+  .sheet.on{transform:translateY(0)}
+  .sheet-bar{display:block;width:38px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:0 auto 10px}
+  .sheet-k{margin-bottom:6px}
+  .sheet-title{font-size:23px;margin-bottom:8px}
+  .sheet-desc{font-size:13.5px;line-height:1.66;margin-bottom:12px}
+  .sheet-tags{margin-bottom:14px}
+  body.sheet-open .chips, body.sheet-open .hint, body.sheet-open .zoom{opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important; animation:none !important; scroll-behavior:auto !important}
+  .lbl{will-change:auto}
+}
 </style>
 </head>
-<body data-page="hub">
-<header class="bar">
-  <div class="bar-in">
-    <a class="brand" href="../home/" aria-label="Mira Lush 미라러쉬 홈으로"><b>Mira Lush</b><small>미라러쉬</small></a>
-    <nav class="bar-links" aria-label="바로 가기">
-      <a href="../space/">별자리 지도</a>
-      <a href="../home/">홈</a>
-    </nav>
-  </div>
-</header>
-<main class="hub-main">
-  <section class="hub-hero">
-    <p class="hub-k">MIRA LUSH · FIVE SEAS</p>
-    <h1 class="hub-title">다섯 섬으로</h1>
-    <p class="hub-lead">다섯 바다, 다섯 섬. 오늘 마음이 가는 섬을 골라요.</p>
-  </section>
-  <section class="isles" aria-label="다섯 섬 고르기">
-    <a class="isle is-joseon" href="../sea/?sea=joseon" data-sea="joseon" aria-label="조선 바다 — 채널 7곳">
-      <span class="isle-bg" aria-hidden="true"><img src="../home/m/img/sea_joseon.jpg" alt=""></span>
-      <span class="isle-shade" aria-hidden="true"></span>
-      <span class="isle-tx">
-        <span class="isle-en">JOSEON SEA</span>
-        <span class="isle-nm">조선</span>
-        <span class="isle-sub">조선 · 옛 감성</span>
-      </span>
-      <span class="isle-go" aria-hidden="true">채널 7곳 <i>→</i></span>
-    </a>
-    <a class="isle is-jazz" href="../sea/?sea=jazz" data-sea="jazz" aria-label="재즈 바다 — 채널 4곳">
-      <span class="isle-bg" aria-hidden="true"><img src="../home/m/img/sea_jazz.jpg" alt=""></span>
-      <span class="isle-shade" aria-hidden="true"></span>
-      <span class="isle-tx">
-        <span class="isle-en">JAZZ SEA</span>
-        <span class="isle-nm">재즈</span>
-        <span class="isle-sub">재즈 · 밤의 라운지</span>
-      </span>
-      <span class="isle-go" aria-hidden="true">채널 4곳 <i>→</i></span>
-    </a>
-    <a class="isle is-dawn" href="../sea/?sea=dawn" data-sea="dawn" aria-label="새벽·일본 바다 — 채널 4곳">
-      <span class="isle-bg" aria-hidden="true"><img src="../home/m/img/sea_dawn.jpg" alt=""></span>
-      <span class="isle-shade" aria-hidden="true"></span>
-      <span class="isle-tx">
-        <span class="isle-en">DAWN SEA</span>
-        <span class="isle-nm">새벽·일본</span>
-        <span class="isle-sub">새벽 · 일본 감성</span>
-      </span>
-      <span class="isle-go" aria-hidden="true">채널 4곳 <i>→</i></span>
-    </a>
-    <a class="isle is-rest" href="../sea/?sea=rest" data-sea="rest" aria-label="쉼 바다 — 채널 3곳">
-      <span class="isle-bg" aria-hidden="true"><img src="../home/m/img/sea_rest.jpg" alt=""></span>
-      <span class="isle-shade" aria-hidden="true"></span>
-      <span class="isle-tx">
-        <span class="isle-en">REST SEA</span>
-        <span class="isle-nm">쉼</span>
-        <span class="isle-sub">쉼 · 포근한 오후</span>
-      </span>
-      <span class="isle-go" aria-hidden="true">채널 3곳 <i>→</i></span>
-    </a>
-    <a class="isle is-shorts" href="../sea/?sea=shorts" data-sea="shorts" aria-label="쇼츠 바다 — 채널 7곳">
-      <span class="isle-bg" aria-hidden="true"><img src="../home/m/img/sea_shorts.jpg" alt=""></span>
-      <span class="isle-shade" aria-hidden="true"></span>
-      <span class="isle-tx">
-        <span class="isle-en">SHORTS SEA</span>
-        <span class="isle-nm">쇼츠</span>
-        <span class="isle-sub">쇼츠 · 짧게 한 편</span>
-      </span>
-      <span class="isle-go" aria-hidden="true">채널 7곳 <i>→</i></span>
-    </a>
-  </section>
-  <p class="hub-note">섬을 누르면 그 바다의 채널만 모아 둔 바다 페이지로 갑니다. 3D 섬 방은 바다 페이지 아래에서 원하는 사람만 들어가요.</p>
-</main>
+<body data-motion="full">
+<div id="app">
+  <canvas id="sea" tabindex="0" role="img" aria-label="미라러쉬 여덟 섬 3D 지도. 끌어서 돌리고 확대할 수 있으며, 섬을 누르면 들어갈 길이 열립니다."></canvas>
+  <canvas id="skyfx" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
 
-<footer class="foot">미라러쉬 · 다섯 바다, 다섯 섬 — <a href="../home/">홈으로</a> · <a href="../space/">별자리 지도</a></footer>
+  <header class="top">
+    <div class="head">
+      <a class="brand" href="../home/" aria-label="미라러쉬 홈으로"><b>Mira Lush</b><small>미라러쉬</small></a>
+      <h1>여덟 섬, 밤바다 위에서</h1>
+      <p>어두운 밤바다 한가운데 아침부터 환한 미라러쉬 섬. 그 둘레에 음악 다섯 섬과 밤하늘 두 섬이 잠들어 있어요.</p>
+    </div>
+    <nav class="top-links" aria-label="바로가기">
+      <a href="../space/">별자리 지도</a>
+      <a class="only-wide" href="../home/">홈</a>
+    </nav>
+  </header>
+
+  <div id="labels" aria-label="섬 이름표"></div>
+
+  <p class="hint">
+    <span class="for-wide">끌어서 돌리기 · 휠로 확대 · 섬을 누르면 안내가 열려요</span>
+    <span class="for-narrow">한 손가락으로 돌리기 · 두 손가락으로 확대 · 섬을 탭</span>
+  </p>
+
+  <div class="zoom" role="group" aria-label="화면 확대와 시점">
+    <button type="button" id="z-in" aria-label="확대">＋</button>
+    <button type="button" id="z-out" aria-label="축소">−</button>
+    <button type="button" id="z-reset" aria-label="시점 되돌리기">⟲</button>
+  </div>
+
+  <nav class="chips" id="chips" aria-label="여덟 섬 바로가기">
+    <a class="chip" href="../island-rooms/" data-island="mira" style="--ac:#f4cf92"><i class="dot"></i>미라러쉬</a>
+    <a class="chip" href="../sea/?sea=joseon" data-island="joseon" style="--ac:#7fdcc2"><i class="dot"></i>한국(조선)</a>
+    <a class="chip" href="../sea/?sea=jazz" data-island="jazz" style="--ac:#f5b06a"><i class="dot"></i>재즈</a>
+    <a class="chip" href="../sea/?sea=dawn" data-island="dawn" style="--ac:#94abff"><i class="dot"></i>새벽·일본</a>
+    <a class="chip" href="../sea/?sea=rest" data-island="rest" style="--ac:#e9e0c6"><i class="dot"></i>쉼</a>
+    <a class="chip" href="../sea/?sea=shorts" data-island="shorts" style="--ac:#ff9a8c"><i class="dot"></i>쇼츠</a>
+    <a class="chip" href="../horoscope/" data-island="stars" style="--ac:#8fd0ff"><i class="dot"></i>별자리</a>
+    <a class="chip" href="../island-rooms/?island=saju" data-island="saju" style="--ac:#ff8e7a"><i class="dot"></i>사주</a>
+  </nav>
+
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" aria-hidden="true">
+    <span class="sheet-bar" aria-hidden="true"></span>
+    <button class="sheet-x" id="sheet-x" type="button" aria-label="닫기">✕</button>
+    <p class="sheet-k" id="sheet-k"></p>
+    <h2 class="sheet-title" id="sheet-title" tabindex="-1"></h2>
+    <p class="sheet-desc" id="sheet-desc"></p>
+    <ul class="sheet-tags" id="sheet-tags"></ul>
+    <a class="sheet-link" id="sheet-link" href="../home/"><span id="sheet-link-t"></span><b aria-hidden="true">→</b></a>
+  </aside>
+
+  <div id="boot">
+    <span class="t">바다를 그리는 중…</span>
+    <span class="s">여덟 섬이 잠에서 깨어나고 있어요</span>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <div id="fallback" role="status"></div>
+  <noscript><p>여덟 섬 지도는 자바스크립트가 필요해요. 아래 섬 이름으로 바로 들어갈 수 있어요.</p></noscript>
+</div>
+
+<script>
+/* 3D 모듈(three CDN)을 불러오지 못했을 때를 위한 안전장치 — 9초 뒤에도 준비가 안 되면 안내를 띄운다. */
+(function(){
+  setTimeout(function(){
+    if (window.__mapReady) return;
+    var f = document.getElementById('fallback'), b = document.getElementById('boot');
+    if (b) b.classList.add('hide');
+    if (f) { f.textContent = '3D 바다를 불러오지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.'; f.classList.add('show'); }
+  }, 9000);
+})();
+</script>
+
+<script type="module">
+/* ════════════════════════════════════════════════════════════════════
+   미라러쉬 여덟 섬 3D 지도 — three.js
+   · 모든 텍스처는 런타임 캔버스 생성(외부 이미지 0)
+   · three.js 는 공개 CDN(0.161.0) importmap 하나만 사용 — 라이브 섬 페이지와 같은 방식
+   ════════════════════════════════════════════════════════════════════ */
+const bootEl = document.getElementById('boot');
+const fallbackEl = document.getElementById('fallback');
+function showFallback(msg){
+  if (fallbackEl) { fallbackEl.textContent = msg; fallbackEl.classList.add('show'); }
+  if (bootEl) bootEl.classList.add('hide');
+  document.body.classList.add('no-gl');
+}
+
+let THREE = null;
+try { THREE = await import('three'); } catch (e) { THREE = null; }
+if (!THREE) {
+  showFallback('3D 바다를 불러오지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.');
+} else {
+  try { init(THREE); }
+  catch (e) { showFallback('3D 바다를 그리지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.'); }
+}
+
+function init(THREE){
+  'use strict';
+
+  /* ───────────────────────── 데이터 ───────────────────────── */
+  const RING_R = 9.9;
+  const ISLANDS = [
+    { id:'mira', ang:null, short:'미라러쉬', name:'미라러쉬 섬', k:'MIRA LUSH · 중심 섬',
+      accent:'#f4cf92', glow:0xffc56e, baseTop:0x8f9a58, baseSide:0x6b5940, r:2.95, h:1.15,
+      desc:'어두운 밤바다 한가운데, 아침부터 환하고 따뜻한 햇살이 머무는 중심 섬. 돌아가는 LP판 아래에 고양이와 낚시, 꾸미기 방이 있어요.',
+      tags:['돌아가는 LP판','아침 햇살','고양이와 낚시, 꾸미기'],
+      href:'../island-rooms/', cta:'미라러쉬 섬으로 들어가기' },
+    { id:'joseon', ang:-102.86, short:'한국(조선)', name:'한국(조선) 섬', k:'JOSEON · 조선 바다',
+      accent:'#7fdcc2', glow:0xffb070, baseTop:0x6f8460, baseSide:0x5d5245, r:2.25, h:1.0,
+      desc:'기와와 등롱, 장독대와 가야금이 있는 정겨운 시골 풍경. 진짜 한국의 모습이 남아 있는 섬이에요.',
+      tags:['기와집','등롱','장독대','가야금'],
+      href:'../sea/?sea=joseon', cta:'조선 바다로 들어가기' },
+    { id:'jazz', ang:102.86, short:'재즈', name:'재즈 섬', k:'JAZZ · 재즈 바다',
+      accent:'#f5b06a', glow:0xffb060, baseTop:0x6c7a58, baseSide:0x5e4a38, r:2.25, h:1.0,
+      desc:'바이올린·색소폰·피아노, 악기들로 가득 차 따뜻한 불빛이 새어 나오는 음악의 섬.',
+      tags:['바이올린','색소폰','그랜드 피아노'],
+      href:'../sea/?sea=jazz', cta:'재즈 바다로 들어가기' },
+    { id:'dawn', ang:-51.43, short:'새벽·일본', name:'새벽·일본 섬', k:'DAWN · 새벽·일본 바다',
+      accent:'#94abff', glow:0x9ab0ff, baseTop:0x4b5f78, baseSide:0x36425c, r:2.25, h:1.0,
+      desc:'깊고 고요한 남청 바다에 그대로 녹아드는 새벽 동네. 도리이와 등불이 조용히 잠들어 있어요.',
+      tags:['도리이','새벽 등불','골목 카페'],
+      href:'../sea/?sea=dawn', cta:'새벽·일본 바다로 들어가기' },
+    { id:'rest', ang:-154.29, short:'쉼', name:'쉼 섬', k:'REST · 쉼 바다',
+      accent:'#e9e0c6', glow:0xa8d6a0, baseTop:0x5d8659, baseSide:0x4c4636, r:2.25, h:1.0,
+      desc:'숲속 오두막에 불을 켜 두고, 아무것도 하지 않아도 되는 고요한 쉼터.',
+      tags:['숲속 오두막','소나무 숲','모닥불'],
+      href:'../sea/?sea=rest', cta:'쉼 바다로 들어가기' },
+    { id:'shorts', ang:154.29, short:'쇼츠', name:'쇼츠 섬', k:'SHORTS · 쇼츠 바다',
+      accent:'#ff9a8c', glow:0xff7ad9, baseTop:0x5d5687, baseSide:0x3d3555, r:2.25, h:1.0,
+      desc:'계속 빠르게 돌아가고 반짝이는 무대 섬. 조명과 스크린이 밤을 환하게 밝혀요.',
+      tags:['반짝이는 무대','조명','스크린'],
+      href:'../sea/?sea=shorts', cta:'쇼츠 바다로 들어가기' },
+    { id:'stars', ang:0, short:'별자리', name:'별자리 섬', k:'STARS · 별자리', lblAng:70,
+      accent:'#8fd0ff', glow:0x6fb4ff, baseTop:0x46608f, baseSide:0x2f3d63, r:2.25, h:1.0,
+      desc:'푸른 은하수와 별자리가 가득 쏟아지는 신비로운 섬. 오늘의 별자리 운세가 여기서 시작돼요.',
+      tags:['푸른 은하수','별자리','천문대'],
+      href:'../horoscope/', cta:'오늘의 별자리 운세 보기' },
+    { id:'saju', ang:51.43, short:'사주', name:'사주 섬', k:'SAJU · 사주',
+      accent:'#ff8e7a', glow:0xff6a4a, baseTop:0x5b4c62, baseSide:0x3c2f43, r:2.25, h:1.0,
+      desc:'밤별 아래 달빛과 붉은 등불, 동양풍 점집 기운이 감도는 섬.',
+      tags:['달빛','붉은 등불','점집'],
+      href:'../island-rooms/?island=saju', cta:'사주 섬으로 들어가기' }
+  ];
+  const byId = {};
+  ISLANDS.forEach((isl, i) => {
+    isl.i = i;
+    isl.phase = i * 1.37 + 0.4;
+    if (isl.ang === null) { isl.x = 0; isl.z = 0; }
+    else { const a = isl.ang * Math.PI / 180; isl.x = Math.sin(a) * RING_R; isl.z = -Math.cos(a) * RING_R; }
+    byId[isl.id] = isl;
+  });
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const $ = (s) => document.querySelector(s);
+  const innerWidth0 = () => window.innerWidth;
+  const innerHeight0 = () => window.innerHeight;
+  let narrow = innerWidth0() <= 700;
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* ───────────────────────── 렌더러 · 씬 · 카메라 ───────────────────────── */
+  const canvas = document.getElementById('sea');
+  const fxCanvas = document.getElementById('skyfx');
+  const fxCtx = fxCanvas.getContext('2d');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false });
+  } catch (e) {
+    showFallback('이 브라우저에서는 3D 바다를 그릴 수 없어요. 아래 섬 이름으로 바로 들어갈 수 있어요.');
+    return;
+  }
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x040812);
+  const cam = new THREE.PerspectiveCamera(36, 1, 0.3, 460);
+  const TARGET = new THREE.Vector3(0, 0.9, 0);
+  const world = new THREE.Group();
+  scene.add(world);
+
+  const ZOOM_MIN = 0.74, ZOOM_MAX = 2.35;
+  let az = 0, el = (window.innerWidth <= 700 ? 0.78 : 0.56), zoom = 1, zoomTarget = 1, fit = 30;
+  let reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function defaultEl(){ return narrow ? 0.78 : 0.56; }
+  function defaultFov(){ return narrow ? 46 : 36; }
+
+  /* ───────────────────────── 캔버스 텍스처 ───────────────────────── */
+  function canvasTex(w, h, draw){
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); draw(x, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 2;
+    return t;
+  }
+  function rr(c, x, y, w, h, r){
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+  }
+  function starPath(c, cx, cy, spikes, outer, inner){
+    c.beginPath();
+    for (let i = 0; i < spikes * 2; i++){
+      const rad = i % 2 ? inner : outer;
+      const a = -Math.PI / 2 + i * Math.PI / spikes;
+      const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i) c.lineTo(x, y); else c.moveTo(x, y);
+    }
+    c.closePath();
+  }
+
+  const glowTex = canvasTex(128, 128, (c) => {
+    const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,0.95)');
+    g.addColorStop(0.22, 'rgba(255,255,255,0.5)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.16)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+  });
+
+  const raysTex = canvasTex(256, 256, (c) => {
+    c.translate(128, 128);
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 16; i++){
+      c.save(); c.rotate(i * Math.PI / 8 + (i % 2) * 0.07);
+      const g = c.createLinearGradient(0, 0, 0, -126);
+      g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(0.55, 'rgba(255,255,255,0.16)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(-4, -10); c.lineTo(-13, -126); c.lineTo(13, -126); c.lineTo(4, -10); c.closePath(); c.fill();
+      c.restore();
+    }
+    const g2 = c.createRadialGradient(0, 0, 0, 0, 0, 46);
+    g2.addColorStop(0, 'rgba(255,255,255,0.6)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g2; c.beginPath(); c.arc(0, 0, 46, 0, 6.283); c.fill();
+  });
+
+  const swirlTex = canvasTex(512, 512, (c) => {
+    c.translate(256, 256);
+    c.globalCompositeOperation = 'lighter';
+    const g0 = c.createRadialGradient(0, 0, 0, 0, 0, 250);
+    g0.addColorStop(0, 'rgba(140,180,255,0.30)'); g0.addColorStop(0.55, 'rgba(90,110,220,0.10)'); g0.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g0; c.beginPath(); c.arc(0, 0, 250, 0, 6.283); c.fill();
+    for (let arm = 0; arm < 2; arm++){
+      for (let i = 0; i < 420; i++){
+        const u = i / 420;
+        const ang = arm * Math.PI + u * 4.6;
+        const rad = 12 + Math.pow(u, 0.85) * 225;
+        const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
+        const al = (1 - u) * 0.5 * (0.5 + 0.5 * Math.sin(i * 0.7 + arm));
+        const dotR = (2 + u * 10) * 1.8;
+        const col = u < 0.5 ? [150, 190, 255] : [185, 160, 255];
+        const g = c.createRadialGradient(x, y, 0, x, y, dotR);
+        g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + al + ')');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, dotR, 0, 6.283); c.fill();
+      }
+    }
+    const gc = c.createRadialGradient(0, 0, 0, 0, 0, 48);
+    gc.addColorStop(0, 'rgba(255,255,255,0.95)'); gc.addColorStop(0.35, 'rgba(190,220,255,0.55)'); gc.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = gc; c.beginPath(); c.arc(0, 0, 48, 0, 6.283); c.fill();
+  });
+
+  const lpTex = canvasTex(512, 512, (c) => {
+    c.translate(256, 256);
+    c.fillStyle = '#16151f'; c.beginPath(); c.arc(0, 0, 252, 0, 6.283); c.fill();
+    for (let rad = 246; rad > 120; rad -= 4){
+      c.beginPath(); c.arc(0, 0, rad, 0, 6.283);
+      c.strokeStyle = (rad % 8 === 0) ? 'rgba(125,125,158,0.20)' : 'rgba(62,62,90,0.30)';
+      c.lineWidth = 1.2; c.stroke();
+    }
+    for (const a0 of [0.55, 3.69]){
+      c.save(); c.rotate(a0);
+      const g = c.createLinearGradient(0, 0, 250, 0);
+      g.addColorStop(0, 'rgba(255,220,160,0)'); g.addColorStop(0.6, 'rgba(255,220,160,0.18)'); g.addColorStop(1, 'rgba(255,240,210,0)');
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 250, -0.24, 0.24); c.closePath(); c.fill();
+      c.restore();
+    }
+    c.beginPath(); c.arc(0, 0, 244, 0, 6.283); c.strokeStyle = 'rgba(255,225,170,0.4)'; c.lineWidth = 4; c.stroke();
+    const lg = c.createRadialGradient(-18, -22, 4, 0, 0, 118);
+    lg.addColorStop(0, '#fff3d6'); lg.addColorStop(0.55, '#f7c987'); lg.addColorStop(1, '#d98a45');
+    c.fillStyle = lg; c.beginPath(); c.arc(0, 0, 112, 0, 6.283); c.fill();
+    c.beginPath(); c.arc(0, 0, 112, 0, 6.283); c.strokeStyle = 'rgba(40,26,16,0.55)'; c.lineWidth = 4; c.stroke();
+    c.beginPath(); c.arc(0, 0, 86, 0, 6.283); c.strokeStyle = 'rgba(40,26,16,0.33)'; c.lineWidth = 2; c.stroke();
+    starPath(c, 0, 0, 5, 36, 15); c.fillStyle = '#3a2514'; c.fill();
+    for (let i = 0; i < 8; i++){
+      const a = i * Math.PI / 4;
+      c.beginPath(); c.arc(Math.cos(a) * 66, Math.sin(a) * 66, 3.6, 0, 6.283); c.fillStyle = 'rgba(58,37,20,0.5)'; c.fill();
+    }
+    c.beginPath(); c.arc(0, 0, 8, 0, 6.283); c.fillStyle = '#16151f'; c.fill();
+  });
+
+  const moonTex = canvasTex(256, 256, (c) => {
+    const g = c.createRadialGradient(96, 92, 10, 128, 128, 122);
+    g.addColorStop(0, '#fffaf0'); g.addColorStop(0.66, '#ffecc8'); g.addColorStop(1, '#eecb96');
+    c.fillStyle = g; c.beginPath(); c.arc(128, 128, 112, 0, 6.283); c.fill();
+    c.fillStyle = 'rgba(190,150,100,0.2)';
+    [[86, 96, 18], [150, 80, 12], [160, 150, 22], [96, 168, 14], [118, 120, 9]].forEach(p => { c.beginPath(); c.arc(p[0], p[1], p[2], 0, 6.283); c.fill(); });
+  });
+
+  const playTex = canvasTex(256, 384, (c) => {
+    const g = c.createLinearGradient(0, 0, 256, 384);
+    g.addColorStop(0, '#ff5fc8'); g.addColorStop(0.5, '#a25cff'); g.addColorStop(1, '#3fd8ff');
+    c.fillStyle = g; c.fillRect(0, 0, 256, 384);
+    c.globalAlpha = 0.22; c.fillStyle = '#fff';
+    c.beginPath(); c.moveTo(0, 64); c.lineTo(256, 12); c.lineTo(256, 72); c.lineTo(0, 132); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(0, 304); c.lineTo(256, 224); c.lineTo(256, 274); c.lineTo(0, 362); c.closePath(); c.fill();
+    c.globalAlpha = 1;
+    c.beginPath(); c.moveTo(98, 136); c.lineTo(98, 248); c.lineTo(190, 192); c.closePath(); c.fillStyle = 'rgba(255,255,255,0.96)'; c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.78)'; rr(c, 34, 300, 112, 12, 6); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.45)'; rr(c, 34, 324, 68, 10, 5); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 8; rr(c, 6, 6, 244, 372, 22); c.stroke();
+  });
+
+  const patternTex = canvasTex(128, 128, (c) => {
+    c.translate(64, 64);
+    c.beginPath(); c.arc(0, 0, 60, 0, 6.283); c.fillStyle = '#eadcc0'; c.fill();
+    c.beginPath(); c.arc(0, 0, 52, 0, 6.283); c.strokeStyle = '#b8412f'; c.lineWidth = 6; c.stroke();
+    c.beginPath(); c.arc(0, 0, 30, 0, 6.283); c.fillStyle = '#b8412f'; c.fill();
+    c.beginPath(); c.arc(0, -14, 14, 0, 6.283); c.fillStyle = '#eadcc0'; c.fill();
+    c.beginPath(); c.arc(0, 14, 14, 0, 6.283); c.fillStyle = '#b8412f'; c.fill();
+    c.beginPath(); c.arc(0, -14, 4.5, 0, 6.283); c.fillStyle = '#b8412f'; c.fill();
+    c.beginPath(); c.arc(0, 14, 4.5, 0, 6.283); c.fillStyle = '#eadcc0'; c.fill();
+  });
+
+  /* ───────────────────────── 공용 지오메트리 · 재질 ───────────────────────── */
+  const G = {
+    sph: new THREE.SphereGeometry(1, 12, 8),
+    sphHi: new THREE.SphereGeometry(1, 22, 14),
+    half: new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+    hull: new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
+    cyl: new THREE.CylinderGeometry(1, 1, 1, 10),
+    cyl6: new THREE.CylinderGeometry(1, 1, 1, 6),
+    cone: new THREE.ConeGeometry(1, 1, 10),
+    cone4: new THREE.ConeGeometry(1, 1, 4).rotateY(Math.PI / 4),
+    coneOpen: new THREE.ConeGeometry(1, 1, 16, 1, true),
+    box: new THREE.BoxGeometry(1, 1, 1),
+    ico: new THREE.IcosahedronGeometry(1, 0),
+    oct: new THREE.OctahedronGeometry(1, 0),
+    torus: new THREE.TorusGeometry(1, 0.06, 6, 28),
+    disc: new THREE.CircleGeometry(1, 30).rotateX(-Math.PI / 2),
+    plane: new THREE.PlaneGeometry(1, 1),
+    ring: new THREE.RingGeometry(0.935, 1, 56).rotateX(-Math.PI / 2)
+  };
+  const jarGeo = new THREE.LatheGeometry([
+    new THREE.Vector2(0.02, 0), new THREE.Vector2(0.16, 0), new THREE.Vector2(0.24, 0.06), new THREE.Vector2(0.27, 0.18),
+    new THREE.Vector2(0.23, 0.30), new THREE.Vector2(0.14, 0.37), new THREE.Vector2(0.17, 0.41)
+  ], 10);
+  const sailShape = new THREE.Shape();
+  sailShape.moveTo(0, 0); sailShape.lineTo(0.86, 0); sailShape.lineTo(0, 0.82); sailShape.closePath();
+  const sailGeo = new THREE.ShapeGeometry(sailShape);
+  const sailGeoX = sailGeo.clone();
+  sailGeo.rotateY(Math.PI / 2);
+
+  const matCache = new Map();
+  function mat(color, o){
+    o = o || {};
+    const key = [color, o.rough, o.metal, o.em, o.ei, o.basic ? 1 : 0, o.flat === false ? 0 : 1, o.side || 0].join('|');
+    if (matCache.has(key)) return matCache.get(key);
+    let m;
+    if (o.basic){
+      m = new THREE.MeshBasicMaterial({ color, side: o.side ? THREE.DoubleSide : THREE.FrontSide, toneMapped: o.tone === true });
+    } else {
+      m = new THREE.MeshStandardMaterial({
+        color, roughness: o.rough === undefined ? 0.86 : o.rough, metalness: o.metal === undefined ? 0 : o.metal,
+        flatShading: o.flat !== false, emissive: o.em === undefined ? 0x000000 : o.em, emissiveIntensity: o.ei === undefined ? 0 : o.ei,
+        side: o.side ? THREE.DoubleSide : THREE.FrontSide
+      });
+    }
+    matCache.set(key, m);
+    return m;
+  }
+  function glowSolid(hex){ return new THREE.MeshBasicMaterial({ color: hex, toneMapped: false }); }
+
+  const M = {
+    wood: mat(0x7b4c2e), woodDark: mat(0x4b2c1a), woodLight: mat(0xb9854f),
+    cream: mat(0xefe3cc), white: mat(0xf7f1e3), wall: mat(0xe4d7c2),
+    roof: mat(0x353e56), roofDark: mat(0x222a3c), thatch: mat(0xb08a58),
+    stone: mat(0x8b909e), rock: mat(0x565d6e),
+    pine: mat(0x2c5a45), pine2: mat(0x3a7056), leaf: mat(0x4d7f55), leaf2: mat(0x6b9b5d),
+    pink: mat(0xffb9c9, { em: 0x3a1a28, ei: 0.35 }),
+    gold: mat(0xe8b45c, { metal: 0.72, rough: 0.3 }),
+    brass: mat(0xd9a441, { metal: 0.82, rough: 0.26 }),
+    crimson: mat(0xc8452f), red: mat(0xa83a2e),
+    indigo: mat(0x2b3762), indigoDark: mat(0x1c2547), roofJp: mat(0x242e50),
+    dark: mat(0x171a26), black: mat(0x0c0e17), slate: mat(0x2a2f45),
+    sail: mat(0xf3ead6, { side: true, em: 0x2a2620, ei: 0.25 })
+  };
+  const jarMat = mat(0x40281f, { rough: 0.5, metal: 0.05 });
+
+  function mesh(parent, geo, material, x, y, z, sx, sy, sz, rx, ry, rz){
+    const m = new THREE.Mesh(geo, material);
+    m.position.set(x || 0, y || 0, z || 0);
+    sx = sx === undefined ? 1 : sx; sy = sy === undefined ? sx : sy; sz = sz === undefined ? sx : sz;
+    m.scale.set(sx, sy, sz);
+    m.rotation.set(rx || 0, ry || 0, rz || 0);
+    parent.add(m);
+    return m;
+  }
+
+  const breathers = [];
+  function bMesh(material, speed, phase, amp){ breathers.push({ m: material, base: material.color.clone(), speed, phase, amp: amp === undefined ? 0.28 : amp }); return material; }
+  function bSprite(sprite, speed, phase, amp){ breathers.push({ s: sprite.material, o: sprite.material.opacity, speed, phase, amp: amp === undefined ? 0.24 : amp }); return sprite; }
+
+  function addGlow(parent, colorHex, size, x, y, z, opacity){
+    const m = new THREE.SpriteMaterial({ map: glowTex, color: colorHex, transparent: true, opacity: opacity === undefined ? 0.55 : opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const s = new THREE.Sprite(m); s.scale.set(size, size, 1); s.position.set(x, y, z); s.renderOrder = 3; parent.add(s);
+    return s;
+  }
+
+  /* ───────────────────────── 하늘 · 별 · 바다 ───────────────────────── */
+  const skyU = { uTime: { value: 0 }, uProj: { value: 1200 } };
+  const seaU = { uTime: { value: 0 } };
+  const trailU = { uTime: { value: 0 }, uProj: { value: 1200 } };
+
+  // 하늘 돔
+  (function buildSky(){
+    const domeGeo = new THREE.SphereGeometry(180, 28, 16);
+    const domeMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { uZen: { value: new THREE.Color(0x01030a) }, uHor: { value: new THREE.Color(0x07142f) }, uMilky: { value: new THREE.Color(0x3a63b4) } },
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'varying vec3 vDir; uniform vec3 uZen; uniform vec3 uHor; uniform vec3 uMilky;',
+        'void main(){',
+        '  vec3 d = normalize(vDir);',
+        '  float t2 = clamp((d.y + 0.60) / 1.35, 0.0, 1.0);',
+        '  vec3 col = mix(uHor, uZen, pow(t2, 0.82));',
+        '  float band = exp(-pow((d.y + 0.29) * 3.0, 2.0));',
+        '  float north = 0.45 + 0.55 * smoothstep(0.6, -0.9, d.z);',
+        '  col += uMilky * band * north * 0.46;',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+    const dome = new THREE.Mesh(domeGeo, domeMat);
+    dome.renderOrder = -10;
+    scene.add(dome);
+  })();
+
+  // 깊은 바다 바닥
+  (function buildDeep(){
+    const m = new THREE.MeshBasicMaterial({ color: 0x030a18, toneMapped: false });
+    const d = new THREE.Mesh(new THREE.CircleGeometry(30, 40).rotateX(-Math.PI / 2), m);
+    d.position.y = -3.2;
+    scene.add(d);
+  })();
+
+  // 별밭 (반짝임)
+  function makePointCloud(items, opts){
+    const n = items.length;
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n), phase = new Float32Array(n), speed = new Float32Array(n), base = new Float32Array(n);
+    for (let i = 0; i < n; i++){
+      const it = items[i];
+      pos[i * 3] = it.x; pos[i * 3 + 1] = it.y; pos[i * 3 + 2] = it.z;
+      col[i * 3] = it.r; col[i * 3 + 1] = it.g; col[i * 3 + 2] = it.b;
+      size[i] = it.size; phase[i] = it.phase; speed[i] = it.speed; base[i] = it.base;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1));
+    geo.setAttribute('aSpeed', new THREE.BufferAttribute(speed, 1));
+    geo.setAttribute('aBase', new THREE.BufferAttribute(base, 1));
+    const material = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      uniforms: { uTime: skyU.uTime, uProj: skyU.uProj },
+      vertexShader: [
+        'uniform float uTime; uniform float uProj;',
+        'attribute vec3 aColor; attribute float aSize; attribute float aPhase; attribute float aSpeed; attribute float aBase;',
+        'varying vec3 vC; varying float vA;',
+        'void main(){',
+        '  vC = aColor;',
+        '  float tw = 0.62 + 0.38 * sin(uTime * aSpeed + aPhase);',
+        '  vA = aBase * tw;',
+        '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+        '  gl_PointSize = max(1.0, aSize * uProj / max(0.001, -mv.z));',
+        '  gl_Position = projectionMatrix * mv;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vC; varying float vA;',
+        'void main(){',
+        '  vec2 d = gl_PointCoord - 0.5; float r = length(d);',
+        '  float f = smoothstep(0.5, 0.04, r); float core = smoothstep(0.2, 0.0, r);',
+        '  gl_FragColor = vec4(vC * (f * 0.7 + core * 0.9), vA * (f + core * 0.7));',
+        '}'
+      ].join('\n')
+    });
+    const pts = new THREE.Points(geo, material);
+    pts.renderOrder = opts.renderOrder === undefined ? -5 : opts.renderOrder;
+    pts.frustumCulled = false;
+    scene.add(pts);
+    return pts;
+  }
+
+  // 별밭 (하늘)
+  (function buildStars(){
+    const rng = mulberry32(20241231);
+    const N = narrow ? 560 : 1150;
+    const items = [];
+    for (let i = 0; i < N; i++){
+      const theta = 2 * Math.PI * rng();
+      let rad = 132 + rng() * 36, y, rr;
+      const isBand = i < N * 0.56;
+      if (isBand){
+        // 화면 위 띠(지평선 근처 하늘)에 모아 둔 별 — 기본 시점에서 늘 보인다
+        const dy = -0.46 + rng() * 0.28;      // d.y = y / rad
+        rr = Math.sqrt(Math.max(0, 1 - dy * dy)) * rad;
+        y = dy * rad;
+      } else {
+        const phi = Math.acos(1 - rng() * 1.09); // 위쪽 하늘
+        y = Math.cos(phi) * rad; rr = Math.sin(phi) * rad;
+      }
+      const tint = rng();
+      let r = 0.82, g = 0.9, b = 1.0;
+      if (tint < 0.16){ r = 1.0; g = 0.86; b = 0.68; } else if (tint < 0.44){ r = 0.68; g = 0.82; b = 1.0; }
+      const mag = 0.55 + Math.pow(rng(), 2.0) * 0.85;
+      items.push({
+        x: Math.cos(theta) * rr, y, z: Math.sin(theta) * rr,
+        r: r * mag, g: g * mag, b: b * mag,
+        size: isBand ? 0.26 + Math.pow(rng(), 2) * 0.5 : 0.16 + Math.pow(rng(), 3) * 0.46,
+        phase: rng() * 6.283, speed: 0.45 + rng() * 1.15, base: isBand ? 0.82 + rng() * 0.18 : 0.5 + rng() * 0.36
+      });
+    }
+    makePointCloud(items, { renderOrder: -5 });
+  })();
+
+  // 섬 위 작은 별자리 (하늘↔바다 1:1 img)
+  (function buildConstellations(){
+    const items = []; const segPos = []; const segCol = [];
+    ISLANDS.forEach((isl, idx) => {
+      const rng = mulberry32(700 + idx * 31);
+      const n = 5;
+      const c = new THREE.Color(isl.accent).lerp(new THREE.Color(0xffffff), 0.35);
+      const top = isl.h + (isl.id === 'mira' ? 3.5 : 2.55);
+      const pts = [];
+      let x = -0.85 + rng() * 0.4, yy = top + rng() * 0.4, zz = -0.25 + rng() * 0.5;
+      for (let k = 0; k < n; k++){
+        pts.push([isl.x + x, yy, isl.z + zz]);
+        x += 0.3 + rng() * 0.42;
+        yy += (rng() - 0.42) * 0.62;
+        zz += (rng() - 0.5) * 0.35;
+      }
+      pts.forEach(p => {
+        const m = 0.8 + rng() * 0.2;
+        items.push({ x: p[0], y: p[1], z: p[2], r: c.r * m, g: c.g * m, b: c.b * m,
+          size: 0.13 + rng() * 0.1, phase: rng() * 6.283, speed: 0.7 + rng() * 0.7, base: 0.85 });
+      });
+      for (let k = 0; k < n - 1; k++){
+        segPos.push(pts[k][0], pts[k][1], pts[k][2], pts[k + 1][0], pts[k + 1][1], pts[k + 1][2]);
+        for (let j = 0; j < 2; j++) segCol.push(c.r * 0.6, c.g * 0.6, c.b * 0.6);
+      }
+    });
+    makePointCloud(items, { renderOrder: -4 });
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.Float32BufferAttribute(segPos, 3));
+    lg.setAttribute('color', new THREE.Float32BufferAttribute(segCol, 3));
+    const lm = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const lines = new THREE.LineSegments(lg, lm);
+    lines.renderOrder = -4;
+    scene.add(lines);
+  })();
+
+  // 바다 수면 (반투명 — 물속 생물이 은빛으로 비쳐 보이게)
+  (function buildSea(){
+    const geo = new THREE.CircleGeometry(112, 72).rotateX(-Math.PI / 2);
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.FrontSide, toneMapped: true,
+      uniforms: {
+        uTime: seaU.uTime,
+        uDeep: { value: new THREE.Color(0x030812) },
+        uMid: { value: new THREE.Color(0x0a1c36) },
+        uHor: { value: new THREE.Color(0x07142f) },
+        uWarm: { value: new THREE.Color(0xff9a4d) },
+        uCool: { value: new THREE.Color(0x4f7ad6) }
+      },
+      vertexShader: 'varying vec3 vW; void main(){ vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform float uTime; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHor; uniform vec3 uWarm; uniform vec3 uCool;',
+        'varying vec3 vW;',
+        'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+        'float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+        '  float a = h21(i), b = h21(i + vec2(1.0, 0.0)), c = h21(i + vec2(0.0, 1.0)), d = h21(i + vec2(1.0, 1.0));',
+        '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }',
+        'void main(){',
+        '  vec2 p = vW.xz; float r = length(p); float t = uTime;',
+        '  vec3 col = mix(uMid, uDeep, smoothstep(0.0, 55.0, r));',
+        '  float wd = length(p);',
+        '  col += uWarm * (0.50 * exp(-wd * wd / 62.0));',
+        '  vec2 sp = vec2(0.0, -9.9); float cd = length(p - sp);',
+        '  col += uCool * (0.22 * exp(-cd * cd / 72.0));',
+        '  float w1 = sin(p.x * 0.55 + t * 0.55 + sin(p.y * 0.42 + t * 0.22) * 1.6);',
+        '  float w2 = sin(p.y * 0.72 - t * 0.42 + sin(p.x * 0.38 + t * 0.17) * 1.4);',
+        '  float w3 = sin((p.x + p.y) * 0.33 + t * 0.31);',
+        '  float wave = (w1 + w2 + w3) / 3.0;',
+        '  col += vec3(0.06, 0.10, 0.18) * smoothstep(0.4, 1.0, wave) * 0.55;',
+        '  vec2 q = p * 3.6 + vec2(t * 0.05, -t * 0.035);',
+        '  float n1 = vnoise(q) * vnoise(q * 3.1 + 3.1);',
+        '  float glint = smoothstep(0.57, 0.9, n1);',
+        '  col += vec3(0.16, 0.23, 0.42) * glint * 0.46 * (0.08 + 0.92 * exp(-wd * wd / 420.0));',
+        '  col += uWarm * 0.11 * smoothstep(0.55, 1.0, wave) * exp(-abs(wd - 1.5) * 0.16);',
+        '  col = mix(col, uHor, smoothstep(18.0, 56.0, r));',
+        '  float alpha = mix(0.68, 0.0, smoothstep(20.0, 62.0, r));',
+        '  gl_FragColor = vec4(col, alpha);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+    const sea = new THREE.Mesh(geo, m);
+    sea.renderOrder = 1;
+    scene.add(sea);
+  })();
+
+  // 조명
+  scene.add(new THREE.HemisphereLight(0x8fa8e0, 0x1a2238, 0.9));
+  const moonLight = new THREE.DirectionalLight(0xbfd4ff, 1.35);
+  moonLight.position.set(-14, 22, -12); scene.add(moonLight);
+  const fillLight = new THREE.DirectionalLight(0x9db4ff, 0.45);
+  fillLight.position.set(12, 10, 18); scene.add(fillLight);
+  const sunLight = new THREE.PointLight(0xffc98a, 60, 30, 1.8);
+  sunLight.position.set(0, 5.2, 1.2); scene.add(sunLight);
+
+  /* ───────────────────────── 섬 베이스 ───────────────────────── */
+  const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.02, flatShading: false });
+  function makeIslandBase(group, isl, seed){
+    const r = isl.r, hb = isl.h + 0.55, yCenter = isl.h - hb / 2;
+    const geo = new THREE.CylinderGeometry(r, r * 1.16, hb, 30, 4, false);
+    const pos = geo.attributes.position, nrm = geo.attributes.normal;
+    const colors = new Float32Array(pos.count * 3);
+    const cTop = new THREE.Color(isl.baseTop), cSideT = new THREE.Color(isl.baseSide), cSideB = new THREE.Color(isl.baseSide).multiplyScalar(0.5), cBot = new THREE.Color(0x05080f);
+    const tmpC = new THREE.Color();
+    const rng = mulberry32(seed);
+    for (let i = 0; i < pos.count; i++){
+      let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const ang = Math.atan2(z, x);
+      const rad = Math.hypot(x, z);
+      const j = 1 + 0.125 * Math.sin(3 * ang + seed) + 0.075 * Math.sin(5 * ang + seed * 2.1) + 0.045 * Math.sin(8 * ang + seed * 0.7 + 1.2);
+      x *= j; z *= j;
+      const ny = nrm.getY(i);
+      if (ny > 0.9){ // 윗면
+        y += 0.10 * Math.sin(2 * ang + seed) * Math.min(1, rad / r) + 0.11 * (1 - Math.min(1, (rad / r) * (rad / r)));
+      } else if (ny < -0.9){ // 아랫면
+      } else {
+        if (y > hb / 2 - 1e-3) y += 0.10 * Math.sin(2 * ang + seed);
+        const bump = 0.045 * Math.sin(6 * ang + seed * 1.3) * Math.sin((y / hb + 0.5) * Math.PI * 2);
+        x *= 1 + bump; z *= 1 + bump;
+      }
+      pos.setXYZ(i, x, y, z);
+      // 색
+      if (ny > 0.9){
+        const k = 0.92 + 0.10 * Math.sin(ang * 3 + seed + rad);
+        tmpC.copy(cTop).multiplyScalar(k);
+      } else if (ny < -0.9){
+        tmpC.copy(cBot);
+      } else {
+        const f = clamp((y + hb / 2) / hb, 0, 1);
+        tmpC.copy(cSideB).lerp(cSideT, Math.pow(f, 0.8));
+        tmpC.multiplyScalar(0.9 + 0.14 * (0.5 + 0.5 * Math.sin(ang * 7 + seed)));
+      }
+      colors[i * 3] = tmpC.r; colors[i * 3 + 1] = tmpC.g; colors[i * 3 + 2] = tmpC.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, baseMat);
+    m.position.y = yCenter;
+    group.add(m);
+    return m;
+  }
+
+  function waterGlow(isl, colorHex, opacity, scale){
+    const m = new THREE.MeshBasicMaterial({ map: glowTex, color: colorHex, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const d = mesh(world, G.disc, m, isl.x, 0.085, isl.z, isl.r * (scale || 3.3), 1, isl.r * (scale || 3.3));
+    d.renderOrder = 3;
+    return d;
+  }
+
+  /* ───────────────────────── 섬별 지형물 ───────────────────────── */
+  function pine(g, x, y, z, s, m1, m2){
+    mesh(g, G.cyl, M.woodDark, x, y + 0.25 * s, z, 0.06 * s, 0.5 * s, 0.06 * s);
+    mesh(g, G.cone, m1 || M.pine, x, y + 0.62 * s, z, 0.34 * s, 0.56 * s, 0.34 * s);
+    mesh(g, G.cone, m2 || M.pine2, x, y + 0.96 * s, z, 0.24 * s, 0.44 * s, 0.24 * s);
+  }
+  function roundTree(g, x, y, z, s, m1, m2){
+    mesh(g, G.cyl, M.woodDark, x, y + 0.3 * s, z, 0.055 * s, 0.6 * s, 0.055 * s);
+    mesh(g, G.ico, m1 || M.leaf, x, y + 0.78 * s, z, 0.36 * s, 0.32 * s, 0.36 * s);
+    mesh(g, G.ico, m2 || M.leaf2, x + 0.18 * s, y + 0.95 * s, z - 0.08 * s, 0.24 * s, 0.22 * s, 0.24 * s);
+  }
+  function blossomTree(g, x, y, z, s, rng){
+    mesh(g, G.cyl, M.woodDark, x, y + 0.32 * s, z, 0.055 * s, 0.64 * s, 0.055 * s);
+    mesh(g, G.sph, M.pink, x, y + 0.84 * s, z, 0.32 * s, 0.26 * s, 0.32 * s);
+    mesh(g, G.sph, M.pink, x + 0.26 * s, y + 0.72 * s, z + 0.08 * s, 0.22 * s, 0.18 * s, 0.22 * s);
+    mesh(g, G.sph, M.pink, x - 0.24 * s, y + 0.7 * s, z - 0.06 * s, 0.2 * s, 0.17 * s, 0.2 * s);
+    mesh(g, G.sph, M.pink, x + 0.04 * s, y + 1.02 * s, z - 0.12 * s, 0.18 * s, 0.15 * s, 0.18 * s);
+  }
+
+  // ── 1. 미라러쉬 (중심) ──────────────────────────────────────────
+  let lpSpin = null, raysSprite = null;
+  const floaters = [];
+  function buildMira(g, isl, rng){
+    const y = isl.h;
+    // 해돋이 빛살 + 큰 후광
+    raysSprite = addGlow(g, 0xffcf7e, 13.5, 0, y + 1.5, -1.15, 0.52);
+    raysSprite.material.map = raysTex;
+    const halo = addGlow(g, 0xffb964, 16.5, 0, y + 1.35, -1.35, 0.42);
+    bSprite(halo, 0.5, 0.3, 0.18);
+    // LP판 (기울어 세워진 턴테이블)
+    const lpPivot = new THREE.Group();
+    lpPivot.position.set(0, y + 1.62, -0.32);
+    lpPivot.rotation.x = Math.PI / 2 - 0.2;
+    g.add(lpPivot);
+    lpSpin = new THREE.Group();
+    lpPivot.add(lpSpin);
+    const lpSide = new THREE.MeshStandardMaterial({ color: 0x15131c, roughness: 0.5, metalness: 0.25, flatShading: false });
+    const lpFace = new THREE.MeshStandardMaterial({ map: lpTex, roughness: 0.42, metalness: 0.22, emissive: 0x2a1c08, emissiveIntensity: 0.62, flatShading: false });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.09, 56), [lpSide, lpFace, lpFace]);
+    lpSpin.add(disc);
+    const rimMat = glowSolid(0xffdf9c);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.47, 0.04, 8, 64), rimMat);
+    rim.rotation.x = Math.PI / 2;
+    lpSpin.add(rim);
+    bMesh(rimMat, 0.9, 0.2, 0.22);
+    // 포인트 조명
+    const pl = new THREE.PointLight(0xffd9a0, 14, 12, 2.0);
+    pl.position.set(0, y + 2.3, 0.6);
+    g.add(pl);
+    // 아기자기한 내 방 (작은 집)
+    const hx = 0.82, hz = 0.72;
+    mesh(g, G.box, M.cream, hx, y + 0.34, hz, 1.06, 0.66, 0.82);
+    mesh(g, G.box, M.woodDark, hx, y + 0.27, hz + 0.42, 0.3, 0.52, 0.04);
+    const wm = glowSolid(0xffd489);
+    mesh(g, G.box, wm, hx - 0.3, y + 0.42, hz + 0.42, 0.26, 0.24, 0.03);
+    bMesh(wm, 0.7, 1.1, 0.16);
+    bSprite(addGlow(g, 0xffc678, 1.5, hx - 0.3, y + 0.44, hz + 0.55, 0.5), 0.7, 1.1, 0.2);
+    mesh(g, G.box, M.woodDark, hx, y + 0.68, hz, 1.2, 0.06, 0.96);
+    mesh(g, G.cone4, mat(0xd98a45), hx, y + 0.94, hz, 1.0, 0.5, 0.78);
+    mesh(g, G.box, mat(0x8a5b3a), hx + 0.32, y + 1.03, hz - 0.18, 0.14, 0.4, 0.14);
+    // 고양이 (부두 옆)
+    const cat = new THREE.Group(); cat.position.set(-0.62, y + 0.03, 1.32); cat.rotation.y = 0.5; g.add(cat);
+    const fur = mat(0x2b2d3a), fur2 = mat(0xe9e2d4);
+    mesh(cat, G.sph, fur, 0, 0.14, 0, 0.13, 0.17, 0.11);
+    mesh(cat, G.sph, fur2, 0, 0.15, 0.07, 0.075, 0.105, 0.06);
+    mesh(cat, G.sph, fur, 0, 0.33, 0.03, 0.095, 0.085, 0.09);
+    mesh(cat, G.cone, fur, -0.055, 0.415, 0.03, 0.03, 0.07, 0.03);
+    mesh(cat, G.cone, fur, 0.055, 0.415, 0.03, 0.03, 0.07, 0.03);
+    const eyeM = glowSolid(0xffe08a);
+    mesh(cat, G.sph, eyeM, -0.035, 0.345, 0.105, 0.013);
+    mesh(cat, G.sph, eyeM, 0.035, 0.345, 0.105, 0.013);
+    mesh(cat, G.cyl, fur, 0.11, 0.14, -0.05, 0.02, 0.22, 0.02, 0.5, 0, -0.5);
+    // 부두
+    mesh(g, G.box, M.woodLight, 1.42, 0.3, 1.92, 0.72, 0.05, 1.05, 0, -0.52, 0);
+    mesh(g, G.cyl, M.woodDark, 1.15, 0.05, 2.28, 0.05, 0.6, 0.05);
+    mesh(g, G.cyl, M.woodDark, 1.75, 0.05, 1.55, 0.05, 0.6, 0.05);
+    // 나무들
+    roundTree(g, -1.55, y, -0.5, 1.25, mat(0x5c8b4f), mat(0x8aa85a));
+    pine(g, 1.55, y, -0.55, 0.95);
+    pine(g, -0.95, y, 1.0, 0.6);
+    // 등롱 두 개
+    for (const p of [[0.2, 1.45], [-1.3, 0.55]]){
+      mesh(g, G.cyl, M.woodDark, p[0], y + 0.42, p[1], 0.03, 0.84, 0.03);
+      const lm = glowSolid(0xffc06a);
+      mesh(g, G.sph, lm, p[0], y + 0.92, p[1], 0.09, 0.11, 0.09);
+      bMesh(lm, 1.1, p[0] * 3, 0.25);
+      bSprite(addGlow(g, 0xffb45c, 1.1, p[0], y + 0.92, p[1], 0.55), 1.1, p[0] * 3, 0.22);
+    }
+    // 반딧불이 (떠다니는 금빛 가루)
+    for (let k = 0; k < 7; k++){
+      const s = addGlow(g, 0xffdf9a, 0.34 + rng() * 0.22, -2 + rng() * 4, y + 1.2 + rng() * 1.8, -1.6 + rng() * 3.4, 0.75);
+      s.renderOrder = 4;
+      floaters.push({ sprite: s, x: s.position.x, y: s.position.y, z: s.position.z, sx: 0.5 + rng() * 0.5, sy: 0.6 + rng() * 0.6, sz: 0.8 + rng() * 0.9, p: rng() * 6.28, o: 0.75 });
+    }
+  }
+
+  // ── 2. 한국(조선) 섬 ────────────────────────────────────────────
+  function buildJoseon(g, isl, rng){
+    const y = isl.h;
+    // 한옥
+    const hx = -0.42, hz = -0.38;
+    mesh(g, G.box, M.wall, hx, y + 0.36, hz, 1.42, 0.72, 0.94);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(g, G.box, M.woodDark, hx + sx * 0.66, y + 0.38, hz + sz * 0.43, 0.09, 0.78, 0.09);
+    mesh(g, G.box, M.woodDark, hx, y + 0.3, hz + 0.48, 0.52, 0.6, 0.04);
+    const winJ = glowSolid(0xffd18a);
+    mesh(g, G.box, winJ, hx + 0.42, y + 0.42, hz + 0.48, 0.3, 0.26, 0.03);
+    bMesh(winJ, 0.7, 0.4, 0.15);
+    bSprite(addGlow(g, 0xffc678, 1.15, hx + 0.42, y + 0.44, hz + 0.6, 0.5), 0.7, 0.4, 0.2);
+    mesh(g, G.box, M.woodDark, hx, y + 0.74, hz, 1.62, 0.07, 1.12);
+    mesh(g, G.cone4, M.roof, hx, y + 0.99, hz, 1.3, 0.5, 0.96);
+    mesh(g, G.box, M.roofDark, hx, y + 1.25, hz, 0.52, 0.07, 0.09);
+    // 초가집
+    mesh(g, G.cyl, M.woodLight, 0.95, y + 0.3, 0.5, 0.35, 0.6, 0.35);
+    mesh(g, G.cone, M.thatch, 0.95, y + 0.83, 0.5, 0.54, 0.5, 0.54);
+    // 등롱 두 개
+    for (const p of [[-1.5, 0.72], [1.55, -0.5]]){
+      mesh(g, G.cyl, M.woodDark, p[0], y + 0.55, p[1], 0.035, 1.1, 0.035);
+      mesh(g, G.box, M.woodDark, p[0] + 0.09, y + 1.1, p[1], 0.24, 0.035, 0.035);
+      const lm = glowSolid(0xff7a3c);
+      mesh(g, G.sph, lm, p[0] + 0.18, y + 0.96, p[1], 0.1, 0.13, 0.1);
+      bMesh(lm, 1.15, p[0] * 0.7, 0.28);
+      bSprite(addGlow(g, 0xff8a44, 1.2, p[0] + 0.18, y + 0.96, p[1], 0.6), 1.15, p[0] * 0.7, 0.24);
+    }
+    // 장독대
+    mesh(g, G.cyl, M.stone, 0.18, y + 0.055, 1.02, 0.64, 0.11, 0.52);
+    const jars = [[-0.28, 0.92, 1.05], [0.04, 0.86, 0.82], [0.36, 0.98, 1.18], [0.0, 1.14, 0.82], [0.34, 0.74, 0.7], [-0.34, 0.7, 0.76]];
+    for (const j of jars){
+      mesh(g, jarGeo, jarMat, 0.18 + j[0] * 0.92, y + 0.11, 1.02 + (j[1] - 0.92) * 0.85, j[2], j[2], j[2]);
+      mesh(g, G.cyl, jarMat, 0.18 + j[0] * 0.92, y + 0.11 + 0.42 * j[2], 1.02 + (j[1] - 0.92) * 0.85, 0.13 * j[2], 0.03 * j[2], 0.13 * j[2]);
+    }
+    // 가야금 (낮은 상 위)
+    const gx = 0.42, gz = -0.86, gry = 0.42;
+    mesh(g, G.box, M.woodDark, gx, y + 0.14, gz, 1.1, 0.06, 0.3, 0, gry, 0);
+    mesh(g, G.box, M.woodDark, gx - 0.32, y + 0.05, gz, 0.08, 0.14, 0.24, 0, gry, 0);
+    mesh(g, G.box, M.woodDark, gx + 0.32, y + 0.05, gz, 0.08, 0.14, 0.24, 0, gry, 0);
+    mesh(g, G.box, M.woodLight, gx, y + 0.2, gz, 1.06, 0.06, 0.25, 0, gry, 0);
+    for (let k = -1; k <= 1; k++){
+      mesh(g, G.box, mat(0xf3ead4), gx + Math.cos(gry) * 0, y + 0.235, gz + k * 0.055, 0.92, 0.012, 0.014, 0, gry, 0);
+    }
+    // 소나무 · 꽃나무
+    pine(g, -1.5, y, -1.0, 0.95);
+    pine(g, 1.62, y, 0.72, 0.8);
+    pine(g, -0.7, y, 1.55, 0.62);
+    blossomTree(g, 1.35, y, -1.05, 0.85, rng);
+    // 돌담 조각 · 디딤돌
+    for (let k = 0; k < 3; k++) mesh(g, G.cyl, M.stone, hx + 0.25 + k * 0.28, y + 0.035, hz + 0.85 + k * 0.06, 0.11, 0.04, 0.09);
+    mesh(g, G.ico, M.rock, -1.72, y + 0.08, 0.1, 0.16, 0.1, 0.13);
+  }
+
+  // ── 3. 재즈 섬 ─────────────────────────────────────────────────
+  function buildJazz(g, isl, rng){
+    const y = isl.h;
+    // 무대 러그
+    mesh(g, G.disc, mat(0x5a2530, { rough: 0.95 }), -0.35, y + 0.015, -0.25, 1.55, 1, 1.35);
+    // 그랜드 피아노
+    const px = -0.52, pz = -0.32;
+    mesh(g, G.box, M.black, px, y + 0.52, pz, 1.25, 0.16, 0.8);
+    mesh(g, G.box, M.black, px, y + 0.6, pz + 0.47, 0.98, 0.05, 0.16);
+    mesh(g, G.box, mat(0xf5f0e4, { rough: 0.6 }), px, y + 0.635, pz + 0.47, 0.84, 0.035, 0.11);
+    for (let k = 0; k < 5; k++) mesh(g, G.box, M.black, px - 0.3 + k * 0.15, y + 0.66, pz + 0.45, 0.05, 0.03, 0.07);
+    mesh(g, G.cyl, M.black, px - 0.5, y + 0.25, pz - 0.28, 0.04, 0.5, 0.04);
+    mesh(g, G.cyl, M.black, px + 0.5, y + 0.25, pz - 0.28, 0.04, 0.5, 0.04);
+    mesh(g, G.cyl, M.black, px, y + 0.25, pz + 0.34, 0.04, 0.5, 0.04);
+    mesh(g, G.box, M.black, px, y + 1.02, pz - 0.13, 1.22, 0.06, 0.8, -0.95, 0, 0);
+    mesh(g, G.box, mat(0xcfa25a, { metal: 0.4, rough: 0.5 }), px, y + 0.605, pz + 0.03, 1.1, 0.014, 0.02);
+    mesh(g, G.cyl, M.woodDark, px, y + 0.27, pz + 0.95, 0.2, 0.06, 0.2);
+    mesh(g, G.cyl, M.woodDark, px, y + 0.14, pz + 0.95, 0.05, 0.26, 0.05);
+    // 색소폰
+    const saxG = new THREE.Group(); saxG.position.set(1.06, y + 0.02, 0.42); saxG.rotation.y = -0.4; saxG.scale.setScalar(1.05); g.add(saxG);
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.05, 1.38, 0), new THREE.Vector3(0.02, 1.22, 0), new THREE.Vector3(0.08, 0.95, 0),
+      new THREE.Vector3(0.1, 0.55, 0), new THREE.Vector3(0.16, 0.22, 0), new THREE.Vector3(0.34, 0.06, 0),
+      new THREE.Vector3(0.52, 0.2, 0.02), new THREE.Vector3(0.55, 0.48, 0.03), new THREE.Vector3(0.56, 0.62, 0.03)
+    ]);
+    const tubeGeo = new THREE.TubeGeometry(curve, 30, 0.075, 8, false);
+    saxG.add(new THREE.Mesh(tubeGeo, M.brass));
+    mesh(saxG, G.coneOpen, mat(0xd9a441, { metal: 0.82, rough: 0.26, side: true }), 0.56, 0.82, 0.03, 0.27, 0.44, 0.27, Math.PI, 0, 0);
+    mesh(saxG, G.box, M.black, -0.07, 1.42, 0, 0.09, 0.1, 0.07, 0, 0, 0.4);
+    for (let k = 0; k < 4; k++) mesh(saxG, G.sph, M.gold, 0.12, 0.3 + k * 0.16, 0.075, 0.03);
+    // 바이올린 (작은 스탠드에 기대어)
+    const vg = new THREE.Group(); vg.position.set(-1.2, y + 0.52, 0.72); vg.rotation.set(0.25, 0.5, -0.45); g.add(vg);
+    mesh(vg, G.sph, mat(0xb5612e, { rough: 0.45 }), 0, 0, 0.1, 0.26, 0.1, 0.34);
+    mesh(vg, G.sph, mat(0xb5612e, { rough: 0.45 }), 0, 0, -0.16, 0.2, 0.09, 0.26);
+    mesh(vg, G.box, M.black, 0, 0, -0.5, 0.07, 0.06, 0.48);
+    mesh(vg, G.sph, M.woodDark, 0, 0, -0.78, 0.06);
+    mesh(vg, G.box, mat(0xf3ead4), 0, 0.075, -0.08, 0.018, 0.012, 0.95);
+    mesh(vg, G.box, mat(0xf3ead4), 0.04, 0.075, -0.08, 0.018, 0.012, 0.95);
+    mesh(g, G.cyl, M.woodDark, -1.2, y + 0.2, 0.72, 0.05, 0.4, 0.05);
+    // 따뜻한 등불 3개
+    for (const p of [[-0.15, 1.28, 1.1], [1.55, 0.85, -0.55], [0.45, 1.3, -1.25]]){
+      mesh(g, G.cyl, M.woodDark, p[0], y + p[1] * 0.5, p[2], 0.03, p[1], 0.03);
+      const lm = glowSolid(0xffc27a);
+      mesh(g, G.sph, lm, p[0], y + p[1] + 0.05, p[2], 0.1, 0.12, 0.1);
+      bMesh(lm, 0.95, p[0] * 2.1, 0.26);
+      bSprite(addGlow(g, 0xffb866, 1.35, p[0], y + p[1] + 0.05, p[2], 0.56), 0.95, p[0] * 2.1, 0.22);
+    }
+    // 음표 같은 작은 금빛 점
+    bSprite(addGlow(g, 0xffc478, 4.4, 0.1, y + 1.5, -0.2, 0.22), 0.6, 1.0, 0.2);
+    for (let k = 0; k < 3; k++) bSprite(addGlow(g, 0xffd08a, 0.42, -0.8 + k * 0.75, y + 2.0 + (k % 2) * 0.35, 0.4 - k * 0.2, 0.7), 1.4, k * 1.9, 0.3);
+  }
+
+  // ── 4. 새벽·일본 섬 ─────────────────────────────────────────────
+  function buildDawn(g, isl, rng){
+    const y = isl.h;
+    // 도리이
+    for (const sx of [-1, 1]) mesh(g, G.cyl, M.crimson, sx * 0.42, y + 0.52, 1.32, 0.055, 1.06, 0.055);
+    mesh(g, G.box, M.crimson, 0, y + 1.1, 1.32, 1.24, 0.11, 0.15);
+    mesh(g, G.box, mat(0x1d2436), 0, y + 1.19, 1.32, 1.46, 0.06, 0.2);
+    mesh(g, G.box, M.crimson, 0, y + 0.86, 1.32, 0.96, 0.07, 0.1);
+    mesh(g, G.box, mat(0xe8d6a8), 0, y + 1.0, 1.32, 0.16, 0.18, 0.05);
+    // 3층 탑
+    let ty = y + 0.02;
+    const pgWall = mat(0x42528c), pgRoof = mat(0x364674);
+    for (let k = 0; k < 3; k++){
+      const w = 0.62 - k * 0.15;
+      mesh(g, G.box, pgWall, -0.62, ty + 0.17, -0.52, w, 0.32, w);
+      mesh(g, G.cone4, pgRoof, -0.62, ty + 0.44, -0.52, w + 0.42, 0.2, w + 0.42);
+      const wm = glowSolid(0xdce8ff);
+      mesh(g, G.box, wm, -0.62 + w * 0.3, ty + 0.16, -0.52 + w * 0.5, 0.1, 0.13, 0.02);
+      ty += 0.44;
+    }
+    mesh(g, G.cyl, M.brass, -0.62, ty + 0.18, -0.52, 0.025, 0.36, 0.025);
+    mesh(g, G.sph, M.gold, -0.62, ty + 0.35, -0.52, 0.05);
+    // 마치야 집 두 채
+    function machiya(x, z, ry, s){
+      const w = 1.0 * s, d = 0.78 * s, h = 0.56 * s;
+      mesh(g, G.box, mat(0x4b4368), x, y + h / 2, z, w, h, d, 0, ry, 0);
+      mesh(g, G.box, mat(0x332d47), x, y + h + 0.04 * s, z, w + 0.16 * s, 0.06 * s, d + 0.2 * s, 0, ry, 0);
+      mesh(g, G.cone4, mat(0x37446f), x, y + h + 0.2 * s, z, (w + 0.34 * s), 0.26 * s, (d + 0.38 * s), 0, ry, 0);
+      const wm = glowSolid(0xffd6a0);
+      mesh(g, G.box, wm, x + Math.sin(ry) * (d / 2 + 0.01), y + h * 0.52, z + Math.cos(ry) * (d / 2 + 0.01), 0.24 * s, 0.22 * s, 0.03, 0, ry, 0);
+      bMesh(wm, 0.6, x, 0.14);
+    }
+    machiya(0.86, -0.62, -0.35, 0.92);
+    machiya(1.42, 0.42, -1.05, 0.72);
+    bSprite(addGlow(g, 0xffcf90, 1.25, 0.95, y + 0.4, -0.2, 0.42), 0.6, 0.8, 0.18);
+    // 벚꽃나무
+    blossomTree(g, -1.42, y, 0.62, 0.92, rng);
+    blossomTree(g, 0.15, y, -1.32, 0.72, rng);
+    // 종이 등롱 (푸른 새벽 빛)
+    for (const p of [[-1.05, 0.95, 1.15], [1.75, 0.62, -0.55], [-1.75, 0.7, -0.75]]){
+      mesh(g, G.cyl, M.woodDark, p[0], y + p[1] * 0.52, p[2], 0.028, p[1], 0.028);
+      const lm = glowSolid(0xd6e4ff);
+      mesh(g, G.cyl, lm, p[0], y + p[1] + 0.02, p[2], 0.075, 0.2, 0.075);
+      mesh(g, G.cyl, M.woodDark, p[0], y + p[1] + 0.13, p[2], 0.09, 0.03, 0.09);
+      bMesh(lm, 0.75, p[0] * 1.7, 0.24);
+      bSprite(addGlow(g, 0xa9c4ff, 1.15, p[0], y + p[1] + 0.02, p[2], 0.5), 0.75, p[0] * 1.7, 0.22);
+    }
+    // 석등
+    mesh(g, G.cyl, M.stone, -0.5, y + 0.12, 1.0, 0.16, 0.24, 0.16);
+    mesh(g, G.cyl, M.stone, -0.5, y + 0.34, 1.0, 0.05, 0.26, 0.05);
+    const sm = glowSolid(0xcfe0ff);
+    mesh(g, G.box, sm, -0.5, y + 0.5, 1.0, 0.14, 0.12, 0.14);
+    mesh(g, G.cone4, M.stone, -0.5, y + 0.62, 1.0, 0.28, 0.14, 0.28);
+    bMesh(sm, 0.8, 0.3, 0.22);
+    bSprite(addGlow(g, 0xa9c4ff, 0.9, -0.5, y + 0.52, 1.0, 0.5), 0.8, 0.3, 0.2);
+    // 새벽 안개빛 (낮게 깔린 푸른 후광)
+    bSprite(addGlow(g, 0x7f9cff, 5.6, 0, y + 0.9, 0, 0.2), 0.4, 1.2, 0.2);
+  }
+
+  // ── 5. 쉼 섬 ───────────────────────────────────────────────────
+  function buildRest(g, isl, rng){
+    const y = isl.h;
+    // 숲속 오두막
+    const cx = -0.2, cz = -0.34;
+    mesh(g, G.box, mat(0x6e4a2f), cx, y + 0.36, cz, 1.26, 0.72, 0.95);
+    mesh(g, G.box, mat(0x5a3a24), cx, y + 0.74, cz, 1.36, 0.07, 1.05);
+    mesh(g, G.box, mat(0x35433a), cx, y + 0.99, cz - 0.27, 1.5, 0.07, 0.66, 0.72, 0, 0);
+    mesh(g, G.box, mat(0x35433a), cx, y + 0.99, cz + 0.27, 1.5, 0.07, 0.66, -0.72, 0, 0);
+    mesh(g, G.box, mat(0x2c382f), cx, y + 1.21, cz, 1.56, 0.07, 0.12);
+    mesh(g, G.box, mat(0x2b1c12), cx - 0.25, y + 0.28, cz + 0.48, 0.3, 0.52, 0.04);
+    const wm = glowSolid(0xffd089);
+    mesh(g, G.box, wm, cx + 0.3, y + 0.42, cz + 0.48, 0.32, 0.28, 0.03);
+    mesh(g, G.box, wm, cx + 0.62, y + 0.42, cz + 0.02, 0.03, 0.26, 0.3);
+    bMesh(wm, 0.65, 0.9, 0.14);
+    bSprite(addGlow(g, 0xffc57a, 1.6, cx + 0.3, y + 0.44, cz + 0.62, 0.52), 0.65, 0.9, 0.2);
+    mesh(g, G.box, mat(0x3d4450), cx + 0.34, y + 1.34, cz - 0.2, 0.14, 0.42, 0.14);
+    // 모닥불
+    const fx = 0.72, fz = 0.68;
+    for (let k = 0; k < 5; k++){ const a = k * 1.2566; mesh(g, G.ico, M.rock, fx + Math.cos(a) * 0.2, y + 0.05, fz + Math.sin(a) * 0.2, 0.06, 0.05, 0.06); }
+    const fm = glowSolid(0xffa24a);
+    mesh(g, G.cone, fm, fx, y + 0.2, fz, 0.11, 0.3, 0.11);
+    mesh(g, G.cone, glowSolid(0xffd27a), fx, y + 0.16, fz, 0.06, 0.2, 0.06);
+    bMesh(fm, 2.4, 0.4, 0.3);
+    bSprite(addGlow(g, 0xffa050, 1.5, fx, y + 0.24, fz, 0.6), 2.0, 0.4, 0.28);
+    mesh(g, G.cyl, M.woodDark, fx - 0.38, y + 0.07, fz + 0.14, 0.05, 0.4, 0.05, 0, 0.6, Math.PI / 2);
+    mesh(g, G.cyl, M.woodDark, fx - 0.34, y + 0.07, fz + 0.26, 0.045, 0.36, 0.045, 0, -0.4, Math.PI / 2);
+    // 소나무 숲 (가득)
+    const trees = [[-1.5, -0.95, 1.05], [-1.72, 0.12, 0.85], [-1.15, 1.05, 0.8], [1.55, -0.95, 1.0], [1.76, 0.05, 0.82],
+      [1.2, 1.22, 0.72], [0.3, -1.45, 0.86], [-0.7, -1.5, 0.7], [0.62, 1.55, 0.66], [-0.68, 1.52, 0.62]];
+    trees.forEach((t, k) => { if (k % 3 === 1) roundTree(g, t[0], y, t[1], t[2], mat(0x4d7f55), mat(0x6b9b5d)); else pine(g, t[0], y, t[1], t[2]); });
+    // 작은 부두
+    mesh(g, G.box, M.woodLight, 0.1, 0.32, 1.95, 0.72, 0.05, 0.92, 0, 0.08, 0);
+    mesh(g, G.cyl, M.woodDark, -0.16, 0.06, 2.3, 0.05, 0.56, 0.05);
+    mesh(g, G.cyl, M.woodDark, 0.36, 0.06, 2.3, 0.05, 0.56, 0.05);
+    // 반딧불
+    for (let k = 0; k < 5; k++){
+      const s = addGlow(g, 0xd8f0a8, 0.34, -1.6 + rng() * 3.2, y + 0.8 + rng() * 1.2, -1.2 + rng() * 2.6, 0.7);
+      s.renderOrder = 4;
+      floaters.push({ sprite: s, x: s.position.x, y: s.position.y, z: s.position.z, sx: 0.4 + rng() * 0.5, sy: 0.5 + rng() * 0.5, sz: 0.7 + rng() * 0.8, p: rng() * 6.28, o: 0.7 });
+    }
+    bSprite(addGlow(g, 0x9ad6a4, 4.8, 0, y + 0.9, 0, 0.18), 0.4, 0.5, 0.18);
+  }
+
+  // ── 6. 쇼츠 섬 ─────────────────────────────────────────────────
+  function buildShorts(g, isl, rng){
+    const y = isl.h;
+    // 원형 무대
+    mesh(g, G.cyl, mat(0x1a1630, { rough: 0.55 }), 0, y + 0.14, 0.06, 1.06, 0.28, 1.06);
+    const ringM = glowSolid(0xff7ad9);
+    mesh(g, G.torus, ringM, 0, y + 0.3, 0.06, 1.03, 1.03, 1.03, Math.PI / 2, 0, 0);
+    bMesh(ringM, 1.8, 0.2, 0.3);
+    const ringC = glowSolid(0x62e8ff);
+    mesh(g, G.torus, ringC, 0, y + 0.07, 0.06, 1.2, 1.2, 1.2, Math.PI / 2, 0, 0);
+    bMesh(ringC, 1.5, 1.6, 0.3);
+    // 세로 스크린
+    mesh(g, G.box, M.black, 0, y + 1.42, -0.62, 1.0, 1.52, 0.1, -0.1, 0, 0);
+    const scrMat = new THREE.MeshBasicMaterial({ map: playTex, toneMapped: false });
+    mesh(g, G.plane, scrMat, 0, y + 1.42, -0.56, 0.84, 1.34, 1, -0.1, 0, 0);
+    bSprite(addGlow(g, 0xff7ad9, 3.8, 0, y + 1.45, -0.35, 0.4), 0.9, 0.1, 0.22);
+    // 조명 빛줄기 두 갈래
+    const beamA = new THREE.MeshBasicMaterial({ color: 0x62e8ff, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const beamB = new THREE.MeshBasicMaterial({ color: 0xff7ad9, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const c1 = mesh(g, G.coneOpen, beamA, -0.7, y + 1.42, 0.42, 0.62, 2.3, 0.62, 0.55, 0, 0.42); c1.renderOrder = 3;
+    const c2 = mesh(g, G.coneOpen, beamB, 0.72, y + 1.42, 0.38, 0.62, 2.3, 0.62, 0.52, 0, -0.42); c2.renderOrder = 3;
+    bMesh(beamA, 1.3, 0.4, 0.35); bMesh(beamB, 1.3, 2.1, 0.35);
+    // 회전 거울공
+    const ballM = mat(0xe4ebf8, { metal: 0.9, rough: 0.18 });
+    mesh(g, G.ico, ballM, 0.68, y + 2.0, 0.12, 0.22);
+    bSprite(addGlow(g, 0xf2f6ff, 1.15, 0.68, y + 2.0, 0.12, 0.6), 1.6, 0.6, 0.3);
+    // 스피커
+    for (const sx of [-1, 1]){
+      mesh(g, G.box, M.dark, sx * 0.86, y + 0.5, 0.3, 0.3, 0.42, 0.28, 0, sx * -0.3, 0);
+      const sp = glowSolid(sx < 0 ? 0x62e8ff : 0xff7ad9);
+      mesh(g, G.cyl, sp, sx * 0.86, y + 0.55, 0.44, 0.09, 0.02, 0.09, Math.PI / 2, 0, 0);
+      bMesh(sp, 2.0, sx, 0.3);
+    }
+    // 마이크
+    mesh(g, G.cyl, M.dark, 0.05, y + 0.72, 0.62, 0.02, 0.84, 0.02);
+    mesh(g, G.sph, M.slate, 0.05, y + 1.16, 0.62, 0.06);
+    // 무대 앞 전구 줄 (두 색 번갈아)
+    const bulbA = glowSolid(0x62e8ff), bulbB = glowSolid(0xff7ad9);
+    for (let k = 0; k < 8; k++){
+      const a = (k / 8) * Math.PI * 2 + 0.4;
+      mesh(g, G.sph, k % 2 ? bulbA : bulbB, Math.cos(a) * 1.0, y + 0.36, 0.06 + Math.sin(a) * 1.0, 0.05);
+    }
+    bMesh(bulbA, 2.6, 0, 0.36); bMesh(bulbB, 2.6, Math.PI, 0.36);
+    // 네온 바
+    const barP = glowSolid(0xff7ad9), barC = glowSolid(0x62e8ff);
+    mesh(g, G.box, barP, -0.82, y + 1.9, -0.45, 0.5, 0.06, 0.05, 0, 0.5, 0);
+    bMesh(barP, 1.9, 0.8, 0.3);
+    mesh(g, G.box, barC, 0.82, y + 1.65, -0.45, 0.42, 0.06, 0.05, 0, -0.5, 0);
+    bMesh(barC, 1.9, 2.5, 0.3);
+    // 보라 트러스 기둥
+    mesh(g, G.cyl, M.slate, -0.95, y + 1.0, 0.2, 0.04, 1.5, 0.04);
+    mesh(g, G.cyl, M.slate, 0.95, y + 1.0, 0.2, 0.04, 1.5, 0.04);
+    mesh(g, G.box, M.slate, 0, y + 1.78, 0.2, 1.94, 0.05, 0.07);
+    // 무지개빛 후광
+    bSprite(addGlow(g, 0xb46bff, 5.4, 0, y + 1.3, 0, 0.24), 1.1, 0.5, 0.22);
+  }
+
+  // ── 7. 별자리 섬 ────────────────────────────────────────────────
+  let swirlG = null;
+  function buildStars(g, isl, rng){
+    const y = isl.h;
+    // 푸른 은하수 소용돌이 (수평으로 떠서 천천히 돈다)
+    swirlG = new THREE.Group();
+    swirlG.position.set(0, y + 2.45, -0.05);
+    swirlG.rotation.x = -Math.PI / 2;
+    const swMat = new THREE.MeshBasicMaterial({ map: swirlTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, opacity: 0.95 });
+    const sw = new THREE.Mesh(G.plane, swMat);
+    sw.scale.set(4.3, 4.3, 1);
+    swirlG.add(sw);
+    g.add(swirlG);
+    bSprite(addGlow(g, 0x8fc8ff, 3.2, 0, y + 2.4, 0, 0.5), 0.6, 0.2, 0.2);
+    // 천문대 돔
+    const ox = 0.82, oz = -0.6;
+    mesh(g, G.cyl, mat(0xb9c4e6, { rough: 0.7 }), ox, y + 0.34, oz, 0.46, 0.68, 0.46);
+    mesh(g, G.half, mat(0x8fa6da, { metal: 0.35, rough: 0.45 }), ox, y + 0.68, oz, 0.48, 0.44, 0.48);
+    mesh(g, G.box, mat(0x1b2440), ox, y + 0.9, oz + 0.18, 0.12, 0.3, 0.34, 0.5, 0, 0);
+    const dw = glowSolid(0xffe2a8);
+    mesh(g, G.box, dw, ox, y + 0.36, oz + 0.44, 0.16, 0.2, 0.04);
+    bMesh(dw, 0.8, 0.5, 0.2);
+    // 수정 기둥들
+    const cryM = mat(0x6fa8ff, { rough: 0.25, metal: 0.1, em: 0x2f6cff, ei: 0.9, flat: true });
+    const cryM2 = mat(0xb59cff, { rough: 0.25, metal: 0.1, em: 0x6a4cff, ei: 0.9, flat: true });
+    const cry = [[-0.95, 0.45, 0.95, 0.78], [-0.6, 0.3, 1.28, 0.5], [-1.3, 0.2, 0.35, 0.55], [0.3, 0.25, 1.42, 0.46], [1.42, 0.85, 0.5, 0.62]];
+    cry.forEach((c, k) => {
+      const m = k % 2 ? cryM2 : cryM;
+      mesh(g, G.cyl6, m, c[0], y + c[3] * 0.42, c[1], 0.11, c[3], 0.11, 0.08 * (k - 2), 0.3 * k, 0.12 * (k - 1));
+      mesh(g, G.cone, m, c[0], y + c[3] * 0.9, c[1], 0.11, 0.24, 0.11, 0.08 * (k - 2), 0.3 * k, 0.12 * (k - 1));
+      bSprite(addGlow(g, k % 2 ? 0xb59cff : 0x7fc0ff, 1.0, c[0], y + c[3] * 0.55, c[1], 0.42), 0.9 + k * 0.17, k * 1.3, 0.3);
+    });
+    // 돌아가는 별가루
+    for (let k = 0; k < 9; k++){
+      const a = k * 0.7, rr = 1.15 + (k % 3) * 0.28;
+      const s = addGlow(g, k % 2 ? 0xa8d4ff : 0xc3b2ff, 0.34 + (k % 3) * 0.1, Math.cos(a) * rr, y + 1.1 + (k % 4) * 0.45, Math.sin(a) * rr, 0.75);
+      s.renderOrder = 4;
+      bSprite(s, 0.9 + (k % 5) * 0.22, k * 1.1, 0.35);
+    }
+    // 작은 망원경
+    mesh(g, G.cyl, M.slate, 0.05, y + 0.3, 0.75, 0.025, 0.6, 0.025);
+    mesh(g, G.cyl, M.gold, 0.05, y + 0.72, 0.6, 0.07, 0.7, 0.07, 1.0, 0, 0.25);
+  }
+
+  // ── 8. 사주 섬 ─────────────────────────────────────────────────
+  function buildSaju(g, isl, rng){
+    const y = isl.h;
+    // 달
+    const moonMat = new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.96 });
+    const moon = new THREE.Sprite(moonMat); moon.scale.set(1.9, 1.9, 1); moon.position.set(-0.5, y + 3.05, -0.75); moon.renderOrder = 2; g.add(moon);
+    bSprite(moon, 0.45, 0.1, 0.1);
+    bSprite(addGlow(g, 0xffe2b0, 6.8, -0.5, y + 3.05, -0.9, 0.32), 0.45, 0.1, 0.16);
+    // 점집 (동양풍 정자)
+    const px = 0.1, pz = -0.42;
+    mesh(g, G.cyl, mat(0x3a2d3c, { rough: 0.85 }), px, y + 0.09, pz, 0.95, 0.18, 0.9);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(g, G.cyl, mat(0x8a2f28), px + sx * 0.45, y + 0.58, pz + sz * 0.38, 0.05, 0.84, 0.05);
+    mesh(g, G.box, mat(0x8a2f28), px, y + 1.0, pz, 1.12, 0.08, 0.95);
+    mesh(g, G.cone4, mat(0x2a1f2e), px, y + 1.2, pz, 1.25, 0.42, 1.05);
+    mesh(g, G.cone4, mat(0x6e2a26), px, y + 1.11, pz, 1.34, 0.1, 1.14);
+    mesh(g, G.cyl, mat(0x3a2d3c), px, y + 0.52, pz, 0.3, 0.06, 0.3);
+    // 수정 구슬
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), mat(0xc8b8ff, { rough: 0.1, metal: 0.1, em: 0x8a6cff, ei: 1.3, flat: false }));
+    orb.position.set(px, y + 0.68, pz); g.add(orb);
+    bSprite(addGlow(g, 0xbfa8ff, 1.25, px, y + 0.68, pz, 0.55), 1.0, 0.4, 0.26);
+    const doorJ = glowSolid(0xffb066);
+    mesh(g, G.box, doorJ, px, y + 0.56, pz + 0.42, 0.5, 0.5, 0.03);
+    bSprite(addGlow(g, 0xffa050, 1.5, px, y + 0.6, pz + 0.55, 0.46), 0.7, 0.6, 0.2);
+    // 붉은 등롱들
+    const lanterns = [[-1.05, 1.15, 0.92], [-1.55, 0.72, -0.2], [1.32, 1.05, 0.62], [0.95, 0.8, 1.28], [-0.2, 1.35, 1.32], [1.62, 0.62, -0.5], [-1.05, 0.6, -1.15]];
+    lanterns.forEach((p, k) => {
+      mesh(g, G.cyl, mat(0x3a2d3c), p[0], y + p[1] * 0.5, p[2], 0.026, p[1], 0.026);
+      const lm = glowSolid(k % 3 === 0 ? 0xffb066 : 0xff5a3c);
+      mesh(g, G.sph, lm, p[0], y + p[1] + 0.06, p[2], 0.105, 0.13, 0.105);
+      mesh(g, G.cyl, mat(0x3a2d3c), p[0], y + p[1] + 0.17, p[2], 0.05, 0.03, 0.05);
+      bMesh(lm, 0.85, k * 1.1, 0.28);
+      bSprite(addGlow(g, k % 3 === 0 ? 0xffb066 : 0xff6a4a, 1.2, p[0], y + p[1] + 0.06, p[2], 0.6), 0.85, k * 1.1, 0.24);
+    });
+    // 수호 석상 둘
+    for (const sx of [-1, 1]){
+      mesh(g, G.cyl, M.stone, sx * 0.42, y + 0.13, 1.04, 0.16, 0.26, 0.16);
+      mesh(g, G.sph, M.stone, sx * 0.42, y + 0.36, 1.04, 0.13);
+      mesh(g, G.cone, M.stone, sx * 0.42 - 0.08, y + 0.47, 1.04, 0.035, 0.09, 0.035);
+      mesh(g, G.cone, M.stone, sx * 0.42 + 0.08, y + 0.47, 1.04, 0.035, 0.09, 0.035);
+    }
+    // 바닥 문양
+    const pat = new THREE.MeshBasicMaterial({ map: patternTex, transparent: true, toneMapped: true, opacity: 0.9 });
+    mesh(g, G.disc, pat, 0.05, y + 0.035, 0.82, 0.5, 1, 0.5);
+    // 붉은 기운
+    bSprite(addGlow(g, 0xff5a44, 5.2, 0.1, y + 1.05, 0.1, 0.2), 0.5, 0.8, 0.18);
+  }
+
+  const BUILDERS = { mira: buildMira, joseon: buildJoseon, jazz: buildJazz, dawn: buildDawn, rest: buildRest, shorts: buildShorts, stars: buildStars, saju: buildSaju };
+
+  /* ───────────────────────── 섬 조립 ───────────────────────── */
+  ISLANDS.forEach((isl, idx) => {
+    const g = new THREE.Group();
+    g.position.set(isl.x, 0, isl.z);
+    world.add(g);
+    isl.group = g;
+    const rng = mulberry32(1234 + idx * 97);
+    makeIslandBase(g, isl, 11 + idx * 7.3);
+    BUILDERS[isl.id](g, isl, rng);
+    // 물가 은은한 빛
+    waterGlow(isl, isl.glow, isl.id === 'mira' ? 0.5 : 0.42, isl.id === 'mira' ? 3.1 : 3.3);
+    // 보이지 않는 누르기 영역 (레이캐스트용)
+    const proxyMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false });
+    const proxy = new THREE.Mesh(new THREE.CylinderGeometry(isl.r * 1.02, isl.r * 1.02, 5.4, 10), proxyMat);
+    proxy.position.y = 1.9;
+    proxy.userData.id = isl.id;
+    proxy.renderOrder = -20;
+    g.add(proxy);
+    isl.proxy = proxy;
+  });
+  const proxies = ISLANDS.map(i => i.proxy);
+
+  // 선택 표시 고리
+  const selRingMat = new THREE.MeshBasicMaterial({ color: 0xf4cf92, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const selRing = new THREE.Mesh(G.ring, selRingMat);
+  selRing.position.y = 0.12; selRing.visible = false; selRing.renderOrder = 4;
+  world.add(selRing);
+
+  /* ───────────────────────── 수중 생물 · 배 ───────────────────────── */
+  const emitters = [];   // {pos(t,out), K, step, size, alpha, r,g,b, under:bool, phase}
+
+  function circlePos(r, w, phase, y, wob){
+    return function(t, o){
+      const a = w * t + phase;
+      const rr = r + (wob ? wob.r * Math.sin(t * 0.7 + wob.p) : 0);
+      o.x = Math.sin(a) * rr; o.z = Math.cos(a) * rr;
+      o.y = y + (wob ? wob.y * Math.sin(t * 1.1 + wob.p * 1.7) : 0);
+      return o;
+    };
+  }
+  const _pA = new THREE.Vector3(), _pB = new THREE.Vector3(), _pT = new THREE.Vector3();
+
+  function buildWhale(){
+    const g = new THREE.Group();
+    const m = mat(0x4f74c8, { rough: 0.45, em: 0x3f66d8, ei: 0.9, flat: false });
+    const mFin = mat(0x4567bb, { rough: 0.45, em: 0x3358c0, ei: 0.8, flat: false });
+    mesh(g, G.sphHi, m, 0, 0, 0, 0.8, 0.72, 2.3);
+    mesh(g, G.sph, mat(0xa9c0e2, { rough: 0.6, em: 0x3f68a8, ei: 0.45, flat: false }), 0, -0.26, 0.3, 0.66, 0.46, 1.75);
+    mesh(g, G.cone, mFin, 0, 0.02, -2.2, 0.4, 1.1, 0.34, -Math.PI / 2, 0, 0);
+    mesh(g, G.sph, mFin, -0.62, 0.02, -2.72, 0.6, 0.075, 0.4, 0, 0.5, 0);
+    mesh(g, G.sph, mFin, 0.62, 0.02, -2.72, 0.6, 0.075, 0.4, 0, -0.5, 0);
+    mesh(g, G.sph, mFin, -0.82, -0.2, 0.62, 0.52, 0.075, 0.27, 0, 0.35, 0.55);
+    mesh(g, G.sph, mFin, 0.82, -0.2, 0.62, 0.52, 0.075, 0.27, 0, -0.35, -0.55);
+    mesh(g, G.cone4, mFin, 0, 0.66, -0.2, 0.22, 0.42, 0.58);
+    const eye = mat(0xcfe2f8, { em: 0x6f9fd8, ei: 0.6 });
+    mesh(g, G.sph, eye, -0.56, 0.14, 1.5, 0.045);
+    mesh(g, G.sph, eye, 0.56, 0.14, 1.5, 0.045);
+    const gl = addGlow(g, 0x8fc4ff, 3.3, 0, 0.05, -0.2, 0.15);
+    gl.renderOrder = 0;
+    world.add(g);
+    return g;
+  }
+  function buildShark(){
+    const g = new THREE.Group();
+    const m = mat(0x5c7ec0, { rough: 0.45, em: 0x3462c0, ei: 0.8, flat: false });
+    mesh(g, G.sphHi, m, 0, 0, 0, 0.4, 0.48, 1.42);
+    mesh(g, G.cone, m, 0, -0.02, -1.55, 0.2, 0.8, 0.22, -Math.PI / 2, 0, 0);
+    mesh(g, G.cone4, m, 0, 0.5, -0.05, 0.16, 0.6, 0.52);
+    mesh(g, G.cone4, m, 0, 0.34, -1.98, 0.1, 0.62, 0.26, -0.55, 0, 0);
+    mesh(g, G.cone4, m, 0, -0.3, -1.98, 0.09, 0.5, 0.24, 0.6, 0, 0);
+    mesh(g, G.sph, m, -0.56, -0.18, 0.32, 0.46, 0.05, 0.2, 0, 0.3, 0.5);
+    mesh(g, G.sph, m, 0.56, -0.18, 0.32, 0.46, 0.05, 0.2, 0, -0.3, -0.5);
+    const eye = mat(0xcfe2f8, { em: 0x6f9fd8, ei: 0.6 });
+    mesh(g, G.sph, eye, -0.3, 0.1, 0.94, 0.035);
+    mesh(g, G.sph, eye, 0.3, 0.1, 0.94, 0.035);
+    const gl = addGlow(g, 0xa9c8ff, 2.2, 0, 0, 0, 0.12);
+    gl.renderOrder = 0;
+    world.add(g);
+    return g;
+  }
+  function buildBoat(hullHex, sailHex, lanternHex){
+    const g = new THREE.Group();
+    mesh(g, G.hull, mat(hullHex, { rough: 0.8, side: true, flat: false }), 0, 0.08, 0, 0.5, 0.34, 0.95);
+    mesh(g, G.torus, mat(0x4a2e1c), 0, 0.09, 0, 0.5, 1, 0.95, Math.PI / 2, 0, 0);
+    mesh(g, G.cyl, mat(0x5b3a22), 0, 0.64, 0.06, 0.03, 1.05, 0.03);
+    const sailMat = mat(sailHex, { basic: true, side: true, tone: true });
+    mesh(g, sailGeo, sailMat, 0, 0.66, 0.06, 1, 1, 1);
+    mesh(g, sailGeoX, sailMat, 0, 0.66, 0.06, 0.8, 1, 1);
+    const lm = glowSolid(lanternHex);
+    mesh(g, G.sph, lm, 0, 0.42, 0.8, 0.07);
+    addGlow(g, lanternHex, 1.15, 0, 0.42, 0.8, 0.65);
+    g.scale.setScalar(0.8);
+    world.add(g);
+    return g;
+  }
+
+  // 고래
+  const whale = buildWhale();
+  const whaleEm = { pos: circlePos(5.25, 0.13, 1.2, -0.78), K: 38, step: 0.072, size: 0.62, alpha: 0.82, r: 0.6, g: 0.82, b: 1.0, under: true, phase: 1.2, model: whale };
+  emitters.push(whaleEm);
+  // 상어
+  const shark = buildShark();
+  const sharkEm = { pos: circlePos(6.42, -0.2, 4.0, -0.88), K: 26, step: 0.06, size: 0.44, alpha: 0.8, r: 0.62, g: 0.82, b: 1.0, under: true, phase: 4.0, model: shark };
+  emitters.push(sharkEm);
+  // 물고기 떼
+  const FISH = [];
+  (function buildFish(){
+    const rng = mulberry32(9090);
+    const schools = [
+      { n: 9, r: 4.15, w: 0.34, y: -0.55, dir: 1, spread: 0.3, size: 1.0 },
+      { n: 8, r: 6.3, w: 0.30, y: -0.64, dir: 1, spread: 0.34, size: 0.95 },
+      { n: 6, r: 4.9, w: 0.42, y: -0.5, dir: -1, spread: 0.26, size: 0.85 }
+    ];
+    const fishGeo = new THREE.SphereGeometry(1, 6, 4);
+    const fishMat = new THREE.MeshBasicMaterial({ color: 0xd8ecff, toneMapped: false });
+    let total = 0; schools.forEach(s => total += s.n);
+    const inst = new THREE.InstancedMesh(fishGeo, fishMat, total);
+    inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    inst.frustumCulled = false;
+    world.add(inst);
+    let idx = 0;
+    schools.forEach(sc => {
+      for (let k = 0; k < sc.n; k++){
+        const phase = rng() * 6.283, dr = (rng() - 0.5) * sc.spread, dy = (rng() - 0.5) * 0.3, wob = rng() * 6.283, sf = 1 + (rng() - 0.5) * 0.14;
+        const pos = function(t, o){
+          const a = sc.dir * sc.w * sf * t + phase;
+          const rr = sc.r + dr + 0.24 * Math.sin(t * 0.7 + wob);
+          o.x = Math.sin(a) * rr; o.z = Math.cos(a) * rr;
+          o.y = sc.y + dy + 0.12 * Math.sin(t * 1.1 + wob * 1.7);
+          return o;
+        };
+        emitters.push({ pos, K: 6, step: 0.1, size: 0.2 * sc.size, alpha: 0.88, r: 0.74, g: 0.88, b: 1.0, under: true, phase, fishIdx: idx, fishSize: 0.62 * sc.size + rng() * 0.2 });
+        idx++;
+      }
+    });
+    FISH.push(inst);
+  })();
+  const fishInst = FISH[0];
+  const _dummy = new THREE.Object3D();
+
+  // 배 세 척
+  // ① 중심과 바깥 섬 사이를 도는 배
+  const boatA = buildBoat(0x7b4c2e, 0xf3ead6, 0xffc06a);
+  emitters.push({ pos: circlePos(6.78, 0.075, 0.6, 0.06, { r: 0.22, y: 0.05, p: 0.3 }), K: 8, step: 0.2, size: 0.4, alpha: 0.5, r: 0.78, g: 0.9, b: 1.0, under: false, phase: 0.6, model: boatA, bob: 0.06 });
+  // ② 섬 사이를 누비는 배 (섬 틈으로 나갔다 들어왔다)
+  const weaveCurve = (function(){
+    const pts = [];
+    for (let k = 0; k < 14; k++){
+      const a = (k + 0.5) * (Math.PI * 2 / 14);
+      const rad = (k % 2 === 0) ? 12.9 : 5.1;
+      pts.push(new THREE.Vector3(Math.sin(a) * rad, 0, -Math.cos(a) * rad));
+    }
+    const c = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
+    c.__len = c.getLength();
+    return c;
+  })();
+  const W_SPEED = 0.82;
+  const weavePos = function(t, o){
+    const u = ((0.06 + t * W_SPEED) / weaveCurve.__len) % 1;
+    const p = weaveCurve.getPointAt(u < 0 ? u + 1 : u);
+    o.x = p.x; o.z = p.z; o.y = 0.06 + 0.05 * Math.sin(t * 1.3 + 2.2);
+    return o;
+  };
+  const boatB = buildBoat(0x5c4a3a, 0xdfe8ff, 0xffe1a8);
+  emitters.push({ pos: weavePos, K: 8, step: 0.2, size: 0.4, alpha: 0.48, r: 0.78, g: 0.9, b: 1.0, under: false, phase: 2.2, model: boatB, bob: 0.05 });
+  // ③ 중심 섬을 가까이 도는 작은 배
+  const boatC = buildBoat(0x8a5a3a, 0xffe0d0, 0xffb45c);
+  emitters.push({ pos: circlePos(4.35, -0.11, 1.35, 0.06, { r: 0.18, y: 0.04, p: 1.5 }), K: 8, step: 0.2, size: 0.38, alpha: 0.48, r: 0.78, g: 0.9, b: 1.0, under: false, phase: 1.35, model: boatC, bob: 0.055 });
+
+  /* ───────────────────────── 은빛 빛줄기 (트레일) ───────────────────────── */
+  function makeTrail(max){
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(max * 3), col = new Float32Array(max * 3), size = new Float32Array(max), alpha = new Float32Array(max);
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
+    const material = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      uniforms: { uProj: trailU.uProj },
+      vertexShader: [
+        'uniform float uProj; attribute vec3 aColor; attribute float aSize; attribute float aAlpha;',
+        'varying vec3 vC; varying float vA;',
+        'void main(){ vC = aColor; vA = aAlpha;',
+        '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+        '  gl_PointSize = max(1.0, aSize * uProj / max(0.001, -mv.z));',
+        '  gl_Position = projectionMatrix * mv; }'
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vC; varying float vA;',
+        'void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d);',
+        '  float f = smoothstep(0.5, 0.03, r);',
+        '  gl_FragColor = vec4(vC * f, vA * f); }'
+      ].join('\n')
+    });
+    const pts = new THREE.Points(geo, material);
+    pts.frustumCulled = false;
+    world.add(pts);
+    return { pts, geo, pos, col, size, alpha, max };
+  }
+  let trailUnderCount = 0, trailTopCount = 0;
+  emitters.forEach(e => { if (e.under) trailUnderCount += e.K; else trailTopCount += e.K; });
+  const trailUnder = makeTrail(trailUnderCount + 8); trailUnder.pts.renderOrder = 2; // 물빛 위로 은빛 빛줄기처럼
+  const trailTop = makeTrail(trailTopCount + 8); trailTop.pts.renderOrder = 2;
+
+  function updateTrails(t){
+    let iu = 0, it = 0;
+    for (let e = 0; e < emitters.length; e++){
+      const em = emitters[e];
+      const tr = em.under ? trailUnder : trailTop;
+      let o = em.under ? iu : it;
+      const start = o;
+      for (let k = 0; k < em.K; k++){
+        em.pos(t - k * em.step, _pT);
+        tr.pos[o * 3] = _pT.x; tr.pos[o * 3 + 1] = _pT.y; tr.pos[o * 3 + 2] = _pT.z;
+        const f = 1 - k / em.K;
+        tr.col[o * 3] = em.r; tr.col[o * 3 + 1] = em.g; tr.col[o * 3 + 2] = em.b;
+        tr.size[o] = em.size * (0.35 + 0.65 * f);
+        tr.alpha[o] = em.alpha * Math.pow(f, 1.7);
+        o++;
+      }
+      if (em.under) iu = o; else it = o;
+    }
+    [trailUnder, trailTop].forEach(tr => {
+      const n = tr === trailUnder ? iu : it;
+      tr.geo.setDrawRange(0, n);
+      tr.geo.attributes.position.needsUpdate = true;
+      tr.geo.attributes.aColor.needsUpdate = true;
+      tr.geo.attributes.aSize.needsUpdate = true;
+      tr.geo.attributes.aAlpha.needsUpdate = true;
+    });
+  }
+
+  /* ───────────────────────── 애니메이션 ───────────────────────── */
+  function animate(t){
+    // 섬 부유
+    for (let i = 0; i < ISLANDS.length; i++){
+      const isl = ISLANDS[i];
+      if (reduceMotion){ isl.group.position.y = 0; isl.group.rotation.z = 0; }
+      else {
+        isl.group.position.y = Math.sin(t * 0.55 + isl.phase) * (isl.id === 'mira' ? 0.11 : 0.16);
+        isl.group.rotation.z = Math.sin(t * 0.42 + isl.phase * 1.7) * 0.007;
+      }
+    }
+    // 조명 호흡
+    for (let i = 0; i < breathers.length; i++){
+      const b = breathers[i];
+      const w = Math.sin(t * b.speed + b.phase);
+      if (b.m) b.m.color.copy(b.base).multiplyScalar(1 + b.amp * w);
+      else b.s.opacity = clamp(b.o * (1 + b.amp * w), 0, 1);
+    }
+    // LP · 빛살 · 은하수
+    if (lpSpin) lpSpin.rotation.y = t * 0.35;
+    if (raysSprite) raysSprite.material.rotation = t * 0.05;
+    if (swirlG) swirlG.rotation.z = t * 0.16;
+    // 유니폼 시간
+    seaU.uTime.value = t; skyU.uTime.value = t;
+    // 생물 · 배 자리
+    for (let i = 0; i < emitters.length; i++){
+      const em = emitters[i];
+      if (em.model){
+        em.pos(t, _pA); em.pos(t + 0.07, _pB);
+        const g = em.model;
+        g.position.copy(_pA);
+        const dx = _pB.x - _pA.x, dz = _pB.z - _pA.z;
+        if (dx * dx + dz * dz > 1e-10) g.rotation.y = Math.atan2(dx, dz);
+        if (reduceMotion){ g.rotation.z = 0; g.rotation.x = 0; }
+        else { g.rotation.z = Math.sin(t * 1.15 + em.phase) * (em.bob ? 0.07 : 0.05); g.rotation.x = Math.sin(t * 0.9 + em.phase) * 0.035; }
+      } else if (em.fishIdx !== undefined){
+        em.pos(t, _pA); em.pos(t + 0.07, _pB);
+        _dummy.position.copy(_pA);
+        const dx = _pB.x - _pA.x, dz = _pB.z - _pA.z;
+        const yaw = Math.atan2(dx, dz);
+        _dummy.rotation.set(0, yaw, reduceMotion ? 0 : Math.sin(t * 2.2 + em.phase) * 0.18);
+        _dummy.scale.set(0.085 * em.fishSize, 0.06 * em.fishSize, 0.24 * em.fishSize);
+        _dummy.updateMatrix();
+        fishInst.setMatrixAt(em.fishIdx, _dummy.matrix);
+      }
+    }
+    fishInst.instanceMatrix.needsUpdate = true;
+    updateTrails(t);
+    // 떠다니는 반딧불
+    for (let i = 0; i < floaters.length; i++){
+      const f = floaters[i];
+      if (reduceMotion){ f.sprite.position.set(f.x, f.y, f.z); f.sprite.material.opacity = f.o * 0.8; }
+      else {
+        f.sprite.position.set(f.x + Math.sin(t * f.sx + f.p) * 0.35, f.y + Math.sin(t * f.sy + f.p * 1.3) * 0.24, f.z + Math.cos(t * f.sx * 0.8 + f.p) * 0.35);
+        f.sprite.material.opacity = f.o * (0.55 + 0.45 * Math.sin(t * f.sz + f.p));
+      }
+    }
+    // 선택 고리 맥박
+    if (selRing.visible && selected){
+      const s = byId[selected];
+      const k = s.r * 1.55 * (1 + (reduceMotion ? 0 : 0.035 * Math.sin(t * 2.2)));
+      selRing.scale.set(k, 1, k);
+      selRingMat.opacity = 0.5 + (reduceMotion ? 0 : 0.18 * Math.sin(t * 2.2));
+      selRingMat.color.set(s.accent);
+    }
+  }
+
+  /* ───────────────────────── 카메라 fit · 조작 ───────────────────────── */
+  const fitCam = new THREE.PerspectiveCamera(36, 1, 0.3, 460);
+  const _v = new THREE.Vector3();
+  const FIT_PTS = (function(){
+    const arr = [];
+    ISLANDS.forEach(isl => {
+      const rr = isl.r * 1.2;
+      arr.push([isl.x, isl.h, isl.z], [isl.x, 0, isl.z], [isl.x + rr, 0.3, isl.z], [isl.x - rr, 0.3, isl.z], [isl.x, 0.3, isl.z + rr], [isl.x, 0.3, isl.z - rr]);
+      arr.push([isl.x, isl.h + (isl.id === 'mira' ? 3.4 : 3.5), isl.z]);
+    });
+    return arr;
+  })();
+  function placeFitCamera(c, azR, elR, d){
+    const ce = Math.cos(elR), se = Math.sin(elR);
+    c.position.set(TARGET.x + d * ce * Math.sin(azR), TARGET.y + d * se, TARGET.z + d * ce * Math.cos(azR));
+    c.lookAt(TARGET);
+    c.updateMatrixWorld(true);
+  }
+  function computeFit(){
+    const W = window.innerWidth, H = window.innerHeight;
+    const topPx = narrow ? 96 : 96, botPx = narrow ? 124 : 106, sidePx = narrow ? 14 : 32;
+    fitCam.fov = defaultFov(); fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
+    const xlim = 1 - 2 * sidePx / W, ymax = 1 - 2 * topPx / H, ymin = -1 + 2 * botPx / H;
+    const elR = defaultEl();
+    let lo = 6, hi = 180;
+    for (let k = 0; k < 24; k++){
+      const d = (lo + hi) / 2;
+      placeFitCamera(fitCam, 0, elR, d);
+      let ok = true;
+      for (let i = 0; i < FIT_PTS.length; i++){
+        const p = FIT_PTS[i];
+        _v.set(p[0], p[1], p[2]).project(fitCam);
+        if (Math.abs(_v.x) > xlim || _v.y > ymax || _v.y < ymin){ ok = false; break; }
+      }
+      if (ok) hi = d; else lo = d;
+    }
+    return hi;
+  }
+  function updateCamera(){
+    const d = fit / Math.max(0.01, zoom);
+    const ce = Math.cos(el), se = Math.sin(el);
+    cam.position.set(TARGET.x + d * ce * Math.sin(az), TARGET.y + d * se, TARGET.z + d * ce * Math.cos(az));
+    cam.lookAt(TARGET);
+    cam.updateMatrixWorld(true);
+  }
+
+  const raycaster = new THREE.Raycaster();
+  const _ndc = new THREE.Vector2();
+  function pickIsland(cx, cy){
+    const rect = canvas.getBoundingClientRect();
+    _ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(_ndc, cam);
+    const hits = raycaster.intersectObjects(proxies, false);
+    return hits.length ? hits[0].object.userData.id : null;
+  }
+
+  /* ───────────────────────── UI (이름표 · 칩 · 미니 시트) ───────────────────────── */
+  const labelsEl = document.getElementById('labels');
+  const labelEls = {};
+  ISLANDS.forEach(isl => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lbl'; b.dataset.island = isl.id;
+    b.style.setProperty('--ac', isl.accent);
+    b.setAttribute('aria-label', isl.name + ' 안내 열기');
+    b.innerHTML = '<i class="dot"></i>' + isl.short;
+    b.addEventListener('click', () => openSheet(isl.id, b));
+    labelsEl.appendChild(b);
+    labelEls[isl.id] = b;
+  });
+  const chipEls = {};
+  document.querySelectorAll('.chip').forEach(c => {
+    chipEls[c.dataset.island] = c;
+    c.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openSheet(c.dataset.island, c);
+    });
+  });
+
+  const sheet = document.getElementById('sheet');
+  const sheetK = document.getElementById('sheet-k');
+  const sheetTitle = document.getElementById('sheet-title');
+  const sheetDesc = document.getElementById('sheet-desc');
+  const sheetTags = document.getElementById('sheet-tags');
+  const sheetLink = document.getElementById('sheet-link');
+  const sheetLinkT = document.getElementById('sheet-link-t');
+  const sheetX = document.getElementById('sheet-x');
+  let selected = null, lastTrigger = null;
+
+  function openSheet(id, trigger){
+    const isl = byId[id]; if (!isl) return;
+    selected = id;
+    lastTrigger = trigger || document.activeElement;
+    sheet.style.setProperty('--ac', isl.accent);
+    sheetK.textContent = isl.k;
+    sheetTitle.textContent = isl.name;
+    sheetDesc.textContent = isl.desc;
+    sheetTags.innerHTML = isl.tags.map(tg => '<li>' + tg + '</li>').join('');
+    sheetLink.setAttribute('href', isl.href);
+    sheetLinkT.textContent = isl.cta;
+    sheet.classList.add('on');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+    Object.keys(chipEls).forEach(k => {
+      const on = k === id;
+      chipEls[k].classList.toggle('on', on);
+      if (on) chipEls[k].setAttribute('aria-current', 'true'); else chipEls[k].removeAttribute('aria-current');
+    });
+    Object.keys(labelEls).forEach(k => labelEls[k].classList.toggle('on', k === id));
+    selRing.visible = true;
+    selRing.position.set(isl.x, 0.12, isl.z);
+    selRing.scale.set(isl.r * 1.55, 1, isl.r * 1.55);
+    selRingMat.color.set(isl.accent);
+    // 폰 칩 스크롤도 선택 칩이 보이게
+    try { if (chipEls[id] && chipEls[id].scrollIntoView) chipEls[id].scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    try { sheetLink.focus({ preventScroll: true }); } catch (e) {}
+    requestRender();
+  }
+  function closeSheet(restoreFocus){
+    if (!selected) return;
+    selected = null;
+    sheet.classList.remove('on');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-open');
+    Object.keys(chipEls).forEach(k => { chipEls[k].classList.remove('on'); chipEls[k].removeAttribute('aria-current'); });
+    Object.keys(labelEls).forEach(k => labelEls[k].classList.remove('on'));
+    selRing.visible = false;
+    if (restoreFocus !== false && lastTrigger && lastTrigger.focus){
+      try { lastTrigger.focus({ preventScroll: true }); } catch (e) {}
+    }
+    requestRender();
+  }
+  sheetX.addEventListener('click', () => closeSheet(true));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selected){ closeSheet(true); }
+  });
+
+  function updateLabels(){
+    const W = window.innerWidth, H = window.innerHeight;
+    for (let i = 0; i < ISLANDS.length; i++){
+      const isl = ISLANDS[i];
+      const el = labelEls[isl.id];
+      let dx = cam.position.x - isl.x, dz = cam.position.z - isl.z;
+      const l = Math.hypot(dx, dz) || 1;
+      const sgn = isl.lbl === 'back' ? -1 : 1;
+      const rot = (isl.lblAng || 0) * Math.PI / 180;
+      const base = Math.atan2(dx * sgn, dz * sgn) + rot;
+      const ax = isl.x + Math.sin(base) * isl.r * 1.08;
+      const azp = isl.z + Math.cos(base) * isl.r * 1.08;
+      _v.set(ax, 0.22, azp).project(cam);
+      if (_v.z > 1 || _v.z < -1){ el.style.visibility = 'hidden'; continue; }
+      const px = (_v.x * 0.5 + 0.5) * W, py = (-_v.y * 0.5 + 0.5) * H;
+      if (px < -70 || px > W + 70 || py < -34 || py > H + 34){ el.style.visibility = 'hidden'; continue; }
+      el.style.visibility = 'visible';
+      el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    }
+  }
+
+  /* ───────────────────────── 바람개비 유성 (2D 오버레이) ───────────────────────── */
+  const meteors = [];
+  let nextMeteor = 0.85, fxDirty = false, firstMeteor = true;
+  function drawMeteors(t){
+    const W = window.innerWidth, H = window.innerHeight;
+    const ctx = fxCtx;
+    if (reduceMotion){
+      if (fxDirty){ ctx.clearRect(0, 0, W, H); fxDirty = false; }
+      return;
+    }
+    if (t >= nextMeteor && meteors.length < 3){
+      if (firstMeteor){
+        firstMeteor = false;
+        meteors.push({ x0: W * 0.16, y0: H * 0.09, len: Math.min(260, W * 0.2), dur: 1.9, t0: t, ang: 20 * Math.PI / 180, travel: W * 0.42 });
+      } else {
+        meteors.push({ x0: W * (0.01 + Math.random() * 0.5), y0: H * (0.015 + Math.random() * 0.2), len: 110 + Math.random() * 150, dur: 0.9 + Math.random() * 0.5,
+          t0: t, ang: (16 + Math.random() * 9) * Math.PI / 180, travel: W * 0.5 + Math.random() * W * 0.12 });
+      }
+      nextMeteor = t + 3.3 + Math.random() * 3.7;
+    }
+    ctx.clearRect(0, 0, W, H); fxDirty = true;
+    for (let i = meteors.length - 1; i >= 0; i--){
+      const m = meteors[i];
+      const p = (t - m.t0) / m.dur;
+      if (p >= 1){ meteors.splice(i, 1); continue; }
+      const dist = m.travel * p;
+      const hx = m.x0 + Math.cos(m.ang) * dist, hy = m.y0 + Math.sin(m.ang) * dist;
+      const tx = hx - Math.cos(m.ang) * m.len, ty = hy - Math.sin(m.ang) * m.len;
+      const fade = Math.min(1, p * 7) * Math.min(1, (1 - p) * 2.4);
+      const g = ctx.createLinearGradient(tx, ty, hx, hy);
+      g.addColorStop(0, 'rgba(185,212,255,0)');
+      g.addColorStop(0.65, 'rgba(214,232,255,' + (0.6 * fade).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,250,236,' + (0.98 * fade).toFixed(3) + ')');
+      ctx.strokeStyle = g; ctx.lineWidth = 2.1; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(200,225,255,.9)'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,252,242,' + (0.95 * fade).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(hx, hy, 1.9, 0, 6.283); ctx.fill();
+    }
+  }
+
+  /* ───────────────────────── 렌더 루프 ───────────────────────── */
+  let running = false, rafId = 0, lastT = 0, simT = 0;
+
+  function renderOnce(){
+    if (reduceMotion){ zoom = zoomTarget; }
+    updateCamera();
+    animate(reduceMotion ? 0 : simT);
+    updateLabels();
+    drawMeteors(reduceMotion ? 0 : simT);
+    renderer.render(scene, cam);
+  }
+  function frame(now){
+    rafId = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    if (document.hidden) return;
+    simT += dt;
+    if (!reduceMotion){
+      const k = 1 - Math.exp(-dt * 9);
+      zoom += (zoomTarget - zoom) * k;
+      updateCamera();
+      animate(simT);
+      updateLabels();
+      drawMeteors(simT);
+      renderer.render(scene, cam);
+    }
+  }
+  function startLoop(){
+    if (running || reduceMotion) return;
+    running = true; lastT = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+  function stopLoop(){
+    running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0;
+  }
+  function requestRender(){ if (!running) renderOnce(); }
+
+  /* ───────────────────────── 포인터 · 휠 · 키 조작 ───────────────────────── */
+  const pointers = new Map();
+  let dragging = false, moved = 0, downT = 0, lastX = 0, lastY = 0, pinchD0 = 0, pinchZoom0 = 1;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1){
+      dragging = true; moved = 0; downT = performance.now(); lastX = e.clientX; lastY = e.clientY;
+      canvas.classList.add('dragging');
+    } else if (pointers.size === 2){
+      const pts = Array.from(pointers.values());
+      pinchD0 = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      pinchZoom0 = zoomTarget;
+      dragging = false; moved = 99;
+      canvas.classList.remove('dragging');
+    }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = pointers.get(e.pointerId);
+    if (p){ p.x = e.clientX; p.y = e.clientY; }
+    if (pointers.size === 2){
+      const pts = Array.from(pointers.values());
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[1].y - pts[1].y);
+      if (pinchD0 > 4){
+        zoomTarget = clamp(pinchZoom0 * d / pinchD0, ZOOM_MIN, ZOOM_MAX);
+        if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+      }
+      return;
+    }
+    if (dragging && p){
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      az -= dx * 0.0052;
+      el = clamp(el + dy * 0.0042, 0.16, 1.2);
+      if (reduceMotion) requestRender();
+    } else if (!p && e.pointerType === 'mouse'){
+      // hover: 누를 수 있는 섬 위에서 손가락 커서
+      const hit = pickIsland(e.clientX, e.clientY);
+      canvas.classList.toggle('pointing', !!hit);
+    }
+  });
+  function endPointer(e){
+    const had = pointers.delete(e.pointerId);
+    if (!had) return;
+    if (pointers.size === 0){
+      canvas.classList.remove('dragging');
+      if (dragging){
+        dragging = false;
+        const dt = performance.now() - downT;
+        if (e.type === 'pointerup' && moved < 8 && dt < 650){
+          const id = pickIsland(e.clientX, e.clientY);
+          if (id) openSheet(id, null);
+          else if (selected) closeSheet(true);
+        }
+      }
+    } else if (pointers.size === 1){
+      const q = Array.from(pointers.values())[0];
+      lastX = q.x; lastY = q.y; dragging = true; moved = 99;
+    }
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pointers.size) canvas.classList.remove('pointing'); });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomTarget = clamp(zoomTarget * Math.exp(-e.deltaY * 0.0011), ZOOM_MIN, ZOOM_MAX);
+    if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+  }, { passive: false });
+  canvas.addEventListener('keydown', (e) => {
+    let used = true;
+    if (e.key === 'ArrowLeft') az -= 0.14;
+    else if (e.key === 'ArrowRight') az += 0.14;
+    else if (e.key === 'ArrowUp') el = clamp(el + 0.07, 0.16, 1.2);
+    else if (e.key === 'ArrowDown') el = clamp(el - 0.07, 0.16, 1.2);
+    else if (e.key === '+' || e.key === '=') zoomTarget = clamp(zoomTarget * 1.2, ZOOM_MIN, ZOOM_MAX);
+    else if (e.key === '-') zoomTarget = clamp(zoomTarget / 1.2, ZOOM_MIN, ZOOM_MAX);
+    else if (e.key === 'Home' || e.key === '0') resetView();
+    else used = false;
+    if (used){
+      e.preventDefault();
+      if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+    }
+  });
+
+  function stepZoom(f){
+    zoomTarget = clamp(zoomTarget * f, ZOOM_MIN, ZOOM_MAX);
+    if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+  }
+  function resetView(){
+    az = 0; el = defaultEl(); zoomTarget = 1;
+    if (reduceMotion){ zoom = 1; requestRender(); }
+  }
+  document.getElementById('z-in').addEventListener('click', () => stepZoom(1.24));
+  document.getElementById('z-out').addEventListener('click', () => stepZoom(1 / 1.24));
+  document.getElementById('z-reset').addEventListener('click', resetView);
+
+  /* ───────────────────────── 크기 · 모션 모드 ───────────────────────── */
+  function resize(){
+    const W = window.innerWidth, H = window.innerHeight;
+    narrow = W <= 700;
+    cam.fov = defaultFov(); cam.aspect = W / H; cam.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1.75 : 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(W, H, false);
+    fxCanvas.width = Math.max(1, Math.round(W * Math.min(window.devicePixelRatio || 1, 2)));
+    fxCanvas.height = Math.max(1, Math.round(H * Math.min(window.devicePixelRatio || 1, 2)));
+    fxCtx.setTransform(fxCanvas.width / W, 0, 0, fxCanvas.height / H, 0, 0);
+    const proj = (H * dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
+    skyU.uProj.value = proj;
+    trailU.uProj.value = proj;
+    fit = computeFit();
+    if (!dragging && zoomTarget === 1) zoom = 1;
+    updateCamera();
+    if (reduceMotion) renderOnce();
+  }
+  window.addEventListener('resize', () => { resize(); if (running) { /* 다음 프레임에 반영 */ } else renderOnce(); });
+
+  const mqReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function applyMotionMode(){
+    document.body.dataset.motion = reduceMotion ? 'reduce' : 'full';
+    if (reduceMotion){ stopLoop(); simT = 0; zoom = zoomTarget; renderOnce(); }
+    else { startLoop(); }
+  }
+  if (mqReduce){
+    const onMq = (ev) => { reduceMotion = ev.matches; applyMotionMode(); };
+    if (mqReduce.addEventListener) mqReduce.addEventListener('change', onMq);
+    else if (mqReduce.addListener) mqReduce.addListener(onMq);
+  }
+
+  /* ───────────────────────── 시작 ───────────────────────── */
+  resize();
+  simT = 0;
+  renderOnce();                                  // 첫 그림
+  bootEl.classList.add('hide');
+  document.body.classList.add('ready');
+  document.body.dataset.motion = reduceMotion ? 'reduce' : 'full';
+  window.__mapReady = true;
+  if (!reduceMotion) startLoop();
+
+  /* 지도 상태 읽기용 핸들 (화면에는 보이지 않음) */
+  window.__map = {
+    ids: ISLANDS.map(i => i.id),
+    name: 'miralush-8-islands-3d',
+    get ready(){ return !!window.__mapReady; },
+    get motion(){ return reduceMotion ? 'reduce' : 'full'; },
+    get running(){ return running; },
+    state(){
+      return { az, el, zoom, zoomTarget, fit, dist: fit / Math.max(0.01, zoom), selected, sheetOpen: document.body.classList.contains('sheet-open'), fov: cam.fov, narrow };
+    },
+    screen(id){
+      const isl = byId[id]; if (!isl) return null;
+      _v.set(isl.x, isl.h + 0.6, isl.z).project(cam);
+      return { x: (_v.x * 0.5 + 0.5) * window.innerWidth, y: (-_v.y * 0.5 + 0.5) * window.innerHeight };
+    },
+    links(){ const o = {}; ISLANDS.forEach(i => o[i.id] = i.href); return o; },
+    open(id){ openSheet(id, null); },
+    close(){ closeSheet(false); },
+    setView(a, e, z){ az = a; el = e; if (z !== undefined){ zoomTarget = z; zoom = z; } updateCamera(); if (!running) renderOnce(); },
+    setTime(v){ simT = v; if (reduceMotion) renderOnce(); },
+    lpAngle(){ return lpSpin ? lpSpin.rotation.y : 0; },
+    meteorCount(){ return meteors.length; },
+    boatY(){ return boatA.position.y; },
+    islY(id){ return byId[id] ? byId[id].group.position.y : 0; },
+    lpBox(){
+      const c = _v.set(0, byId.mira.h + 1.62, -0.32).clone();
+      const p = c.clone().project(cam);
+      const cx = (p.x * 0.5 + 0.5) * window.innerWidth, cy = (-p.y * 0.5 + 0.5) * window.innerHeight;
+      const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).normalize();
+      const q = c.clone().addScaledVector(right, 1.47).project(cam);
+      const qx = (q.x * 0.5 + 0.5) * window.innerWidth, qy = (-q.y * 0.5 + 0.5) * window.innerHeight;
+      return { x: cx, y: cy, r: Math.hypot(qx - cx, qy - cy) };
+    }
+  };
+}
+</script>
 </body>
 </html>

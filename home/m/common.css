@@ -768,8 +768,8 @@ body #mApp .m-more-pg .m-list .m-card:focus-visible{outline:2px solid #ffd89b!im
     linear-gradient(90deg,rgba(7,12,26,.36) 0%,rgba(7,12,26,.06) 36%,rgba(7,12,26,0) 56%)}
   /* ② 기분 따라 듣기 — 따뜻한 햇살 창가(sea_rest.jpg) */
   #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-mood .mb-bg{background-image:url(img/sea_rest.jpg);background-position:50% 54%}
-  /* ③ 미라러쉬 섬 — 아기자기한 3D 섬(isle.jpg?v=1224) */
-  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-isle .mb-bg{background-image:url(img/isle.jpg?v=1224);background-position:50% 46%}
+  /* ③ 미라러쉬 섬 — 환한 아침 수채화(isle.jpg?v=1224c) */
+  #mApp .m-pg.m-more-pg .m-list .m-card.m-big.mc-isle .mb-bg{background-image:url(img/isle.jpg?v=1224c);background-position:50% 52%}
   #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-top{
     position:absolute;left:18px;right:18px;top:12px;z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
   #mApp .m-pg.m-more-pg .m-list .m-card.m-big .mb-word{
