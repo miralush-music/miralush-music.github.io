@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#080c17">
+<meta name="theme-color" content="#0c1424">
 <title>기분 따라 고르는 음악 · 미라러쉬</title>
 <meta name="description" content="미라러쉬 홈의 '기분 따라 고르는 음악' 여섯 기분을 위한 전용 페이지. 오늘 기분에 맞는 카드를 누르면 어울리는 선율을 바로 들을 수 있습니다.">
 <style>
 /* ══════════════════════════════════════════════════════════════
    미라러쉬 · 기분 따라 고르는 음악 전용 페이지 v2 (2026.12.24)
-   다크 남청 미드나잇 LP 톤(#080c17~#11192d) + 골드/기분별 accent
+   다크 남청 미드나잇 LP 톤(#0c1424~#1a2a46 · 12/25 밝기보정: 한 톤 맑고 시원하게) + 골드/기분별 accent
    수채화 그림 6장(data URI 임베드) · 카드 단순화(그림 + 큰 제목) · 외부 CDN·폰트 없음
    ══════════════════════════════════════════════════════════════ */
 :root{
-  --bg0:#080c17; --bg1:#0a1020; --bg2:#0f172b; --bg3:#11192d;
-  --ink:#f4efe4; --ink2:#b9c3d6; --ink3:#8d9ab1;
+  --bg0:#0c1424; --bg1:#101b30; --bg2:#16243f; --bg3:#1a2a46;
+  --ink:#f6f1e7; --ink2:#c4cee0; --ink3:#9eabc2;
   --gold:#e5a95c; --gold2:#f2c07a; --gold3:#ffe9bd;
-  --line:rgba(255,255,255,.085);
+  --line:rgba(255,255,255,.12);
   --sans:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Apple SD Gothic Neo",Georgia,serif;
 }
@@ -31,13 +31,13 @@ body{
 body::before{ /* 밤하늘· LP 조명 — 정지 */
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background:
-    radial-gradient(1000px 560px at 84% -10%, rgba(229,169,92,.11), transparent 62%),
-    radial-gradient(900px 520px at 6% -4%, rgba(74,106,182,.18), transparent 62%),
-    radial-gradient(1200px 760px at 50% 118%, rgba(26,44,84,.5), transparent 72%),
-    linear-gradient(180deg,#080c17 0%,#0a1121 46%,#0d1528 100%);
+    radial-gradient(1000px 560px at 84% -10%, rgba(229,169,92,.14), transparent 62%),
+    radial-gradient(900px 520px at 6% -4%, rgba(96,132,224,.26), transparent 62%),
+    radial-gradient(1200px 760px at 50% 118%, rgba(58,88,150,.42), transparent 72%),
+    linear-gradient(180deg,#0c1424 0%,#101b30 46%,#16243f 100%);
 }
 body::after{ /* 별가루 — 상시 반짝임 없음 */
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55;
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.6;
   background-image:
     radial-gradient(1.4px 1.4px at 11% 16%, rgba(240,246,255,.55) 50%, transparent 51%),
     radial-gradient(1.1px 1.1px at 22% 42%, rgba(240,246,255,.4) 50%, transparent 51%),
@@ -61,8 +61,8 @@ a{color:inherit}
 .topbar{
   position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:12px;
   min-height:62px; padding:8px clamp(14px,3vw,40px);
-  background:linear-gradient(180deg,rgba(8,12,23,.95),rgba(8,12,23,.8));
-  border-bottom:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg,rgba(12,20,36,.94),rgba(12,20,36,.78));
+  border-bottom:1px solid rgba(255,255,255,.10);
   -webkit-backdrop-filter:blur(14px) saturate(120%); backdrop-filter:blur(14px) saturate(120%);
 }
 .brand{display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:#f7f1e6; flex:none; order:1; border-radius:8px}
@@ -106,7 +106,7 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   position:relative; isolation:isolate; display:flex; flex-direction:column; width:100%; height:100%;
   padding:0; margin:0; text-align:left; color:inherit; font:inherit; cursor:pointer; overflow:hidden;
   border:1px solid var(--line); border-radius:20px;
-  background:linear-gradient(180deg,rgba(255,255,255,.058) 0%,rgba(255,255,255,.03) 55%,rgba(255,255,255,.024) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.045) 55%,rgba(255,255,255,.034) 100%);
   -webkit-tap-highlight-color:transparent; user-select:none;
   transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, border-color .28s ease, background .28s ease;
 }
@@ -127,9 +127,9 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   box-shadow:inset 0 0 0 1px rgba(var(--m-rgb),.55), inset 0 0 42px -18px rgba(var(--m-rgb2),.55);
   opacity:0; transition:opacity .28s ease;
 }
-.card-art{position:relative; display:block; aspect-ratio:2.5/1; overflow:hidden; background:#0b1222; flex:none}
+.card-art{position:relative; display:block; aspect-ratio:2.5/1; overflow:hidden; background:#111c30; flex:none}
 .card-art .scene{width:100%; height:100%; display:block; transform-origin:50% 55%; transition:transform .55s cubic-bezier(.2,.7,.2,1), filter .3s ease}
-.card-art::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(8,12,23,0) 58%,rgba(10,16,30,.52) 86%,rgba(11,17,32,.92) 100%)}
+.card-art::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(10,18,34,0) 62%,rgba(13,22,42,.40) 88%,rgba(14,24,46,.74) 100%)}
 .card-art .halo{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s ease; mix-blend-mode:screen;
   background:radial-gradient(64% 84% at 50% 42%, rgba(var(--m-rgb),.34), rgba(var(--m-rgb2),.1) 55%, transparent 78%)}
 .scene .soft-glow{opacity:.64; transition:opacity .4s ease}
@@ -149,7 +149,7 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   transform:translateY(-4px) scale(1.018);
   border-color:rgba(var(--m-rgb),.42);
   box-shadow:0 24px 54px -22px rgba(0,0,0,.78), 0 0 38px -10px rgba(var(--m-rgb2),.42);
-  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.04) 55%,rgba(255,255,255,.03) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.115) 0%,rgba(255,255,255,.065) 55%,rgba(255,255,255,.05) 100%);
 }
 .card:hover::before, .card:focus-visible::before, .card.is-active::before,
 .card:hover::after, .card:focus-visible::after, .card.is-active::after{opacity:1}
@@ -161,9 +161,9 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
 .card:focus-visible{outline:2px solid rgb(var(--m-rgb)); outline-offset:3px}
 
 /* ─────────── 발밑 ─────────── */
-.foot{border-top:1px solid rgba(255,255,255,.06); margin-top:clamp(12px,2vh,22px)}
+.foot{border-top:1px solid rgba(255,255,255,.10); margin-top:clamp(12px,2vh,22px)}
 .foot-in{display:flex; align-items:center; justify-content:space-between; gap:10px 24px; flex-wrap:wrap; padding-top:11px; padding-bottom:12px}
-.foot p{margin:0; font-size:11.5px; color:#7d8aa0; letter-spacing:.02em; word-break:keep-all}
+.foot p{margin:0; font-size:11.5px; color:#95a3bb; letter-spacing:.02em; word-break:keep-all}
 .foot a{color:#c9d2e2; text-decoration:none; border-bottom:1px solid rgba(229,169,92,.4)}
 .foot a:hover{color:#ffe8bd}
 .foot a:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
@@ -174,7 +174,7 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   background:rgba(3,6,13,0); visibility:hidden;
   transition:background .26s ease, visibility 0s linear .26s;
 }
-.sheet.on{background:rgba(3,6,13,.66); visibility:visible; transition:background .26s ease, visibility 0s linear 0s}
+.sheet.on{background:rgba(6,12,24,.60); visibility:visible; transition:background .26s ease, visibility 0s linear 0s}
 .sheet[data-mood="tired"]{--m-rgb:243,223,168; --m-rgb2:212,150,69; --m-ink:#f3dfa8}
 .sheet[data-mood="rain"] {--m-rgb:143,199,240; --m-rgb2:86,134,214; --m-ink:#a9d3f5}
 .sheet[data-mood="sleep"]{--m-rgb:192,176,255; --m-rgb2:132,112,232; --m-ink:#cfc2ff}
@@ -185,8 +185,8 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   position:relative; width:min(460px,42vw); height:100%; overflow-y:auto; overscroll-behavior:contain;
   padding:20px 28px calc(24px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column;
   background:
-    radial-gradient(120% 55% at 100% 0%, rgba(var(--m-rgb2),.26), transparent 62%),
-    linear-gradient(180deg,#121b31 0%,#0c1326 50%,#080c17 100%);
+    radial-gradient(120% 55% at 100% 0%, rgba(var(--m-rgb2),.30), transparent 62%),
+    linear-gradient(180deg,#182744 0%,#111c33 50%,#0c1424 100%);
   border-left:1px solid rgba(var(--m-rgb),.3); box-shadow:-40px 0 90px rgba(0,0,0,.62);
   transform:translateX(34px); opacity:.55;
   transition:transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
@@ -197,25 +197,25 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
 .sheet-grab{display:none}
 .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px}
 .sheet-k{font-size:11.5px; letter-spacing:.22em; color:rgb(var(--m-rgb)); text-transform:uppercase; font-weight:600}
-.sheet-x{display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#e6ecf5; font:600 12.5px/1 var(--sans); cursor:pointer; transition:border-color .2s, background .2s}
+.sheet-x{display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.085); color:#eef2f9; font:600 12.5px/1 var(--sans); cursor:pointer; transition:border-color .2s, background .2s}
 .sheet-x:hover{border-color:rgba(var(--m-rgb),.6); background:rgba(var(--m-rgb2),.16)}
 .sheet-x:focus-visible{outline:2px solid rgb(var(--m-rgb)); outline-offset:2px}
-.sheet-art{flex:none; aspect-ratio:2.5/1; border-radius:16px; overflow:hidden; border:1px solid rgba(var(--m-rgb),.28); background:#0b1222; margin-bottom:15px; box-shadow:0 18px 40px -18px rgba(0,0,0,.7), 0 0 36px -12px rgba(var(--m-rgb2),.5)}
+.sheet-art{flex:none; aspect-ratio:2.5/1; border-radius:16px; overflow:hidden; border:1px solid rgba(var(--m-rgb),.28); background:#111c30; margin-bottom:15px; box-shadow:0 18px 40px -18px rgba(0,0,0,.7), 0 0 36px -12px rgba(var(--m-rgb2),.5)}
 .sheet-art svg{width:100%; height:100%; display:block}
 .sheet-title{margin:0 0 7px; font-family:var(--serif); font-weight:700; font-size:clamp(27px,2.4vw,35px); line-height:1.15; color:#faf5ea; letter-spacing:.02em}
-.sheet-desc{margin:0 0 14px; font-size:13.5px; line-height:1.7; color:#c3cbdc; word-break:keep-all}
+.sheet-desc{margin:0 0 14px; font-size:13.5px; line-height:1.7; color:#ccd4e4; word-break:keep-all}
 .sheet-rule{flex:none; height:1px; background:linear-gradient(90deg,rgba(var(--m-rgb),.45),rgba(255,255,255,.06) 70%,transparent); margin:0 0 13px}
 .sheet-listhead{display:flex; align-items:baseline; justify-content:space-between; margin:0 0 9px}
 .sheet-listhead h3{margin:0; font-size:13.5px; letter-spacing:.07em; color:#f1e9d8; font-weight:700}
 .sheet-listhead span{font-size:12px; color:rgb(var(--m-rgb)); letter-spacing:.04em}
 .tracks{list-style:none; margin:0 0 11px; padding:0; display:flex; flex-direction:column; gap:8px}
-.track{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:14px; border:1px solid rgba(var(--m-rgb),.24); background:linear-gradient(180deg,rgba(var(--m-rgb2),.14),rgba(255,255,255,.03))}
+.track{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:14px; border:1px solid rgba(var(--m-rgb),.24); background:linear-gradient(180deg,rgba(var(--m-rgb2),.18),rgba(255,255,255,.06))}
 .track-no{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; color:#0e1424; background:linear-gradient(180deg,rgb(var(--m-rgb)),rgb(var(--m-rgb2)))}
 .track-main{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1}
 .track-title{color:#fbf6ec; font-size:14.5px; font-weight:700; text-decoration:none; line-height:1.35; word-break:keep-all; transition:color .2s}
 .track-title:hover{color:rgb(var(--m-rgb))}
 .track-title:focus-visible{outline:2px solid rgb(var(--m-rgb)); outline-offset:2px; border-radius:4px}
-.track-sub{font-size:11.5px; color:#93a0b7; letter-spacing:.02em}
+.track-sub{font-size:11.5px; color:#a4b2c9; letter-spacing:.02em}
 .track-go{flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(180deg,rgb(var(--m-rgb)),rgb(var(--m-rgb2))); color:#101726; text-decoration:none; box-shadow:0 6px 16px -6px rgba(var(--m-rgb2),.7); transition:transform .2s, filter .2s}
 .track-go svg{width:14px; height:14px; display:block}
 .track-go:hover{transform:scale(1.06); filter:brightness(1.06)}
@@ -227,12 +227,12 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
 .sheet-channel:hover{color:rgb(var(--m-rgb))}
 .sheet-channel:focus-visible{outline:2px solid rgb(var(--m-rgb)); outline-offset:2px; border-radius:6px}
 .sheet-other{margin-bottom:10px}
-.sheet-other>span{display:block; font-size:11px; letter-spacing:.18em; color:#8b98ae; margin-bottom:8px}
+.sheet-other>span{display:block; font-size:11px; letter-spacing:.18em; color:#9fadc5; margin-bottom:8px}
 .mini-moods{display:flex; flex-wrap:wrap; gap:6px}
 .mini{--mm-rgb:243,223,168; --mm-rgb2:212,150,69; display:inline-flex; align-items:center; height:31px; padding:0 11px; border-radius:999px; border:1px solid rgba(var(--mm-rgb),.28); background:rgba(var(--mm-rgb2),.1); color:rgb(var(--mm-rgb)); font:600 12px/1 var(--sans); cursor:pointer; transition:border-color .2s, background .2s, color .2s}
 .mini:hover, .mini[aria-pressed="true"]{border-color:rgb(var(--mm-rgb)); background:rgba(var(--mm-rgb2),.3); color:#fff}
 .mini:focus-visible{outline:2px solid rgb(var(--mm-rgb)); outline-offset:2px}
-.sheet-note{margin:auto 0 0; padding-top:10px; font-size:11.5px; color:#7d8aa0; line-height:1.55; word-break:keep-all}
+.sheet-note{margin:auto 0 0; padding-top:10px; font-size:11.5px; color:#95a3bb; line-height:1.55; word-break:keep-all}
 .sheet-note a{color:#c9d2e2; text-decoration:none; border-bottom:1px solid rgba(229,169,92,.4)}
 .sheet-note a:hover{color:#ffe8bd}
 .sheet-note a:focus-visible{outline:2px solid var(--gold2); outline-offset:2px; border-radius:3px}
@@ -330,11 +330,11 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
    · 평소 정지(상시 애니메이션 0) — :hover / :focus-visible / :active 때만
      은은하게 빛나며 살짝 커진다. (prefers-reduced-motion 존중)
    ══════════════════════════════════════════════════════════════ */
-.card{background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.022) 100%)}
-.card-art{aspect-ratio:16/9; background:#0b1222}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.045) 100%)}
+.card-art{aspect-ratio:16/9; background:#111c30}
 .card-art img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block;
   transform-origin:50% 55%; transition:transform .55s cubic-bezier(.2,.7,.2,1), filter .3s ease}
-.card-art::after{background:linear-gradient(180deg,rgba(8,12,23,0) 62%,rgba(9,14,27,.46) 100%)}
+.card-art::after{background:linear-gradient(180deg,rgba(10,18,34,0) 66%,rgba(13,22,42,.40) 100%)}
 .card-body{align-items:center; justify-content:center; padding:clamp(13px,1.35vw,18px) 16px clamp(14px,1.45vw,20px); gap:0; text-align:center}
 .card-name{display:inline-flex; align-items:center; justify-content:center; gap:10px;
   font-size:clamp(25px,2.15vw,33px); letter-spacing:.045em; line-height:1.18}
@@ -349,7 +349,7 @@ h1 em{font-style:normal; background:linear-gradient(180deg,#ffecc4 8%,#e5a95c 92
   .card:active .card-art img{transform:scale(1.05); filter:brightness(1.08)}
   .card:active .card-name .ar{transform:translateX(5px); opacity:1}
 }
-.sheet-art{aspect-ratio:16/10; background:#0b1222}
+.sheet-art{aspect-ratio:16/10; background:#111c30}
 .sheet-art img{width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block}
 @media (max-width:640px){
   .card-body{padding:11px 8px 12px}

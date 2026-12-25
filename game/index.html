@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1120">
+<meta name="theme-color" content="#131f3d">
 <title>미라러쉬 아일랜드 · 게임 놀이터 | MIRA LUSH ISLAND GAMES</title>
 <meta name="description" content="미라러쉬 아일랜드의 세 가지 작은 게임 — 음표 정원, 섬의 밤 4인 파티, 숨은 친구 찾기. 설치 없이 폰에서 바로 즐겨요.">
 <meta property="og:title" content="MIRA LUSH · 아일랜드 게임 놀이터">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miralush-music.github.io/game/">
 <meta property="og:image" content="https://miralush-music.github.io/home/assets/PBrPG1ZKKCM.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23f4c98b' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23f4c98b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131f3d'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23f4c98b' stroke-width='5'/%3E%3Cpath d='M38 38l12 12' stroke='%23f4c98b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="hidden.css">
 <style id="midnightTone">
 /* ══════════════════════════════════════════════════════════════
@@ -360,6 +360,82 @@ body{
 @media (max-height:640px) and (max-width:819px){
   .hub-fish{min-height:46px;padding:7px 11px}
   .hub-fish .card-ico{width:32px;height:32px}
+}
+</style>
+<style id="brightTone">
+/* ══════════════════════════════════════════════════════════════
+   미라러쉬 게임 — 맑은 밤(Moonlit Navy) 밝기 · 대비 보정 시안 (1225)
+   기존 미드나잇 톤 위에 덮는 보정 레이어 · 구조와 동작은 그대로
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#131f3d; --card:#1a2a4d; --ink:#f7f3ea; --ink2:#d8e0ef; --muted:#bec9de;
+  --line:rgba(240,183,106,.30); --gold:#f0b76a; --navy:#131f3d;
+  --mn-bg:#131f3d; --mn-bg2:#1e3058; --mn-bg3:#1b2b50;
+  --mn-gold:#f0b76a; --mn-gold-hi:#ffd89f; --mn-gold-dk:#d49a50;
+  --mn-silver:#d4dcec; --mn-silver-hi:#f4f7fd;
+  --mn-ink:#f7f3ea; --mn-muted:#bec9de; --mn-faint:#a9b6ce;
+  --mn-line:rgba(240,183,106,.30); --mn-line-soft:rgba(255,255,255,.14);
+  --mn-card:linear-gradient(160deg,rgba(38,57,98,.86),rgba(22,36,67,.94));
+}
+html{background:#131f3d}
+body{
+  background:
+    radial-gradient(90% 58% at 50% 0%, #2b4374 0%, rgba(27,43,80,0) 62%),
+    radial-gradient(72% 46% at 50% 102%, rgba(240,183,106,.15) 0%, rgba(19,31,61,0) 70%),
+    linear-gradient(180deg,#131f3d 0%, #1c2d54 48%, #131f3d 100%);
+  color:var(--mn-ink);
+}
+.topbar{background:linear-gradient(180deg,rgba(28,45,84,.97),rgba(17,28,55,.94));border-bottom-color:rgba(240,183,106,.32);box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.back{background:rgba(240,183,106,.12);border-color:rgba(240,183,106,.42)}
+.mode{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.scorebox,.icon-btn{background:rgba(255,255,255,.09);border-color:rgba(240,183,106,.36)}
+.stab{background:var(--mn-card);border-color:rgba(240,183,106,.28)}
+.stab .no{background:rgba(255,255,255,.16)}
+.scene{background:#17253f;box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 0 1px rgba(240,183,106,.34),inset 0 0 0 1px rgba(255,255,255,.12)}
+.bubble{background:#1b2b50;border-color:#f0b76a}
+.bubble::after{background:#1b2b50;border-right-color:#f0b76a;border-bottom-color:#f0b76a}
+.tod-switch{background:rgba(10,20,42,.80);border-color:rgba(240,183,106,.42)}
+.tod-switch button{color:#f4f8ff}
+.clock{background:rgba(10,20,42,.80);border-color:rgba(240,183,106,.42);color:#ffd89f;text-shadow:0 1px 2px rgba(6,14,30,.8)}
+.scene-note{background:rgba(10,20,42,.86);border-color:rgba(240,183,106,.44)}
+.scene-foot{background:var(--mn-card);border-color:rgba(240,183,106,.28)}
+.bar{background:rgba(255,255,255,.14)}
+.btn{background:rgba(255,255,255,.08);border-color:rgba(240,183,106,.34)}
+.remain-pill{background:rgba(240,183,106,.16)}
+.listpane{background:var(--mn-card);border-color:rgba(240,183,106,.28)}
+.flist li{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.11)}
+.flist li .ico{background:linear-gradient(160deg,rgba(38,57,98,.92),rgba(22,36,67,.92));box-shadow:inset 0 0 0 1px rgba(240,183,106,.28)}
+.flist li .tick{border-color:rgba(212,220,236,.65)}
+.record{border-top-color:rgba(255,255,255,.2)}
+.record .rt .none{color:rgba(212,220,236,.62)}
+.tips{background:rgba(255,255,255,.07);border-color:rgba(240,183,106,.36)}
+.modal{background:rgba(5,10,22,.76)}
+.modal .card{background:linear-gradient(165deg,#243a67 0%,#182a4f 100%);border-color:rgba(240,183,106,.5);box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.stars-row span{color:rgba(212,220,236,.45)}
+.hub{
+  background:
+    radial-gradient(74% 42% at 50% -6%, rgba(255,216,159,.20) 0%, rgba(255,216,159,0) 62%),
+    radial-gradient(92% 46% at 50% 108%, rgba(240,183,106,.20) 0%, rgba(19,31,61,0) 70%),
+    linear-gradient(180deg,#131f3d 0%, #1c2d54 46%, #1f3159 66%, #131f3d 100%);
+}
+.hub-sky::after{background:radial-gradient(50% 50% at 50% 50%, rgba(255,216,159,.20) 0%, rgba(212,220,236,.08) 42%, rgba(19,31,61,0) 72%)}
+.hub-pill{background:rgba(240,183,106,.12);border-color:rgba(240,183,106,.42)}
+.hub-pill:last-child{background:rgba(255,255,255,.07);border-color:rgba(212,220,236,.36)}
+.hub-head h1{color:#fff}
+.hub-sub{color:#c6d0e3}
+.hub-card{background:linear-gradient(160deg,rgba(42,62,104,.88),rgba(24,38,72,.95));border-color:rgba(240,183,106,.34);box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
+.hub-card[data-game="night"]{border-color:rgba(212,220,236,.36)}
+.hub-card--hidden[data-game="find"]{--acc:rgba(255,216,159,.26)}
+.card-ico{background:radial-gradient(circle at 32% 26%, rgba(255,216,159,.30), rgba(240,183,106,.14) 60%, rgba(22,36,67,.7) 100%);border-color:rgba(240,183,106,.44)}
+.card-title{color:#f6f9ff}
+.card-desc{color:#c2cde2}
+.card-tag{color:#f0b76a}
+.card-go{background:rgba(240,183,106,.12);border-color:rgba(240,183,106,.48)}
+.hub-fish{background:linear-gradient(160deg,rgba(24,56,76,.86),rgba(15,33,54,.95));border-color:rgba(140,226,212,.36)}
+.hub-foot{color:#c3cee3}
+.hub-card .card-cta{border-color:rgba(240,183,106,.5);background:rgba(240,183,106,.12)}
+@media (max-width:430px){
+  .hub-foot{font-size:11px}
 }
 </style>
 </head>

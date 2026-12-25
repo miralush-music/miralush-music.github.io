@@ -211,6 +211,48 @@
     .stage.is-night .stars { animation: twinkle 6s ease-in-out infinite alternate !important; }
   }
 </style>
+<style id="brightTone">
+/* ══════════════════════════════════════════════════════════════
+   음표 정원 — 맑은 낮 밝기 · 대비 보정 시안 (1225)
+   기존 규칙 위에 덮는 보정 레이어 · 구조와 동작은 그대로
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0c304c; --ink-2:#234f6d; --muted:#48657a;
+  --paper:#fffefa; --card:#ffffff;
+  --line:rgba(13,51,80,.14);
+}
+body{background:var(--paper)}
+.app{background:radial-gradient(120% 60% at 50% 0%, #f1fbff 0%, rgba(241,251,255,0) 60%), var(--paper)}
+.hud{background:rgba(255,255,254,.94);border-bottom-color:rgba(13,51,80,.14)}
+.brand small{color:#12658f}
+.wallet{background:#fff;border-color:rgba(13,51,80,.16)}
+.pill{background:#fff;border-color:rgba(13,51,80,.18)}
+.pill.ghost{color:#48657a}
+.modestrip{background:#12476a}
+/* 낮 패널 글씨 대비 보정 */
+.tab{color:#48657a}
+.tab span{color:#12658f}
+.pane-lead{color:#48657a}
+.shop .meta small{color:#48657a}
+.shop .meta small em{color:#0b6c94}
+.act{color:#0a5c86;border-color:rgba(18,101,143,.34)}
+.act:disabled{color:#567489;background:#f5f8fb;border-color:rgba(13,51,80,.14)}
+.track .tk small{color:#48657a}
+.track .st{color:#0a5c86}
+.track.locked .st{color:#567489;background:#f5f8fb}
+.now small{color:#48657a}
+.wallet small{color:#48657a}
+.vol{color:#48657a}
+.movehint b{color:#0a5c86}
+.play{background:linear-gradient(140deg,#0b5f8a,#0e7aa6)}
+/* 밤 하늘 한 톤 맑게 */
+.stage.is-night{background:linear-gradient(180deg,#16284f 0%,#25417c 26%,#3a5ea2 48%,#31598c 56%,#163e5e 78%,#0d2a42 100%)}
+.stage.is-night .island-svg{filter:brightness(.76) saturate(.88) drop-shadow(0 18px 26px rgba(0,12,26,.4))}
+.stage.is-night .slot.off .art{opacity:.42}
+.stage.is-night .stars{opacity:.95}
+.stage.is-night .joy-label{color:#f2f8ff;text-shadow:0 1px 4px rgba(4,14,30,.9)}
+.stage.is-night .movehint{background:rgba(255,255,255,.9)}
+</style>
 </head>
 <body>
 

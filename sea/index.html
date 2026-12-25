@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1120">
+<meta name="theme-color" content="#0f1b35">
 <title>바다 · 다른 음악들의 섬 · Mira Lush 미라러쉬</title>
 <meta name="description" content="미라러쉬 다른 음악들의 섬 바다 페이지 — 그 바다의 채널만 모아 봅니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e20'/%3E%3Cpath d='M32 8l4.5 15.5L52 28l-15.5 4.5L32 48l-4.5-15.5L12 28l15.5-4.5z' fill='%23f4cf92'/%3E%3Ccircle cx='47' cy='47' r='3' fill='%236fe3d3'/%3E%3Ccircle cx='17' cy='45' r='2' fill='%23b79cff'/%3E%3C/svg%3E">
@@ -16,9 +16,9 @@
    · 다크 남청 상단 바(#101a30→#0b1120)를 허브·바다 두 화면에서 똑같이 쓴다.
    · 평소 반짝임(상시 animation)은 0 — transition 만 쓰고 :hover / :active / :focus-visible 에서만 빛나고 살짝 커진다. */
 :root{
-  --bar1:#101a30; --bar2:#0b1120;
-  --bg:#060a16; --ink:#f6f1e6; --ink2:#d9dfeb; --muted:#aab3c6;
-  --line:rgba(255,255,255,.12);
+  --bar1:#152642; --bar2:#0f1b35;
+  --bg:#071322; --ink:#f6f1e6; --ink2:#e0e5f0; --muted:#b6bfd0;
+  --line:rgba(255,255,255,.15);
   --gold:#f4cf92;
   --a-joseon:#7fdcc2; --a-jazz:#f5b06a; --a-dawn:#94abff; --a-rest:#f0e4c6; --a-shorts:#ff9a8c;
   --ac:var(--gold);
@@ -29,7 +29,7 @@
 *{box-sizing:border-box}
 html{margin:0;padding:0;background:var(--bg);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;
-  background:radial-gradient(90% 42% at 50% -8%,#13213f 0%,rgba(19,33,63,0) 62%),linear-gradient(180deg,#080d1c 0%,#060a16 48%,#04060d 100%);
+  background:radial-gradient(90% 42% at 50% -8%,#1b3059 0%,rgba(27,48,89,0) 62%),linear-gradient(180deg,#0d1932 0%,#071322 48%,#050c18 100%);
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -37,14 +37,14 @@ button{font-family:inherit}
 
 /* ── 상단 바 (다크 남청) ── */
 .bar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bar1) 0%,var(--bar2) 100%);
-  border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 26px rgba(0,0,0,.34)}
+  border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 26px rgba(0,0,0,.30)}
 .bar-in{max-width:1240px;margin:0 auto;height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:inline-flex;align-items:baseline;gap:10px;color:#f7f1e6;min-width:0}
 .brand b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.04em;line-height:1;white-space:nowrap}
-.brand small{font-size:11px;letter-spacing:.16em;color:#9aa6bd;white-space:nowrap}
+.brand small{font-size:11px;letter-spacing:.16em;color:#a9b5cb;white-space:nowrap}
 .bar-links{display:flex;align-items:center;gap:8px}
 .bar-links a,.bar .hub{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
-  color:#cfd6e6;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);white-space:nowrap;
+  color:#d8dfec;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);white-space:nowrap;
   transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
 @media (hover:hover){
   .bar-links a:hover,.bar .hub:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);
@@ -57,10 +57,10 @@ button{font-family:inherit}
 .tabs{max-width:1240px;margin:0 auto;padding:0 22px 11px;display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
-  letter-spacing:-.01em;color:#c9d1e3;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);white-space:nowrap;
+  letter-spacing:-.01em;color:#d3daea;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.05);white-space:nowrap;
   transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s}
 .tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;background:var(--tc,#8899b5);opacity:.9}
-.tab[aria-current="page"]{color:#071019;background:var(--tc,var(--ac));border-color:var(--tc,var(--ac));box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+.tab[aria-current="page"]{color:#071019;background:var(--tc,var(--ac));border-color:var(--tc,var(--ac));box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
 .tab[aria-current="page"] .dot{background:#071019;opacity:.75}
 @media (hover:hover){
   .tab:not([aria-current="page"]):hover{color:#fff;border-color:var(--tc,var(--ac));background:rgba(255,255,255,.09);
@@ -70,8 +70,8 @@ button{font-family:inherit}
 .tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* ── 공통 꼬리 ── */
-.foot{max-width:1240px;margin:36px auto 0;padding:20px 22px 34px;text-align:center;font-size:11.5px;color:#7f8ba1;letter-spacing:.02em}
-.foot a{color:#aab5ca;text-decoration:underline;text-underline-offset:3px;margin:0 6px}
+.foot{max-width:1240px;margin:36px auto 0;padding:20px 22px 34px;text-align:center;font-size:11.5px;color:#8f9bb3;letter-spacing:.02em}
+.foot a{color:#b8c2d6;text-decoration:underline;text-underline-offset:3px;margin:0 6px}
 .foot a:hover{color:#fff}
 
 /* ─────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ button{font-family:inherit}
 .hub-lead{margin:14px 0 0;font-size:clamp(14px,1.4vw,17px);color:#c6cddd}
 .isles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .isle{--ac:var(--gold);position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:22px;
-  border:1px solid rgba(255,255,255,.14);background:#0b1324;box-shadow:0 18px 44px rgba(0,0,0,.42);min-height:290px;
+  border:1px solid rgba(255,255,255,.18);background:#10203e;box-shadow:0 18px 44px rgba(0,0,0,.42);min-height:290px;
   transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s,filter .28s}
 .isle.is-joseon{--ac:var(--a-joseon)}
 .isle.is-jazz{--ac:var(--a-jazz)}
@@ -124,11 +124,11 @@ button{font-family:inherit}
    ───────────────────────────────────────────────────────────── */
 /* 배경 그림·어둠막은 z-index:0 인 위치 지정 층으로 두고 본문을 그 위(z-index:1)에 올린다.
    (음수 z-index 로 두면 body 배경 그라데이션에 가려 보이지 않음) */
-.sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#060a16}
-.sea-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.sea-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#071322}
+.sea-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(1.05) saturate(1.03)}
 .sea-veil{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,9,20,.82) 0%,rgba(5,9,20,.46) 20%,rgba(5,9,20,.3) 44%,rgba(5,9,20,.62) 78%,rgba(3,5,11,.92) 100%),
-             radial-gradient(120% 55% at 50% 0%,rgba(8,13,28,.55) 0%,rgba(8,13,28,0) 70%)}
+  background:linear-gradient(180deg,rgba(6,11,26,.73) 0%,rgba(6,11,26,.40) 20%,rgba(6,11,26,.25) 44%,rgba(6,11,26,.53) 78%,rgba(5,9,20,.87) 100%),
+             radial-gradient(120% 55% at 50% 0%,rgba(12,21,46,.42) 0%,rgba(12,21,46,0) 70%)}
 .sea-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 22px 8px}
 body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
 .sea-hero{padding:50px 6px 24px}
@@ -137,20 +137,20 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
   text-shadow:0 2px 22px rgba(0,0,0,.6);letter-spacing:-.01em}
 .sea-q{margin:16px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.1vw,27px);line-height:1.42;color:#fdf7e8;
   text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.sea-sub{margin:10px 0 0;font-size:14.5px;color:#d6dcea;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.sea-sub{margin:10px 0 0;font-size:14.5px;color:#dfe4f0;text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:8px 0 4px}
-.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(9,13,25,.6);
+.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.20);background:rgba(14,24,48,.62);
   box-shadow:0 16px 36px rgba(0,0,0,.42);transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s,border-color .26s,filter .26s}
 .card-a{display:block;position:relative;aspect-ratio:3 / 4.2;color:inherit}
 .card-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
   transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
 .card-shade{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,9,20,0) 42%,rgba(5,9,20,.62) 72%,rgba(5,9,20,.94) 100%)}
+  background:linear-gradient(180deg,rgba(6,11,26,0) 42%,rgba(6,11,26,.52) 72%,rgba(6,11,26,.86) 100%)}
 .card-cap{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
 .card-cap b{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.22;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .card-cap small{font-size:11.5px;color:#e1e7f3;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .card-yt{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;
-  font-size:10.5px;font-weight:700;color:#e9eefb;background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.24);
+  font-size:10.5px;font-weight:700;color:#e9eefb;background:rgba(8,14,30,.68);border:1px solid rgba(255,255,255,.26);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   transition:border-color .2s,color .2s,background .2s,box-shadow .2s,transform .2s}
 @media (hover:hover){
@@ -165,7 +165,7 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
 .card-a:focus-visible,.card-yt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .dive{margin:40px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .dive-box{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 28px 24px;border-radius:24px;
-  background:rgba(8,12,24,.56);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  background:rgba(12,22,44,.60);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dive-k{margin:0;font-size:11.5px;letter-spacing:.2em;font-weight:700;color:#aeb8cc}
 .dive-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;border:1px solid var(--ac);color:#fff;
   font-size:15px;font-weight:800;letter-spacing:-.01em;background:rgba(255,255,255,.05);
@@ -179,7 +179,7 @@ body[data-page="sea"] .foot,.pv-sea .foot{position:relative;z-index:1}
 .dive-n{margin:0;font-size:11.5px;color:#92a0b8}
 .sea-back{display:flex;justify-content:center;margin:24px 0 0}
 .sea-back a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;
-  color:#d4dbeb;border:1px solid rgba(255,255,255,.16);background:rgba(8,12,24,.45);
+  color:#dbe1ee;border:1px solid rgba(255,255,255,.20);background:rgba(12,22,44,.52);
   transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
 @media (hover:hover){.sea-back a:hover{color:#fff;border-color:var(--gold);background:rgba(244,207,146,.12);box-shadow:0 0 18px -6px rgba(244,207,146,.8)}}
 .sea-back a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
