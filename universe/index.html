@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#06101f">
 <title>다른 음악들의 섬 · Mira Lush 미라러쉬</title>
 <!-- 미라러쉬 다른 음악들의 섬 — 8섬 2.5D 일러스트 + 입체 바다(Three.js 셰이더) + 고래·물고기 떼·등불 목선 유영/항해.
-     1225 생동감 업그레이드 v2: 하늘 구름·노을·은하수, 섬별 부유/파티클/수면 그림자, 바다 스프라이트 페더·틴트, 카메라·라벨 보완 + v2 마감(네온 링 축소, 하늘 이음매 제거, 별자리 이름표, 밤 미라러쉬 수면 빛).\n     1226 v3(로컬 시안): ① 핀치 줌 거리 계산 오타(pts[1].y - pts[1].y) 수정 + 포인터 재기준/정리 ② 보름달 음영·크레이터·헤일로 ③ 고래·물고기 떼·등불 목선 거리 보정·밤 윤슬 ④ 이름표 불투명·겹침 해소 · 먼 바다 원판 경계 페이드. 라이브 push 없음.\n     1226 v4(로컬 시안): ① 등불 목선·고래·물고기 떼 깊이 정렬(뒤=섬 아래/앞=섬 위) + 궤도 안전거리 ② 이름표를 섬 그림 실제 콘텐츠 경계에 부착 ③ 물고기 떼 원판 → 바다에 녹는 방사형 페더 ④ 섬 클릭 포커스 이동·복귀(직접 조작 시 취소) ⑤ 움직임 강화 ⑥ reduced-motion 에서도 작은 움직임 유지 ⑦ 미라러쉬 섬 후광 정리. 라이브 push 없음. -->
+     1225 생동감 업그레이드 v2: 하늘 구름·노을·은하수, 섬별 부유/파티클/수면 그림자, 바다 스프라이트 페더·틴트, 카메라·라벨 보완 + v2 마감(네온 링 축소, 하늘 이음매 제거, 별자리 이름표, 밤 미라러쉬 수면 빛).\n     1226 v3(로컬 시안): ① 핀치 줌 거리 계산 오타(pts[1].y - pts[1].y) 수정 + 포인터 재기준/정리 ② 보름달 음영·크레이터·헤일로 ③ 고래·물고기 떼·등불 목선 거리 보정·밤 윤슬 ④ 이름표 불투명·겹침 해소 · 먼 바다 원판 경계 페이드. 라이브 push 없음.\n     1226 v4(로컬 시안): ① 등불 목선·고래·물고기 떼 깊이 정렬(뒤=섬 아래/앞=섬 위) + 궤도 안전거리 ② 이름표를 섬 그림 실제 콘텐츠 경계에 부착 ③ 물고기 떼 원판 → 바다에 녹는 방사형 페더 ④ 섬 클릭 포커스 이동·복귀(직접 조작 시 취소) ⑤ 움직임 강화 ⑥ reduced-motion 에서도 작은 움직임 유지 ⑦ 미라러쉬 섬 후광 정리. 라이브 push 없음.
+     1227 v5(로컬 시안): ① 커서/핀치 기준 확대(zoom-to-cursor) + 자유 팬·회전(왼쪽 끌기 팬 / 오른쪽·Shift 끌기 회전 / 두 손가락 중심점 확대·이동·비틀기) ② 고래·물고기 떼·등불 목선을 PNG 스티커에서 실제 Three.js 3D 메시로 전환 + 그림풍 Canvas 텍스처·매트 셰이딩 ③ 궤도 분리(안쪽 해자 / 바깥 물길 1·2번 레인) — 8개 섬 관통 0 · 쌍별 최소 이격 실측 ④ 8개 2.5D 섬 바다 접지(살짝 가라앉힘·수면 잠김 셰이더·물거품 링·수중 AO·잔잔한 부력). 라이브 push 없음.
+     1227 v5b(로컬 시안 · v5 경량 보완): ① 섬 하단부 밝은 수평 가로줄(절단선) 제거 — 섬 빌보드의 직선 하이라이트 띠 삭제 + 바다 물거품의 연속 접촉선 삭제(노이즈로 끊긴 유기 포말) + 수면 경계를 월드 x 사인 4중 흔들림의 곡선으로 + 알파/물빛 페이드 폭 0.30→0.42 ② 재즈의 섬 뒤쪽 어두운 후광(PNG 에 구워진 불투명 암색 구름)을 로드 시 캔버스 처리로 용해 + 수중 AO·접촉 그림자 완화. 라이브 push 없음. -->
 <meta name="description" content="미라러쉬 섬 전체 지도 — 입체 밤바다 위에 떠 있는 여덟 개의 2.5D 섬 일러스트. 아침 햇살의 미라러쉬 섬과 그 둘레의 다른 음악들의 섬, 밤하늘의 섬.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081024'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%2316131d' stroke='%23f4cf92' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f4cf92'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%2316131d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +36,7 @@ button{font-family:inherit}
 #app{position:fixed;inset:0;overflow:hidden;isolation:isolate}
 #sea{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;z-index:0}
 #sea.dragging{cursor:grabbing}
+#sea.rotating{cursor:move}
 #sea.pointing{cursor:pointer}
 #sea:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 #skyfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -189,7 +192,7 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
 </head>
 <body data-motion="full">
 <div id="app">
-  <canvas id="sea" tabindex="0" role="img" aria-label="다른 음악들의 섬 3D 지도. 끌어서 돌리고 확대할 수 있으며, 섬을 누르면 들어갈 길이 열립니다."></canvas>
+  <canvas id="sea" tabindex="0" role="img" aria-label="다른 음악들의 섬 3D 지도. 끌어서 이동하고 휠이나 두 손가락으로 확대하며, 오른쪽 끌기나 두 손가락 비틀기로 돌려 볼 수 있습니다. 섬을 누르면 들어갈 길이 열립니다."></canvas>
   <canvas id="skyfx" aria-hidden="true"></canvas>
   <div class="vig" aria-hidden="true"></div>
   <div class="head-scrim" aria-hidden="true"></div>
@@ -209,8 +212,8 @@ noscript p{position:absolute;z-index:70;left:50%;top:46%;transform:translate(-50
   <div id="labels" aria-label="섬 이름표"></div>
 
   <p class="hint">
-    <span class="for-wide">끌어서 돌리기 · 휠로 확대 · 섬을 누르면 안내가 열려요</span>
-    <span class="for-narrow">한 손가락으로 돌리기 · 두 손가락으로 확대 · 섬을 탭</span>
+    <span class="for-wide">끌어서 이동 · 휠 확대 · 우클릭 회전 · 섬 클릭</span>
+    <span class="for-narrow">한 손가락 이동 · 두 손가락 확대·회전 · 섬 탭</span>
   </p>
 
   <div class="zoom" role="group" aria-label="화면 확대와 시점">
@@ -283,7 +286,7 @@ if (!THREE) {
   showFallback('3D 바다를 불러오지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.');
 } else {
   try { init(THREE); }
-  catch (e) { showFallback('3D 바다를 그리지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.'); }
+  catch (e) { console.error('[universe v5 init]', e && (e.stack || e)); showFallback('3D 바다를 그리지 못했어요. 아래 섬 이름으로 바로 들어갈 수 있어요.'); }
 }
 
 function init(THREE){
@@ -358,6 +361,10 @@ function init(THREE){
     stars:  { img: 'island_constellation_1225_transparent.png', size: 5.70, water: 0.455, flip: true,  bb: [0.029, 0.973, 0.080, 0.909] },
     saju:   { img: 'island_saju_1225_transparent.png',          size: 5.05, water: 0.462, flip: false, bb: [0.029, 0.971, 0.091, 0.909] }
   };
+  /* [v5] 바다 접지 — 섬 그림을 살짝 가라앉혀(SINK_FRAC×size) 물가 띠가 수면 아래로 잠기게 한다.
+     WL_FRAC: 수면 높이(y=0.06)에서 잰 섬 그림 알파 콘텐츠의 반폭 비율 — 바다 물거품 링의 반지름 = WL_FRAC × size. */
+  const SINK_FRAC = 0.042;
+  const WL_FRAC = { mira: 0.4153, joseon: 0.4619, jazz: 0.4483, dawn: 0.4422, rest: 0.4160, shorts: 0.4333, stars: 0.4640, saju: 0.4608 };
   /* 섬마다 바깥 고리 반경을 조금씩 달리해 배치 간격에 리듬을 준다 */
   const REL_R = { mira: 1, joseon: 1.00, jazz: 1.035, dawn: 0.955, rest: 1.045, shorts: 1.03, stars: 0.935, saju: 1.01 };
   ISLANDS.forEach(isl => {
@@ -366,6 +373,11 @@ function init(THREE){
     isl.size = art.size;
     isl.bb = { x0: art.bb[0], x1: art.bb[1], y0: art.bb[2], y1: art.bb[3] };   // [v4] 알파 콘텐츠 bbox
     isl.r = art.size * 0.40;                       // 누르기 영역 · 이름표 반경
+    isl.sinkFrac = SINK_FRAC;                      // [v5] 수면 아래로 잠기는 정도(그림 높이 비율)
+    isl.wlR = WL_FRAC[isl.id] * art.size;          // [v5] 수면 접지선(물가) 반지름(월드)
+    isl.surfV = art.water + SINK_FRAC;             // [v5] 수면이 놓이는 그림 uv.v (아래→위) = 1 − (1 − water − SINK)
+    isl.tSurf = 1 - art.water - SINK_FRAC;         // [v5] 수면의 그림 행(위→아래)
+    isl.bbVis = { x0: isl.bb.x0, x1: isl.bb.x1, y0: isl.bb.y0, y1: Math.min(isl.bb.y1, isl.tSurf + 0.20) };   // [v5] 물 위로 보이는 콘텐츠 경계(이름표 부착용)
     if (isl.ang !== null && REL_R[isl.id] && REL_R[isl.id] !== 1){
       const a = isl.ang * Math.PI / 180;
       isl.x = Math.sin(a) * RING_R * REL_R[isl.id];
@@ -375,6 +387,7 @@ function init(THREE){
   /* 바다 셰이더: 섬별 위치·반경·얕은 물빛(청록) */
   const ISL_POS = ISLANDS.map(i => new THREE.Vector2(i.x, i.z));
   const ISL_R = ISLANDS.map(i => i.size * 0.43);
+  const ISL_W = ISLANDS.map(i => i.wlR);          // [v5] 물가 접지선 반지름(물거품 링)
   const ISL_TINT = ISLANDS.map(i => {
     const c = new THREE.Color(i.accent).lerp(new THREE.Color(0x36c2c4), 0.78).multiplyScalar(0.50);
     return new THREE.Vector3(c.r, c.g, c.b);
@@ -421,6 +434,7 @@ function init(THREE){
   function cancelFly(){ if (fly){ fly = null; zoomTarget = zoom; } }
   function startFly(to, dur){
     dur = dur || 1.15;
+    anchored = false;                                          // [v5] 자동 이동 시작 → 커서 기준점 해제
     if (reduceMotion){ fly = null; target.set(to.tx, to.ty, to.tz); az = to.az; el = to.el; zoom = to.zoom; zoomTarget = to.zoom; updateCamera(); requestRender(); return; }
     fly = { t0: performance.now() / 1000, dur: dur, from: { tx: target.x, ty: target.y, tz: target.z, az: az, el: el, zoom: zoom }, to: to };
     zoomTarget = to.zoom;
@@ -1002,6 +1016,8 @@ function init(THREE){
         uMiraSoft: { value: 1.0 },
         uIsl: { value: ISL_POS },
         uIslR: { value: ISL_R },
+        uIslW: { value: ISL_W },
+        uFoamCol: { value: new THREE.Color(0xdfefff) },
         uTint: { value: ISL_TINT }
       },
       vertexShader: `
@@ -1020,7 +1036,8 @@ function init(THREE){
       fragmentShader: `
         uniform float uTime;
         uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uHor; uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uDusk;
-        uniform vec2 uIsl[8]; uniform float uIslR[8]; uniform vec3 uTint[8];
+        uniform vec2 uIsl[8]; uniform float uIslR[8]; uniform float uIslW[8]; uniform vec3 uTint[8];
+        uniform vec3 uFoamCol;
         uniform vec2 uBoat;
         uniform float uWarmAmt; uniform float uCoolAmt; uniform float uSunSpec; uniform float uMoonSpec; uniform float uGlint; uniform float uWaveHi; uniform float uDuskAmt; uniform float uMiraSoft;
         varying vec3 vW;
@@ -1058,8 +1075,8 @@ function init(THREE){
           float dusk = smoothstep(22.0, 34.0, r) * (1.0 - smoothstep(44.0, 58.0, r));
           col += uDusk * (uDuskAmt * dusk * (0.35 + 0.65 * smoothstep(-0.25, 0.55, vH)));
 
-          /* 섬 둘레 얕은 청록 물빛 + 물가 파문 링 */
-          vec3 shallow = vec3(0.0); float shal = 0.0; float ring = 0.0;
+          /* 섬 둘레 얕은 청록 물빛 + 물가 파문 링 + [v5] 수면 접지선 물거품(foam) 띠 · 수중 AO */
+          vec3 shallow = vec3(0.0); float shal = 0.0; float ring = 0.0; float foamSum = 0.0; float contact = 0.0;
           for (int i = 0; i < 8; i++){
             vec2 q = p - uIsl[i];
             float d = length(q);
@@ -1073,10 +1090,30 @@ function init(THREE){
             float r1 = pow(max(0.0, sin(ph)), 7.0);
             float r2 = pow(max(0.0, sin(ph * 0.56 + 1.3)), 9.0);
             ring += (r1 + 0.62 * r2) * env * (i == 0 ? uMiraSoft : 1.0);
+            /* [v5b] 물가 접지선(uIslW)을 따라 노이즈로 끊겨 부서지는 유기적 물거품 —
+               v5 의 완전원 연속 접촉선(0.30*(1-smoothstep(0,0.10,|dw|)))은 섬 밑동 앞을 가로지르는 밝은 직선 절단선으로 보여 삭제.
+               원 둘레 흔들림(wob)을 3중 사인(각주파수 4·9·17)으로 키워 물가선 자체를 물결처럼 흔든다. */
+            float Rw = uIslW[i];
+            float dw = d - Rw;
+            float ang = atan(q.y, q.x);
+            float wob = max(0.022, 0.086 + 0.030 * sin(ang * 4.0 + t * 0.55 + float(i) * 1.7) + 0.020 * sin(ang * 9.0 - t * 0.85 + float(i) * 0.6) + 0.014 * sin(ang * 17.0 + t * 1.05 + float(i) * 2.3));   /* 항상 >0 (smoothstep edge 역전 금지) */
+            float band = 1.0 - smoothstep(wob * 0.10, wob * 1.75, abs(dw - wob * 0.10));
+            float nz1 = vnoise(q * 1.9 + vec2(t * 0.16, float(i) * 7.3));
+            float nz2 = vnoise(q * 5.1 - vec2(t * 0.28, t * 0.10) + float(i) * 2.1);
+            float nz3 = vnoise(q * 11.0 + vec2(t * 0.42, float(i) * 3.7));
+            float brk = smoothstep(0.46, 0.86, nz1 * 0.62 + nz2 * 0.42 + 0.10 * nz3);   /* 포말을 조각조각 끊어 직선이 남지 않게 */
+            float foam = band * brk * (0.55 + 0.45 * nz3);
+            foamSum += foam;
+            /* [v5b] 수중 AO — 섬 밑동 아래 부드럽게 퍼지는 그림자(강도·경사 완화: 1.35→1.05) */
+            float ao = exp(-max(dw, 0.0) * 1.05) * (1.0 - smoothstep(-0.06, 0.22, dw));
+            contact = max(contact, ao);
           }
           float shalK = clamp(shal * 0.78, 0.0, 0.86);
           col = mix(col, col * 0.62 + shallow * 1.12, shalK);
+          col *= 1.0 - 0.38 * contact;                                  /* [v5b] 수중 그림자/AO — 0.60→0.38 완화 */
           col += vec3(0.72, 0.92, 0.94) * ring * 0.31;
+          float foamK = clamp(foamSum, 0.0, 1.0) * (0.55 + 0.45 * smoothstep(0.25, 0.95, vH));
+          col = mix(col, uFoamCol * (0.72 + 0.28 * vH), foamK * 0.60);  /* [v5b] 물거품 — 0.72→0.60, 끊긴 포말만 */
 
           /* 등불 목선 주변 따뜻한 물빛 */
           float bd = length(p - uBoat);
@@ -1097,7 +1134,7 @@ function init(THREE){
           /* [v3] 먼 바다 경계: 바닥 알파항(0.09)까지 수평선 페이드를 곱해 r>=62 에서 완전히 0 */
           float edgeFade = 1.0 - smoothstep(26.0, 62.0, r);
           float alpha = mix(0.74, 0.0, smoothstep(22.0, 62.0, r));
-          alpha = clamp(alpha + (shalK * 0.11 + ring * 0.08 + 0.09 * smoothstep(0.4, 0.95, vH)) * edgeFade, 0.0, 0.93);
+          alpha = clamp(alpha + (shalK * 0.11 + ring * 0.08 + 0.09 * smoothstep(0.4, 0.95, vH) + foamK * 0.22) * edgeFade, 0.0, 0.96);
           gl_FragColor = vec4(col, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -1129,7 +1166,7 @@ function init(THREE){
     return d;
   }
 
-  /* 에셋 로더 — 11장이 모두 준비되면 로딩 화면을 걷고 본문 표시 */
+  /* [v5] 에셋 로더 — 8개 섬 PNG 가 모두 준비되면 로딩 화면을 걷고 본문 표시(3D 생물 텍스처는 런타임 Canvas) */
   let artTotal = 0, artLoaded = 0, revealed = false;
   function reveal(){
     if (revealed) return; revealed = true;
@@ -1155,7 +1192,7 @@ function init(THREE){
     const t = new THREE.TextureLoader().load(url, (tex) => {
       artLoaded++;
       if (onLoad){ try { onLoad(tex); } catch (e) {} }
-      if (artLoaded >= 12) reveal();
+      if (artLoaded >= 8) reveal();
       if (reduceMotion && typeof renderOnce === 'function'){ try { requestRender(); } catch (e) {} }
     });
     t.colorSpace = THREE.SRGBColorSpace;
@@ -1166,6 +1203,121 @@ function init(THREE){
   }
   function assetUrl(name){ return (window.__ASSET_SRC && window.__ASSET_SRC[name]) || (ASSET_BASE + name); }
 
+  /* [v5b] 2.5D 섬 빌보드 셰이더 — 바다 접지(수면 아래로 잠김)
+     v5 의 직선 하이라이트 띠(ring = 1 - smoothstep(0, 0.010, |dBelow - 0.004|), rgb += 0.22)는 수면 uv.v 상수 행이라
+     화면에서 월드 수평 직선(절단선)으로 섬 몸통을 가로질렀다 → 삭제.
+     대신 수면 경계 uSurfV 를 월드 x 를 따라 사인 4중(비정수배 + 위상차 = 준-노이즈)으로 흔들어 유기 곡선으로 만들고,
+     물빛·알파 페이드 폭을 0.30 → 0.42 로 넓혀 섬 밑동이 부드럽게 바다에 잠기게 한다.
+     (물가 위 아주 은은한 잔물빛은 넓고 흩어진 가우시안 + 사인 흔들림 0.045 로만 남긴다.) */
+  function makeIslandMat(tex, art, isl){
+    const u = {
+      uMap: { value: tex }, uColor: { value: new THREE.Color(0xffffff) },
+      uSea: { value: new THREE.Color(0x123a56) }, uTime: seaU.uTime,
+      uSurfV: { value: art.water + SINK_FRAC },              // uv.v(아래→위) 기준 수면 높이 (= 1 − (1 − water − SINK))
+      uSubFade: { value: 0.42 },                             // [v5b] 0.30 → 0.42 : 수면 아래 잠김 페이드 폭 확대
+      uSubMinA: { value: 0.96 },                             // 깊이 잠긴 끝에서 알파 감소량(0.96 → 거의 사라짐)
+      uFoamK: { value: 1.0 }
+    };
+    isl.matU = u;
+    return new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: true, side: THREE.DoubleSide, toneMapped: false,
+      uniforms: u,
+      vertexShader: 'varying vec2 vUv; varying vec3 vWPos; void main(){ vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vWPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: [
+        'uniform sampler2D uMap; uniform vec3 uColor; uniform vec3 uSea; uniform float uTime; uniform float uSurfV; uniform float uSubFade; uniform float uSubMinA; uniform float uFoamK;',
+        'varying vec2 vUv; varying vec3 vWPos;',
+        'void main(){',
+        '  vec4 c = texture2D(uMap, vUv);',
+        '  if (c.a < 0.01) discard;',
+        '  vec3 rgb = c.rgb * uColor;',
+        '  float dBelow = uSurfV - vUv.y;                          /* >0 : 수면 아래(uv 단위) */',
+        '  /* [v5b] 수면 경계를 유기 곡선으로 — 월드 x 를 따라 비정수배 사인 4중(준-노이즈) 흔들림 ±0.028 uv */',
+        '  float wob = 0.0135 * sin(vWPos.x * 1.35 + uTime * 0.50) + 0.0080 * sin(vWPos.x * 2.90 - uTime * 0.78 + 1.6) + 0.0045 * sin(vWPos.x * 6.10 + uTime * 1.25 + 0.7) + 0.0025 * sin(vWPos.x * 11.30 - uTime * 1.70 + 2.3);',
+        '  float db = dBelow - wob;                                 /* >0 : 물결 경계 아래 */',
+        '  float sub = smoothstep(-0.012, uSubFade, db);            /* 0 수면 → 1 깊이 잠김 */',
+        '  float caust = 0.5 + 0.5 * sin(vWPos.x * 3.3 + uTime * 0.65) * sin(vWPos.z * 3.1 - uTime * 0.52 + 1.3);',
+        '  float breathe = 0.5 + 0.5 * sin(uTime * 0.42 + vWPos.x * 0.8 + vWPos.z * 0.6);',
+        '  vec3 uw = mix(rgb * vec3(0.30, 0.45, 0.60), uSea * (0.72 + 0.30 * breathe), 0.42) * (0.84 + 0.12 * caust);',
+        '  rgb = mix(rgb, uw, clamp(sub * 1.05, 0.0, 1.0));',
+        '  float a = c.a * (1.0 - smoothstep(0.02, uSubFade, db) * uSubMinA);   /* 수면 아래는 물빛으로 가라앉고, 아래로 갈수록 사라짐 */',
+        '  /* [v5b] 수면 위 아주 은은한 잔물빛 — 직선 띠 삭제, 넓고 흩어진 가우시안 + 사인 흔들림 */',
+        '  float mw = (db - 0.010) / 0.026;',
+        '  float men = exp(-mw * mw);',
+        '  float shim = 0.5 + 0.5 * sin(vWPos.x * 4.7 + uTime * 0.90) * sin(vWPos.x * 1.9 - uTime * 0.55 + 1.2);',
+        '  rgb += vec3(0.62, 0.84, 0.95) * men * 0.045 * uFoamK * shim;',
+        '  gl_FragColor = vec4(rgb, a);',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+
+  /* [v5b] 재즈의 섬 PNG 에 알파 불투명으로 구워진 '어두운 구름 후광'을 로드 시 캔버스에서 1회 용해한다.
+     (외부 이미지 추가 0 · 원본 PNG 파일도 그대로 — 자산 상대경로판/단독 번들 모두에서 동일 동작)
+     ① 투명(alpha<=40) 또는 어두운(lum<55) 픽셀을 이어 투명 경계에서 플러드필 → '바깥과 이어진 어두움' = halo
+        (피아노·등불 기둥처럼 섬 내부에 둘러싸인 어두운 부분은 halo 에 들지 않아 그대로 보존)
+     ② 밝은 콘텐츠(alpha>128 && lum>62)까지의 거리(2패스 챔퍼)가 d0~d1 보다 먼 halo 픽셀일수록 알파를 0.96 까지 감소
+        → 잉크 외곽선처럼 콘텐츠에 붙은 어두움은 남기고, 두꺼운 어두운 구름 덩어리만 바다에 녹는다. */
+  function dissolveDarkHalo(img){
+    const N = 480;
+    const cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(img, 0, 0, N, N);
+    let id;
+    try { id = cx.getImageData(0, 0, N, N); } catch (e) { return null; }
+    const px = id.data, M = N * N;
+    const lum = new Float32Array(M), darkW = new Float32Array(M), alpha = new Float32Array(M);
+    const halo = new Uint8Array(M);
+    for (let i = 0; i < M; i++){
+      const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], a = px[i * 4 + 3];
+      const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      lum[i] = l; alpha[i] = a;
+      darkW[i] = Math.max(0, Math.min(1, (62 - l) / 38));
+      halo[i] = (a > 40 && l < 55) ? 1 : 0;
+    }
+    /* ① 투명 경계에서 어둠/투명을 따라 플러드필 — 바깥과 이어진 어두운 픽셀을 2 로 표시 */
+    const seen = new Uint8Array(M), stack = [];
+    const push = (i2) => { if (!seen[i2] && (alpha[i2] <= 40 || halo[i2] === 1)) { seen[i2] = 1; if (halo[i2] === 1) halo[i2] = 2; stack.push(i2); } };
+    for (let x = 0; x < N; x++){ push(x); push((N - 1) * N + x); }
+    for (let y = 0; y < N; y++){ push(y * N); push(y * N + N - 1); }
+    while (stack.length){
+      const i2 = stack.pop(); const x = i2 % N, y = (i2 - x) / N;
+      if (x > 0) push(i2 - 1); if (x < N - 1) push(i2 + 1); if (y > 0) push(i2 - N); if (y < N - 1) push(i2 + N);
+    }
+    /* ② 밝은 콘텐츠까지의 거리 (2패스 챔퍼 3-4) */
+    const INF = 1e9, dist = new Float32Array(M), D1 = 1, D2 = 1.41421356;
+    for (let i = 0; i < M; i++) dist[i] = (alpha[i] > 128 && lum[i] > 62) ? 0 : INF;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+      const i = y * N + x; let d = dist[i];
+      if (x > 0) d = Math.min(d, dist[i - 1] + D1);
+      if (y > 0) d = Math.min(d, dist[i - N] + D1);
+      if (x > 0 && y > 0) d = Math.min(d, dist[i - N - 1] + D2);
+      if (x < N - 1 && y > 0) d = Math.min(d, dist[i - N + 1] + D2);
+      dist[i] = d;
+    }
+    for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--){
+      const i = y * N + x; let d = dist[i];
+      if (x < N - 1) d = Math.min(d, dist[i + 1] + D1);
+      if (y < N - 1) d = Math.min(d, dist[i + N] + D1);
+      if (x < N - 1 && y < N - 1) d = Math.min(d, dist[i + N + 1] + D2);
+      if (x > 0 && y < N - 1) d = Math.min(d, dist[i + N - 1] + D2);
+      dist[i] = d;
+    }
+    /* ③ 멀수록 알파 감소 (d0=1px ~ d1=6px @480 → 원본 960 기준 2px~12px) */
+    const d0 = 1.0, d1 = 6.0; let faded = 0;
+    for (let i = 0; i < M; i++){
+      if (halo[i] !== 2) continue;
+      let t = (dist[i] - d0) / (d1 - d0); t = t < 0 ? 0 : (t > 1 ? 1 : t);
+      const sm = t * t * (3 - 2 * t), fade = sm * darkW[i];
+      if (fade > 0.01){ px[i * 4 + 3] = Math.round(alpha[i] * (1 - 0.96 * fade)); faded++; }
+    }
+    cx.putImageData(id, 0, 0);
+    const nt = new THREE.CanvasTexture(cv);
+    nt.colorSpace = THREE.SRGBColorSpace; nt.anisotropy = 4; nt.minFilter = THREE.LinearMipmapLinearFilter; nt.magFilter = THREE.LinearFilter; nt.flipY = true; nt.needsUpdate = true;
+    nt.userData = { haloFadedPx: faded };
+    return nt;
+  }
+
   const billboards = [];
   ISLANDS.forEach((isl, idx) => {
     const art = isl.art;
@@ -1173,17 +1325,19 @@ function init(THREE){
     g.position.set(isl.x, 0, isl.z);
     world.add(g);
     isl.group = g;
-    const tex = loadArt(assetUrl(art.img), (t2) => { const bb2 = computeAlphaBox(t2.image); if (bb2) isl.bb = bb2; });
-    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    const tex = loadArt(assetUrl(art.img), (t2) => { const bb2 = computeAlphaBox(t2.image); if (bb2) isl.bb = bb2;
+      /* [v5b] 재즈의 섬 — 구워진 어두운 후광을 로드 시 캔버스에서 용해 */
+      if (isl.id === 'jazz'){ try { const nt = dissolveDarkHalo(t2.image); if (nt && isl.matU){ isl.matU.uMap.value = nt; isl.haloClean = nt.userData.haloFadedPx || 0; } } catch (e) {} } });
+    const mat = makeIslandMat(tex, art, isl);               // [v5] 바다 접지 셰이더(수면 잠김)
     const bb = new THREE.Mesh(new THREE.PlaneGeometry(art.size, art.size), mat);
-    bb.position.y = 0.06 + (0.5 - art.water) * art.size;   // 물가가 수면(y=0)에 오도록
+    bb.position.y = 0.06 + (0.5 - art.water - SINK_FRAC) * art.size;   // [v5] 물가 띠가 수면 아래로 살짝 잠기도록 내림
     bb.scale.x = art.flip ? -1 : 1;
     bb.renderOrder = 2;
     g.add(bb);
     isl.billboard = bb;
     billboards.push(isl);
     // 물가 은은한 빛
-    waterGlow(isl, isl.glow, isl.id === 'mira' ? 0.30 : 0.40, isl.id === 'mira' ? 2.35 : 2.9);   // [v4] 중앙 섬 물가 후광은 더 얇고 좁게
+    waterGlow(isl, isl.glow, isl.id === 'mira' ? 0.20 : 0.26, isl.id === 'mira' ? 2.35 : 2.9);   // [v5] 수면 잠김과 겹치지 않게 물빛 반사는 은은하게
     // 보이지 않는 누르기 영역 (레이캐스트용)
     const proxyMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false });
     const proxy = new THREE.Mesh(new THREE.CylinderGeometry(isl.r * 1.04, isl.r * 1.04, 5.4, 12), proxyMat);
@@ -1234,15 +1388,16 @@ function init(THREE){
 
   /* ───────────────────────── 생동감: 섬 부유 개성 · 수면 그림자 · 섬별 파티클 · 네온 파도 ───────────────────────── */
   /* [v4] 부유 강화 — v3 진폭의 약 1.5배·속도 1.45~1.55배 + 가로 흔들림(sway) 추가 */
+  /* [v5] 바다 접지 — 하늘에 뜬 느낌을 줄이려 부유 진폭을 v4 의 약 1/4 로 줄여 '살짝 출렁이는 잔잔한 부력'만 남긴다 */
   const FLOAT = {
-    mira:   { speed: 0.68, amp: 0.175, sway: 0.050, tilt: 0.012, tiltSpeed: 0.52, tiltPhase: 0.3 },
-    joseon: { speed: 0.86, amp: 0.245, sway: 0.070, tilt: 0.020, tiltSpeed: 0.74, tiltPhase: 1.1 },
-    jazz:   { speed: 0.74, amp: 0.225, sway: 0.065, tilt: 0.016, tiltSpeed: 0.62, tiltPhase: 2.0 },
-    dawn:   { speed: 0.93, amp: 0.275, sway: 0.075, tilt: 0.023, tiltSpeed: 0.86, tiltPhase: 2.7 },
-    rest:   { speed: 0.58, amp: 0.195, sway: 0.055, tilt: 0.013, tiltSpeed: 0.47, tiltPhase: 3.4 },
-    shorts: { speed: 1.05, amp: 0.260, sway: 0.075, tilt: 0.027, tiltSpeed: 1.08, tiltPhase: 4.1 },
-    stars:  { speed: 0.80, amp: 0.295, sway: 0.080, tilt: 0.018, tiltSpeed: 0.66, tiltPhase: 4.8 },
-    saju:   { speed: 0.97, amp: 0.215, sway: 0.065, tilt: 0.021, tiltSpeed: 0.78, tiltPhase: 5.5 }
+    mira:   { speed: 0.62, amp: 0.045, sway: 0.018, tilt: 0.005, tiltSpeed: 0.52, tiltPhase: 0.3 },
+    joseon: { speed: 0.80, amp: 0.060, sway: 0.024, tilt: 0.008, tiltSpeed: 0.74, tiltPhase: 1.1 },
+    jazz:   { speed: 0.68, amp: 0.052, sway: 0.022, tilt: 0.007, tiltSpeed: 0.62, tiltPhase: 2.0 },
+    dawn:   { speed: 0.86, amp: 0.064, sway: 0.026, tilt: 0.009, tiltSpeed: 0.86, tiltPhase: 2.7 },
+    rest:   { speed: 0.54, amp: 0.042, sway: 0.016, tilt: 0.005, tiltSpeed: 0.47, tiltPhase: 3.4 },
+    shorts: { speed: 0.96, amp: 0.062, sway: 0.026, tilt: 0.010, tiltSpeed: 1.08, tiltPhase: 4.1 },
+    stars:  { speed: 0.74, amp: 0.066, sway: 0.028, tilt: 0.007, tiltSpeed: 0.66, tiltPhase: 4.8 },
+    saju:   { speed: 0.90, amp: 0.050, sway: 0.022, tilt: 0.008, tiltSpeed: 0.78, tiltPhase: 5.5 }
   };
 
   /* 섬 그림 속 정규화 좌표(ix: 왼→오, iy: 위→아래) → 섬 그룹 로컬 좌표 (좌우 반전 반영) */
@@ -1262,12 +1417,17 @@ function init(THREE){
   });
   ISLANDS.forEach(isl => {
     const base = isl.r * 2.32;
-    const op = isl.id === 'mira' ? 0.42 : 0.36;
+    const op = isl.id === 'mira' ? 0.40 : 0.34;
     const m = new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x030a16, transparent: true, opacity: op, depthWrite: false, toneMapped: false });
     const d = mesh(world, G.disc, m, isl.x, 0.105, isl.z, base, 1, base * 0.96);
     d.renderOrder = 1.16;
     d.userData.base = base; d.userData.op = op;
     isl.shadow = d;
+    /* [v5] 수중 AO — 섬 밑동(물가 반경) 바로 아래 짙은 그림자 원반. 물빛 반사(waterGlow) 위에 얹어 접지감을 준다 */
+    const aoM = new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x020812, transparent: true, opacity: isl.id === 'mira' ? 0.30 : 0.34, depthWrite: false, toneMapped: false });   // [v5b] 0.46/0.52 → 0.30/0.34 완화
+    const ao = mesh(world, G.disc, aoM, isl.x, 0.118, isl.z, isl.wlR * 1.18, 1, isl.wlR * 1.12);
+    ao.renderOrder = 1.56;
+    isl.ao = ao;
   });
 
   /* 섬별 포인트 파티클 (Three.js Points · 저부하 · reduced-motion 에서 uTime=0 정지) */
@@ -1532,142 +1692,541 @@ function init(THREE){
   selRing.position.y = 0.12; selRing.visible = false; selRing.renderOrder = 4;
   world.add(selRing);
 
-  /* ───────────────────────── 수중 생물 · 등불 목선 (2.5D 일러스트 빌보드) ───────────────────────── */
+  /* ───────────────────────── [v5] 3D 생물 — 고래 · 물고기 떼 · 등불 목선 ─────────────────────────
+     v4 의 2.5D PNG 스프라이트 3종을 완전히 걷어내고 실제 Three.js 3D 메시(로프트 몸체·지느러미·돛·등불)와
+     실시간 애니메이션으로 바꿨다. 8개 섬은 2.5D 부유 섬 PNG 그대로.
+     · 그림풍 텍스처: 전부 런타임 Canvas 로 그린 수채·동화풍 텍스처(외부 이미지 0 · 비용 0원).
+     · 궤도는 '섬 콘텐츠 바깥'만 지나고 서로 겹치지 않게 반경 레인을 나눴다(아래 ORBITS).
+     · 깊이 정렬: 섬 빌보드(renderOrder 2.0)보다 뒤면 낮은 슬롯(섬이 가림)·앞이면 높은 슬롯.
+       메시는 transparent:true + depthWrite:true 라서 같은 생물 안의 몸체·지느러미·돛·돛대는 깊이 버퍼로 정확히 가려지고,
+       수면 아래(vWPos.y < 수면) 부분은 셰이더에서 물빛으로 가라앉으며 사라진다(바다에 담긴 느낌). */
   const _cv = new THREE.Vector3(), _cv2 = new THREE.Vector3(), _cv3 = new THREE.Vector3();
   const _right = new THREE.Vector3(), _up = new THREE.Vector3();
+  const _qy = new THREE.Quaternion(), _qp = new THREE.Quaternion(), _qr = new THREE.Quaternion();
+  const _aY = new THREE.Vector3(0, 1, 0), _aZ = new THREE.Vector3(0, 0, 1), _aX = new THREE.Vector3(1, 0, 0);
+
+  /* 바다 셰이더의 waveH() 와 같은 식 — 배·고래·항적이 실제 파도 높이에 맞춰 출렁이게 */
+  function waveY(x, z, t){
+    let h = Math.sin(x * 0.42 + t * 0.95 + Math.sin(z * 0.33 + t * 0.35) * 1.5) * 0.55;
+    h += Math.sin(z * 0.58 - t * 0.74 + Math.sin(x * 0.30 + t * 0.29) * 1.3) * 0.45;
+    h += Math.sin((x + z) * 0.26 + t * 0.52) * 0.32;
+    return h * 0.24;
+  }
+
+  /* ── 궤도 분리표(ORBITS) — 최소 이격 보장을 코드에 명시 ──
+     · 섬 콘텐츠 반폭(월드) = (bb.x1-bb.x0)/2 × size : mira 3.34 · joseon 2.60 · jazz 2.40 · dawn 2.34 · rest 1.99 · shorts 2.06 · stars 2.69 · saju 2.38
+     · 섬 중심 반경 = RING_R(9.9) × REL_R : joseon 9.90 · jazz 10.25 · dawn 9.45 · rest 10.35 · shorts 10.20 · stars 9.26 · saju 10.00
+       → 8개 섬 콘텐츠의 바깥 가장 먼 곳 = jazz 10.25 + 2.40 = 12.65
+     · 모델 경계원(반지름): whale 1.35 · boat 1.15 · fishSchool 0.95
+     · 레인(서로 겹치지 않는 반경 밴드)
+         ① 물고기 떼 : 안쪽 해자(moat) 원궤도  r = 4.95 ± 0.05 → 최소 4.90 − 3.34(미라) − 0.95 = 여유 0.61 / 최대 5.95 vs stars 콘텐츠 안쪽 6.57 → 여유 0.62
+         ② 고래       : 바깥 물길 1번 레인 원궤도 r = 14.70 ± 0.12 → 최소 14.58 − 12.65 = 1.93 → 경계원 1.35 → 여유 ≥ 0.58
+         ③ 등불 목선   : 바깥 물길 2번 레인 원궤도 r = 18.05 ± 0.20 → 최소 17.85 ; 고래 최대 14.82 와 중심 간격 ≥ 3.03 → 경계원 합 2.50 → 여유 ≥ 0.53
+     · 어느 궤도도 8개 섬 콘텐츠를 지나지 않는다(관통 0) — window.__map.simOrbits() 로 240표본 실측. */
+  const ORBITS = {
+    fish:  { r: 4.95,  wob: 0.05, ang: 0.252, a0: 2.35, R: 0.95, phase: 0.4,  label: '안쪽 해자 (미라러쉬 섬과 고리 섬 사이)' },
+    whale: { r: 14.70, wob: 0.12, ang: 0.093, a0: 0.62, R: 1.35, phase: 0.8,  label: '바깥 물길 1번 레인 (8개 섬 바깥)' },
+    boat:  { r: 18.05, wob: 0.20, ang: 0.074, a0: 4.05, R: 1.15, phase: 1.9,  label: '바깥 물길 2번 레인 (8개 섬 바깥 · 고래 더 바깥)' }
+  };
 
   function glowSprite(colorHex, size, opacity){
-    const m = new THREE.SpriteMaterial({ map: glowTex, color: colorHex, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const m = new THREE.SpriteMaterial({ map: glowTex, color: colorHex, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, toneMapped: false });
     const s = new THREE.Sprite(m); s.scale.set(size, size, 1); s.renderOrder = 2.5; scene.add(s); return s;
   }
 
-  /* ── 바다 스프라이트 공용 셰이더 — 더 강한 방사형 페더(청록 물결 픽셀은 더 강하게) + 낮은 불투명도 + 시간대별 바다색 틴트 ── */
-  const seaSpriteMats = [];
-  function makeSeaSpriteMat(tex, o){
-    const m = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide,
-      uniforms: {
-        uMap: { value: tex }, uOpacity: { value: o.opacity }, uMaskIn: { value: o.maskIn },
-        uMaskOut: { value: o.maskOut === undefined ? 0.50 : o.maskOut },
-        uWaterIn: { value: o.waterIn === undefined ? 0.14 : o.waterIn },
-        uWaterOut: { value: o.waterOut }, uCenter: { value: new THREE.Vector2(o.cx === undefined ? 0.50 : o.cx, o.cy === undefined ? 0.50 : o.cy) },
-        uEllip: { value: o.ellip === undefined ? 0.96 : o.ellip },
-        uSeaTint: { value: new THREE.Color(0x16304e) }, uTintAmt: { value: o.tintAmt === undefined ? 0.50 : o.tintAmt },
-        uWaterTint: { value: o.waterTint === undefined ? 0.0 : o.waterTint },
-        uWaterDim: { value: o.waterDim === undefined ? 0.0 : o.waterDim },
-        uWaterAlpha: { value: o.waterAlpha === undefined ? 1.0 : o.waterAlpha },
-        uSoft: { value: o.soft === undefined ? 0.24 : o.soft }
-      },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `
-        uniform sampler2D uMap; uniform float uOpacity; uniform float uMaskIn; uniform float uMaskOut; uniform float uWaterIn; uniform float uWaterOut; uniform float uTintAmt; uniform float uWaterTint; uniform float uWaterDim; uniform float uWaterAlpha; uniform float uSoft; uniform float uEllip;
-        uniform vec2 uCenter; uniform vec3 uSeaTint;
-        varying vec2 vUv;
-        void main(){
-          vec4 c = texture2D(uMap, vUv);
-          vec2 d = (vUv - uCenter) * vec2(1.0, uEllip);
-          float rr = length(d);
-          float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
-          float teal = clamp(((c.g + c.b) * 0.5 - c.r) * 2.6, 0.0, 1.0);        /* 청록 물결 픽셀 정도 */
-          float darkRim = 1.0 - smoothstep(0.06, 0.30, lum);                  /* 그림 외곽의 어두운 테 → 투명하게 */
-          float geo = 1.0 - smoothstep(uMaskIn, uMaskOut, rr);                /* 주제(배·고래·물고기)는 바깥만 부드럽게 */
-          float waterFade = 1.0 - smoothstep(uWaterIn, uWaterOut, rr);        /* 밝은 물결 띠는 더 안쪽부터 강하게 페더 */
-          float mask = mix(geo, min(geo, waterFade), teal * 0.85);
-          mask *= 1.0 - darkRim * 0.40;                                       /* [v3] 0.85 → 0.40: 어두운 몸통 외곽이 지워지지 않게 */
-          /* 물결 픽셀은 저채도 + 바다색으로 가라앉힘, 주제는 살짝만 */
-          vec3 gray = vec3(lum) * vec3(0.88, 0.96, 1.0);
-          vec3 rgb = mix(c.rgb, gray, 0.04 + teal * 0.18);
-          rgb = mix(rgb, uSeaTint * (0.85 + lum * 1.15), clamp((0.05 + teal * 0.26) * uTintAmt, 0.0, 0.85));
-          /* [v4] 물고기 떼 전용: 물결 띠를 바다색에 더 깊이 녹이고(틴트) 어둡게 가라앉힘 */
-          rgb = mix(rgb, uSeaTint * (0.82 + lum * 0.85), clamp(teal * uWaterTint, 0.0, 0.90));
-          rgb *= 1.0 - uWaterDim * teal;
-          rgb *= 1.0 - uSoft * (0.08 + teal * 0.28) * (0.4 + 0.6 * smoothstep(0.20, uMaskOut, rr));
-          float a = c.a * mask * uOpacity * (1.0 - teal * 0.10) * mix(1.0, uWaterAlpha, teal);   /* [v4] 물결 픽셀 알파 감쇄 */
-          gl_FragColor = vec4(rgb, a);
-          #include <colorspace_fragment>
-        }`
+  /* ── [v5] 그림풍 Canvas 텍스처 (런타임 생성 · 외부 이미지 0) ── */
+  function makeCanvasTex(w, h, draw){
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+    return t;
+  }
+  function brushBlot(c, x, y, rx, ry, col, alpha, rng){
+    for (let k = 0; k < 3; k++){
+      c.save(); c.translate(x + (rng() - 0.5) * rx * 0.5, y + (rng() - 0.5) * ry * 0.5); c.rotate(rng() * 6.28);
+      c.scale(rx * (0.72 + rng() * 0.55), ry * (0.60 + rng() * 0.55));
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, 'rgba(' + col + ',' + alpha + ')');
+      g.addColorStop(0.68, 'rgba(' + col + ',' + (alpha * 0.45).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(' + col + ',0)');
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 6.283); c.fill(); c.restore();
+    }
+  }
+
+  /* 고래 — 등(위·아래 끝)은 짙은 남청, 배(가운데)는 크림빛 수채. 물결 반점·물살 띠·눈·종이 결. */
+  const whaleTex = makeCanvasTex(512, 256, (c, W, H) => {
+    const rng = mulberry32(7001);
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0.00, '#1b3359'); g.addColorStop(0.13, '#274a78'); g.addColorStop(0.30, '#3f6c9e');
+    g.addColorStop(0.44, '#7ea8cc'); g.addColorStop(0.50, '#cbdaE8'); g.addColorStop(0.56, '#84abd0');
+    g.addColorStop(0.70, '#3f6c9e'); g.addColorStop(0.87, '#274a78'); g.addColorStop(1.00, '#1b3359');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 170; i++){
+      const x = rng() * W, t = rng();
+      const edge = Math.abs(t - 0.5) * 2;
+      const pal = edge > 0.55 ? ['30,60,104', '40,84,128', '52,108,142', '24,44,78'] : ['233,241,247', '186,212,232', '150,190,220', '255,244,224'];
+      brushBlot(c, x, t * H, 10 + rng() * 28, 6 + rng() * 15, pal[(rng() * pal.length) | 0], 0.10 + rng() * 0.12, rng);
+    }
+    for (let i = 0; i < 80; i++){
+      const x = rng() * W, t = rng() * 0.30 + 0.02, tt = rng() < 0.5 ? t : 1 - t;
+      c.fillStyle = 'rgba(180,225,240,' + (0.12 + rng() * 0.20).toFixed(3) + ')';
+      c.beginPath(); c.ellipse(x, tt * H, 2 + rng() * 5, 1.5 + rng() * 2.4, rng() * 3, 0, 6.283); c.fill();
+    }
+    for (let k = 0; k < 3; k++){
+      const yy = H * (0.485 + (k - 1) * 0.045);
+      c.strokeStyle = 'rgba(224,240,250,0.20)'; c.lineWidth = 2.2; c.beginPath();
+      for (let x = 0; x <= W; x += 12) c.lineTo(x, yy + Math.sin(x * 0.045 + k * 1.7) * 5.5);
+      c.stroke();
+    }
+    const gh = c.createLinearGradient(0, 0, W, 0);
+    gh.addColorStop(0, 'rgba(10,22,44,0.55)'); gh.addColorStop(0.25, 'rgba(10,22,44,0.18)');
+    gh.addColorStop(0.55, 'rgba(255,255,255,0)'); gh.addColorStop(0.85, 'rgba(200,230,250,0.10)'); gh.addColorStop(1, 'rgba(16,34,60,0.22)');
+    c.fillStyle = gh; c.fillRect(0, 0, W, H);
+    [0.105, 0.895].forEach(t => {
+      const ex = W * 0.875, ey = H * t;
+      c.fillStyle = 'rgba(8,16,30,0.92)'; c.beginPath(); c.ellipse(ex, ey, 7, 5, 0, 0, 6.283); c.fill();
+      c.fillStyle = 'rgba(235,245,255,0.85)'; c.beginPath(); c.arc(ex + 2, ey - 1.6, 1.9, 0, 6.283); c.fill();
     });
-    seaSpriteMats.push(m);
+    for (let i = 0; i < 950; i++){
+      c.fillStyle = rng() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.04)';
+      c.fillRect(rng() * W, rng() * H, 1 + rng() * 2, 1 + rng() * 2);
+    }
+  });
+
+  /* 작은 물고기 — 위(등)는 짙은 청록 → 옆은 은청 → 배는 크림·금빛. 비늘 호·옆선 금빛 반짝임. */
+  const fishTex = makeCanvasTex(256, 128, (c, W, H) => {
+    const rng = mulberry32(7002);
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0.00, '#1b3b62'); g.addColorStop(0.20, '#2f6491'); g.addColorStop(0.42, '#6fa9cd');
+    g.addColorStop(0.56, '#bcd9ea'); g.addColorStop(0.74, '#eef0d8'); g.addColorStop(1.00, '#f0dcae');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let row = 0; row < 12; row++){
+      const y = 4 + row * 10.4;
+      const dark = y < H * 0.42;
+      for (let x = (row % 2) * 7; x < W; x += 14){
+        c.strokeStyle = dark ? 'rgba(150,215,235,' + (0.10 + 0.10 * rng()).toFixed(3) + ')' : 'rgba(255,250,225,' + (0.14 + 0.12 * rng()).toFixed(3) + ')';
+        c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, 6.2, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+      }
+    }
+    c.strokeStyle = 'rgba(255,226,150,0.55)'; c.lineWidth = 2.4; c.beginPath();
+    for (let x = 0; x <= W; x += 8) c.lineTo(x, H * 0.50 + Math.sin(x * 0.09) * 2.0);
+    c.stroke();
+    for (let i = 0; i < 26; i++){
+      c.fillStyle = 'rgba(255,220,140,' + (0.16 + rng() * 0.2).toFixed(3) + ')';
+      c.beginPath(); c.arc(rng() * W, H * (0.58 + rng() * 0.3), 1.2 + rng() * 2.2, 0, 6.283); c.fill();
+    }
+    for (let i = 0; i < 24; i++) brushBlot(c, rng() * W, rng() * H, 12 + rng() * 22, 5 + rng() * 10, ['40,90,140', '220,240,250', '255,220,150'][(rng() * 3) | 0], 0.08, rng);
+  });
+
+  /* 등불 목선 — 나무결 판자(못 머리·이음선·황토 뱃전 띠) 텍스처 */
+  const woodTex = makeCanvasTex(512, 256, (c, W, H) => {
+    const rng = mulberry32(7003);
+    c.fillStyle = '#7c4d2b'; c.fillRect(0, 0, W, H);
+    const planks = 8;
+    for (let p = 0; p < planks; p++){
+      const y0 = p * H / planks, ph = H / planks;
+      const tone = 0.86 + rng() * 0.28;
+      c.fillStyle = 'rgb(' + Math.round(124 * tone) + ',' + Math.round(77 * tone) + ',' + Math.round(43 * tone) + ')';
+      c.fillRect(0, y0, W, ph);
+      for (let k = 0; k < 14; k++){
+        const yy = y0 + rng() * ph;
+        c.strokeStyle = rng() < 0.5 ? 'rgba(52,28,14,' + (0.10 + rng() * 0.14).toFixed(3) + ')' : 'rgba(232,170,104,' + (0.08 + rng() * 0.10).toFixed(3) + ')';
+        c.lineWidth = 0.8 + rng() * 1.8; c.beginPath();
+        for (let x = 0; x <= W; x += 16) c.lineTo(x, yy + Math.sin(x * 0.02 + k) * 2.2 + (rng() - 0.5) * 1.5);
+        c.stroke();
+      }
+      c.strokeStyle = 'rgba(30,16,8,0.75)'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(0, y0); c.lineTo(W, y0); c.stroke();
+      c.strokeStyle = 'rgba(255,214,150,0.20)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(0, y0 + 2.4); c.lineTo(W, y0 + 2.4); c.stroke();
+      for (let x = 18; x < W; x += 62){
+        const nx = x + (p % 2) * 24;
+        c.fillStyle = 'rgba(38,24,14,0.85)'; c.beginPath(); c.arc(nx, y0 + ph * 0.5, 2.1, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(255,214,150,0.35)'; c.beginPath(); c.arc(nx - 0.7, y0 + ph * 0.5 - 0.7, 0.8, 0, 6.283); c.fill();
+      }
+    }
+    c.fillStyle = '#9c6a38'; c.fillRect(0, 0, W, 16); c.fillRect(0, H - 16, W, 16);
+    c.fillStyle = 'rgba(255,224,160,0.45)'; c.fillRect(0, 14, W, 2.2); c.fillRect(0, H - 16, W, 2.2);
+    for (let x = 8; x < W; x += 26){
+      c.fillStyle = 'rgba(255,214,130,0.55)';
+      c.beginPath(); c.arc(x, 8, 2.4, 0, 6.283); c.fill();
+      c.beginPath(); c.arc(x, H - 8, 2.4, 0, 6.283); c.fill();
+    }
+    c.strokeStyle = 'rgba(255,196,120,0.28)'; c.lineWidth = 2;
+    for (let k = 0; k < 3; k++){ c.beginPath(); for (let x = 60; x <= 220; x += 8) c.lineTo(x, 100 + k * 14 + Math.sin(x * 0.13 + k) * 4.5); c.stroke(); }
+  });
+
+  /* 낡은 아이보리 돛 — 베 직조 결·꿰맨 천 폭·바랜 얼룩·등불빛·금빛 별 문양 */
+  const sailTex = makeCanvasTex(256, 256, (c, W, H) => {
+    const rng = mulberry32(7004);
+    const g = c.createLinearGradient(0, 0, W * 0.6, H);
+    g.addColorStop(0, '#f6ecd2'); g.addColorStop(0.5, '#efe0bd'); g.addColorStop(1, '#dcc494');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 4){ c.strokeStyle = 'rgba(150,120,70,' + (0.05 + rng() * 0.05).toFixed(3) + ')'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    for (let x = 0; x < W; x += 5){ c.strokeStyle = 'rgba(255,250,230,' + (0.05 + rng() * 0.05).toFixed(3) + ')'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    [W * 0.34, W * 0.68].forEach(x => {
+      c.strokeStyle = 'rgba(120,92,54,0.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+      c.setLineDash([6, 5]); c.strokeStyle = 'rgba(255,246,220,0.5)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + 4, 0); c.lineTo(x + 4, H); c.stroke(); c.setLineDash([]);
+    });
+    for (let i = 0; i < 14; i++) brushBlot(c, rng() * W, rng() * H, 16 + rng() * 26, 12 + rng() * 20, rng() < 0.5 ? '170,130,70' : '255,240,210', 0.10, rng);
+    const gw = c.createRadialGradient(W * 0.5, H * 1.02, 10, W * 0.5, H * 1.02, H * 0.95);
+    gw.addColorStop(0, 'rgba(255,180,90,0.42)'); gw.addColorStop(0.55, 'rgba(255,170,80,0.14)'); gw.addColorStop(1, 'rgba(255,170,80,0)');
+    c.fillStyle = gw; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(W * 0.5, H * 0.44);
+    c.fillStyle = 'rgba(214,158,70,0.80)'; starPath(c, 0, 0, 5, 26, 11); c.fill();
+    c.strokeStyle = 'rgba(198,140,60,0.55)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 36, 0, 6.283); c.stroke();
+    c.restore();
+    c.fillStyle = 'rgba(170,110,50,0.55)'; c.fillRect(0, 0, W, 12); c.fillRect(0, H - 12, W, 12);
+    c.fillStyle = 'rgba(255,236,200,0.5)'; c.fillRect(0, 12, W, 2.5); c.fillRect(0, H - 14, W, 2.5);
+    c.fillStyle = 'rgba(255,240,215,0.5)'; c.fillRect(W * 0.72, H * 0.70, 34, 28);
+    c.strokeStyle = 'rgba(120,92,54,0.6)'; c.setLineDash([4, 3]); c.lineWidth = 1.4; c.strokeRect(W * 0.72, H * 0.70, 34, 28); c.setLineDash([]);
+  });
+
+  /* ── [v5] 그림풍 재질 — 매트 MeshStandardMaterial(러프니스 1 · 메탈 0) 에
+       ① 버텍스 굽힘(사인파 유영) ② 수면 잠김 페이드/컷 ③ 웜 림라이트 를 주입 ── */
+  function painterMat(tex, o){
+    o = o || {};
+    const m = new THREE.MeshStandardMaterial({
+      map: tex, roughness: o.rough === undefined ? 0.97 : o.rough, metalness: 0,
+      flatShading: o.flat !== false, side: o.side ? THREE.DoubleSide : THREE.FrontSide,
+      emissive: new THREE.Color(o.em === undefined ? 0x000000 : o.em), emissiveIntensity: o.ei === undefined ? 0 : o.ei,
+      transparent: true, depthWrite: true, depthTest: true
+    });
+    const U = {
+      uTime: { value: 0 }, uPhase: { value: o.phase || 0 }, uAmp: { value: o.amp || 0 },
+      uBendX0: { value: o.bendX0 === undefined ? 1e4 : o.bendX0 }, uBendSpan: { value: o.bendSpan || 1 }, uOmega: { value: o.omega || 1 },
+      uSurfY: { value: -99 }, uSurfFade: { value: o.surfFade === undefined ? 0.10 : o.surfFade }, uWet: { value: o.wet === undefined ? 1 : o.wet },
+      uSubTint: { value: new THREE.Color(0x0d2942) },
+      uRim: { value: new THREE.Color(o.rim === undefined ? 0xbcd8ff : o.rim) }, uRimAmt: { value: o.rimAmt === undefined ? 0.16 : o.rimAmt }
+    };
+    m.userData.u = U;
+    m.customProgramCacheKey = () => 'v5painter-' + (o.key || 'base');
+    m.onBeforeCompile = (sh) => {
+      Object.keys(U).forEach(k => { sh.uniforms[k] = U[k]; });
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos5; uniform float uTime; uniform float uPhase; uniform float uAmp; uniform float uBendX0; uniform float uBendSpan; uniform float uOmega;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n          {\n            float k5 = clamp((uBendX0 - transformed.x) / uBendSpan, 0.0, 1.0);\n            float sw5 = uAmp * k5 * k5 * sin(uTime * uOmega + uPhase - k5 * 2.1);\n            transformed.z += sw5;\n            transformed.x -= abs(sw5) * 0.12 * k5;\n          }')
+        .replace('#include <project_vertex>', 'vWPos5 = (modelMatrix * vec4(transformed, 1.0)).xyz;\n          #include <project_vertex>');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos5; uniform float uSurfY; uniform float uSurfFade; uniform vec3 uSubTint; uniform vec3 uRim; uniform float uRimAmt; uniform float uWet;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n          {\n            float d5 = (uSurfY - 0.015) - vWPos5.y;\n            float sub5 = smoothstep(-uSurfFade * 0.45, uSurfFade, d5) * uWet;\n            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.42 + uSubTint * 0.52, sub5);\n            diffuseColor.a *= 1.0 - sub5 * 0.88;\n            if (sub5 > 0.90) discard;\n          }')
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n          {\n            vec3 vd5 = normalize(vViewPosition);\n            float fres5 = pow(1.0 - saturate(dot(normal, vd5)), 2.6);\n            totalEmissiveRadiance += uRim * fres5 * uRimAmt;\n          }');
+    };
     return m;
   }
 
-  /* ── 헤엄치는 고래: 물결 아래~수면 반투명 느낌으로 천천히 곡선 유영 ──
-     [v3] 밤에도 또렷하게: 불투명도 0.80→0.93, 바다색 틴트 0.48→0.30, 부드러움 감쇠 0.22→0.10 */
-  /* [v4] 바다 스프라이트 알파 콘텐츠 bbox (정규화 x0,x1,y0,y1 위→아래) — 겹침·깊이 정렬·안전거리 계산용 */
-  const SEA_BB = {
-    boat:  { x0: 0.021, x1: 0.985, y0: 0.132, y1: 0.871 },
-    whale: { x0: 0.007, x1: 0.990, y0: 0.135, y1: 0.870 },
-    fish:  { x0: 0.000, x1: 0.999, y0: 0.041, y1: 0.953 }
+  /* ── 지오메트리 빌더 — 로프트(단면 고리) + 지느러미를 한 BufferGeometry 로 합친다 ── */
+  function GeoB(){ this.p = []; this.uv = []; this.i = []; }
+  GeoB.prototype.v = function(x, y, z, u, v){ this.p.push(x, y, z); this.uv.push(u, v); return (this.p.length / 3) - 1; };
+  GeoB.prototype.tri = function(a, b, c){ this.i.push(a, b, c); };
+  GeoB.prototype.quad = function(a, b, c, d){ this.i.push(a, b, c, a, c, d); };
+  GeoB.prototype.build = function(){
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
+    g.setIndex(this.i);
+    g.computeVertexNormals();
+    return g;
   };
-
-  const WHALE_SIZE = 3.50;
-  const whaleMat = makeSeaSpriteMat(loadArt(assetUrl('sea_whale_1225.png')), { opacity: 0.93, maskIn: 0.40, waterOut: 0.46, cx: 0.545, cy: 0.44, ellip: 0.94, tintAmt: 0.30, soft: 0.10 });
-  const whale = new THREE.Mesh(new THREE.PlaneGeometry(WHALE_SIZE, WHALE_SIZE), whaleMat);
-  whale.renderOrder = 1.9; whale.userData.dir = 1; world.add(whale);
-  const whaleGlow = glowSprite(0x5fb4ff, 4.2, 0.065); whaleGlow.renderOrder = 1.85;
-  /* [v4] 고래 궤도: v3 5.55 은 미라러쉬 섬 콘텐츠(반폭 3.34) 안쪽으로 들어와 지붕·물가 위를 덮었다 → 6.75 + 거리 보정 */
-  function whalePath(t, o){
-    const a = 0.155 * t + 0.65;
-    const rr = 6.75 + 0.45 * Math.sin(t * 0.33 + 0.5) + 1.15 * Math.max(0, seaKCur - 1.15);
-    o.set(Math.sin(a) * rr, 0.02 + 0.10 * Math.sin(t * 1.1), Math.cos(a) * rr);
-    return o;
-  }
-
-  /* ── 작은 물고기 떼: [v4] 원판 스티커감 제거 — 물결 띠를 바다색에 녹이고(waterTint·waterDim·waterAlpha) 가장자리 페더 강화.
-     궤도도 4.15 → 6.35 (미라러쉬 섬 밖) 로 옮겨 섬 위에 얹히지 않게. ── */
-  const fishSchools = [];
-  [
-    { size: 2.30, r: 6.35, w: 0.210, y: 0.18, phase: -0.95, spin: 0.55, dir: 1, opacity: 0.88, glow: 0.062, maskIn: 0.25, maskOut: 0.47, waterIn: 0.06, waterOut: 0.34, tintAmt: 0.38, waterTint: 0.42, waterDim: 0.28, waterAlpha: 0.40, soft: 0.18, ellip: 0.86 },
-    { size: 1.45, r: 7.55, w: -0.160, y: 0.15, phase: 2.9, spin: 0.68, dir: -1, opacity: 0.84, glow: 0.056, maskIn: 0.25, maskOut: 0.47, waterIn: 0.06, waterOut: 0.34, tintAmt: 0.38, waterTint: 0.42, waterDim: 0.28, waterAlpha: 0.40, soft: 0.18, ellip: 0.86 }
-  ].forEach(fo => {
-    const mat = makeSeaSpriteMat(loadArt(assetUrl('sea_fish_school_1225.png')), { opacity: fo.opacity, maskIn: fo.maskIn, maskOut: fo.maskOut, waterIn: fo.waterIn, waterOut: fo.waterOut, ellip: fo.ellip, tintAmt: fo.tintAmt, waterTint: fo.waterTint, waterDim: fo.waterDim, waterAlpha: fo.waterAlpha, soft: fo.soft });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(fo.size, fo.size), mat);
-    m.renderOrder = 1.9; world.add(m);
-    const gl = glowSprite(0x4fc6d2, fo.size * 1.1, fo.glow); gl.renderOrder = 1.85;
-    fishSchools.push(Object.assign({ mesh: m, glowS: gl }, fo));
-  });
-
-  /* ── 등불 목선: 밝은 청록 물결 띠를 더 강한 페더 + 바다색 틴트로 바다에 녹인다 ── */
-  const boatTex = loadArt(assetUrl('sea_boat_lantern_1225.png'));
-  const boatMat = makeSeaSpriteMat(boatTex, { opacity: 0.95, maskIn: 0.44, waterOut: 0.47, cx: 0.50, cy: 0.52, ellip: 0.96, tintAmt: 0.26, soft: 0.08 });
-  const BOAT_SIZE = 3.05;
-  const boat = new THREE.Mesh(new THREE.PlaneGeometry(BOAT_SIZE, BOAT_SIZE), boatMat);
-  boat.renderOrder = 2.1; boat.userData.dir = 1; world.add(boat);
-  const lanternGlow = glowSprite(0xffb85e, 1.55, 0.62); lanternGlow.renderOrder = 2.3;   // [v3] 크기·밝기는 animate 에서 거리/밤에 맞춰 보정
-
-  // 섬 사이를 누비는 항해 경로 (바깥 고리 ↔ 중심 곁) — [v4] 바깥 12.6→12.9, 안쪽 5.15→5.6 + 프레임마다 섬 콘텐츠 안전거리 클램프
-  const weaveCurve = (function(){
-    const pts = [];
-    for (let k = 0; k < 14; k++){
-      const a = (k + 0.5) * (Math.PI * 2 / 14);
-      const rad = (k % 2 === 0) ? 12.9 : 5.6;
-      pts.push(new THREE.Vector3(Math.sin(a) * rad, 0, -Math.cos(a) * rad));
-    }
-    const c = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
-    c.__len = c.getLength();
-    return c;
-  })();
-  const W_SPEED = 1.08;
-  /* [v4] 섬 콘텐츠 반폭 + 스프라이트 반지름 + 여유 밖으로 밀어내는 안전거리(수평 XZ) — 섬 중심을 통과하지 않게 */
-  function clampToSea(x, z, half){
-    for (let pass = 0; pass < 3; pass++){
-      for (let i = 0; i < ISLANDS.length; i++){
-        const isl = ISLANDS[i], bb = isl.bb;
-        const req = (bb.x1 - bb.x0) * 0.5 * isl.size + half + 0.22;
-        const dx = x - isl.x, dz = z - isl.z;
-        const d = Math.hypot(dx, dz);
-        if (d < req){ const k = req / Math.max(1e-4, d); x = isl.x + (d < 1e-4 ? req : dx * k); z = isl.z + (d < 1e-4 ? 0 : dz * k); }
+  function keyLerp(keys, u){
+    if (u <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++){
+      if (u <= keys[i][0]){
+        const a = keys[i - 1], b = keys[i];
+        let t = (u - a[0]) / Math.max(1e-6, b[0] - a[0]);
+        t = t * t * (3 - 2 * t);
+        return a[1] + (b[1] - a[1]) * t;
       }
     }
-    return [x, z];
+    return keys[keys.length - 1][1];
   }
-  const weavePos = function(t, o){
-    const u = ((21.30 + t * W_SPEED) / weaveCurve.__len) % 1;
-    const p = weaveCurve.getPointAt(u < 0 ? u + 1 : u);
-    const bp = clampToSea(p.x, p.z, BOAT_SIZE * 0.5 * SEA_BB.boat.x1 * seaKCur);
-    o.x = bp[0]; o.z = bp[1]; o.y = 0.05 + 0.07 * Math.sin(t * 1.8 + 2.2);
+
+  /* ── 고래 지오메트리: 로프트 몸체(앞 +X) + 꼬리지느러미(fluke) + 등지느러미. 길이 2.65(x -1.36..+1.33) ── */
+  function buildWhaleGeo(){
+    const NOSE = 1.30, SPAN = 2.35;                    // x = NOSE - SPAN*u : u=0 머리끝 → u=1 꼬리자루
+    const WK = [[0, 0.012], [0.02, 0.085], [0.05, 0.18], [0.10, 0.265], [0.18, 0.335], [0.30, 0.385], [0.42, 0.40], [0.55, 0.365], [0.68, 0.295], [0.80, 0.19], [0.90, 0.105], [0.96, 0.068], [1, 0.046]];
+    const HK = [[0, 0.010], [0.02, 0.075], [0.05, 0.16], [0.10, 0.245], [0.18, 0.31], [0.30, 0.36], [0.42, 0.38], [0.55, 0.35], [0.68, 0.28], [0.80, 0.185], [0.90, 0.10], [0.96, 0.066], [1, 0.046]];
+    const B = new GeoB();
+    const NU = 28, NV = 14;
+    const rows = [];
+    for (let i = 0; i <= NU; i++){
+      const u = i / NU, x = NOSE - SPAN * u;
+      const w = keyLerp(WK, u), h = keyLerp(HK, u);
+      const row = [];
+      for (let j = 0; j <= NV; j++){
+        const th = j / NV * Math.PI * 2;
+        const cs = Math.cos(th);
+        const y = h * cs * (cs < 0 ? 0.86 : 1.0);
+        row.push(B.v(x, y, w * Math.sin(th), 1 - u, j / NV));
+      }
+      rows.push(row);
+    }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) B.quad(rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]);
+    const noseC = B.v(NOSE + 0.03, 0, 0, 1, 0.5);
+    for (let j = 0; j < NV; j++) B.tri(noseC, rows[0][j], rows[0][j + 1]);
+    const tailC = B.v(NOSE - SPAN - 0.01, 0, 0, 0, 0.5);
+    for (let j = 0; j < NV; j++) B.tri(tailC, rows[NU][j + 1], rows[NU][j]);
+    // 꼬리지느러미(fluke) — 두 갈래 얇은 쐐기
+    function lobe(s){
+      const yT = 0.032, yB = -0.032;
+      const P = [[-1.02, 0.030], [-1.24, 0.455], [-1.36, 0.030]];
+      const top = P.map(p => B.v(p[0], yT, s * p[1], 0.96 + (p[0] + 1.36) * 0.35, 0.10));
+      const bot = P.map(p => B.v(p[0], yB, s * p[1], 0.96 + (p[0] + 1.36) * 0.35, 0.17));
+      if (s > 0){ B.tri(top[0], top[1], top[2]); B.tri(bot[0], bot[2], bot[1]); }
+      else { B.tri(top[0], top[2], top[1]); B.tri(bot[0], bot[1], bot[2]); }
+      for (let k = 0; k < 3; k++){ const n = (k + 1) % 3; B.quad(top[k], bot[k], bot[n], top[n]); }
+    }
+    lobe(1); lobe(-1);
+    // 등지느러미 — 등 위의 작은 삼각 쐐기
+    (function dorsal(){
+      const yT = 0.038, yB = -0.038;
+      const base = [[-0.06, 0.320], [-0.34, 0.255], [-0.30, 0.560]];
+      const L = base.map(p => B.v(p[0], p[1], yT, 0.62, 0.05));
+      const R = base.map(p => B.v(p[0], p[1], yB, 0.62, 0.13));
+      B.tri(L[0], L[1], L[2]); B.tri(R[0], R[2], R[1]);
+      for (let k = 0; k < 3; k++){ const n = (k + 1) % 3; B.quad(L[k], R[k], R[n], L[n]); }
+    })();
+    return B.build();
+  }
+
+  /* ── 등불 목선 지오메트리: 테이퍼드 곡면 선체(로프트) + 갑판 + 선미 트랜섬 ── */
+  const BOAT_GEO = (function(){
+    const X0 = -1.05, LEN = 2.30;                       // x = X0 + LEN*u : u=0 선미 → u=1 선수
+    const BK = [[0, 0.235], [0.06, 0.30], [0.16, 0.355], [0.30, 0.405], [0.44, 0.42], [0.60, 0.40], [0.74, 0.335], [0.86, 0.235], [0.94, 0.12], [1, 0.015]];
+    const TK = [[0, 0.215], [0.2, 0.245], [0.45, 0.275], [0.7, 0.315], [0.88, 0.36], [1, 0.415]];
+    const DK = [[0, 0.215], [0.12, 0.36], [0.3, 0.455], [0.5, 0.47], [0.72, 0.40], [0.88, 0.26], [1, 0.06]];
+    const B = new GeoB();
+    const NU = 18, NG = 12;
+    const rows = [];
+    for (let i = 0; i <= NU; i++){
+      const u = i / NU, x = X0 + LEN * u;
+      const b = keyLerp(BK, u), topY = keyLerp(TK, u), d = keyLerp(DK, u);
+      const row = [];
+      for (let j = 0; j <= NG; j++){
+        const g = j / NG;
+        let z, y;
+        if (g <= 0.5){ const ph = (g / 0.5) * Math.PI * 0.5; z = -b * Math.pow(Math.cos(ph), 0.85); y = topY - d * Math.pow(Math.sin(ph), 1.1); }
+        else { const ph = ((1 - g) / 0.5) * Math.PI * 0.5; z = b * Math.pow(Math.cos(ph), 0.85); y = topY - d * Math.pow(Math.sin(ph), 1.1); }
+        row.push(B.v(x, y, z, u, g));
+      }
+      rows.push(row);
+    }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NG; j++) B.quad(rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]);
+    // 선미 트랜섬(뒤 뚜껑)
+    const cS = B.v(X0, keyLerp(TK, 0) - keyLerp(DK, 0) * 0.45, 0, 0, 0.5);
+    for (let j = 0; j < NG; j++) B.tri(cS, rows[0][j + 1], rows[0][j]);
+    const hullGeo = B.build();
+    // 갑판(뱃전 안쪽 마루) — 별도 메시(나무결 가로)
+    const D = new GeoB();
+    for (let i = 0; i <= NU; i++){
+      const u = i / NU, x = X0 + LEN * u;
+      const b = keyLerp(BK, u) * 0.86, y = keyLerp(TK, u) - 0.035;
+      D.v(x, y, -b, 0.0, u * 0.9); D.v(x, y, b, 0.55, u * 0.9);
+    }
+    for (let i = 0; i < NU; i++){ const a = i * 2; D.quad(a, a + 1, a + 3, a + 2); }
+    const deckGeo = D.build();
+    return { hull: hullGeo, deck: deckGeo };
+  })();
+
+  /* ── 고래 조립 ── */
+  const whaleMat = painterMat(whaleTex, { key: 'whale', amp: 0.21, bendX0: 0.30, bendSpan: 1.62, omega: 1.55, phase: 0.0, em: 0x14263f, ei: 0.55, rim: 0xbfe0ff, rimAmt: 0.22, surfFade: 0.11 });
+  const whaleRig = new THREE.Group(); world.add(whaleRig);
+  const whaleBody = new THREE.Mesh(buildWhaleGeo(), whaleMat);
+  whaleBody.frustumCulled = false;
+  whaleRig.add(whaleBody);
+  const whaleMeshes = [whaleBody];
+  // 가슴지느러미 2개 — 고래 텍스처의 밝은 배 옆구리 색을 sampling 하도록 uv 를 좁은 영역으로 매핑
+  const flipperGeo = (function(){
+    const g = new THREE.SphereGeometry(1, 8, 6);
+    const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.45 + (uv.getX(i) - 0.5) * 0.10, 0.36 + (uv.getY(i) - 0.5) * 0.10);
+    g.scale(0.27, 0.048, 0.125);
+    return g;
+  })();
+  const flipperMat = painterMat(whaleTex, { key: 'whale', amp: 0, em: 0x14263f, ei: 0.55, rim: 0xbfe0ff, rimAmt: 0.22, surfFade: 0.11 });
+  flipperMat.userData.u.uPhase.value = 0.0;
+  const flippers = [];
+  for (const s of [-1, 1]){
+    const f = new THREE.Mesh(flipperGeo, flipperMat);
+    f.position.set(0.52, -0.15, s * 0.325);
+    f.rotation.set(s * 0.62, s * -0.42, -0.34);
+    f.userData.s = s; f.frustumCulled = false;
+    whaleRig.add(f); flippers.push(f); whaleMeshes.push(f);
+  }
+  const whaleGlow = glowSprite(0x5fb4ff, 3.8, 0.055);
+
+  /* ── 물고기 떼 — 16마리. 각자 꼬리를 흔들며 같은 무리 방향으로 헤엄 ── */
+  const FISH_N = 16;
+  const fishGeo = (function(){
+    const sg = new THREE.SphereGeometry(1, 12, 8);
+    const sp = Array.from(sg.attributes.position.array), suv = Array.from(sg.attributes.uv.array), si = Array.from(sg.index.array);
+    for (let i = 0; i < sp.length; i += 3){ sp[i] *= 0.165; sp[i + 1] *= 0.088; sp[i + 2] *= 0.055; sp[i + 1] += 0.004 * (sp[i] > 0 ? 1 : -1); }
+    // 꼬리지느러미(얇은 판 3삼각) — 머리 +X 끝, 꼬리는 -0.15..-0.31
+    const base = sp.length / 3;
+    const tail = [
+      [-0.145, 0.030, 0], [-0.145, -0.030, 0], [-0.315, 0.118, 0], [-0.245, 0.0, 0], [-0.315, -0.118, 0]
+    ];
+    const tuv = [0.30, 0.93, 0.30, 0.93, 0.30, 0.93, 0.30, 0.93, 0.30, 0.93];
+    for (let k = 0; k < tail.length; k++) sp.push(tail[k][0], tail[k][1], tail[k][2]);
+    suv.push.apply(suv, tuv);
+    si.push(base + 0, base + 2, base + 3, base + 0, base + 3, base + 1, base + 1, base + 3, base + 4);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(suv, 2));
+    g.setIndex(si);
+    g.computeVertexNormals();
+    return g;
+  })();
+  const fishRig = new THREE.Group(); world.add(fishRig);
+  const fishes = [];
+  (function buildFish(){
+    const rng = mulberry32(9090);
+    for (let i = 0; i < FISH_N; i++){
+      const m = painterMat(fishTex, { key: 'fish', side: true, amp: 0.085, bendX0: 0.02, bendSpan: 0.30, omega: 5.6 + rng() * 2.2, phase: rng() * 6.283,
+        em: 0x123048, ei: 0.5, rim: 0xd8f0ff, rimAmt: 0.30, surfFade: 0.07 });
+      const mesh = new THREE.Mesh(fishGeo, m);
+      mesh.frustumCulled = false;
+      fishRig.add(mesh);
+      // 무리 안 상대 위치(머리 기준: along = 진행방향, side = 좌우, up = 높이)
+      const along = -0.10 - Math.pow(rng(), 0.8) * 0.78;
+      const side = (rng() - 0.5) * 1.10;
+      const up = (rng() - 0.5) * 0.34;
+      const sz = 0.82 + rng() * 0.42;
+      mesh.scale.setScalar(sz);
+      fishes.push({ mesh, mat: m, u: m.userData.u, along, side, up, sz,
+        p1: rng() * 6.283, p2: rng() * 6.283, p3: rng() * 6.283, a1: 0.10 + rng() * 0.12, a2: 0.08 + rng() * 0.10, a3: 0.05 + rng() * 0.06,
+        yawA: 0.10 + rng() * 0.16, om: 5.6 + rng() * 2.2 });
+    }
+  })();
+  const fishGlow = glowSprite(0x4fc6d2, 3.4, 0.055);
+
+  /* ── 등불 목선 조립 ── */
+  const boatHullMat = painterMat(woodTex, { key: 'boat', amp: 0, em: 0x1c1208, ei: 0.35, rim: 0xffd9a0, rimAmt: 0.18, surfFade: 0.05 });
+  const boatDeckMat = painterMat(woodTex, { key: 'boat', amp: 0, em: 0x1c1208, ei: 0.30, rim: 0xffd9a0, rimAmt: 0.12, surfFade: 0.035 });
+  const sailMat = painterMat(sailTex, { key: 'sail', flat: false, side: true, amp: 0, wet: 0, em: 0x2a1c0c, ei: 0.42, rim: 0xffe2b0, rimAmt: 0.26, rough: 0.95 });
+  const mastMat = painterMat(woodTex, { key: 'boat', amp: 0, em: 0x1c1208, ei: 0.35, rim: 0xffd9a0, rimAmt: 0.18, wet: 0 });
+  const boatRig = new THREE.Group(); world.add(boatRig);
+  const boatTilt = new THREE.Group(); boatRig.add(boatTilt);
+  const boatHull = new THREE.Mesh(BOAT_GEO.hull, boatHullMat); boatHull.frustumCulled = false;
+  const boatDeck = new THREE.Mesh(BOAT_GEO.deck, boatDeckMat); boatDeck.frustumCulled = false;
+  boatTilt.add(boatHull); boatTilt.add(boatDeck);
+  // 돛대 · 활대 · 돛
+  const mastGeo = new THREE.CylinderGeometry(0.030, 0.038, 1.86, 8);
+  const mast = new THREE.Mesh(mastGeo, mastMat); mast.position.set(0.06, 1.23, 0); mast.frustumCulled = false; boatTilt.add(mast);
+  const boomGeo = new THREE.CylinderGeometry(0.022, 0.022, 1.08, 6); boomGeo.rotateZ(Math.PI / 2);
+  const boom = new THREE.Mesh(boomGeo, mastMat); boom.position.set(-0.47, 0.725, 0); boom.frustumCulled = false; boatTilt.add(boom);
+  // 돛 격자(바람에 부풀었다 잔잔히 흔들림) — 매 프레임 정점 갱신
+  const SAIL_NU = 9, SAIL_NV = 8;
+  const v5SailGeo = new THREE.BufferGeometry();
+  const sailBase = new Float32Array(SAIL_NU * SAIL_NV * 3), sailPos = new Float32Array(SAIL_NU * SAIL_NV * 3);
+  const sailUv = new Float32Array(SAIL_NU * SAIL_NV * 2), sailIdx = [];
+  (function initSail(){
+    let k = 0;
+    for (let j = 0; j < SAIL_NV; j++) for (let i = 0; i < SAIL_NU; i++){
+      const a = i / (SAIL_NU - 1), b = j / (SAIL_NV - 1);
+      const tx = 0.06 + (-0.62 - 0.06) * a, ty = 2.06 - 0.20 * a;
+      const bx = 0.06 + (-1.02 - 0.06) * a, by = 0.735 + 0.02 * a;
+      sailBase[k * 3] = bx + (tx - bx) * b; sailBase[k * 3 + 1] = by + (ty - by) * b; sailBase[k * 3 + 2] = 0;
+      sailUv[k * 2] = a; sailUv[k * 2 + 1] = b; k++;
+    }
+    for (let j = 0; j < SAIL_NV - 1; j++) for (let i = 0; i < SAIL_NU - 1; i++){
+      const a = j * SAIL_NU + i, b = a + 1, c = a + SAIL_NU, d = c + 1;
+      sailIdx.push(a, b, c, b, d, c);
+    }
+  })();
+  v5SailGeo.setAttribute('position', new THREE.BufferAttribute(sailPos, 3).setUsage(THREE.DynamicDrawUsage));
+  v5SailGeo.setAttribute('uv', new THREE.BufferAttribute(sailUv, 2));
+  v5SailGeo.setIndex(sailIdx);
+  const sail = new THREE.Mesh(v5SailGeo, sailMat); sail.frustumCulled = false; boatTilt.add(sail);
+  // 등불 — 뱃머리 짧은 기둥에 매단 작은 등롱 + 가산 글로우 + 실제 PointLight
+  const lanternMat = new THREE.MeshBasicMaterial({ color: 0xffc477, toneMapped: false });
+  const lanternGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.17, 8);
+  const lanternMesh = new THREE.Mesh(lanternGeo, lanternMat); lanternMesh.position.set(0.95, 0.80, 0); boatTilt.add(lanternMesh);
+  const lanternCapMat = painterMat(woodTex, { key: 'boat', amp: 0, em: 0x1c1208, ei: 0.3, rim: 0xffd9a0, rimAmt: 0.15, wet: 0 });
+  const lanternPost = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.56, 6), lanternCapMat); lanternPost.position.set(0.95, 0.56, 0); boatTilt.add(lanternPost);
+  const lanternArm = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.03, 0.03), lanternCapMat); lanternArm.position.set(0.95, 0.92, 0); boatTilt.add(lanternArm);
+  const lanternGlow = glowSprite(0xffb85e, 1.7, 0.62);
+  const boatLight = new THREE.PointLight(0xffb060, 0, 6.5, 2.0); boatLight.position.set(0.95, 0.80, 0); boatTilt.add(boatLight);
+  const boatMeshes = [boatHull, boatDeck, mast, boom, sail, lanternMesh, lanternPost, lanternArm];
+
+  /* ── 실시간 항적/물결 리본 (고래·배 뒤로 퍼지는 포말) ── */
+  function makeRibbon(n, colorHex, alpha, chev){
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(n * 2 * 3), uv = new Float32Array(n * 2 * 2), idx = [];
+    for (let i = 0; i < n; i++){ uv[(i * 2) * 2] = 0; uv[(i * 2) * 2 + 1] = i / (n - 1); uv[(i * 2 + 1) * 2] = 1; uv[(i * 2 + 1) * 2 + 1] = i / (n - 1); }
+    for (let i = 0; i < n - 1; i++){ const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: true, side: THREE.DoubleSide,
+      uniforms: { uColor: { value: new THREE.Color(colorHex) }, uAlpha: { value: alpha }, uTime: { value: 0 }, uChev: { value: chev } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform vec3 uColor; uniform float uAlpha; uniform float uTime; uniform float uChev; varying vec2 vUv;',
+        'void main(){',
+        '  float across = abs(vUv.x * 2.0 - 1.0); float along = vUv.y;',
+        '  float edge = 1.0 - smoothstep(0.30, 1.0, across);',
+        '  float fade = pow(1.0 - along, 1.25) * smoothstep(0.0, 0.04, along);',
+        '  float chev = 0.58 + 0.42 * sin(along * 28.0 - uTime * 2.6 + across * 7.0 - 1.2);',
+        '  float fine = 0.80 + 0.20 * sin(along * 84.0 - uTime * 3.4 + across * 17.0);',
+        '  float foam = mix(1.0, chev * fine, uChev);',
+        '  gl_FragColor = vec4(uColor * (0.86 + 0.14 * chev), uAlpha * fade * edge * foam);',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; world.add(mesh);
+    return { mesh, geo, mat, n, pos };
+  }
+  const whaleWake = makeRibbon(30, 0xd8efff, 0.42, 0.55);
+  const boatWake = makeRibbon(26, 0xe2f4ff, 0.52, 1.0);
+  function updateRibbon(rb, pathFn, t, dt, w0, w1, yOff, lag){
+    const n = rb.n, pos = rb.pos;
+    for (let i = 0; i < n; i++){
+      const ti = t - lag - i * dt;
+      pathFn(ti, _cv); pathFn(ti + 0.08, _cv2);
+      let tx = _cv2.x - _cv.x, tz = _cv2.z - _cv.z; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
+      const nx = -tz, nz = tx;
+      const u = i / (n - 1);
+      const w = w0 + (w1 - w0) * Math.pow(u, 0.85);
+      const y = waveY(_cv.x, _cv.z, t) + yOff;
+      pos[(i * 2) * 3] = _cv.x + nx * w; pos[(i * 2) * 3 + 1] = y; pos[(i * 2) * 3 + 2] = _cv.z + nz * w;
+      pos[(i * 2 + 1) * 3] = _cv.x - nx * w; pos[(i * 2 + 1) * 3 + 1] = y; pos[(i * 2 + 1) * 3 + 2] = _cv.z - nz * w;
+    }
+    rb.geo.attributes.position.needsUpdate = true;
+  }
+
+  /* ── 궤도 함수 3종 (외부에서 시뮬레이션 계측에도 그대로 사용) ── */
+  function orbitAngle(o, t){ return o.a0 + o.ang * t; }
+  function whalePath(t, o){
+    const O = ORBITS.whale, a = orbitAngle(O, t);
+    const rr = O.r + O.wob * Math.sin(t * 0.33 + O.phase);
+    o.set(Math.sin(a) * rr, 0.10 + 0.24 * Math.sin(t * 0.42 + 1.1), Math.cos(a) * rr);
     return o;
-  };
+  }
+  function boatPath(t, o){
+    const O = ORBITS.boat, a = orbitAngle(O, t);
+    const rr = O.r + O.wob * Math.sin(t * 0.41 + O.phase);
+    o.set(Math.sin(a) * rr, 0, Math.cos(a) * rr);
+    return o;
+  }
+  function fishPath(t, o){
+    const O = ORBITS.fish, a = orbitAngle(O, t);
+    const rr = O.r + O.wob * Math.sin(t * 0.5 + O.phase);
+    o.set(Math.sin(a) * rr, 0.26 + 0.05 * Math.sin(t * 0.9), Math.cos(a) * rr);
+    return o;
+  }
+  /* 지도 상태 계측용 — 궤도 위 임의 시각의 세 생물 중심좌표(월드 XZ) */
+  function creaturePos(kind, t, o){
+    if (kind === 'whale') return whalePath(t, o);
+    if (kind === 'boat') return boatPath(t, o);
+    return fishPath(t, o);
+  }
+  /* [v5] 시간대 동기화 대상 재질 · 현재 프레임 세 생물 중심 */
+  const creatureMats = [whaleMat, flipperMat, boatHullMat, boatDeckMat, sailMat, mastMat, lanternCapMat].concat(fishes.map(f => f.mat));
+  const lastPos = { whale: new THREE.Vector3(), fish: new THREE.Vector3(), boat: new THREE.Vector3() };
+  lastPos.whale.set(0, 0.2, ORBITS.whale.r); lastPos.fish.set(ORBITS.fish.r, 0.26, 0); lastPos.boat.set(0, 0.3, ORBITS.boat.r);
 
   /* ───────────────────────── [추가 요청] 24시간 시간대 순환 ─────────────────────────
      방문자의 현재 시각(new Date()) 기준 24시간 1회전. 하늘·조명·바다 색·윤슬·별/유성 강도가 부드럽게 바뀐다.
@@ -1721,6 +2280,7 @@ function init(THREE){
     return o;
   });
   const _todC = {}; TOD_COL.forEach(c => { _todC[c] = new THREE.Color(); });
+  const _subCol = new THREE.Color(), _foamCol = new THREE.Color(), _foamWhite = new THREE.Color(1, 1, 1);   // [v5]
   let todHour = 0, todLast = -999, todHeadPhase = -1;
   function currentHour(){
     if (HOUR_FIXED !== null) return HOUR_FIXED;
@@ -1780,8 +2340,18 @@ function init(THREE){
     for (let k = 0; k < fxMats.length; k++) fxMats[k].mat.uniforms.uMul.value = n.fxMul * fxMats[k].k;
     if (neonMat) neonMat.uniforms.uOpacity.value = 0.34 * n.neonMul;   // [v2] 0.42 → 0.34
     _seaTint.copy(c.sMid).lerp(c.sHor, 0.45).lerp(c.sWarm, 0.14);
-    for (let k = 0; k < seaSpriteMats.length; k++) seaSpriteMats[k].uniforms.uSeaTint.value.copy(_seaTint);
-    for (let k = 0; k < ISLANDS.length; k++){ const bb = ISLANDS[k].billboard; if (bb) bb.material.color.copy(c.island); }
+    /* [v5] 3D 생물 재질 — 수면 아래 잠김 색(uSubTint)을 시간대 바다색에 동기화 */
+    _subCol.copy(c.sDeep).lerp(c.sMid, 0.50);   // [v5] 수중 잠김 색은 깊은 바다색만(노을 지평선색 섞지 않음)
+    for (let k = 0; k < creatureMats.length; k++) creatureMats[k].userData.u.uSubTint.value.copy(_subCol);
+    /* [v5] 2.5D 섬 접지 셰이더 — 섬 색조·수면 아래 물빛·물거품 맑기 시간대 동기화 */
+    for (let k = 0; k < ISLANDS.length; k++){
+      const bb = ISLANDS[k].billboard;
+      if (bb && bb.material.uniforms){ bb.material.uniforms.uColor.value.copy(c.island); bb.material.uniforms.uSea.value.copy(_subCol); bb.material.uniforms.uFoamK.value = 0.55 + 0.45 * clamp(n.waveHi, 0, 1); }
+    }
+    if (seaMat){
+      _foamCol.copy(c.sHor).lerp(_foamWhite, 0.62 + 0.20 * clamp(n.waveHi - 0.5, 0, 1));
+      seaMat.uniforms.uFoamCol.value.copy(_foamCol);
+    }
     // 머리말 소개문도 시간대에 맞춰 (낮에 '어두운 밤바다'라고 하지 않게)
     const ph = hour < 6.5 ? 0 : hour < 11 ? 1 : hour < 16.5 ? 2 : hour < 19.5 ? 3 : 0;
     if (ph !== todHeadPhase){
@@ -1802,12 +2372,7 @@ function init(THREE){
   const _fwd = new THREE.Vector3();
   /* [v4] 깊이 정렬 슬롯 — 섬 빌보드는 renderOrder 2.0(불투명). 스프라이트가 섬 '뒤'면 그보다 낮은 슬롯(섬이 가림),
      '앞'이면 높은 슬롯(섬 위로) — 뒤에 있으면서 지붕 위에 그려지던 문제를 막는다. */
-  const ORD_BACK = { whaleGlow: 1.78, whale: 1.80, fishGlow: 1.68, fish: 1.72, lantern: 1.86, boat: 1.90 };
-  const ORD_FRONT = { whaleGlow: 2.02, whale: 2.04, fishGlow: 2.05, fish: 2.06, lantern: 2.16, boat: 2.12 };
-  function seaOrder(pd, lx, ly, ox, oy){
-    // pd: 카메라 전방 깊이. lx, ly: 이미 섬별로 계산해 items 에 넣는다
-    return pd;
-  }
+  /* [v5] 깊이 정렬 슬롯(ORD_B/ORD_F)은 아래 3D 생물 업데이트 블록 안에서 섬(2.0) 기준으로 정한다 */
   function animate(t){
     // [추가 요청] 현재 시각 기준 시간대 색·조명 (부드럽게 24시간 1회전)
     applyTOD(HOUR_FIXED !== null ? HOUR_FIXED : currentHour());
@@ -1861,7 +2426,7 @@ function init(THREE){
     // ── [v4] 깊이 정렬 판정: 섬 콘텐츠 사각형(카메라 right/up 축)과 스프라이트 콘텐츠 사각형이 겹치는데
     //    스프라이트가 섬 평면보다 '뒤'(전방 깊이 큼)면 → 섬 아래(가려짐) 슬롯. 아니면 앞 슬롯.
     function depthCheck(px, py, pz, ox, oy){
-      ox *= 1.14; oy *= 1.14;                             // 경계 여유 — 살짝 걸치는 경우까지 섬 아래로 보수적으로
+      ox *= 1.18; oy *= 1.18;                             // [v5] 경계 여유 — 3D 메시(돛대 높이 포함)까지 섬 아래로 보수적으로
       const pd = (px - cam.position.x) * _fwd.x + (py - cam.position.y) * _fwd.y + (pz - cam.position.z) * _fwd.z;
       let behind = false;
       for (let i = 0; i < ISLANDS.length; i++){
@@ -1881,58 +2446,132 @@ function init(THREE){
       return behind;
     }
 
-    // ── 고래: 천천히 곡선 유영, 가는 방향에 따라 좌우 반전 ──
-    whalePath(t, _cv); whalePath(t + 0.30, _cv2);
-    whale.position.copy(_cv);
-    whale.quaternion.copy(cam.quaternion);
-    const wdot = _cv2.x * _right.x + _cv2.z * _right.z;
-    if (Math.abs(wdot) > 0.012) whale.userData.dir = wdot > 0 ? -1 : 1;   // 그림 머리는 왼쪽 → 오른쪽으로 가면 flip
-    whale.scale.set(whale.userData.dir * seaKCur, seaKCur, 1);
-    whale.rotateZ(Math.sin(t * 0.85 + 0.4) * (rm ? 0.028 : 0.07) + whale.userData.dir * 0.02);
-    const whaleBehind = depthCheck(_cv.x, _cv.y, _cv.z, (SEA_BB.whale.x1 - SEA_BB.whale.x0) * 0.5 * WHALE_SIZE * seaKCur, (SEA_BB.whale.y1 - SEA_BB.whale.y0) * 0.5 * WHALE_SIZE * seaKCur);
-    whale.renderOrder = whaleBehind ? ORD_BACK.whale : ORD_FRONT.whale;
-    whaleGlow.renderOrder = whaleBehind ? ORD_BACK.whaleGlow : ORD_FRONT.whaleGlow;
-    whaleGlow.position.copy(whale.position); whaleGlow.position.y -= 0.02;
-    whaleGlow.scale.set(4.2 * seaKCur, 4.2 * seaKCur, 1);
-    whaleGlow.material.opacity = (0.13 + (rm ? 0.02 : 0.05) * Math.sin(t * 1.1 + 0.3)) * seaNight;
+    // ── [v5] 3D 생물 업데이트 — 고래 · 물고기 떼 · 등불 목선 ──
+    //    깊이 정렬 슬롯: 섬 빌보드(2.0)보다 뒤면 섬 아래 슬롯, 앞이면 섬 위 슬롯
+    const ORD_B = { wake: 1.70, glow: 1.74, whale: 1.80, fish: 1.82, fishGlow: 1.78, boat: 1.88, lantern: 1.90 };
+    const ORD_F = { wake: 2.02, glow: 2.02, whale: 2.04, fish: 2.08, fishGlow: 2.10, boat: 2.12, lantern: 2.16 };
+    const rmK = rm ? 0.72 : 1.0;
+    const seaNightK = 0.55 + 0.45 * clamp(moonMul, 0, 1);
 
-    // ── 물고기 떼: 원을 그리며 회전(제자리 소용돌이) ──
-    for (let i = 0; i < fishSchools.length; i++){
-      const fs = fishSchools[i];
-      const a = fs.w * t + fs.phase;
-      const rr = fs.r + 0.40 * Math.sin(t * 0.5 + fs.phase) + 0.85 * Math.max(0, seaKCur - 1.15);
-      _cv.set(Math.sin(a) * rr, fs.y + 0.11 * Math.sin(t * 1.3 + fs.phase), Math.cos(a) * rr);
-      fs.mesh.position.copy(_cv);
-      fs.mesh.quaternion.copy(cam.quaternion);
-      const puls = 1 + (rm ? 0.018 : 0.04) * Math.sin(t * 0.9 + fs.phase);
-      fs.mesh.scale.set(seaKCur * puls, seaKCur * 0.80 * puls, 1);     // [v4] 가로로 눕힌 타원 — 수면에 누운 무리처럼
-      fs.mesh.rotateZ(fs.dir * fs.spin * t);
-      const fBehind = depthCheck(_cv.x, _cv.y, _cv.z, (SEA_BB.fish.x1 - SEA_BB.fish.x0) * 0.5 * fs.size * seaKCur, (SEA_BB.fish.y1 - SEA_BB.fish.y0) * 0.5 * fs.size * seaKCur * 0.80);
-      fs.mesh.renderOrder = fBehind ? ORD_BACK.fish : ORD_FRONT.fish;
-      fs.glowS.renderOrder = fBehind ? ORD_BACK.fishGlow : ORD_FRONT.fishGlow;
-      fs.glowS.position.copy(_cv); fs.glowS.position.y -= 0.02;
-      fs.glowS.scale.set(fs.size * 1.1 * seaKCur, fs.size * 1.1 * seaKCur * 0.8, 1);
-      fs.glowS.material.opacity = (fs.glow * 2.2 + (rm ? 0.012 : 0.035) * Math.sin(t * 1.9 + fs.phase)) * seaNight;
+    // ── 고래(3D) : 바깥 물길 1번 레인 원궤도 — 사인파 유영 · 수면 출몰 · 숨쉬기 피칭 ──
+    whalePath(t, _cv); whalePath(t + 0.12, _cv2);
+    {
+      const wx = _cv.x, wy = _cv.y, wz = _cv.z;
+      const dx = _cv2.x - wx, dz = _cv2.z - wz, dy = _cv2.y - wy;
+      const hd = Math.hypot(dx, dz) || 1;
+      _qy.setFromAxisAngle(_aY, Math.atan2(-dz, dx));
+      _qp.setFromAxisAngle(_aZ, Math.atan2(dy, hd) * 0.9 + Math.sin(t * 0.78 + 0.4) * (rm ? 0.025 : 0.055));
+      _qr.setFromAxisAngle(_aX, Math.sin(t * 0.63 + 1.2) * (rm ? 0.03 : 0.07));
+      whaleRig.position.set(wx, wy, wz);
+      lastPos.whale.set(wx, wy, wz);
+      whaleRig.quaternion.copy(_qy).multiply(_qp).multiply(_qr);
+      const surfW = waveY(wx, wz, t);
+      whaleMat.userData.u.uSurfY.value = surfW; flipperMat.userData.u.uSurfY.value = surfW;
+      whaleMat.userData.u.uTime.value = t; flipperMat.userData.u.uTime.value = t;
+      whaleMat.userData.u.uAmp.value = 0.21 * rmK * (0.86 + 0.14 * Math.sin(t * 0.21));
+      for (let k = 0; k < flippers.length; k++){
+        const f = flippers[k], s = f.userData.s;
+        f.rotation.x = s * (0.62 + (rm ? 0.04 : 0.12) * Math.sin(t * 1.15 + 0.6 + s * 0.5));
+        f.rotation.z = -0.34 + (rm ? 0.03 : 0.10) * Math.sin(t * 0.9 + 1.3);
+      }
+      const wBehind = depthCheck(wx, wy, wz, 1.42, 0.62);
+      for (let k = 0; k < whaleMeshes.length; k++) whaleMeshes[k].renderOrder = wBehind ? ORD_B.whale : ORD_F.whale;
+      whaleGlow.renderOrder = wBehind ? ORD_B.glow : ORD_F.glow;
+      whaleGlow.position.set(wx, wy + 0.05, wz);
+      whaleGlow.scale.set(3.8, 3.8, 1);
+      whaleGlow.material.opacity = (0.06 + (rm ? 0.012 : 0.022) * Math.sin(t * 1.1 + 0.3)) * seaNightK;
+      whaleWake.mesh.renderOrder = wBehind ? ORD_B.wake : ORD_F.wake;
+      whaleWake.mat.uniforms.uTime.value = t;
+      whaleWake.mat.uniforms.uAlpha.value = 0.40 * (0.62 + 0.38 * seaNightK);
+      updateRibbon(whaleWake, whalePath, t, 0.115, 0.24, 1.20, 0.035, 0.10);
     }
 
-    // ── 등불 목선: 섬 사이 항해 + 등불 글로우 ──
-    weavePos(t, _cv); weavePos(t + 0.40, _cv2);
-    boat.position.copy(_cv);
-    boat.quaternion.copy(cam.quaternion);
-    const bdot = _cv2.x * _right.x + _cv2.z * _right.z;
-    if (Math.abs(bdot) > 0.02) boat.userData.dir = bdot > 0 ? -1 : 1;
-    boat.scale.set(boat.userData.dir * seaKCur, seaKCur, 1);
-    boat.rotateZ(Math.sin(t * 1.7 + 0.6) * (rm ? 0.03 : 0.07));
-    const bBehind = depthCheck(_cv.x, _cv.y, _cv.z, (SEA_BB.boat.x1 - SEA_BB.boat.x0) * 0.5 * BOAT_SIZE * seaKCur, (SEA_BB.boat.y1 - SEA_BB.boat.y0) * 0.5 * BOAT_SIZE * seaKCur);
-    boat.renderOrder = bBehind ? ORD_BACK.boat : ORD_FRONT.boat;
-    lanternGlow.renderOrder = bBehind ? ORD_BACK.lantern : ORD_FRONT.lantern;
-    // 등불(그림 uv 0.309, 아래에서 0.441) 위치에 따뜻한 글로우
-    const bs = boat.userData.dir, S = BOAT_SIZE * seaKCur;
-    _cv3.copy(boat.position).addScaledVector(_right, (0.309 - 0.5) * S * bs).addScaledVector(_up, (0.441 - 0.5) * S);
-    lanternGlow.position.copy(_cv3);
-    lanternGlow.scale.set(1.55 * seaKCur, 1.55 * seaKCur, 1);
-    lanternGlow.material.opacity = (0.60 + (rm ? 0.06 : 0.12) * Math.sin(t * 2.6 + 0.4) + (rm ? 0.02 : 0.05) * Math.sin(t * 6.2)) * Math.max(0.18, lanternMul);
-    seaU.uBoat.value.set(_cv.x, _cv.z);
+    // ── 물고기 떼(3D) : 안쪽 해자 원궤도 — 16마리가 한 방향으로 헤엄, 꼬리 흔들림·높이/좌우 편차 ──
+    fishPath(t, _cv); fishPath(t + 0.12, _cv2);
+    {
+      const sx = _cv.x, sy = _cv.y, sz = _cv.z;
+      const dx = _cv2.x - sx, dz = _cv2.z - sz;
+      const hl = Math.hypot(dx, dz) || 1;
+      const fx = dx / hl, fz = dz / hl;
+      const lx = -fz, lz = fx;                                  // 진행 방향 오른쪽(수평)
+      const surfF = waveY(sx, sz, t);
+      lastPos.fish.set(sx, sy, sz);
+      for (let k = 0; k < fishes.length; k++){
+        const f = fishes[k];
+        const o1 = Math.sin(t * 0.9 + f.p1), o2 = Math.sin(t * 1.15 + f.p2), o3 = Math.sin(t * 0.7 + f.p3);
+        const along = f.along + f.a1 * o1;
+        const side = f.side + f.a2 * o2;
+        const up = f.up + f.a3 * o3;
+        f.mesh.position.set(sx + fx * along + lx * side, sy + up, sz + fz * along + lz * side);
+        const dyaw = Math.sin(t * 0.8 + f.p1) * 0.13 - side * f.yawA;
+        _qy.setFromAxisAngle(_aY, Math.atan2(-fz, fx) + dyaw);
+        _qp.setFromAxisAngle(_aZ, Math.sin(t * 0.95 + f.p2) * (rm ? 0.02 : 0.055));
+        _qr.setFromAxisAngle(_aX, Math.sin(t * 1.3 + f.p3) * (rm ? 0.05 : 0.14));
+        f.mesh.quaternion.copy(_qy).multiply(_qp).multiply(_qr);
+        f.u.uTime.value = t; f.u.uAmp.value = 0.085 * rmK; f.u.uSurfY.value = surfF;
+        f.mesh.renderOrder = depthCheck(sx, sy, sz, 1.06, 0.46) ? ORD_B.fish : ORD_F.fish;
+      }
+      const fBehind = depthCheck(sx, sy, sz, 1.06, 0.46);
+      fishGlow.renderOrder = fBehind ? ORD_B.fishGlow : ORD_F.fishGlow;
+      fishGlow.position.set(sx, sy + 0.02, sz);
+      fishGlow.scale.set(3.6, 2.6, 1);
+      fishGlow.material.opacity = (0.055 + (rm ? 0.01 : 0.02) * Math.sin(t * 1.9 + 0.7)) * seaNightK;
+    }
+
+    // ── 등불 목선(3D) : 바깥 물길 2번 레인 — 파도에 맞춘 롤링·피칭 + 부푸는 돛 + 등불 + V자 항적 ──
+    boatPath(t, _cv); boatPath(t + 0.20, _cv2);
+    {
+      const bx = _cv.x, bz = _cv.z;
+      const dx = _cv2.x - bx, dz = _cv2.z - bz;
+      const hd = Math.hypot(dx, dz) || 1;
+      const fx = dx / hd, fz = dz / hd;
+      const lx = -fz, lz = fx;
+      const yaw = Math.atan2(-fz, fx);
+      const surf = waveY(bx, bz, t);
+      const hBow = waveY(bx + fx * 1.0, bz + fz * 1.0, t);
+      const hStern = waveY(bx - fx * 1.0, bz - fz * 1.0, t);
+      const hStb = waveY(bx + lx * 0.42, bz + lz * 0.42, t);
+      const hPort = waveY(bx - lx * 0.42, bz - lz * 0.42, t);
+      const pitch = Math.atan2(hBow - hStern, 2.0) * 0.85 + Math.sin(t * 1.25 + 0.5) * (rm ? 0.02 : 0.045);
+      const roll = -Math.atan2(hStb - hPort, 0.84) * 0.8 + Math.sin(t * 1.05 + 1.7) * (rm ? 0.03 : 0.07);
+      boatRig.position.set(bx, surf + 0.012, bz);
+      lastPos.boat.set(bx, surf + 0.012, bz);
+      boatRig.rotation.set(0, yaw, 0);
+      boatTilt.rotation.set(roll, 0, pitch);
+      boatHullMat.userData.u.uSurfY.value = surf; boatDeckMat.userData.u.uSurfY.value = surf;
+      boatHullMat.userData.u.uTime.value = t; boatDeckMat.userData.u.uTime.value = t;
+      // 돛 — 바람에 부풀었다 잔잔히 흔들림 (정점 갱신)
+      const billow = 0.30 + (rm ? 0.03 : 0.06) * Math.sin(t * 0.9 + 0.3);
+      const flutter = rm ? 0.012 : 0.032;
+      let kk = 0;
+      for (let j = 0; j < SAIL_NV; j++) for (let i = 0; i < SAIL_NU; i++){
+        const a = i / (SAIL_NU - 1), b = j / (SAIL_NV - 1);
+        const zz = billow * Math.pow(Math.sin(Math.PI * Math.min(1, a * 1.02)), 0.8) * (0.22 + 0.78 * Math.pow(Math.sin(Math.PI * (0.06 + 0.88 * b)), 0.8))
+                 + flutter * Math.sin(t * 2.3 + a * 5.2 + b * 3.1) * a
+                 + 0.05 * Math.sin(t * 1.1 + a * 2.0) * a * b;
+        sailPos[kk * 3] = sailBase[kk * 3]; sailPos[kk * 3 + 1] = sailBase[kk * 3 + 1]; sailPos[kk * 3 + 2] = zz; kk++;
+      }
+      v5SailGeo.attributes.position.needsUpdate = true;
+      v5SailGeo.computeVertexNormals();
+      sailMat.userData.u.uTime.value = t;
+      // 등불 — 깜빡임 + 시간대(lanternMul) 밝기 + 실제 PointLight
+      const flick = 0.78 + 0.14 * Math.sin(t * 2.6 + 0.4) + (rm ? 0.03 : 0.08) * Math.sin(t * 6.2 + 1.1) + 0.05 * Math.sin(t * 11.0);
+      const lampK = Math.max(0.16, lanternMul) * flick;
+      lanternGlow.material.opacity = clamp(0.86 * lampK, 0, 1);
+      lanternMat.color.setRGB(1.0, 0.74 + 0.10 * flick, 0.44 + 0.08 * flick);
+      boatLight.intensity = 5.4 * lampK;
+      const bBehind = depthCheck(bx, surf + 0.85, bz, 1.30, 1.45);
+      for (let k2 = 0; k2 < boatMeshes.length; k2++) boatMeshes[k2].renderOrder = bBehind ? ORD_B.boat : ORD_F.boat;
+      lanternGlow.renderOrder = bBehind ? ORD_B.lantern : ORD_F.lantern;
+      _cv3.set(bx + fx * 0.95, surf + 0.80, bz + fz * 0.95);
+      lanternGlow.position.copy(_cv3);
+      lanternGlow.scale.set(1.75, 1.75, 1);
+      boatWake.mesh.renderOrder = bBehind ? ORD_B.wake : ORD_F.wake;
+      boatWake.mat.uniforms.uTime.value = t;
+      boatWake.mat.uniforms.uAlpha.value = 0.50 * (0.62 + 0.38 * seaNightK);
+      updateRibbon(boatWake, boatPath, t, 0.105, 0.26, 1.55, 0.035, 0.16);
+      seaU.uBoat.value.set(bx, bz);
+    }
 
     // 떠다니는 반딧불
     for (let i = 0; i < floaters.length; i++){
@@ -2133,12 +2772,10 @@ function init(THREE){
   const _lab = new THREE.Vector3();
   let LBLG = { W: 0, H: 0 };
   function labelAnchor(isl, which){
-    const bb = isl.bb, S = isl.size;
+    const bb = isl.bbVis, S = isl.size, fx = isl.art.flip ? -1 : 1;   // [v5] 물 위로 보이는 경계 + 안정된 화면 위치(섬 부유로 인한 흔들림 제외)
     const ix = which === 'left' ? bb.x0 : (which === 'right' ? bb.x1 : (bb.x0 + bb.x1) * 0.5);
     const iy = which === 'top' ? bb.y0 : (which === 'bottom' ? bb.y1 : (bb.y0 + bb.y1) * 0.5);
-    isl.billboard.updateWorldMatrix(true, false);
-    _lab.set((ix - 0.5) * S, (0.5 - iy) * S, 0);
-    _lab.applyMatrix4(isl.billboard.matrixWorld);
+    _lab.set(isl.x + (ix - 0.5) * S * fx, isl.billboard.position.y + (0.5 - iy) * S, isl.z);
     _lab.project(cam);
     return { x: (_lab.x * 0.5 + 0.5) * LBLG.W, y: (-_lab.y * 0.5 + 0.5) * LBLG.H, z: _lab.z };
   }
@@ -2186,10 +2823,20 @@ function init(THREE){
       const far = clamp((hd - camH) / 9.0, 0, 1);
       const preferUp = (selected !== q.id) && (far * low > 0.22);   // 낮은 시점 + 뒤쪽 섬 → 위쪽 끝 선호
       const pBelow = pen(yBelow), pAbove = pen(yAbove);
+      function clr5(cy){
+        const c = clamp(cy, loY, hiY); let best = 999;
+        for (const id in boxes){ if (id === q.id || !boxes[id]) continue; const o = boxes[id];
+          const dx = Math.max(o.l - q.aC.x, 0, q.aC.x - o.r), dy = Math.max(o.t - c, 0, c - o.b);
+          const dd = Math.hypot(dx, dy); if (dd < best) best = dd; }
+        return best;
+      }
       let up;
-      if (pAbove === pBelow) up = preferUp;
-      else if (preferUp) up = pAbove <= pBelow + lw * lh * 0.6;
-      else up = pAbove < pBelow;
+      if (pAbove !== pBelow){ if (preferUp) up = pAbove <= pBelow + lw * lh * 0.6; else up = pAbove < pBelow; }
+      else {
+        /* [v5] 겹침이 둘 다 없으면 다른 섬 콘텐츠와의 여유 거리가 큰 쪽(예: 모바일 축소 뷰 별자리의 섬 — 아래는 미라러쉬 섬 지붕에 바짝) */
+        const cB = clr5(yBelow), cA = clr5(yAbove);
+        up = preferUp ? (cA >= cB * 0.8) : (cA > cB + 2);
+      }
       const ay = up ? yAbove : yBelow;
       // 위/아래 어느 쪽도 안전선 안에 들어가지 않으면(섬이 화면 가장자리에 걸친 경우) 숨긴다
       if (ay < loY - 34 || ay > hiY + 34){ q.hidden = true; }
@@ -2233,6 +2880,7 @@ function init(THREE){
       const it = items[i];
       it.x = clamp(it.x, it.w * 0.5 + 6, W - it.w * 0.5 - 6);
       it.y = clamp(it.y, topSafe + it.h * 0.5, H - botSafe - it.h * 0.5);
+      it.elx.style.visibility = 'visible';   // [v5] 확대·이동으로 화면 밖에 나갔던 이름표가 돌아오면 다시 보이게
       it.elx.style.opacity = '1';
       it.elx.style.pointerEvents = 'auto';
       it.elx.style.transform = 'translate3d(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px,0) translate(-50%,-50%)';
@@ -2328,7 +2976,7 @@ function init(THREE){
   let lastReducePaint = 0;
   const RM_TIME_K = 0.16, RM_PAINT_MS = 90;
   function renderOnce(){
-    if (reduceMotion){ zoom = zoomTarget; }
+    if (reduceMotion){ const zP = zoom; zoom = zoomTarget; if (zoom !== zP) anchorZoomTo(zP, zoom); }
     updateCamera();
     animate(simT);
     updateLabels();
@@ -2344,7 +2992,7 @@ function init(THREE){
       simT += dt * RM_TIME_K;
       if (now - lastReducePaint < RM_PAINT_MS) return;
       lastReducePaint = now;
-      zoom = zoomTarget;
+      const zP = zoom; zoom = zoomTarget; if (zoom !== zP) anchorZoomTo(zP, zoom);
       advanceFly();
       updateCamera();
       animate(simT);
@@ -2357,7 +3005,9 @@ function init(THREE){
     advanceFly();
     if (!fly){
       const k = 1 - Math.exp(-dt * 9);
+      const zP = zoom;
       zoom += (zoomTarget - zoom) * k;
+      if (zoom !== zP) anchorZoomTo(zP, zoom);                // [v5] 커서 기준 확대 — 앵커를 같은 픽셀에 고정
     }
     updateCamera();
     animate(simT);
@@ -2375,19 +3025,84 @@ function init(THREE){
   }
   function requestRender(){ if (!running) renderOnce(); }
 
-  /* ───────────────────────── 포인터 · 휠 · 키 조작 ───────────────────────── */
-  /* [v3] 핀치 줌 근본 수정 —
-     라이브 코드의 distance 계산이  const d = Math.hypot(pts[0].x - pts[1].x, pts[1].y - pts[1].y);
-     로 y 항이 항상 0 이었다(오타). 그래서 d 는 두 손가락의 '가로' 간격만 재는데 기준 pinchD0 는
-     세로를 포함한 2차원 거리라서, 세로·대각선으로 벌리면 d < pinchD0 → zoomTarget = ZOOM_MIN(0.74)
-     으로 곧장 떨어졌다("벌려도 축소만"). 2차원 거리로 고치고, 아래 상태 관리를 더해 재발을 막는다.
-     · 포인터 집합이 바뀔 때마다(2개째·3개째 내려놓기, 손가락 떼기) 핀치 기준 거리/줌을 다시 잡는다.
-     · 이름표(.lbl) 위에서 시작한 두 손가락도 window 캡처 단계에서 추적한다(터치 암묵 캡처는 그대로).
-     · pointercancel · blur · 탭 숨김에서 포인터 맵을 비운다.
-     · 핀치·드래그 직후 이름표 클릭이 시트를 여는 것을 막는다. */
+  /* ───────────────────────── 포인터 · 휠 · 키 조작 ([v5] 커서/핀치 기준 확대 + 자유 팬 · 회전) ─────────────────────────
+     조작 체계
+       · PC  : 왼쪽 끌기 = 자유 팬(평면 이동) · 오른쪽 끌기(또는 Shift+왼쪽 끌기) = 회전·기울임(az·el)
+               휠 = 커서 아래 월드 좌표를 고정한 채 확대/축소(zoom-to-cursor) · ＋/－ = 화면 중앙 기준 확대 · ⟲ / Esc / Home / 0 = 전체 뷰 복귀
+       · 터치: 한 손가락 끌기 = 팬 · 두 손가락 핀치 = 두 손가락 중심점(midpoint) 기준 확대/축소 + 두 손가락 이동만큼 팬 + 비틀기(twist)로 회전
+       · 키보드: 화살표 = 회전, ＋/－ = 확대, Home/0 = 복귀
+     · 어떤 직접 조작(드래그·휠·핀치)이든 진행 중인 자동 포커스 이동(fly)을 즉시 취소한다.
+     · 확대 기준점(anchor) 수학: 시선(target)을 지나는 시선-수직 평면에서 커서/중심이 가리키는 월드 점
+         A = target + d·(nx·tanH·aspect·right + ny·tanH·up),  d = fit/zoom
+       확대 배율이 z→z′ 로 바뀔 때  target′ = A − (A − target)·(z/z′)  로 두면 A 는 화면의 같은 픽셀에 그대로 머문다
+       (카메라가 시야 평행 방향으로 이동 + 초점거리만 바뀌므로 화면의 모든 점이 커서 기준으로 정확히 확대된다).
+     · 팬 경계: target 수평 반경 ≤ PAN_R(18.6) · target.y ∈ [TY_MIN, TY_MAX] — 바다 밖으로 무한히 날아가지 않는다. */
+  const PAN_R = 18.6, TY_MIN = -9, TY_MAX = 7;
+  let anchored = false;
+  const anchorA = new THREE.Vector3();
+  const _bF = new THREE.Vector3(), _bR = new THREE.Vector3(), _bU = new THREE.Vector3(), _cv4 = new THREE.Vector3();
+  function clampTarget(){
+    const rr = Math.hypot(target.x, target.z);
+    if (rr > PAN_R){ target.x *= PAN_R / rr; target.z *= PAN_R / rr; }
+    target.y = clamp(target.y, TY_MIN, TY_MAX);
+  }
+  function camBasis(){
+    const ce = Math.cos(el), se = Math.sin(el);
+    _bF.set(-ce * Math.sin(az), -se, -ce * Math.cos(az));     // 시선 진행 방향(카메라 → target)
+    _bR.set(Math.cos(az), 0, -Math.sin(az));                  // 카메라 right (az=0 이면 +X)
+    _bU.crossVectors(_bR, _bF);                                // 카메라 up
+  }
+  function tanH(){ return Math.tan(THREE.MathUtils.degToRad(cam.fov * 0.5)); }
+  /* 화면 픽셀 (sx, sy) 가 가리키는 월드 점 — 카메라에서 그 픽셀을 지나는 시선(ray)이
+     바다·섬 콘텐츠 높이의 수평면(y = ANCHOR_Y)과 만나는 점.
+     기준점이 수면 부근에 놓이므로 순수 확대/축소에서 카메라가 이 시선을 따라 움직여
+     화면의 모든 점(섬·생물·바다)이 그 픽셀에 정확히 고정되고, 핀치+이동(팬) 때의 시차도 최소가 된다.
+     시선이 위를 향하면(낮은 각도 + 화면 위쪽) 시선-수직 평면(target 평면)과의 교점으로 대체한다. */
+  const ANCHOR_Y = 0.35;
+  function screenAnchor(sx, sy, out){
+    camBasis();
+    const W = window.innerWidth, H = window.innerHeight;
+    const nx = (sx / W) * 2 - 1, ny = 1 - (sy / H) * 2;
+    const d = fit / Math.max(0.01, zoom);
+    const th = tanH();
+    const dx = _bF.x + _bR.x * nx * th * cam.aspect + _bU.x * ny * th;
+    const dy = _bF.y + _bR.y * nx * th * cam.aspect + _bU.y * ny * th;
+    const dz = _bF.z + _bR.z * nx * th * cam.aspect + _bU.z * ny * th;
+    const camY = target.y + d * Math.sin(el);
+    if (dy < -0.02){
+      const lam = (ANCHOR_Y - camY) / dy;
+      if (lam > 0.05 * d && lam < 6 * d){
+        out.set(target.x - _bF.x * d + dx * lam, ANCHOR_Y, target.z - _bF.z * d + dz * lam);
+        return out;
+      }
+    }
+    _cv4.copy(target).addScaledVector(_bR, d * nx * th * cam.aspect).addScaledVector(_bU, d * ny * th);
+    out.copy(_cv4);
+    return out;
+  }
+  /* 현재 zoom → zNew 로 바뀔 때 anchorA 가 화면의 같은 픽셀에 머물도록 target 조정 */
+  function anchorZoomTo(zPrev, zNew){
+    if (!anchored) return;
+    const r = zPrev / Math.max(1e-4, zNew);           // target′ = A + (target − A)·(z/z′) — A 가 화면의 같은 픽셀에 머문다
+    _cv4.copy(target).sub(anchorA);                   // (target 복사 전에 차이를 먼저 계산 — 자기참조 주의)
+    target.copy(anchorA).addScaledVector(_cv4, r);
+    clampTarget();
+  }
+  function panByPixels(dx, dy){
+    camBasis();
+    const d = fit / Math.max(0.01, zoom);
+    const ppu = (2 * d * tanH()) / window.innerHeight;        // 픽셀당 월드 단위(시선 평면)
+    target.addScaledVector(_bR, -dx * ppu).addScaledVector(_bU, dy * ppu);
+    clampTarget();
+    anchored = false;
+  }
+
+  /* [v3] 핀치 줌 근본 수정 유지 — 2D 거리(pinchDist), 포인터 집합이 바뀔 때마다 기준 재설정, pointercancel/blur 정리.
+     [v5] 두 손가락 중심점(midpoint) 아래 월드 점을 고정해 확대·축소하고, 중심점 이동은 그대로 팬, 두 손가락 비틀기는 회전. */
   const pointers = new Map();
-  let dragging = false, moved = 0, downT = 0, lastX = 0, lastY = 0;
-  let pinchD0 = 0, pinchZoom0 = 1, pinching = false, suppressClickUntil = 0;
+  let dragging = false, dragMode = 'pan', moved = 0, downT = 0, lastX = 0, lastY = 0;
+  let pinchD0 = 0, pinchZoom0 = 1, pinchAng0 = 0, pinching = false, suppressClickUntil = 0;
+  const pinchA = new THREE.Vector3();
 
   function pinchDist(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
   function isMapPointerTarget(t){
@@ -2396,30 +3111,46 @@ function init(THREE){
   }
   function rebasePinch(){
     if (pointers.size >= 2){
-      cancelFly();                                               // [v4] 핀치 시작 → 자동 이동 취소
+      cancelFly(); anchored = false;                           // [v4] 핀치 시작 → 자동 이동 취소
       const pts = Array.from(pointers.values());
-      const a = pts[pts.length - 2], b = pts[pts.length - 1];   // 가장 최근 두 손가락
+      const a = pts[pts.length - 2], b = pts[pts.length - 1];  // 가장 최근 두 손가락
       pinchD0 = pinchDist(a, b);
       pinchZoom0 = zoomTarget;
+      pinchAng0 = Math.atan2(b.y - a.y, b.x - a.x);
+      screenAnchor((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, pinchA);
       pinching = true; dragging = false; moved = 99;
-      canvas.classList.remove('dragging');
+      canvas.classList.remove('dragging'); canvas.classList.remove('rotating');
     } else {
       pinching = false; pinchD0 = 0;
       if (pointers.size === 1){
         const q = Array.from(pointers.values())[0];
-        lastX = q.x; lastY = q.y; dragging = true; moved = 99;
+        lastX = q.x; lastY = q.y; dragging = true; moved = 99;   // 2→1: 남은 손가락으로 팬 이어가기
       }
     }
   }
+  /* 핀치 중 target — 손가락 중심(mid) 아래 고정점 pinchA 를 유지한 채 zoom 을 z 로 (mid 이동 = 팬) */
+  function applyPinchTarget(z, mx, my){
+    camBasis();
+    const W = window.innerWidth, H = window.innerHeight;
+    const nx = (mx / W) * 2 - 1, ny = 1 - (my / H) * 2;
+    const d = fit / Math.max(0.01, z);
+    const th = tanH();
+    target.copy(pinchA).addScaledVector(_bR, -d * nx * th * cam.aspect).addScaledVector(_bU, -d * ny * th);
+    clampTarget();
+  }
   function onPointerDown(e){
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
     if (!isMapPointerTarget(e.target)) return;                 // 칩·확대 버튼·시트 등 UI 는 제외
     if (e.target === canvas){ try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1){
       dragging = true; moved = 0; downT = performance.now(); lastX = e.clientX; lastY = e.clientY;
+      dragMode = (e.pointerType === 'mouse' && (e.button === 2 || e.shiftKey)) ? 'orbit' : 'pan';
       canvas.classList.add('dragging');
+      canvas.classList.toggle('rotating', dragMode === 'orbit');
+      anchored = false;
       cancelFly();                                             // [v4] 직접 잡으면 자동 카메라 이동 즉시 취소
+      if (reduceMotion) requestRender();
     } else {
       rebasePinch();
     }
@@ -2437,10 +3168,19 @@ function init(THREE){
     if (pointers.size >= 2){
       if (!pinching) rebasePinch();
       const pts = Array.from(pointers.values());
-      const d = pinchDist(pts[pts.length - 2], pts[pts.length - 1]);
+      const a = pts[pts.length - 2], b = pts[pts.length - 1];
+      const d = pinchDist(a, b);
       if (d > 2 && pinchD0 > 2){
-        zoomTarget = clamp(pinchZoom0 * (d / pinchD0), ZOOM_MIN, ZOOM_MAX);
-        if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+        // 비틀기(twist) → 회전
+        const ang = Math.atan2(b.y - a.y, b.x - a.x);
+        let da = ang - pinchAng0;
+        while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
+        if (Math.abs(da) > 0.045){ az -= da * 0.9; pinchAng0 = ang; }
+        const zN = clamp(pinchZoom0 * (d / pinchD0), ZOOM_MIN, ZOOM_MAX);
+        zoomTarget = zN; zoom = zN;                           // 핀치는 즉시 반영
+        applyPinchTarget(zN, (a.x + b.x) * 0.5, (a.y + b.y) * 0.5);
+        updateCamera();
+        if (reduceMotion) requestRender();
       } else if (d > 2){                                      // 손가락이 너무 가까이서 시작했으면 여기서 기준을 잡는다
         pinchD0 = d; pinchZoom0 = zoomTarget;
       }
@@ -2450,8 +3190,13 @@ function init(THREE){
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
-      az -= dx * 0.0052;
-      el = clamp(el + dy * 0.0042, EL_MIN, EL_MAX);
+      if (dragMode === 'orbit'){                              // 오른쪽(Shift) 끌기 = 회전·기울임
+        az -= dx * 0.0052;
+        el = clamp(el + dy * 0.0042, EL_MIN, EL_MAX);
+        anchored = false;
+      } else {                                                // 왼쪽 끌기(한 손가락) = 자유 팬
+        panByPixels(dx, dy);
+      }
       if (reduceMotion) requestRender();
     }
   }
@@ -2459,25 +3204,25 @@ function init(THREE){
     const had = pointers.delete(e.pointerId);
     if (!had) return;
     if (pointers.size === 0){
-      canvas.classList.remove('dragging');
+      canvas.classList.remove('dragging'); canvas.classList.remove('rotating');
       if (pinching) suppressClickUntil = performance.now() + 500;
       pinching = false; pinchD0 = 0;
       if (dragging){
         dragging = false;
         const dt = performance.now() - downT;
-        if (e.type === 'pointerup' && moved < 8 && dt < 650){
+        if (e.type === 'pointerup' && moved < 8 && dt < 650 && dragMode !== 'orbit'){
           const id = pickIsland(e.clientX, e.clientY);
           if (id) openSheet(id, null);
           else if (selected) closeSheet(true);
         }
       }
     } else {
-      rebasePinch();                                           // 2→1 이면 남은 손가락으로 회전 재개, 3→2 이면 핀치 기준 재설정
+      rebasePinch();                                          // 2→1 이면 남은 손가락으로 팬 재개, 3→2 이면 핀치 기준 재설정
     }
   }
   function clearPointers(){
     pointers.clear(); dragging = false; pinching = false; pinchD0 = 0;
-    canvas.classList.remove('dragging');
+    canvas.classList.remove('dragging'); canvas.classList.remove('rotating');
   }
   window.addEventListener('pointerdown', onPointerDown, true);
   window.addEventListener('pointermove', onPointerMove, true);
@@ -2489,11 +3234,21 @@ function init(THREE){
     if (performance.now() < suppressClickUntil){ e.stopPropagation(); e.preventDefault(); }
   }, true);
   canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pointers.size) canvas.classList.remove('pointing'); });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());   // 오른쪽 끌기 회전용
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     cancelFly();                                               // [v4] 휠 줌 → 자동 이동 취소
-    zoomTarget = clamp(zoomTarget * Math.exp(-e.deltaY * 0.0011), ZOOM_MIN, ZOOM_MAX);
-    if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+    const zNext = clamp(zoomTarget * Math.exp(-e.deltaY * 0.0011), ZOOM_MIN, ZOOM_MAX);
+    if (zNext !== zoomTarget){
+      screenAnchor(e.clientX, e.clientY, anchorA);             // [v5] 커서 아래 월드 좌표를 기준점으로
+      anchored = true;
+      zoomTarget = zNext;
+      if (reduceMotion){
+        const zP = zoom; zoom = zoomTarget;
+        if (zoom !== zP) anchorZoomTo(zP, zoom);
+        updateCamera(); requestRender();
+      }
+    }
   }, { passive: false });
   canvas.addEventListener('keydown', (e) => {
     let used = true;
@@ -2507,18 +3262,23 @@ function init(THREE){
     else used = false;
     if (used){
       e.preventDefault();
-      if (e.key !== 'Home' && e.key !== '0') cancelFly();
-      if (reduceMotion){ zoom = zoomTarget; requestRender(); }
+      if (e.key !== 'Home' && e.key !== '0'){ cancelFly(); anchored = false; }
+      if (reduceMotion){
+        const zP = zoom; zoom = zoomTarget;
+        if (zoom !== zP) anchorZoomTo(zP, zoom);
+        requestRender();
+      }
     }
   });
 
   function stepZoom(f){
     cancelFly();                                               // [v4] ＋/－ 수동 확대 → 자동 이동 취소
+    anchored = false;                                          // [v5] ＋/－ 는 화면 중앙 기준
     zoomTarget = clamp(zoomTarget * f, ZOOM_MIN, ZOOM_MAX);
     if (reduceMotion){ zoom = zoomTarget; requestRender(); }
   }
   function resetView(animated){
-    fly = null;
+    fly = null; anchored = false;
     const to = { tx: TARGET.x, ty: TARGET.y, tz: TARGET.z, az: 0, el: defaultEl(), zoom: 1 };
     if (animated === false || reduceMotion){
       target.copy(TARGET); az = 0; el = defaultEl(); zoom = 1; zoomTarget = 1;
@@ -2529,6 +3289,7 @@ function init(THREE){
   document.getElementById('z-in').addEventListener('click', () => stepZoom(1.24));
   document.getElementById('z-out').addEventListener('click', () => stepZoom(1 / 1.24));
   document.getElementById('z-reset').addEventListener('click', () => resetView(true));
+
 
   /* ───────────────────────── 크기 · 모션 모드 ───────────────────────── */
   function resize(){
@@ -2569,7 +3330,7 @@ function init(THREE){
   renderOnce();                                  // 첫 그림
   document.body.dataset.motion = reduceMotion ? 'reduce' : 'full';
   window.__mapReady = true;
-  if (artLoaded >= 12) reveal(); else setTimeout(reveal, 6000);   // 11장 준비되면 로딩 화면 걷음(최대 6초)
+  if (artLoaded >= 8) reveal(); else setTimeout(reveal, 6000);   // [v5] 8장 준비되면 로딩 화면 걷음(최대 6초)
   startLoop();                                   // [v4] reduced-motion 에서도 느린 루프로 작은 움직임 유지
 
   /* 지도 상태 읽기용 핸들 (화면에는 보이지 않음) */
@@ -2581,17 +3342,19 @@ function init(THREE){
     get running(){ return running; },
     state(){
       return { az, el, zoom, zoomTarget, fit, dist: fit / Math.max(0.01, zoom), selected, sheetOpen: document.body.classList.contains('sheet-open'), fov: cam.fov, narrow,
-        tx: +target.x.toFixed(3), ty: +target.y.toFixed(3), tz: +target.z.toFixed(3), flying: !!fly };
+        tx: +target.x.toFixed(3), ty: +target.y.toFixed(3), tz: +target.z.toFixed(3), flying: !!fly,
+        anchored, panR: +Math.hypot(target.x, target.z).toFixed(3) };
     },
     screen(id){
       const isl = byId[id]; if (!isl) return null;
-      _v.set(isl.x, 0.6, isl.z).project(cam);
+      _v.set(isl.group.position.x, 0.6 + isl.group.position.y, isl.group.position.z).project(cam);
       return { x: (_v.x * 0.5 + 0.5) * window.innerWidth, y: (-_v.y * 0.5 + 0.5) * window.innerHeight };
     },
     links(){ const o = {}; ISLANDS.forEach(i => o[i.id] = i.href); return o; },
     open(id){ openSheet(id, null); },
     close(){ closeSheet(false); },
-    setView(a, e, z){ fly = null; target.copy(TARGET); az = a; el = clamp(e, EL_MIN, EL_MAX); if (z !== undefined){ zoomTarget = z; zoom = z; } updateCamera(); if (!running) renderOnce(); },
+    setView(a, e, z){ fly = null; anchored = false; target.copy(TARGET); az = a; el = clamp(e, EL_MIN, EL_MAX); if (z !== undefined){ zoomTarget = z; zoom = z; } updateCamera(); if (!running) renderOnce(); },
+    setTarget(x, y, z){ anchored = false; target.set(x, y, z); clampTarget(); updateCamera(); if (!running) renderOnce(); },
     pause(){ stopLoop(); },
     resume(){ startLoop(); },
     setTime(v){ simT = v; if (!running) renderOnce(); },
@@ -2620,7 +3383,8 @@ function init(THREE){
       _v.set(x, y === undefined ? 0.2 : y, z).project(cam);
       return { x: (_v.x * 0.5 + 0.5) * window.innerWidth, y: (-_v.y * 0.5 + 0.5) * window.innerHeight };
     },
-    probeBoat(t){ const o = new THREE.Vector3(); if (t !== undefined){ weavePos(t, o); return { x: +o.x.toFixed(2), z: +o.z.toFixed(2), scr: this.worldToScreen(o.x, o.z, 0.1) }; } return null; },
+    probeBoat(t){ const o = new THREE.Vector3(); if (t !== undefined){ boatPath(t, o); return { x: +o.x.toFixed(2), z: +o.z.toFixed(2), y: +waveY(o.x, o.z, t).toFixed(3), scr: this.worldToScreen(o.x, o.z, 0.1) }; } return null; },
+    creature(kind, t){ const o = new THREE.Vector3(); creaturePos(kind, t === undefined ? simT : t, o); o.y = kind === 'boat' ? waveY(o.x, o.z, t === undefined ? simT : t) : o.y; return { x: +o.x.toFixed(3), y: +o.y.toFixed(3), z: +o.z.toFixed(3) }; },
     art(){ return { loaded: artLoaded, total: artTotal, revealed }; },
     hour(){ return { fixed: HOUR_FIXED, hour: +todHour.toFixed(2), mul: window.__tod.mul() }; },
     lively(){
@@ -2631,7 +3395,7 @@ function init(THREE){
         raysOpacity: raysSprite ? +raysSprite.material.opacity.toFixed(3) : 0,
         shadows: ISLANDS.map(x => ({ id: x.id, op: x.shadow ? +x.shadow.material.opacity.toFixed(3) : null, s: x.shadow ? +x.shadow.scale.x.toFixed(2) : null, bob: +x.group.position.y.toFixed(3) })),
         fx: fxMats.map(f => ({ id: f.id, kind: f.kind, n: f.n, mul: +f.mat.uniforms.uMul.value.toFixed(2) })),
-        sea: { duskAmt: +seaMat.uniforms.uDuskAmt.value.toFixed(3), tint: '#' + seaSpriteMats[0].uniforms.uSeaTint.value.getHexString(), opacity: seaSpriteMats.map(s => +s.uniforms.uOpacity.value.toFixed(2)) },
+        sea: { duskAmt: +seaMat.uniforms.uDuskAmt.value.toFixed(3), tint: '#' + _seaTint.getHexString(), foamCol: '#' + seaMat.uniforms.uFoamCol.value.getHexString() },
         birdMul: +birdMul.toFixed(2), neonOpacity: neonMat ? +neonMat.uniforms.uOpacity.value.toFixed(3) : 0,
         neon: neonMat ? { sizeK: neonSizeK, size: +neonSize.toFixed(2), worldRadius: +(neonSize / 2).toFixed(2), opacity: +neonMat.uniforms.uOpacity.value.toFixed(3) } : null,
         miraSoft: +seaMat.uniforms.uMiraSoft.value.toFixed(3),
@@ -2639,31 +3403,77 @@ function init(THREE){
       };
     },
     labelOps(){ const o = {}; for (const k in labelEls) o[k] = +(labelEls[k].style.opacity || 1); return o; },
-    anim(){ return { whaleX: whale.position.x, whaleZ: whale.position.z, boatX: boat.position.x, boatZ: boat.position.z, boatDir: boat.userData.dir, whaleDir: whale.userData.dir }; },
+    anim(){ return { whaleX: whaleRig.position.x, whaleZ: whaleRig.position.z, whaleY: whaleRig.position.y, boatX: boatRig.position.x, boatZ: boatRig.position.z,
+      fishX: lastPos.fish.x, fishZ: lastPos.fish.z, boatLight: +boatLight.intensity.toFixed(2) }; },
     sprites(){
-      return { seaK: +seaKCur.toFixed(3), whale: { s: +whale.scale.x.toFixed(2), x: +whale.position.x.toFixed(2), z: +whale.position.z.toFixed(2), ord: whale.renderOrder },
-        boat: { s: +boat.scale.x.toFixed(2), x: +boat.position.x.toFixed(2), z: +boat.position.z.toFixed(2), ord: boat.renderOrder },
-        fish: fishSchools.map(f => ({ s: +f.mesh.scale.x.toFixed(2), x: +f.mesh.position.x.toFixed(2), z: +f.mesh.position.z.toFixed(2), ord: f.mesh.renderOrder })),
+      return { seaK: +seaKCur.toFixed(3),
+        whale: { s: 1, x: +lastPos.whale.x.toFixed(2), y: +lastPos.whale.y.toFixed(2), z: +lastPos.whale.z.toFixed(2), ord: whaleBody.renderOrder },
+        boat: { s: 1, x: +lastPos.boat.x.toFixed(2), y: +lastPos.boat.y.toFixed(2), z: +lastPos.boat.z.toFixed(2), ord: boatHull.renderOrder },
+        fish: [{ s: 1, x: +lastPos.fish.x.toFixed(2), y: +lastPos.fish.y.toFixed(2), z: +lastPos.fish.z.toFixed(2), ord: fishes[0].mesh.renderOrder, count: fishes.length }],
         moon: moonSprite ? { op: +moonSprite.material.opacity.toFixed(3), s: +moonSprite.scale.x.toFixed(2) } : null,
         moonHalo: moonHalo ? { op: +moonHalo.material.opacity.toFixed(3), s: +moonHalo.scale.x.toFixed(2) } : null,
-        lantern: +lanternGlow.material.opacity.toFixed(3), whaleGlow: +whaleGlow.material.opacity.toFixed(3) };
+        lantern: +lanternGlow.material.opacity.toFixed(3), whaleGlow: +whaleGlow.material.opacity.toFixed(3),
+        wake: { whale: +whaleWake.mat.uniforms.uAlpha.value.toFixed(3), boat: +boatWake.mat.uniforms.uAlpha.value.toFixed(3) } };
     },
     showSprites(o){
       if (o){
-        if ('whale' in o) whale.visible = !!o.whale;
-        if ('fish' in o) fishSchools.forEach(f => { f.mesh.visible = !!o.fish; f.glowS.visible = !!o.fish; });
-        if ('boat' in o){ boat.visible = !!o.boat; lanternGlow.visible = !!o.boat; }
+        if ('whale' in o){ whaleRig.visible = !!o.whale; whaleWake.mesh.visible = !!o.whale; if (!('glow' in o)) whaleGlow.visible = !!o.whale; }
+        if ('fish' in o){ fishRig.visible = !!o.fish; fishGlow.visible = !!o.fish; }
+        if ('boat' in o){ boatRig.visible = !!o.boat; lanternGlow.visible = !!o.boat; boatLight.visible = !!o.boat; boatWake.mesh.visible = !!o.boat; }
         if ('glow' in o) whaleGlow.visible = !!o.glow;
+        if ('wake' in o){ whaleWake.mesh.visible = !!o.wake; boatWake.mesh.visible = !!o.wake; }
       }
       if (!running) renderOnce();
-      return { whale: whale.visible, fish: fishSchools.map(f => f.mesh.visible), boat: boat.visible, glow: whaleGlow.visible };
+      return { whale: whaleRig.visible, fish: fishes.map(f => f.mesh.visible), boat: boatRig.visible, glow: whaleGlow.visible };
     },
-    pinchState(){ return { pointers: pointers.size, pinching: pinching, pinchD0: +pinchD0.toFixed(1), pinchZoom0: +pinchZoom0.toFixed(3), zoomTarget: +zoomTarget.toFixed(3), zoom: +zoom.toFixed(3), az: +az.toFixed(3), el: +el.toFixed(3) }; },
+    pinchState(){ return { pointers: pointers.size, pinching: pinching, pinchD0: +pinchD0.toFixed(1), pinchZoom0: +pinchZoom0.toFixed(3), zoomTarget: +zoomTarget.toFixed(3), zoom: +zoom.toFixed(3), az: +az.toFixed(3), el: +el.toFixed(3), anchored, tx: +target.x.toFixed(3), ty: +target.y.toFixed(3), tz: +target.z.toFixed(3) }; },
+    camera(){ return { az, el, zoom, fit, d: fit / Math.max(0.01, zoom), fov: cam.fov, aspect: cam.aspect, tx: target.x, ty: target.y, tz: target.z }; },
     objects(){
       return {
-        billboards: billboards.map(i => ({ id: i.id, img: i.art.img, size: i.art.size, flip: i.art.flip, y: +(i.billboard.position.y + i.group.position.y).toFixed(2), x: i.x, z: i.z })),
-        whale: !!whale, fishSchools: fishSchools.length, boat: !!boat, lanternGlow: !!lanternGlow
+        billboards: billboards.map(i => ({ id: i.id, img: i.art.img, size: i.art.size, flip: i.art.flip, y: +(i.billboard.position.y + i.group.position.y).toFixed(2), x: i.x, z: i.z, wlR: +i.wlR.toFixed(2), surfV: +i.matU.uSurfV.value.toFixed(3), sinkFrac: i.sinkFrac, subFade: +i.matU.uSubFade.value.toFixed(3), haloClean: i.haloClean || 0 })),
+        whale3D: { meshes: whaleMeshes.length, tris: whaleBody.geometry.index.count / 3 },
+        fish3D: { count: fishes.length, meshes: fishes.length, tris: fishGeo.index.count / 3 },
+        boat3D: { meshes: boatMeshes.length, hullTris: BOAT_GEO.hull.index.count / 3, sailVerts: SAIL_NU * SAIL_NV }
       };
+    },
+    orbits(){
+      return { RING_R: RING_R, orbits: JSON.parse(JSON.stringify(ORBITS)),
+        islands: ISLANDS.map(i => ({ id: i.id, x: +i.x.toFixed(3), z: +i.z.toFixed(3), size: i.size, contentHalf: +((i.bb.x1 - i.bb.x0) * 0.5 * i.size).toFixed(3), wlR: +i.wlR.toFixed(3) })) };
+    },
+    simOrbits(steps, dt){
+      steps = steps || 240; dt = dt || 0.25;
+      const kinds = ['whale', 'fish', 'boat'];
+      const minPair = { 'whale-fish': 1e9, 'whale-boat': 1e9, 'fish-boat': 1e9 };
+      const minIsl = {}, minClear = {};
+      ISLANDS.forEach(i => { minIsl[i.id] = { whale: 1e9, fish: 1e9, boat: 1e9 }; minClear[i.id] = { whale: 1e9, fish: 1e9, boat: 1e9 }; });
+      const pairs = [['whale', 'fish'], ['whale', 'boat'], ['fish', 'boat']];
+      let penetrations = 0; const samples = [];
+      const v3 = new THREE.Vector3();
+      for (let s = 0; s < steps; s++){
+        const t = s * dt;
+        const P = {};
+        kinds.forEach(k => { P[k] = creaturePos(k, t, new THREE.Vector3()); });
+        pairs.forEach(pr => {
+          const a = pr[0], b = pr[1];
+          const d = Math.hypot(P[a].x - P[b].x, P[a].z - P[b].z);
+          if (d < minPair[a + '-' + b]) minPair[a + '-' + b] = d;
+          if (d < ORBITS[a].R + ORBITS[b].R) penetrations++;
+        });
+        kinds.forEach(k => {
+          ISLANDS.forEach(isl => {
+            const d = Math.hypot(P[k].x - isl.x, P[k].z - isl.z);
+            const half = (isl.bb.x1 - isl.bb.x0) * 0.5 * isl.size;
+            if (d < minIsl[isl.id][k]) minIsl[isl.id][k] = d;
+            const cl = d - half - ORBITS[k].R;
+            if (cl < minClear[isl.id][k]) minClear[isl.id][k] = cl;
+            if (d < half + ORBITS[k].R) penetrations++;   // 섬 콘텐츠 침범(관통) 프레임
+          });
+        });
+        if (s % Math.max(1, Math.floor(steps / 8)) === 0) samples.push({ t: +t.toFixed(2), whale: [+P.whale.x.toFixed(2), +P.whale.z.toFixed(2)], fish: [+P.fish.x.toFixed(2), +P.fish.z.toFixed(2)], boat: [+P.boat.x.toFixed(2), +P.boat.z.toFixed(2)] });
+      }
+      const rnd = (o) => { const out = {}; for (const k in o) out[k] = typeof o[k] === 'object' ? rnd(o[k]) : +o[k].toFixed(3); return out; };
+      return { steps, dt, spanSec: +(steps * dt).toFixed(2), boundingR: { whale: ORBITS.whale.R, fish: ORBITS.fish.R, boat: ORBITS.boat.R },
+        minPairDistance: rnd(minPair), minIslandCenterDistance: rnd(minIsl), minClearanceToIslandContent: rnd(minClear), penetrations, samples };
     }
   };
 }
