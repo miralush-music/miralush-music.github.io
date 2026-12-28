@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "H8nfyxVIrLs",
+      "title": "📔 그냥 틀어놓기만 해도, 눈 오는 밤 한 해 일기마저 포근해지는 음악 | Snowfall and Memories | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=H8nfyxVIrLs",
+      "published": "2026-12-28T22:00:24+00:00",
+      "thumb": "https://i.ytimg.com/vi/H8nfyxVIrLs/hq720.jpg"
+    },
+    {
       "id": "5YZFoWNRtk4",
       "title": "🏮 그냥 틀어놓기만 해도, 눈 쌓인 골목 저녁마저 따뜻해지는 음악 | Warm Lights in Snow | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=5YZFoWNRtk4",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=yK-hPAIWpJ8",
       "published": "2026-12-26T22:00:49+00:00",
       "thumb": "https://i.ytimg.com/vi/yK-hPAIWpJ8/hq720.jpg"
-    },
-    {
-      "id": "phGmtNvqIDk",
-      "title": "☕ 그냥 틀어놓기만 해도, 눈 내린 느린 아침마저 포근해지는 음악 | Softly Falls the Snow | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=phGmtNvqIDk",
-      "published": "2026-12-25T22:00:31+00:00",
-      "thumb": "https://i.ytimg.com/vi/phGmtNvqIDk/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "amEpg_eZePU",
+      "title": "떠나고 싶은 아침에 건네는 30초 위로 🚆 | Morning Train, Take Me Away | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/amEpg_eZePU",
+      "published": "2026-12-28T10:00:10+00:00",
+      "thumb": "https://i.ytimg.com/vi/amEpg_eZePU/oar2.jpg"
+    },
     {
       "id": "5K98u1-uuYg",
       "title": "눈 들판을 지나는 아침 기차 창가마저 설레지는 노래 | Morning Train Through Snow | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/qh3678N6-M4",
       "published": "2026-12-27T10:00:12+00:00",
       "thumb": "https://i.ytimg.com/vi/qh3678N6-M4/oar2.jpg"
-    },
-    {
-      "id": "YRJiGGS_Gqg",
-      "title": "겨울 저녁 끝에 건네는 30초 위로 🕯 | Winter by Candlelight | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/YRJiGGS_Gqg",
-      "published": "2026-12-26T10:00:01+00:00",
-      "thumb": "https://i.ytimg.com/vi/YRJiGGS_Gqg/oar2.jpg"
     }
   ],
-  "updatedAt": "2026-12-28T09:06:08Z"
+  "updatedAt": "2026-12-28T23:02:25Z"
 }
