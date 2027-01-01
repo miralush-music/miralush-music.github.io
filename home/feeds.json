@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "r81qVgRFuqI",
+      "title": "🥐 그냥 틀어놓기만 해도, 눈 오는 카페 오후마저 포근해지는 음악 | Snowfall and Coffee | 미라러쉬 · Mira Lush",
+      "url": "https://www.youtube.com/watch?v=r81qVgRFuqI",
+      "published": "2027-01-01T22:00:28+00:00",
+      "thumb": "https://i.ytimg.com/vi/r81qVgRFuqI/hq720.jpg"
+    },
+    {
       "id": "JcTIjas7JnM",
       "title": "🌄 그냥 틀어놓기만 해도, 새해 첫 해돋이 아침마저 설레는 음악 | First Light, New Dreams | 미라러쉬 · Mira Lush",
       "url": "https://www.youtube.com/watch?v=JcTIjas7JnM",
@@ -13,16 +20,16 @@
       "url": "https://www.youtube.com/watch?v=qNKy5Jmhgew",
       "published": "2026-12-30T22:00:33+00:00",
       "thumb": "https://i.ytimg.com/vi/qNKy5Jmhgew/hq720.jpg"
-    },
-    {
-      "id": "cVlBsZuXsFY",
-      "title": "🌲 그냥 틀어놓기만 해도, 얼어붙은 호숫가 아침마저 반짝이는 음악 | Winter Morning Glow | 미라러쉬 · Mira Lush",
-      "url": "https://www.youtube.com/watch?v=cVlBsZuXsFY",
-      "published": "2026-12-29T22:00:01+00:00",
-      "thumb": "https://i.ytimg.com/vi/cVlBsZuXsFY/hq720.jpg"
     }
   ],
   "shorts": [
+    {
+      "id": "iB92btrqmVU",
+      "title": "새해 첫날에 건네는 30초 위로 🌅 | A Gentle New Dawn | 미라러쉬 · Mira Lush #shorts",
+      "url": "https://www.youtube.com/shorts/iB92btrqmVU",
+      "published": "2027-01-01T10:00:20+00:00",
+      "thumb": "https://i.ytimg.com/vi/iB92btrqmVU/oar2.jpg"
+    },
     {
       "id": "6A82fctt7N0",
       "title": "새해 첫날 눈 마을 아침마저 환해지는 노래 | First Light on Snow | 미라러쉬 · Mira Lush #shorts",
@@ -36,14 +43,7 @@
       "url": "https://www.youtube.com/shorts/g7dyY3Flvr4",
       "published": "2026-12-31T10:00:36+00:00",
       "thumb": "https://i.ytimg.com/vi/g7dyY3Flvr4/oar2.jpg"
-    },
-    {
-      "id": "n-hzpWlo3k8",
-      "title": "얼은 호숫가 아침 산책길마저 맑아지는 노래 | Winter Morning Light | 미라러쉬 · Mira Lush #shorts",
-      "url": "https://www.youtube.com/shorts/n-hzpWlo3k8",
-      "published": "2026-12-31T03:00:28+00:00",
-      "thumb": "https://i.ytimg.com/vi/n-hzpWlo3k8/oar2.jpg"
     }
   ],
-  "updatedAt": "2027-01-01T09:04:06Z"
+  "updatedAt": "2027-01-01T23:03:59Z"
 }
